@@ -256,4 +256,4 @@ Kehadiran opsi ketiga yang inferior secara asimetris mampu mereduksi kerumitan k
 * Ariely, D. (2008). *Predictably Irrational: The Hidden Forces That Shape Our Decisions*. HarperCollins.
 * Huber, J., Payne, J. W., & Puto, C. (1982). Adding Asymmetrically Dominated Alternatives: Violations of Regularity and the Similarity Hypothesis. [*Journal of Consumer Research*, 9(1), 90–98.](https://doi.org/10.1086/208899)
 * Tversky, A., & Kahneman, D. (1991). Loss Aversion in Riskless Choice: A Reference-Dependent Model. *The Quarterly Journal of Economics*, [106(4), 1039–1061.](https://doi.org/10.2307/2937956)
-* Wedell, D. H. (1991). Distinguishing Among Models of Contextually Induced Violations of Relative Price Preferences. *Journal of Experimental Psychology: [Human Perception and Performance*, 17(3), 767–778.](https://doi.org/10.1037/0096-1523.17.3.767)
+* Wedell, D. H. (1991). Distinguishing Among Models of Contextually Induced Violations of Relative Price Preferences. *Journal of Experimental Psychology: Human Perception and Performance*, [17(3), 767–778.](https://doi.org/10.1037/0096-1523.17.3.767)
