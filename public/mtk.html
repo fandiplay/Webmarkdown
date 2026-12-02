@@ -1638,6 +1638,8 @@ function initStart(){
 }
 if(window.matchMedia && matchMedia('(max-width:860px)').matches) $('#pal').removeAttribute('open');
 initStart();
+const boot = load();
+if(boot && boot.active){ S = boot; renderQuiz(); show('quiz'); }
 window.__quiz = { SOAL, get S(){ return S; } };
 })();
 </script>
