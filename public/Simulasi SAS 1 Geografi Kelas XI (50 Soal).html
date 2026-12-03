@@ -1,0 +1,2263 @@
+<!DOCTYPE html>
+<html lang="id" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulasi SAS 1 Geografi Kelas XI (50 Soal)</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Custom scrollbar untuk navigasi soal yang rapi */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.4);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(100, 116, 139, 0.6);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-200 min-h-screen flex flex-col">
+
+  <!-- Top Navbar -->
+  <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+      <!-- Brand & Title -->
+      <div class="flex items-center gap-3 min-w-0">
+        <button id="mobileNavBtn" class="lg:hidden p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition" aria-label="Buka Daftar Soal">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+        <div class="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold text-lg shrink-0 shadow-sm">
+          G
+        </div>
+        <div class="truncate">
+          <h1 class="text-sm sm:text-base font-bold tracking-tight truncate">Simulasi SAS 1 Geografi Kelas XI</h1>
+          <p class="text-xs text-slate-500 dark:text-slate-400 hidden sm:block">Kurikulum Merdeka • 50 Butir Soal • MGMP Geografi</p>
+        </div>
+      </div>
+
+      <!-- Controls: Mode Switcher, Timer, Theme -->
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <!-- Mode Toggle -->
+        <div class="hidden md:flex bg-slate-100 dark:bg-slate-800 p-1 rounded-xl border border-slate-200 dark:border-slate-700">
+          <button id="btnModeLatihan" onclick="setMode('latihan')" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition">
+            Mode Latihan
+          </button>
+          <button id="btnModeUjian" onclick="setMode('ujian')" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition">
+            Mode Ujian
+          </button>
+        </div>
+
+        <!-- Timer Box -->
+        <div class="flex items-center gap-1.5 bg-slate-100 dark:bg-slate-800 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700">
+          <svg class="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span id="timerDisplay" class="font-mono text-xs sm:text-sm font-bold tracking-wider">90:00</span>
+          <button id="timerToggleBtn" onclick="toggleTimer()" title="Pause / Resume Timer" class="ml-1 p-1 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition">
+            <svg id="pauseIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10 9v6m4-6v6" />
+            </svg>
+            <svg id="playIcon" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+            </svg>
+          </button>
+          <button onclick="resetTimer()" title="Reset Waktu 90 Menit" class="p-1 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Dark Mode Toggle -->
+        <button id="themeToggle" onclick="toggleTheme()" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 transition" aria-label="Ganti Tema">
+          <svg id="sunIcon" class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <svg id="moonIcon" class="w-4 h-4 block dark:hidden text-slate-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Mode Bar -->
+    <div class="md:hidden px-4 py-2 bg-slate-50 dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
+      <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Mode Pengerjaan:</span>
+      <div class="flex bg-slate-200/70 dark:bg-slate-800 p-0.5 rounded-xl">
+        <button id="btnModeLatihanMobile" onclick="setMode('latihan')" class="px-3 py-1 rounded-lg text-xs font-semibold transition">
+          Latihan
+        </button>
+        <button id="btnModeUjianMobile" onclick="setMode('ujian')" class="px-3 py-1 rounded-lg text-xs font-semibold transition">
+          Ujian
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <div class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 flex-1 flex flex-col lg:flex-row gap-6">
+
+    <!-- Main Question Area -->
+    <main class="flex-1 min-w-0 flex flex-col gap-5">
+      <!-- Progress Bar Card -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <div class="flex items-center gap-2">
+            <span id="questionBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
+              Soal 1 dari 50
+            </span>
+            <span id="topicBadge" class="px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+              Posisi Strategis Indonesia
+            </span>
+          </div>
+          <span id="progressText" class="text-xs font-semibold text-slate-500 dark:text-slate-400">
+            Terjawab: 0 / 50 (0%)
+          </span>
+        </div>
+        <div class="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+          <div id="progressBar" class="h-full bg-emerald-500 transition-all duration-300 rounded-full" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Result Summary Banner (Shown when Ujian submitted or requested) -->
+      <div id="resultBanner" class="hidden bg-white dark:bg-slate-900 rounded-2xl p-6 border-2 border-emerald-500/40 shadow-md">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 mb-2">
+              HASIL EVALUASI SAS 1
+            </span>
+            <h2 class="text-xl sm:text-2xl font-extrabold">Skor Akhir Kamu: <span id="finalScoreText" class="text-emerald-600 dark:text-emerald-400">0</span> / 100</h2>
+            <p id="resultSubtext" class="text-sm text-slate-600 dark:text-slate-400 mt-1">
+              Benar: 0 • Salah: 0 • Kosong: 50
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button id="btnRetryWrong" onclick="retryWrongQuestions()" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs sm:text-sm font-semibold shadow-sm transition">
+              Ulangi Soal yang Salah
+            </button>
+            <button onclick="openConfirmModal('reset')" class="px-4 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 text-xs sm:text-sm font-semibold transition">
+              Reset Kuis
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Question Card -->
+      <article class="bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-7 border border-slate-200 dark:border-slate-800 shadow-sm flex-1 flex flex-col justify-between">
+        <div>
+          <!-- Flag Button & Filter Notice -->
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <span id="wrongFilterNotice" class="hidden text-xs font-semibold text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/60 px-3 py-1 rounded-lg border border-amber-200 dark:border-amber-800">
+              Mode Perbaikan: Menampilkan soal yang salah/belum tepat
+            </span>
+            <div class="ml-auto">
+              <button id="flagBtn" onclick="toggleFlag()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9" />
+                </svg>
+                <span id="flagBtnText">Tandai Ragu-ragu</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Question Text -->
+          <h2 id="questionText" class="text-base sm:text-lg font-semibold leading-relaxed text-slate-900 dark:text-slate-100 mb-6">
+            Memuat soal...
+          </h2>
+
+          <!-- Options Container -->
+          <div id="optionsContainer" class="space-y-3">
+            <!-- Options rendered via JS -->
+          </div>
+
+          <!-- Detailed Rationale / Pembahasan Box -->
+          <div id="rationaleBox" class="hidden mt-6 p-4 sm:p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="w-6 h-6 rounded-lg bg-emerald-600 text-white flex items-center justify-center text-xs font-bold">i</span>
+              <h3 class="text-sm font-bold text-slate-900 dark:text-slate-100">Pembahasan Lengkap Tiap Opsi</h3>
+            </div>
+            <div id="rationaleList" class="space-y-2.5 text-xs sm:text-sm leading-relaxed">
+              <!-- Option rationales rendered via JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Navigation Buttons -->
+        <div class="mt-8 pt-5 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+          <button id="prevBtn" onclick="prevQuestion()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-sm font-semibold flex items-center gap-2 disabled:opacity-40 disabled:pointer-events-none transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+            Sebelumnya
+          </button>
+
+          <div class="flex items-center gap-2">
+            <button id="submitExamBtn" onclick="openConfirmModal('submit')" class="hidden px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-sm transition">
+              Selesai & Kumpulkan Ujian
+            </button>
+            <button id="nextBtn" onclick="nextQuestion()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold flex items-center gap-2 shadow-sm disabled:opacity-40 disabled:pointer-events-none transition">
+              Selanjutnya
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <!-- Sidebar Navigation (Desktop & Mobile Drawer) -->
+    <div id="drawerBackdrop" onclick="closeMobileDrawer()" class="fixed inset-0 bg-slate-950/50 z-40 hidden lg:hidden backdrop-blur-xs"></div>
+    <aside id="navDrawer" class="fixed inset-y-0 right-0 z-50 w-80 max-w-[85vw] bg-white dark:bg-slate-900 border-l border-slate-200 dark:border-slate-800 p-5 flex flex-col transform translate-x-full transition-transform duration-300 lg:static lg:translate-x-0 lg:w-80 lg:rounded-2xl lg:border lg:shadow-sm lg:h-fit lg:sticky lg:top-22">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
+        <div>
+          <h3 class="font-bold text-sm">Navigasi Nomor Soal</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Klik nomor untuk melompat</p>
+        </div>
+        <button onclick="closeMobileDrawer()" class="lg:hidden p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Legend -->
+      <div class="grid grid-cols-2 gap-2 py-3 text-[11px] text-slate-600 dark:text-slate-300 border-b border-slate-200 dark:border-slate-800">
+        <div class="flex items-center gap-1.5">
+          <span class="w-3 h-3 rounded-sm bg-slate-200 dark:bg-slate-800 border border-slate-300 dark:border-slate-700"></span>
+          <span>Belum dijawab</span>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <span class="w-3 h-3 rounded-sm bg-amber-400"></span>
+          <span>Ragu-ragu</span>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <span class="w-3 h-3 rounded-sm bg-emerald-500"></span>
+          <span id="legendAnsweredLabel">Benar / Dijawab</span>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <span class="w-3 h-3 rounded-sm bg-rose-500"></span>
+          <span>Salah</span>
+        </div>
+      </div>
+
+      <!-- Number Grid 1-50 -->
+      <div id="questionGrid" class="grid grid-cols-5 gap-2 py-4 max-h-[50vh] overflow-y-auto pr-1">
+        <!-- Number buttons generated via JS -->
+      </div>
+
+      <!-- Sidebar Action Buttons -->
+      <div class="pt-3 border-t border-slate-200 dark:border-slate-800 space-y-2">
+        <button id="sidebarSubmitBtn" onclick="openConfirmModal('submit')" class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition">
+          Selesai & Lihat Skor
+        </button>
+        <div class="grid grid-cols-2 gap-2">
+          <button onclick="retryWrongQuestions()" class="py-2 px-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 dark:bg-amber-950/80 dark:hover:bg-amber-900 dark:text-amber-200 text-xs font-semibold transition">
+            Ulangi Salah
+          </button>
+          <button onclick="openConfirmModal('reset')" class="py-2 px-2.5 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-900 dark:bg-rose-950/80 dark:hover:bg-rose-900 dark:text-rose-200 text-xs font-semibold transition">
+            Reset Kuis
+          </button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Custom Modal Dialog (Pengganti alert/confirm) -->
+  <div id="customModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full p-6 border border-slate-200 dark:border-slate-800 shadow-xl">
+      <h3 id="modalTitle" class="text-lg font-bold mb-2">Konfirmasi</h3>
+      <p id="modalMessage" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-6">
+        Apakah Anda yakin?
+      </p>
+      <div class="flex justify-end gap-2.5">
+        <button id="modalCancelBtn" onclick="closeModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-sm font-semibold transition">
+          Batal
+        </button>
+        <button id="modalConfirmBtn" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold shadow-sm transition">
+          Ya, Lanjutkan
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastBox" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-xs sm:text-sm font-semibold shadow-lg transition-all">
+    Pesan notifikasi
+  </div>
+
+  <script>
+    // =========================================================================
+    // BANK SOAL 50 BUTIR - SAMA PERSIS DENGAN KISI-KISI & DAFTAR SOAL
+    // Setiap soal memiliki: id, topic, question, options (array 4 opsi dengan text, isCorrect, rationale)
+    // =========================================================================
+    const RAW_QUESTIONS = [
+      {
+        id: 1,
+        topic: "Letak Astronomis & Iklim",
+        question: "Indonesia memiliki iklim tropis dengan curah hujan tahunan tinggi dan penyinaran matahari sepanjang tahun. Penerapan yang paling tepat untuk mengoptimalkan kondisi iklim ini di sektor pertanian adalah...",
+        options: [
+          {
+            text: "Menerapkan pola tanam tumpang sari dan rotasi tanaman pangan sepanjang tahun",
+            isCorrect: true,
+            rationale: "BENAR: Penyinaran matahari 12 jam/hari dan curah hujan melimpah memungkinkan aktivitas fotosintesis serta budidaya pertanian berlangsung sepanjang tahun tanpa henti melalui tumpang sari dan rotasi tanaman."
+          },
+          {
+            text: "Membatasi masa tanam hanya pada tiga bulan musim panas agar tanaman tidak membusuk",
+            isCorrect: false,
+            rationale: "SALAH: Indonesia tidak memiliki musim panas subtropis, dan membatasi tanam hanya tiga bulan justru menyia-nyiakan potensi agroklimat sepanjang tahun."
+          },
+          {
+            text: "Mengandalkan tanaman gandum dan apel dataran rendah sebagai komoditas utama nasional",
+            isCorrect: false,
+            rationale: "SALAH: Gandum dan apel membutuhkan suhu sejuk/subtropis; di dataran rendah tropis yang panas keduanya tidak dapat berproduksi optimal."
+          },
+          {
+            text: "Menerapkan sistem pertanian rumah kaca berpemanas buatan di seluruh wilayah pesisir",
+            isCorrect: false,
+            rationale: "SALAH: Pemanas buatan hanya diperlukan di wilayah beriklim dingin/sedang untuk mencegah pembekuan tanaman, bukan di pesisir tropis."
+          }
+        ]
+      },
+      {
+        id: 2,
+        topic: "Letak Astronomis & Zona Waktu",
+        question: "Sebuah rapat daring nasional dijadwalkan mulai pukul 09.00 WIB dari Jakarta. Jika seorang peserta di Jayapura (WIT) ingin bergabung tepat waktu saat rapat dimulai, ia harus bersiap di depan layar pada pukul...",
+        options: [
+          {
+            text: "11.00 WIT",
+            isCorrect: true,
+            rationale: "BENAR: Jayapura berada di zona Waktu Indonesia Timur (UTC+9), sedangkan Jakarta berada di WIB (UTC+7). Selisihnya +2 jam lebih cepat, sehingga 09.00 + 2 jam = 11.00 WIT."
+          },
+          {
+            text: "10.00 WIT",
+            isCorrect: false,
+            rationale: "SALAH: 10.00 WIT setara dengan pukul 08.00 WIB (selisih +1 jam adalah zona WITA, bukan WIT)."
+          },
+          {
+            text: "07.00 WIT",
+            isCorrect: false,
+            rationale: "SALAH: Mengurangkan 2 jam merupakan kekeliruan arah rotasi bumi; wilayah timur mengalami waktu lebih awal daripada wilayah barat."
+          },
+          {
+            text: "12.00 WIT",
+            isCorrect: false,
+            rationale: "SALAH: Selisih zona waktu di Indonesia antara WIB dan WIT adalah 2 jam, bukan 3 jam."
+          }
+        ]
+      },
+      {
+        id: 3,
+        topic: "Letak Geografis & Maritim",
+        question: "Posisi silang Indonesia di antara Samudra Hindia dan Samudra Pasifik menjadikannya jalur pelayaran internasional yang sibuk. Strategi penerapan yang paling efektif agar Indonesia memperoleh nilai tambah ekonomi maksimal dari posisi ini adalah...",
+        options: [
+          {
+            text: "Mengembangkan pelabuhan hub internasional terintegrasi jasa logistik dan pengisian bahan bakar",
+            isCorrect: true,
+            rationale: "BENAR: Pelabuhan hub internasional yang terintegrasi dengan logistik, bongkar muat, perbaikan kapal, dan bunkering membuat kapal asing singgah dan membelanjakan jasa di Indonesia."
+          },
+          {
+            text: "Menutup seluruh selat strategis bagi kapal dagang asing agar armada lokal tidak tersaingi",
+            isCorrect: false,
+            rationale: "SALAH: Penutupan Alur Laut Kepulauan Indonesia (ALKI) bertentangan dengan hukum laut internasional (UNCLOS) dan mematikan potensi devisa maritim."
+          },
+          {
+            text: "Membiarkan kapal asing melintas langsung tanpa membangun fasilitas pelabuhan singgah",
+            isCorrect: false,
+            rationale: "SALAH: Jika kapal hanya melintas (innocent passage) tanpa layanan pelabuhan modern, Indonesia tidak memperoleh nilai tambah ekonomi."
+          },
+          {
+            text: "Mengalihkan seluruh anggaran maritim untuk membangun jalan tol di wilayah pedalaman saja",
+            isCorrect: false,
+            rationale: "SALAH: Mengabaikan infrastruktur pelabuhan akan membuat posisi silang maritim Indonesia tidak termanfaatkan."
+          }
+        ]
+      },
+      {
+        id: 4,
+        topic: "Letak Geologis & Mitigasi",
+        question: "Sebuah sekolah bertingkat tiga akan dibangun di wilayah pesisir barat Sumatra yang rawan gempa tektonik. Penerapan prinsip mitigasi struktural yang paling tepat dalam pembangunan gedung tersebut adalah...",
+        options: [
+          {
+            text: "Menerapkan konstruksi rangka beton bertulang yang elastis dengan fondasi dalam dan jalur evakuasi lebar",
+            isCorrect: true,
+            rationale: "BENAR: Mitigasi struktural berfokus pada penguatan fisik bangunan tahan gempa (daktail/elastis, fondasi kokoh) serta akses evakuasi cepat dan aman."
+          },
+          {
+            text: "Menggunakan dinding batu bata tanpa tulangan besi agar beban bangunan menjadi lebih ringan",
+            isCorrect: false,
+            rationale: "SALAH: Dinding bata tanpa kolom praktis dan tulangan besi bersifat getas dan sangat mudah roboh menimpa penghuni saat diguncang gempa."
+          },
+          {
+            text: "Membangun ruang bawah tanah tertutup tanpa pintu darurat sebagai tempat berlindung utama",
+            isCorrect: false,
+            rationale: "SALAH: Wilayah pesisir barat Sumatra juga rawan tsunami pascagempa sehingga ruang bawah tanah tanpa pintu darurat sangat berbahaya."
+          },
+          {
+            text: "Mengadakan simulasi evakuasi tahunan tanpa memperhatikan standar kekuatan struktur bangunan",
+            isCorrect: false,
+            rationale: "SALAH: Simulasi merupakan mitigasi non-struktural; tanpa struktur gedung tahan gempa, keselamatan siswa tetap terancam saat gempa terjadi."
+          }
+        ]
+      },
+      {
+        id: 5,
+        topic: "Letak Geologis & Vulkanisme",
+        question: "Lereng tengah gunung api aktif memiliki tanah andosol yang sangat subur berkat abu vulkanik. Penerapan pemanfaatan lahan yang bijak dengan tetap memperhatikan risiko bencana adalah...",
+        options: [
+          {
+            text: "Mengembangkan pertanian hortikultura berterasering di luar zona bahaya utama disertai sistem peringatan dini",
+            isCorrect: true,
+            rationale: "BENAR: Budidaya di luar Kawasan Rawan Bencana (KRB) III/zona puncak, ditambah terasering untuk mencegah erosi serta sistem peringatan dini, menyeimbangkan manfaat ekonomi dan keselamatan."
+          },
+          {
+            text: "Membangun permukiman padat permanen tepat di bibir kawah agar dekat dengan lahan pertanian",
+            isCorrect: false,
+            rationale: "SALAH: Bibir kawah merupakan zona bahaya tinggi awan panas, gas beracun, dan lontaran batu pijar sehingga dilarang untuk permukiman."
+          },
+          {
+            text: "Menebang seluruh vegetasi lereng atas untuk memperluas kebun sayur tanpa saluran drainase",
+            isCorrect: false,
+            rationale: "SALAH: Penggundulan lereng atas tanpa terasering dan drainase memicu tanah longsor serta banjir lahar hujan."
+          },
+          {
+            text: "Melarang total seluruh aktivitas pertanian di seluruh kabupaten yang memiliki gunung api",
+            isCorrect: false,
+            rationale: "SALAH: Larangan total di seluruh kabupaten tidak proporsional karena lereng tengah hingga kaki gunung aman dimanfaatkan sesuai zonasi KRB."
+          }
+        ]
+      },
+      {
+        id: 6,
+        topic: "Letak Geografis & Muson",
+        question: "Letak geografis Indonesia yang diapit Benua Asia dan Benua Australia menyebabkan terjadinya perubahan musim secara periodik. Mekanisme utama yang menghubungkan posisi geografis tersebut dengan musim hujan di sebagian besar wilayah Indonesia adalah...",
+        options: [
+          {
+            text: "Tekanan udara di Asia lebih tinggi daripada di Australia sehingga angin muson barat bertiup membawa uap air dari Samudra Hindia",
+            isCorrect: true,
+            rationale: "BENAR: Pada Oktober–April, matahari berada di belahan bumi selatan sehingga Australia bersuhu panas (tekanan rendah) dan Asia bersuhu dingin (tekanan tinggi). Angin muson barat bertiup dari Asia menuju Australia melewati Samudra Hindia yang luas sambil membawa banyak uap air."
+          },
+          {
+            text: "Tekanan udara di Australia lebih tinggi daripada di Asia sehingga angin muson timur membawa uap air dari gurun Australia",
+            isCorrect: false,
+            rationale: "SALAH: Angin muson timur bertiup pada April–Oktober dari daratan Australia yang kering sehingga menyebabkan musim kemarau di sebagian besar Indonesia."
+          },
+          {
+            text: "Suhu permukaan laut di Samudra Pasifik selalu membeku sehingga mendorong massa udara kering ke khatulistiwa",
+            isCorrect: false,
+            rationale: "SALAH: Samudra Pasifik ekuatorial tidak pernah membeku dan bukan mekanisme angin muson Asia–Australia."
+          },
+          {
+            text: "Gaya Coriolis menghentikan seluruh pergerakan angin di garis lintang 0° sepanjang bulan Desember hingga Februari",
+            isCorrect: false,
+            rationale: "SALAH: Angin muson tetap melintasi ekuator dan berbelok akibat gaya Coriolis, bukan berhenti total."
+          }
+        ]
+      },
+      {
+        id: 7,
+        topic: "Letak Geografis & Budaya",
+        question: "Posisi Indonesia di persimpangan jalur pelayaran dunia sejak berabad-abad lalu menghasilkan keragaman budaya yang tinggi. Analisis yang paling tepat mengenai dampak posisi tersebut terhadap dinamika budaya lokal adalah...",
+        options: [
+          {
+            text: "Terjadi akulturasi budaya asing dengan kearifan lokal yang memperkaya identitas budaya tanpa menghilangkan akar tradisi",
+            isCorrect: true,
+            rationale: "BENAR: Interaksi dengan pedagang India, Tiongkok, Arab, dan Eropa menghasilkan akulturasi (seperti arsitektur masjid kuno, batik pesisir, dan kuliner) yang menyatu harmonis dengan budaya Nusantara."
+          },
+          {
+            text: "Seluruh bahasa daerah dan adat istiadat Nusantara punah total digantikan oleh satu bahasa perdagangan internasional",
+            isCorrect: false,
+            rationale: "SALAH: Faktanya Indonesia tetap mempertahankan lebih dari 700 bahasa daerah dan ribuan tradisi lokal hingga kini."
+          },
+          {
+            text: "Masyarakat pesisir menutup diri secara total dari pengaruh luar sehingga budaya Indonesia bersifat homogen",
+            isCorrect: false,
+            rationale: "SALAH: Masyarakat pesisir justru sangat terbuka dan kosmopolitan, menciptakan keragaman budaya yang tinggi."
+          },
+          {
+            text: "Pertukaran budaya hanya terjadi di wilayah pegunungan pedalaman dan tidak menyentuh kota-kota pelabuhan",
+            isCorrect: false,
+            rationale: "SALAH: Kota-kota pelabuhan seperti Malaka, Banten, Gresik, dan Makassar justru menjadi pusat awal perjumpaan budaya."
+          }
+        ]
+      },
+      {
+        id: 8,
+        topic: "Letak Geologis & Kebencanaan",
+        question: "Indonesia terletak pada pertemuan tiga lempeng tektonik besar: Indo-Australia, Eurasia, dan Pasifik. Keterkaitan langsung antara kondisi geologis ini dengan tingginya risiko bencana di wilayah Indonesia adalah...",
+        options: [
+          {
+            text: "Subduksi antar-lempeng menghasilkan akumulasi tegangan kerak bumi yang memicu gempa tektonik, tsunami, dan erupsi gunung api",
+            isCorrect: true,
+            rationale: "BENAR: Tumbukan (subduksi) lempeng samudra yang menunjam ke bawah lempeng benua mengakumulasi energi regangan yang dilepaskan sebagai gempa bumi, dapat memicu tsunami jika terjadi di dasar laut, serta membentuk jalur magmatisme gunung api."
+          },
+          {
+            text: "Pergerakan lempeng yang menjauh menyebabkan seluruh kepulauan Indonesia tenggelam dalam waktu satu dekade",
+            isCorrect: false,
+            rationale: "SALAH: Batas utama di Indonesia adalah zona konvergen/subduksi, dan pergerakan lempeng berlangsung beberapa sentimeter per tahun."
+          },
+          {
+            text: "Pertemuan lempeng menstabilkan kerak bumi sehingga Indonesia terbebas dari aktivitas sesar aktif di daratan",
+            isCorrect: false,
+            rationale: "SALAH: Tekanan tektonik justru membentuk banyak sesar aktif di daratan seperti Sesar Sumatra, Sesar Lembang, dan Sesar Palu-Koro."
+          },
+          {
+            text: "Gesekan lempeng secara langsung memicu badai siklon tropis dan gelombang panas di wilayah khatulistiwa",
+            isCorrect: false,
+            rationale: "SALAH: Siklon tropis dan gelombang panas merupakan fenomena atmosferik (meteorologis), bukan fenomena geologis/tektonik."
+          }
+        ]
+      },
+      {
+        id: 9,
+        topic: "Kondisi Fisik & Biodiversitas",
+        question: "Indonesia memiliki tingkat keanekaragaman hayati dan endemisitas yang sangat tinggi dibandingkan banyak negara lain. Analisis faktor fisik yang paling menjelaskan fenomena biogeografis ini adalah...",
+        options: [
+          {
+            text: "Kombinasi iklim tropis lembap, topografi pegunungan bervariasi, dan sejarah isolasi ribuan pulau menciptakan beragam relung ekologi",
+            isCorrect: true,
+            rationale: "BENAR: Energi matahari dan air melimpah mendukung produktivitas primer tinggi, variasi ketinggian menciptakan iklim mikro berbeda, dan isolasi antar-pulau memicu spesiasi endemik."
+          },
+          {
+            text: "Seluruh kepulauan Indonesia memiliki topografi dataran rendah seragam dengan suhu dingin sepanjang tahun",
+            isCorrect: false,
+            rationale: "SALAH: Indonesia beriklim tropis hangat dan memiliki topografi sangat bervariasi dari pesisir hingga pegunungan salju abadi di Papua."
+          },
+          {
+            text: "Indonesia hanya memiliki satu jenis tanah dan tidak pernah mengalami perubahan muka air laut pada masa lampau",
+            isCorrect: false,
+            rationale: "SALAH: Indonesia memiliki beragam jenis tanah serta sejarah fluktuasi muka air laut zaman es (Paparan Sunda dan Sahul) yang membentuk zona Wallacea."
+          },
+          {
+            text: "Curah hujan yang sangat rendah di seluruh wilayah memaksa seluruh spesies beradaptasi menjadi tumbuhan gurun",
+            isCorrect: false,
+            rationale: "SALAH: Sebagian besar Indonesia memiliki curah hujan tinggi yang membentuk hutan hujan tropis lebat."
+          }
+        ]
+      },
+      {
+        id: 10,
+        topic: "Tektonisme, Mineral & Bencana",
+        question: "Aktivitas subduksi lempeng di Indonesia sering disebut membawa dua sisi mata uang bagi kehidupan masyarakat. Analisis hubungan yang tepat antara proses tektonik tersebut dengan gunung api, mineral, dan bencana adalah...",
+        options: [
+          {
+            text: "Peleburan lempeng membentuk jalur gunung api yang memicu bahaya erupsi namun menghasilkan endapan mineral logam dan tanah subur",
+            isCorrect: true,
+            rationale: "BENAR: Magma hasil peleburan parsial lempeng subduksi naik membentuk busur vulkanik (potensi erupsi), membawa larutan hidrotermal kaya mineral logam (emas, tembaga, perak), dan abu vulkanik penyubur tanah."
+          },
+          {
+            text: "Subduksi lempeng menghapus seluruh potensi bahan tambang namun menjamin keamanan wilayah dari bencana geologi",
+            isCorrect: false,
+            rationale: "SALAH: Justru sebaliknya, subduksi memperkaya cebakan mineral logam sekaligus meningkatkan kerawanan bencana geologi."
+          },
+          {
+            text: "Aktivitas tektonik hanya menghasilkan batu bara di puncak kawah tanpa memengaruhi kesuburan tanah sekitarnya",
+            isCorrect: false,
+            rationale: "SALAH: Batu bara berasal dari endapan organik purba di cekungan sedimen, bukan dari puncak kawah gunung api."
+          },
+          {
+            text: "Gunung api terbentuk akibat erosi angin laut sehingga tidak memiliki kaitan dengan tumbukan lempeng tektonik",
+            isCorrect: false,
+            rationale: "SALAH: Jalur gunung api Indonesia terbentuk langsung oleh proses magmatisme zona subduksi lempeng."
+          }
+        ]
+      },
+      {
+        id: 11,
+        topic: "Evaluasi Tata Ruang Sesar Aktif",
+        question: "Sebuah pemerintah daerah berencana membuka kawasan perumahan bersubsidi tepat di sepanjang jalur sesar aktif karena harga lahannya murah. Evaluasi yang paling tepat terhadap kebijakan tata ruang tersebut adalah...",
+        options: [
+          {
+            text: "Kebijakan tidak tepat karena penghematan biaya lahan tidak sebanding dengan risiko kerusakan total dan korban jiwa saat sesar bergerak",
+            isCorrect: true,
+            rationale: "BENAR: Dalam evaluasi tata ruang berbasis mitigasi bencana, keselamatan nyawa dan keberlanjutan infrastruktur jauh lebih utama daripada murahnya harga lahan; sempadan sesar aktif harus dijadikan ruang terbuka hijau."
+          },
+          {
+            text: "Kebijakan sangat tepat karena masyarakat berpenghasilan rendah berhak tinggal di lokasi mana pun asalkan dekat jalan raya",
+            isCorrect: false,
+            rationale: "SALAH: Menempatkan warga berpenghasilan rendah di zona bahaya tinggi justru meningkatkan kerentanan sosial terhadap bencana."
+          },
+          {
+            text: "Kebijakan dapat dibenarkan selama rumah dibangun menggunakan atap seng ringan tanpa perlu mengkaji peta patahan",
+            isCorrect: false,
+            rationale: "SALAH: Pergeseran patahan (surface rupture) akan merobek fondasi bangunan apa pun di atasnya sehingga kajian peta sesar wajib dilakukan."
+          },
+          {
+            text: "Kebijakan sudah ideal karena gempa bumi di jalur sesar hanya terjadi satu kali dalam sepuluh ribu tahun",
+            isCorrect: false,
+            rationale: "SALAH: Sesar aktif di Indonesia memiliki periode ulang gempa yang jauh lebih singkat dan tidak dapat diprediksi kapan tepatnya terjadi."
+          }
+        ]
+      },
+      {
+        id: 12,
+        topic: "Evaluasi Pembangunan Pelabuhan",
+        question: "Pembangunan pelabuhan samudra baru di sebuah teluk yang memiliki ekosistem terumbu karang dan hutan mangrove luas diajukan untuk mendongkrak ekspor daerah. Evaluasi paling komprehensif dari sudut pandang pembangunan berkelanjutan adalah...",
+        options: [
+          {
+            text: "Mewajibkan kajian AMDAL ketat, merevisi tata letak dermaga menjauhi zona inti karang, serta mewajibkan rehabilitasi mangrove",
+            isCorrect: true,
+            rationale: "BENAR: Pembangunan berkelanjutan mengintegrasikan manfaat ekonomi pelabuhan dengan perlindungan ekosistem pesisir melalui AMDAL, zonasi ramah lingkungan, dan kompensasi rehabilitasi."
+          },
+          {
+            text: "Mengeruk seluruh terumbu karang dan menebang habis hutan mangrove tanpa syarat agar kapal besar cepat bersandar",
+            isCorrect: false,
+            rationale: "SALAH: Kerusakan total ekosistem pesisir akan memicu abrasi parah, menghilangkan habitat ikan nelayan lokal, dan melanggar aturan lingkungan."
+          },
+          {
+            text: "Menolak seluruh pembangunan ekonomi di wilayah pesisir selamanya meskipun perekonomian warga sangat tertinggal",
+            isCorrect: false,
+            rationale: "SALAH: Pembangunan tetap diperlukan untuk kesejahteraan masyarakat selama dirancang sesuai daya dukung lingkungan."
+          },
+          {
+            text: "Melaksanakan proyek konstruksi terlebih dahulu baru menyusun dokumen lingkungan setelah pelabuhan beroperasi penuh",
+            isCorrect: false,
+            rationale: "SALAH: AMDAL merupakan instrumen pencegahan yang wajib disetujui sebelum izin konstruksi diterbitkan."
+          }
+        ]
+      },
+      {
+        id: 13,
+        topic: "Evaluasi Energi Panas Bumi",
+        question: "Indonesia menyimpan sekitar 40% cadangan energi panas bumi (geotermal) dunia, tetapi pemanfaatannya masih jauh di bawah kapasitas potensi. Evaluasi paling tepat mengenai kelayakan pengembangan panas bumi sebagai energi terbarukan adalah...",
+        options: [
+          {
+            text: "Sangat strategis karena stabil sebagai beban dasar (baseload) dan rendah emisi, meski butuh mitigasi dampak pembukaan hutan lindung",
+            isCorrect: true,
+            rationale: "BENAR: Tidak seperti surya atau angin yang bergantung cuaca, geotermal menghasilkan listrik stabil 24 jam (baseload) dengan emisi karbon sangat rendah, namun lokasinya yang sering di pegunungan hutan lindung memerlukan tata kelola lingkungan cermat."
+          },
+          {
+            text: "Tidak layak dikembangkan karena panas bumi hanya menghasilkan listrik saat cuaca cerah di siang hari saja",
+            isCorrect: false,
+            rationale: "SALAH: Panas bumi berasal dari energi termal interior bumi sehingga beroperasi terus-menerus siang dan malam tanpa bergantung cuaca."
+          },
+          {
+            text: "Sebaiknya dihentikan karena cadangan minyak bumi Indonesia jauh lebih melimpah dan tidak menghasilkan emisi karbon",
+            isCorrect: false,
+            rationale: "SALAH: Cadangan minyak bumi Indonesia terus menipis (net importer) dan pembakarannya merupakan sumber utama emisi gas rumah kaca."
+          },
+          {
+            text: "Dapat dibangun di tengah laut lepas mana pun tanpa memerlukan survei geologi maupun investasi awal yang besar",
+            isCorrect: false,
+            rationale: "SALAH: Pengembangan geotermal membutuhkan survei eksplorasi geologi-geofisika di zona anomali panas bumi serta investasi awal tinggi."
+          }
+        ]
+      },
+      {
+        id: 14,
+        topic: "Adaptasi Pertanian & Perubahan Iklim",
+        question: "Perubahan iklim global menyebabkan awal musim hujan dan kemarau semakin sulit diprediksi sehingga petani sering mengalami gagal tanam. Evaluasi strategi adaptasi pertanian yang paling efektif menghadapi ketidakpastian pola musim ini adalah...",
+        options: [
+          {
+            text: "Mengombinasikan pemanfaatan informasi prakiraan iklim BMKG, penggunaan varietas tahan kekeringan, dan pembangunan embung air",
+            isCorrect: true,
+            rationale: "BENAR: Kombinasi literasi iklim (Kalender Tanam/BMKG), inovasi benih adaptif, dan panen air (embung/irigasi hemat air) menjawab akar persoalan ketidakpastian pasokan air."
+          },
+          {
+            text: "Tetap memaksakan jadwal tanam tradisional tanpa penyesuaian meski wilayah sedang mengalami El Nino kuat",
+            isCorrect: false,
+            rationale: "SALAH: Mengabaikan anomali iklim seperti El Nino akan menyebabkan tanaman mati kekeringan dan kerugian besar bagi petani."
+          },
+          {
+            text: "Mengubah seluruh lahan sawah irigasi teknis menjadi kawasan industri padat karya agar petani berhenti bertani",
+            isCorrect: false,
+            rationale: "SALAH: Konversi sawah irigasi mengancam ketahanan pangan nasional dan bukan strategi adaptasi sektor pertanian."
+          },
+          {
+            text: "Menggunakan pupuk kimia secara berlebihan agar tanaman tumbuh cepat tanpa memerlukan pasokan air tanah",
+            isCorrect: false,
+            rationale: "SALAH: Tanpa air, pupuk kimia tidak dapat diserap akar dan justru merusak struktur serta kesuburan tanah."
+          }
+        ]
+      },
+      {
+        id: 15,
+        topic: "Kebijakan Terpadu Wilayah Kepulauan",
+        question: "Suatu wilayah kepulauan di Indonesia memiliki potensi perikanan tangkap melimpah dan keindahan bahari, tetapi tingkat kemiskinan warganya masih tinggi karena minimnya infrastruktur pengolahan dan konektivitas. Kebijakan terpadu yang paling tepat untuk meningkatkan kesejahteraan masyarakat setempat adalah...",
+        options: [
+          {
+            text: "Membangun rantai dingin (cold storage), pelabuhan perikanan, pelatihan ekowisata bahari, serta akses transportasi antar-pulau",
+            isCorrect: true,
+            rationale: "BENAR: Pendekatan terpadu ini mengatasi masalah pascapanen (ikan cepat busuk), membuka akses pasar antar-pulau, dan mendiversifikasi pendapatan warga melalui ekowisata bahari berkelanjutan."
+          },
+          {
+            text: "Memberikan bantuan tunai sesaat tanpa membangun fasilitas penyimpanan ikan maupun jalur distribusi laut",
+            isCorrect: false,
+            rationale: "SALAH: Bantuan tunai tanpa perbaikan rantai pasok dan konektivitas tidak menyelesaikan kemiskinan struktural di wilayah kepulauan."
+          },
+          {
+            text: "Menjual seluruh pulau kecil kepada investor asing agar warga lokal pindah bekerja ke kota besar di luar provinsi",
+            isCorrect: false,
+            rationale: "SALAH: Kebijakan ini meminggirkan masyarakat lokal dari ruang hidup dan sumber daya alamnya sendiri."
+          },
+          {
+            text: "Mewajibkan nelayan menjual ikan segar langsung ke luar negeri menggunakan perahu dayung tradisional",
+            isCorrect: false,
+            rationale: "SALAH: Perahu tradisional tidak mampu menjangkau pasar ekspor dan ikan akan membusuk tanpa rantai dingin."
+          }
+        ]
+      },
+      {
+        id: 16,
+        topic: "Perikanan Berkelanjutan",
+        question: "Nelayan di wilayah pesisir ingin menjaga agar stok ikan tetap melimpah untuk jangka panjang sekaligus mempertahankan pendapatan harian. Penerapan pemanfaatan sumber daya perikanan yang berkelanjutan adalah...",
+        options: [
+          {
+            text: "Menerapkan alat tangkap ramah lingkungan dengan ukuran mata jaring selektif dan mematuhi zona larang tangkap saat musim pemijahan",
+            isCorrect: true,
+            rationale: "BENAR: Mata jaring selektif meloloskan ikan muda (juvenile) agar sempat bereproduksi, sementara perlindungan zona/musim pemijahan menjamin regenerasi stok ikan."
+          },
+          {
+            text: "Menggunakan pukat harimau (trawl) bermata jaring sangat kecil agar semua ukuran ikan dan biota dasar laut terangkut",
+            isCorrect: false,
+            rationale: "SALAH: Pukat harimau merusak ekosistem dasar laut dan menangkap anakan ikan sehingga memutus regenerasi populasi."
+          },
+          {
+            text: "Memanfaatkan bahan peledak dan potasium sianida di sekitar terumbu karang agar hasil tangkapan meningkat drastis",
+            isCorrect: false,
+            rationale: "SALAH: Bom dan racun menghancurkan terumbu karang yang menjadi rumah serta tempat mencari makan ikan."
+          },
+          {
+            text: "Menangkap seluruh induk ikan yang sedang bertelur di muara sungai karena bobotnya paling berat",
+            isCorrect: false,
+            rationale: "SALAH: Menangkap induk bertelur secara masif akan menyebabkan kelangkaan ikan pada musim berikutnya."
+          }
+        ]
+      },
+      {
+        id: 17,
+        topic: "Pemanfaatan Tanah Vulkanik",
+        question: "Kelompok tani di lereng gunung api ingin memanfaatkan kesuburan tanah vulkanik untuk budidaya tanaman keras dan sayuran tanpa memicu bencana longsor maupun banjir bandang. Penerapan pengelolaan lahan yang tepat adalah...",
+        options: [
+          {
+            text: "Menerapkan sistem wanatani (agroforestri) dengan mengombinasikan tanaman berakar dalam dan tanaman semusim di atas teras bangku",
+            isCorrect: true,
+            rationale: "BENAR: Akar dalam dari tanaman keras/pohon mengikat massa tanah lereng, sementara teras bangku memperlambat aliran permukaan (run-off) sehingga erosi dan longsor dapat dicegah."
+          },
+          {
+            text: "Membajak tanah searah kemiringan lereng dari atas ke bawah agar air hujan cepat mengalir ke lembah",
+            isCorrect: false,
+            rationale: "SALAH: Pengolahan tanah searah lereng mempercepat erosi alur/parit dan memicu tanah longsor."
+          },
+          {
+            text: "Menanam sayuran semusim berakar dangkal secara monokultur pada lereng dengan kemiringan di atas 45°",
+            isCorrect: false,
+            rationale: "SALAH: Lereng sangat curam (>40°) seharusnya dipertahankan sebagai kawasan lindung bervegetasi pohon keras, bukan sayuran monokultur."
+          },
+          {
+            text: "Membakar sisa vegetasi semak setiap awal musim hujan untuk mempercepat pembersihan lahan miring",
+            isCorrect: false,
+            rationale: "SALAH: Pembakaran menghilangkan serasah pelindung tanah sehingga butiran hujan langsung menghancurkan agregat tanah."
+          }
+        ]
+      },
+      {
+        id: 18,
+        topic: "Pemanfaatan Langsung Panas Bumi",
+        question: "Selain dimanfaatkan untuk pembangkit listrik tenaga panas bumi (PLTP), energi geotermal bertemperatur sedang hingga rendah dapat diterapkan secara langsung (direct use) dalam kehidupan sehari-hari dan ekonomi lokal, yaitu untuk...",
+        options: [
+          {
+            text: "Pengeringan hasil pertanian seperti kopi dan teh serta pemanasan kolam budidaya perikanan",
+            isCorrect: true,
+            rationale: "BENAR: Pemanfaatan langsung (direct use) fluida panas bumi bertemperatur sedang/rendah digunakan untuk pengeringan komoditas agro (kopi, teh, kopra), sterilisasi media jamur, pemandian air panas wisata, dan akuakultur."
+          },
+          {
+            text: "Bahan bakar utama mesin pesawat terbang jarak jauh dan roket peluncur satelit",
+            isCorrect: false,
+            rationale: "SALAH: Energi panas bumi bersifat terikat lokasi (site-specific) di reservoir bawah tanah sehingga tidak dapat digunakan sebagai bahan bakar kendaraan."
+          },
+          {
+            text: "Pendinginan mesin reaktor nuklir di dasar palung samudra dalam",
+            isCorrect: false,
+            rationale: "SALAH: Fluida geotermal bersuhu hangat/panas, bukan media pendingin reaktor nuklir."
+          },
+          {
+            text: "Pengganti pupuk urea sintetik untuk menyuburkan tanaman padi sawah secara langsung",
+            isCorrect: false,
+            rationale: "SALAH: Energi panas bumi adalah sumber energi termal, bukan unsur hara pengganti pupuk tanaman."
+          }
+        ]
+      },
+      {
+        id: 19,
+        topic: "Dampak Deforestasi Hulu DAS",
+        question: "Pembukaan hutan hujan tropis secara masif di wilayah hulu daerah aliran sungai (DAS) untuk dijadikan lahan terbuka menimbulkan rangkaian dampak ekologis dan sosial. Analisis hubungan sebab-akibat yang paling akurat adalah...",
+        options: [
+          {
+            text: "Berkurangnya tutupan tajuk menurunkan kapasitas infiltrasi tanah sehingga limpasan permukaan meningkat dan memicu banjir saat hujan serta kekeringan saat kemarau",
+            isCorrect: true,
+            rationale: "BENAR: Tajuk dan serasah hutan berfungsi menahan air hujan agar meresap (infiltrasi) mengisi air tanah. Tanpa hutan, air langsung melimpas (banjir) saat hujan dan cadangan air tanah habis saat kemarau."
+          },
+          {
+            text: "Hilangnya pepohonan di hulu meningkatkan cadangan air tanah dalam sehingga debit sungai selalu stabil sepanjang tahun",
+            isCorrect: false,
+            rationale: "SALAH: Tanpa perakaran pohon dan serasah, infiltrasi justru menurun drastis sehingga fluktuasi debit sungai menjadi ekstrem."
+          },
+          {
+            text: "Pembukaan hutan di hulu menghentikan proses erosi tanah sehingga air sungai di hilir menjadi sangat jernih",
+            isCorrect: false,
+            rationale: "SALAH: Lahan terbuka mudah tererosi sehingga meningkatkan sedimentasi dan kekeruhan sungai di wilayah hilir."
+          },
+          {
+            text: "Konversi hutan menjadi lahan terbuka menurunkan suhu udara mikro sehingga memperluas tutupan salju di pegunungan",
+            isCorrect: false,
+            rationale: "SALAH: Hilangnya kanopi hutan justru meningkatkan suhu permukaan tanah dan mengurangi kelembapan lokal."
+          }
+        ]
+      },
+      {
+        id: 20,
+        topic: "Dampak Pertambangan Terbuka",
+        question: "Kegiatan pertambangan mineral terbuka sering memberikan kontribusi besar terhadap pendapatan asli daerah dan lapangan kerja dalam jangka pendek, tetapi meninggalkan lubang bekas tambang serta pencemaran air asam. Analisis hubungan antara ketiga aspek tersebut adalah...",
+        options: [
+          {
+            text: "Pertumbuhan ekonomi dari ekstraksi mineral akan berubah menjadi beban biaya pemulihan lingkungan dan kesehatan masyarakat jika tidak diimbangi reklamasi ketat",
+            isCorrect: true,
+            rationale: "BENAR: Eksternalitas negatif tambang (air asam tambang, logam berat, lubang tambang terbengkalai) menimbulkan kerugian ekologis dan biaya kesehatan jangka panjang yang melampaui keuntungan ekonomi sesaat bila reklamasi diabaikan."
+          },
+          {
+            text: "Semakin luas lubang bekas tambang yang dibiarkan terbuka, semakin subur ekosistem perairan tawar di sekitar permukiman",
+            isCorrect: false,
+            rationale: "SALAH: Air asam tambang (acid mine drainage) memiliki pH sangat rendah dan melarutkan logam berat yang meracuni biota air serta warga."
+          },
+          {
+            text: "Pendapatan daerah dari sektor tambang secara otomatis memulihkan kualitas air tanah tanpa perlu dana jaminan reklamasi",
+            isCorrect: false,
+            rationale: "SALAH: Pemulihan lahan bekas tambang membutuhkan rekayasa teknis dan dana jaminan reklamasi khusus yang wajib dipenuhi perusahaan."
+          },
+          {
+            text: "Pertambangan terbuka merupakan sumber daya terbarukan yang cadangannya akan pulih kembali dalam lima tahun",
+            isCorrect: false,
+            rationale: "SALAH: Mineral dan bahan tambang merupakan sumber daya alam tidak terbarukan yang terbentuk selama jutaan tahun."
+          }
+        ]
+      },
+      {
+        id: 21,
+        topic: "Ekspor Bahan Mentah vs Hilirisasi",
+        question: "Selama puluhan tahun, sebagian besar komoditas tambang dan perkebunan Indonesia diekspor dalam bentuk bahan mentah (raw material) tanpa pengolahan lanjutan. Analisis dampak ekonomi-geografis dari pola ekspor tersebut adalah...",
+        options: [
+          {
+            text: "Indonesia kehilangan potensi nilai tambah industri, penciptaan lapangan kerja terampil, dan rentan terhadap fluktuasi harga komoditas global",
+            isCorrect: true,
+            rationale: "BENAR: Ekspor bahan mentah membuat nilai tambah manufaktur, pajak, dan serapan tenaga kerja dinikmati negara pengimpor, sementara harga komoditas primer sangat fluktuatif."
+          },
+          {
+            text: "Indonesia memperoleh keuntungan tertinggi karena bahan mentah selalu memiliki harga jual jauh lebih mahal daripada produk olahan",
+            isCorrect: false,
+            rationale: "SALAH: Produk turunan/olahan industri memiliki nilai jual berlipat ganda dibandingkan bahan mentah."
+          },
+          {
+            text: "Pola ekspor bahan mentah secara otomatis mempercepat alih teknologi tinggi ke seluruh kawasan industri di dalam negeri",
+            isCorrect: false,
+            rationale: "SALAH: Alih teknologi dan penguatan industri dalam negeri justru terjadi melalui hilirisasi/pengolahan di dalam negeri."
+          },
+          {
+            text: "Cadangan sumber daya alam tidak terbarukan menjadi tidak pernah berkurang meskipun diekspor besar-besaran setiap hari",
+            isCorrect: false,
+            rationale: "SALAH: Ekspor bahan mentah secara masif mempercepat deplesi (pengurasan) cadangan sumber daya alam nasional."
+          }
+        ]
+      },
+      {
+        id: 22,
+        topic: "Dampak Overfishing",
+        question: "Penangkapan ikan secara berlebihan (overfishing) menggunakan armada besar di suatu perairan memicu krisis ekologis sekaligus sosial. Analisis dampak berantai dari fenomena ini terhadap ekosistem laut dan kehidupan nelayan kecil adalah...",
+        options: [
+          {
+            text: "Populasi ikan predator utama menyusut sehingga rantai makanan laut terganggu, sementara nelayan tradisional harus melaut lebih jauh dengan biaya operasional membengkak",
+            isCorrect: true,
+            rationale: "BENAR: Overfishing menguras stok ikan di zona tangkap pesisir (fishing down the food web), merusak keseimbangan trofik laut, dan memaksa nelayan kecil mengeluarkan biaya solar lebih besar untuk hasil yang semakin sedikit."
+          },
+          {
+            text: "Stok ikan di perairan pesisir bertambah berlipat ganda sehingga nelayan kecil cukup menangkap ikan dari teras rumah",
+            isCorrect: false,
+            rationale: "SALAH: Overfishing menyebabkan kelangkaan stok ikan pesisir, bukan kelimpahan."
+          },
+          {
+            text: "Keseimbangan ekosistem terumbu karang semakin membaik karena berkurangnya jumlah ikan pemakan alga",
+            isCorrect: false,
+            rationale: "SALAH: Berkurangnya ikan herbivora pemakan alga justru menyebabkan terumbu karang tertutup alga (algal bloom) dan mati."
+          },
+          {
+            text: "Biaya bahan bakar nelayan kecil menurun drastis karena jarak tempuh penangkapan ikan menjadi semakin dekat",
+            isCorrect: false,
+            rationale: "SALAH: Karena ikan di dekat pantai habis, nelayan kecil terpaksa melaut lebih jauh dengan biaya bahan bakar lebih tinggi."
+          }
+        ]
+      },
+      {
+        id: 23,
+        topic: "Evaluasi Pembukaan Perkebunan",
+        question: "Sebuah korporasi mengajukan izin pembukaan perkebunan monokultur skala besar dengan mengonversi kawasan hutan bernilai konservasi tinggi (HCV) yang menjadi daerah resapan air masyarakat adat. Evaluasi kebijakan yang paling tepat adalah...",
+        options: [
+          {
+            text: "Menolak pembukaan pada zona HCV serta mengarahkan ekspansi perkebunan hanya pada lahan terdegradasi (non-hutan) dengan prinsip kemitraan berkelanjutan",
+            isCorrect: true,
+            rationale: "BENAR: Kawasan HCV dan wilayah resapan air masyarakat adat wajib dilindungi; ekspansi pertanian/perkebunan diarahkan ke lahan kritis/terdegradasi (APL non-hutan) agar ekonomi tumbuh tanpa merusak ekologi dan hak adat."
+          },
+          {
+            text: "Menyetujui konversi seluruh hutan HCV asalkan perusahaan berjanji membangun satu taman bermain di ibu kota provinsi",
+            isCorrect: false,
+            rationale: "SALAH: Taman bermain di kota tidak dapat menggantikan fungsi hidrologis dan keanekaragaman hayati hutan HCV."
+          },
+          {
+            text: "Mencabut hak ulayat masyarakat adat secara sepihak agar investasi monokultur dapat segera beroperasi tanpa hambatan",
+            isCorrect: false,
+            rationale: "SALAH: Pengabaian hak masyarakat adat melanggar prinsip keadilan sosial dan memicu konflik agraria berkepanjangan."
+          },
+          {
+            text: "Mengizinkan pembukaan lahan dengan cara membakar hutan pada musim kemarau agar biaya pembersihan lahan lebih murah",
+            isCorrect: false,
+            rationale: "SALAH: Pembukaan lahan dengan membakar dilarang keras undang-undang karena memicu bencana kabut asap dan emisi karbon."
+          }
+        ]
+      },
+      {
+        id: 24,
+        topic: "Evaluasi Pembangunan PLTA",
+        question: "Pembangunan bendungan besar untuk Pembangkit Listrik Tenaga Air (PLTA) mampu memasok listrik bersih dalam kapasitas besar, tetapi menenggelamkan ribuan hektare hutan lembah dan memindahkan beberapa desa. Evaluasi paling komprehensif terhadap proyek tersebut adalah...",
+        options: [
+          {
+            text: "Proyek layak dijalankan jika manfaat energi bersih diimbangi pemulihan mata pencaharian warga relokasi, perlindungan daerah tangkapan hulu, dan tangga ikan (fish ladder)",
+            isCorrect: true,
+            rationale: "BENAR: Evaluasi berkelanjutan menimbang manfaat energi terbarukan skala besar sekaligus mewajibkan mitigasi sosial (pemulihan ekonomi warga terdampak) dan mitigasi ekologis (konservasi hulu DAS dan jalur migrasi biota sungai)."
+          },
+          {
+            text: "Proyek harus dijalankan tanpa ganti rugi lahan warga karena pembangunan listrik selalu membenarkan pengorbanan masyarakat desa",
+            isCorrect: false,
+            rationale: "SALAH: Pembangunan yang adil wajib menjamin ganti untung dan pemulihan kehidupan sosial-ekonomi warga relokasi."
+          },
+          {
+            text: "Seluruh proyek PLTA di dunia harus dilarang total dan digantikan dengan pembangkit listrik berbahan bakar batu bara",
+            isCorrect: false,
+            rationale: "SALAH: PLTA merupakan tulang punggung transisi energi bersih yang penting untuk mengurangi ketergantungan pada batu bara."
+          },
+          {
+            text: "Hutan di daerah tangkapan air hulu bendungan sebaiknya ditebang habis agar air hujan mengalir lebih cepat ke waduk",
+            isCorrect: false,
+            rationale: "SALAH: Penggundulan hulu menyebabkan sedimentasi lumpur yang cepat mendangkalkan waduk dan memperpendek umur PLTA."
+          }
+        ]
+      },
+      {
+        id: 25,
+        topic: "Kebijakan Pengelolaan SDA Berkelanjutan",
+        question: "Untuk meningkatkan kesejahteraan masyarakat secara berkelanjutan, pengelolaan sumber daya alam tidak boleh hanya mengejar pertumbuhan ekonomi sesaat. Kriteria evaluasi utama yang menentukan keberhasilan kebijakan pengelolaan SDA berkelanjutan adalah...",
+        options: [
+          {
+            text: "Terpenuhinya keseimbangan antara peningkatan pendapatan masyarakat, pemerataan akses ekonomi, dan terjaganya daya dukung lingkungan antargenerasi",
+            isCorrect: true,
+            rationale: "BENAR: Tiga pilar pembangunan berkelanjutan (Triple Bottom Line) mensyaratkan sinergi antara pertumbuhan ekonomi (profit), keadilan sosial (people), dan kelestarian ekosistem (planet) bagi generasi kini dan mendatang."
+          },
+          {
+            text: "Maksimalnya volume ekstraksi sumber daya alam dalam waktu sesingkat mungkin untuk mengejar rekor ekspor tahunan",
+            isCorrect: false,
+            rationale: "SALAH: Eksploitasi maksimal tanpa batas merusak daya dukung lingkungan dan mengorbankan hak generasi mendatang."
+          },
+          {
+            text: "Terpusatnya seluruh izin pengelolaan sumber daya alam pada satu perusahaan besar agar mudah diawasi",
+            isCorrect: false,
+            rationale: "SALAH: Monopoli sumber daya menciptakan ketimpangan sosial dan bertentangan dengan amanat keadilan ekonomi."
+          },
+          {
+            text: "Dilarangnya seluruh pemanfaatan sumber daya alam oleh masyarakat lokal demi menjaga keaslian alam secara mutlak",
+            isCorrect: false,
+            rationale: "SALAH: Pelestarian mutlak hanya berlaku di zona inti cagar alam tertentu; kebijakan SDA umum bertujuan pemanfaatan bijak untuk kesejahteraan rakyat."
+          }
+        ]
+      },
+      {
+        id: 26,
+        topic: "Fauna Endemik Wallacea",
+        question: "Kawasan peralihan (Wallacea) yang meliputi Sulawesi, Nusa Tenggara, dan Maluku memiliki banyak fauna endemik unik karena terisolasi oleh laut dalam di antara Paparan Sunda dan Paparan Sahul. Kelompok fauna berikut yang seluruhnya merupakan fauna endemik kawasan Wallacea adalah...",
+        options: [
+          {
+            text: "Anoa, Babirusa, Maleo, dan Komodo",
+            isCorrect: true,
+            rationale: "BENAR: Anoa, Babirusa, dan burung Maleo merupakan fauna endemik Sulawesi, sedangkan Komodo merupakan fauna endemik Nusa Tenggara (Pulau Komodo, Rinca, Flores); semuanya berada di zona Wallacea."
+          },
+          {
+            text: "Harimau Sumatra, Badak Bercula Satu, Orangutan, dan Bekantan",
+            isCorrect: false,
+            rationale: "SALAH: Keempat satwa ini merupakan fauna tipe Asiatis (Paparan Sunda) yang tersebar di Sumatra, Jawa, dan Kalimantan."
+          },
+          {
+            text: "Cenderawasih, Kasuari, Kanguru Pohon, dan Walabi",
+            isCorrect: false,
+            rationale: "SALAH: Keempat satwa ini merupakan fauna tipe Australis (Paparan Sahul) yang berada di Papua dan Kepulauan Aru."
+          },
+          {
+            text: "Gajah Sumatra, Tapir Asia, Banteng Jawa, dan Burung Merak Hijau",
+            isCorrect: false,
+            rationale: "SALAH: Seluruhnya termasuk kelompok fauna Asiatis di wilayah Indonesia bagian barat."
+          }
+        ]
+      },
+      {
+        id: 27,
+        topic: "Bioma Dunia & Faktor Iklim",
+        question: "Perhatikan perbandingan dua bioma berikut: Bioma X memiliki suhu rata-rata tahunan di bawah 0°C pada musim dingin panjang, radiasi matahari rendah, dan didominasi tumbuhan konifer berdaun jarum (Taiga). Bioma Y memiliki suhu hangat stabil 25–28°C, radiasi matahari tinggi sepanjang tahun, dan berkanopi berlapis lebat (Hutan Hujan Tropis). Analisis faktor iklim utama yang membedakan struktur vegetasi kedua bioma tersebut adalah...",
+        options: [
+          {
+            text: "Intensitas radiasi matahari dan suhu udara menentukan laju fotosintesis serta ketersediaan air cair sepanjang tahun bagi pertumbuhan vegetasi",
+            isCorrect: true,
+            rationale: "BENAR: Radiasi matahari dan suhu mengendalikan energi termal dan siklus air cair. Di ekuator, energi tinggi dan air cair melimpah sepanjang tahun membentuk kanopi bertingkat, sedangkan di lintang tinggi suhu beku membatasi pertumbuhan hanya pada konifer berdaun jarum."
+          },
+          {
+            text: "Kecepatan rotasi bumi di kutub lebih tinggi daripada di khatulistiwa sehingga pohon di bioma Taiga tumbuh lebih pendek",
+            isCorrect: false,
+            rationale: "SALAH: Kecepatan linier rotasi bumi justru paling besar di khatulistiwa dan nol di kutub, serta bukan faktor penentu struktur bioma."
+          },
+          {
+            text: "Kadar oksigen atmosfer di wilayah tropis dua kali lebih tinggi daripada di wilayah lintang sedang",
+            isCorrect: false,
+            rationale: "SALAH: Komposisi gas utama atmosfer (nitrogen ~78%, oksigen ~21%) relatif seragam secara global."
+          },
+          {
+            text: "Bioma Taiga menerima penyinaran matahari tegak lurus setiap hari sehingga air tanahnya menguap seluruhnya",
+            isCorrect: false,
+            rationale: "SALAH: Penyinaran matahari tegak lurus hanya terjadi di zona tropis (23,5° LU – 23,5° LS), bukan di zona subarktik Taiga."
+          }
+        ]
+      },
+      {
+        id: 28,
+        topic: "Konservasi Orangutan Tapanuli",
+        question: "Orangutan Tapanuli (Pongo tapanuliensis) di Ekosistem Batang Toru, Sumatra Utara, berstatus Kritis (Critically Endangered) dengan populasi kurang dari 800 individu yang terpecah ke dalam blok-blok hutan terpisah akibat jalan dan pembukaan lahan. Evaluasi ancaman paling berbahaya dari fragmentasi habitat dan isolasi genetika terhadap kelangsungan spesies ini adalah...",
+        options: [
+          {
+            text: "Subpopulasi terpisah tidak dapat saling kawin sehingga terjadi perkawinan sedarah (inbreeding) yang menurunkan keragaman genetik dan ketahanan terhadap penyakit",
+            isCorrect: true,
+            rationale: "BENAR: Isolasi populasi kecil memutus aliran gen (gene flow) dan memicu inbreeding depression, sehingga keturunan menjadi rentan penyakit, cacat genetik, dan sulit beradaptasi terhadap perubahan lingkungan."
+          },
+          {
+            text: "Fragmentasi habitat membuat Orangutan Tapanuli bermigrasi berenang menyeberangi Samudra Hindia menuju Afrika",
+            isCorrect: false,
+            rationale: "SALAH: Orangutan adalah primata arboreal penghuni tajuk hutan yang tidak mampu berenang melintasi samudra."
+          },
+          {
+            text: "Terpisahnya blok hutan mempercepat laju reproduksi orangutan menjadi sepuluh ekor anak setiap tahun",
+            isCorrect: false,
+            rationale: "SALAH: Orangutan memiliki interval kelahiran paling lambat di antara kera besar (sekitar 6–9 tahun sekali)."
+          },
+          {
+            text: "Isolasi genetika meningkatkan kemampuan adaptasi spesies terhadap pembukaan hutan dan perburuan liar",
+            isCorrect: false,
+            rationale: "SALAH: Isolasi genetika justru mempersempit variasi genetik sehingga menurunkan kemampuan adaptasi spesies."
+          }
+        ]
+      },
+      {
+        id: 29,
+        topic: "Sejarah Geologis Paparan Sunda",
+        question: "Fauna di Sumatra, Jawa, dan Kalimantan (Paparan Sunda) memiliki kemiripan sangat erat dengan fauna di daratan Benua Asia, seperti harimau, gajah, dan badak. Analisis alasan geologis dan geografis yang menjelaskan fenomena ini adalah...",
+        options: [
+          {
+            text: "Pada zaman es (Pleistosen), penurunan permukaan air laut menyatukan Sumatra, Jawa, dan Kalimantan dengan daratan Asia sehingga fauna bermigrasi bebas",
+            isCorrect: true,
+            rationale: "BENAR: Pada periode glasial Pleistosen, air laut membeku menjadi lapisan es di kutub sehingga muka air laut turun sekitar 100–120 meter, menyingkap daratan Paparan Sunda (Sundaland) sebagai jembatan migrasi fauna Asia."
+          },
+          {
+            text: "Pada zaman es, benua Australia bertabrakan langsung dengan Pulau Sumatra sehingga fauna bermigrasi dari selatan",
+            isCorrect: false,
+            rationale: "SALAH: Lempeng Australia berinteraksi dengan kawasan Papua/Sahul, bukan menyatu dengan Sumatra."
+          },
+          {
+            text: "Seluruh fauna besar seperti gajah dan badak dibawa oleh kapal pedagang Eropa pada abad ke-16",
+            isCorrect: false,
+            rationale: "SALAH: Fosil Pleistosen membuktikan mamalia besar Asiatis sudah hidup di Paparan Sunda puluhan ribu tahun sebelum pelayaran Eropa."
+          },
+          {
+            text: "Laut Jawa dan Selat Malaka merupakan palung laut terdalam di dunia yang selalu memisahkan pulau-pulau tersebut",
+            isCorrect: false,
+            rationale: "SALAH: Laut Jawa dan Selat Malaka adalah laut dangkal (paparan benua dengan kedalaman rata-rata <100 meter) yang kering saat zaman es."
+          }
+        ]
+      },
+      {
+        id: 30,
+        topic: "Zonasi Iklim Junghuhn",
+        question: "Berdasarkan klasifikasi iklim dan zonasi vegetasi Franz Wilhelm Junghuhn, wilayah dengan ketinggian 600–1.500 m dpl termasuk zona sedang (suhu 17,1°C–22°C), sedangkan di atas 1.500 m dpl masuk zona sejuk. Jika seorang pengelola agribisnis memiliki lahan pada elevasi transisi 1.300–1.500 m dpl, komoditas perkebunan yang paling optimum diterapkan adalah...",
+        options: [
+          {
+            text: "Teh, kopi arabika, dan kina",
+            isCorrect: true,
+            rationale: "BENAR: Dalam zonasi Junghuhn, elevasi transisi antara zona sedang atas hingga zona sejuk (1.300–1.500 m dpl) merupakan habitat agroklimat paling ideal bagi teh, kopi arabika, dan kina."
+          },
+          {
+            text: "Kelapa, bakau, dan tebu pesisir",
+            isCorrect: false,
+            rationale: "SALAH: Kelapa, bakau, dan tebu merupakan vegetasi zona panas (0–600 m dpl) yang membutuhkan suhu tinggi."
+          },
+          {
+            text: "Lumut kerak dan padang rumput tundra abadi",
+            isCorrect: false,
+            rationale: "SALAH: Lumut dan vegetasi alpen berada di zona dingin di atas ketinggian 2.500 m dpl."
+          },
+          {
+            text: "Pohon nipah, sagu rawa, dan mangrove",
+            isCorrect: false,
+            rationale: "SALAH: Ketiganya merupakan tumbuhan rawa dan pesisir dataran rendah (0–50 m dpl)."
+          }
+        ]
+      },
+      {
+        id: 31,
+        topic: "Strategi Second Habitat Badak Jawa",
+        question: "Seluruh populasi alami Badak Jawa (Rhinoceros sondaicus) yang tersisa di dunia hanya terkonsentrasi di Taman Nasional Ujung Kulon, Banten. Analisis urgensi pembangunan habitat kedua (second habitat) di lokasi lain bagi kelestarian spesies ini adalah...",
+        options: [
+          {
+            text: "Mengurangi risiko kepunahan seketika akibat bencana geologis seperti letusan Gunung Anak Krakatau, tsunami, atau wabah penyakit menular",
+            isCorrect: true,
+            rationale: "BENAR: Menempatkan seluruh populasi terakhir di satu lokasi geografis (Ujung Kulon) tepat di dekat Gunung Anak Krakatau menciptakan risiko kepunahan total (all eggs in one basket) jika terjadi tsunami besar atau wabah penyakit."
+          },
+          {
+            text: "Memudahkan pemindahan seluruh badak ke kebun binatang perkotaan agar dapat dipertontonkan setiap hari",
+            isCorrect: false,
+            rationale: "SALAH: Habitat kedua dirancang sebagai kawasan konservasi alami liar baru (seperti Suaka Badak di Cikepuh/lokasi serupa), bukan kebun binatang kota."
+          },
+          {
+            text: "Mengubah perilaku makan Badak Jawa dari herbivora pemakan daun menjadi karnivora pemakan ikan laut",
+            isCorrect: false,
+            rationale: "SALAH: Badak Jawa tetap merupakan satwa herbivora darat dan tidak berubah menjadi karnivora."
+          },
+          {
+            text: "Mengosongkan Taman Nasional Ujung Kulon agar dapat diubah menjadi kawasan industri petrokimia",
+            isCorrect: false,
+            rationale: "SALAH: Ujung Kulon tetap dipertahankan sebagai habitat utama; habitat kedua berfungsi sebagai populasi cadangan pengaman."
+          }
+        ]
+      },
+      {
+        id: 32,
+        topic: "Fungsi Ekologis Hutan Mangrove",
+        question: "Konversi besar-besaran hutan mangrove pesisir menjadi tambak intensif dan kawasan reklamasi sering memicu abrasi pantai serta anjloknya tangkapan ikan pesisir. Evaluasi yang paling tepat mengenai fungsi ekologis utama ekosistem mangrove adalah...",
+        options: [
+          {
+            text: "Sistem perakaran mangrove yang rapat meredam energi gelombang serta tsunami sekaligus menjadi daerah asuhan (nursery ground) bagi larva ikan, udang, dan kepiting",
+            isCorrect: true,
+            rationale: "BENAR: Akar tunjang dan akar napas mangrove memerangkap sedimen dan memecah energi gelombang laut (fungsi fisik) sekaligus menyediakan perlindungan dan nutrien bagi biota muda (fungsi biologis nursery/feeding/spawning ground)."
+          },
+          {
+            text: "Hutan mangrove meningkatkan kadar garam air tanah tawar hingga masuk ke sumur warga di pedalaman",
+            isCorrect: false,
+            rationale: "SALAH: Mangrove justru membantu menahan intrusi air laut ke akuifer air tawar daratan."
+          },
+          {
+            text: "Ekosistem mangrove mempercepat erosi garis pantai sehingga daratan pesisir cepat berubah menjadi laut dalam",
+            isCorrect: false,
+            rationale: "SALAH: Mangrove mempercepat akresi (penambahan daratan) melalui penangkapan sedimen lumpur, bukan mempercepat erosi."
+          },
+          {
+            text: "Akar mangrove mengeluarkan racun mematikan yang mengusir seluruh populasi udang dan ikan dari perairan dangkal",
+            isCorrect: false,
+            rationale: "SALAH: Serasah daun mangrove yang terurai menjadi detritus merupakan sumber pakan utama bagi udang, kepiting, dan ikan."
+          }
+        ]
+      },
+      {
+        id: 33,
+        topic: "FOLU Net Sink 2030",
+        question: "Indonesia menjalankan program Indonesia's FOLU (Forestry and Other Land Use) Net Sink 2030 untuk mencapai kondisi tingkat serapan karbon sektor kehutanan dan penggunaan lahan lebih tinggi dibandingkan tingkat emisinya. Analisis dampak positif implementasi program ini terhadap pelestarian keanekaragaman hayati adalah...",
+        options: [
+          {
+            text: "Pengendalian deforestasi, restorasi lahan gambut, dan rehabilitasi hutan terdegradasi secara langsung memulihkan koridor dan habitat alami flora-fauna",
+            isCorrect: true,
+            rationale: "BENAR: Upaya menahan deforestasi, membasahi kembali gambut (rewetting), dan menghijaukan kembali hutan rusak melindungi keutuhan ekosistem serta habitat spesies endemik."
+          },
+          {
+            text: "Seluruh hutan hujan tropis ditebang dan diganti dengan pabrik penangkap karbon berbahan beton",
+            isCorrect: false,
+            rationale: "SALAH: FOLU Net Sink bertumpu pada perlindungan dan pemulihan hutan alami sebagai penyerap karbon biologis utama."
+          },
+          {
+            text: "Lahan gambut dikeringkan seluruhnya agar tidak lagi menyerap air maupun menyimpan cadangan karbon",
+            isCorrect: false,
+            rationale: "SALAH: Pengeringan gambut justru melepaskan emisi karbon masif; program FOLU melakukan restorasi hidrologi gambut."
+          },
+          {
+            text: "Program ini hanya berfokus pada pembangunan jalan bebas hambatan di dalam kawasan taman nasional",
+            isCorrect: false,
+            rationale: "SALAH: Pembangunan jalan di dalam taman nasional memicu fragmentasi habitat, bertentangan dengan tujuan FOLU Net Sink."
+          }
+        ]
+      },
+      {
+        id: 34,
+        topic: "Adaptasi Tumbuhan Xerofit",
+        question: "Tumbuhan xerofit seperti kaktus mampu bertahan hidup di bioma gurun yang memiliki curah hujan sangat rendah dan suhu siang hari ekstrem. Bentuk adaptasi morfologi yang diterapkan kaktus untuk menekan laju evapotranspirasi adalah...",
+        options: [
+          {
+            text: "Memodifikasi daun menjadi duri kecil, memiliki lapisan kutikula lilin tebal, dan menyimpan cadangan air pada batang sukulen",
+            isCorrect: true,
+            rationale: "BENAR: Daun yang tereduksi menjadi duri memperkecil luas permukaan penguapan, kutikula lilin menghambat hilangnya air, dan batang hijau berdaging (sukulen) berfungsi menyimpan air sekaligus berfotosintesis."
+          },
+          {
+            text: "Memiliki daun lebar dan tipis dengan ribuan stomata terbuka lebar di permukaan atas sepanjang siang hari",
+            isCorrect: false,
+            rationale: "SALAH: Daun lebar dan tipis merupakan ciri tumbuhan hidrofit/higrofit (lingkungan basah) yang mempercepat penguapan."
+          },
+          {
+            text: "Mengembangkan akar napas yang menjulang ke atas permukaan pasir untuk membuang kelebihan air tanah",
+            isCorrect: false,
+            rationale: "SALAH: Akar napas dimiliki oleh tumbuhan mangrove di lingkungan rawa pasang surut yang miskin oksigen, bukan kaktus gurun."
+          },
+          {
+            text: "Menggugurkan seluruh batangnya setiap sore dan tumbuh kembali dari biji pada keesokan paginya",
+            isCorrect: false,
+            rationale: "SALAH: Kaktus adalah tumbuhan menahun (perennial) yang mempertahankan batang sukulennya selama bertahun-tahun."
+          }
+        ]
+      },
+      {
+        id: 35,
+        topic: "Zoogeografi Nearktik & Palearktik",
+        question: "Kawasan zoogeografi Nearktik (Amerika Utara) memiliki beberapa kemiripan taksonomi fauna dengan kawasan Palearktik (Eurasia utara), seperti beruang coklat, serigala abu-abu, dan rusa kutub (karibu/reindeer), di samping fauna khas Nearktik seperti bison dan pronghorn. Analisis faktor biogeografis yang menjelaskan kemiripan tersebut adalah...",
+        options: [
+          {
+            text: "Terbentuknya Jembatan Darat Bering (Beringia) saat muka air laut surut pada masa glasial memungkinkan migrasi fauna antar kedua benua",
+            isCorrect: true,
+            rationale: "BENAR: Selat Bering yang memisahkan Siberia (Palearktik) dan Alaska (Nearktik) menjadi daratan kering (Beringia) selama zaman es Pleistosen, menjadi koridor pertukaran fauna Holarktik."
+          },
+          {
+            text: "Amerika Utara dan Eropa pernah menyatu langsung di garis khatulistiwa pada abad ke-18",
+            isCorrect: false,
+            rationale: "SALAH: Kedua benua berada di belahan bumi utara dan pergeseran lempeng Atlantik terjadi puluhan juta tahun lalu, bukan abad ke-18."
+          },
+          {
+            text: "Seluruh fauna beruang dan rusa kutub bermigrasi melintasi Gurun Sahara dan Samudra Hindia",
+            isCorrect: false,
+            rationale: "SALAH: Beruang dan rusa kutub adalah fauna lintang tinggi/sedang yang tidak melintasi Gurun Sahara maupun Samudra Hindia."
+          },
+          {
+            text: "Kemiripan fauna terjadi karena iklim kedua kawasan didominasi oleh hutan hujan tropis ekuatorial",
+            isCorrect: false,
+            rationale: "SALAH: Kawasan Nearktik utara dan Palearktik utara didominasi oleh bioma Tundra, Taiga, dan hutan gugur beriklim sedang/dingin."
+          }
+        ]
+      },
+      {
+        id: 36,
+        topic: "Teori Biogeografi Pulau & Koridor",
+        question: "Berdasarkan teori biogeografi pulau dan konsep daya dukung kawasan konservasi, dua taman nasional berukuran sedang yang terhubung oleh koridor hijau alami mampu mempertahankan populasi mamalia besar jauh lebih baik dibandingkan beberapa cagar alam kecil yang terisolasi. Analisis alasan ekologis di balik fenomena ini adalah...",
+        options: [
+          {
+            text: "Luas habitat efektif dan konektivitas koridor menjaga ukuran populasi efektif minimum (MVP), aliran gen, serta ketersediaan jelajah pakan musiman",
+            isCorrect: true,
+            rationale: "BENAR: Berdasarkan teori biogeografi pulau (MacArthur & Wilson), kawasan yang luas dan terhubung menurunkan laju kepunahan lokal dengan menjamin ruang jelajah satwa besar, variasi genetik, dan sumber pakan."
+          },
+          {
+            text: "Cagar alam kecil yang terisolasi memiliki terlalu banyak sumber pakan sehingga mamalia besar mengalami kelebihan populasi",
+            isCorrect: false,
+            rationale: "SALAH: Kawasan sempit justru kekurangan sumber daya dan ruang jelajah sehingga populasi cepat menyusut dan punah."
+          },
+          {
+            text: "Koridor hijau berfungsi sebagai jalan raya aspal berkecepatan tinggi agar satwa mudah keluar menuju permukiman",
+            isCorrect: false,
+            rationale: "SALAH: Koridor hijau adalah jalur vegetasi alami yang menghubungkan dua blok hutan, bukan jalan raya."
+          },
+          {
+            text: "Ukuran luas kawasan tidak berpengaruh sama sekali terhadap kelestarian predator puncak seperti harimau dan gajah",
+            isCorrect: false,
+            rationale: "SALAH: Predator puncak dan megaherbivora membutuhkan daerah jelajah (home range) puluhan hingga ratusan kilometer persegi."
+          }
+        ]
+      },
+      {
+        id: 37,
+        topic: "Rekayasa Lingkungan Wild Ecoduct",
+        question: "Pembangunan jalan tol yang membelah kawasan hutan lindung sering memutus jalur jelajah alami satwa liar dan meningkatkan kematian akibat tertabrak kendaraan (roadkill). Evaluasi penerapan rekayasa lingkungan berupa wild ecoduct (jembatan atau terowongan penyeberangan satwa) sebagai solusi masalah ini adalah...",
+        options: [
+          {
+            text: "Sangat efektif karena memulihkan konektivitas habitat tanpa menghentikan arus transportasi, dengan syarat dilengkapi vegetasi penutup alami dan pagar pengarah",
+            isCorrect: true,
+            rationale: "BENAR: Wild ecoduct (seperti pada Tol Pekanbaru–Dumai untuk gajah Sumatra) menjembatani konektivitas ekologis dan infrastruktur manusia secara bersamaan bila dirancang menyerupai habitat alami."
+          },
+          {
+            text: "Tidak efektif karena satwa liar hanya mau menyeberang melalui jembatan beton polos yang diterangi lampu sorot terang",
+            isCorrect: false,
+            rationale: "SALAH: Satwa liar justru menghindari cahaya terang dan kebisingan; ecoduct harus gelap, tenang, dan ditanami vegetasi lokal."
+          },
+          {
+            text: "Merugikan lingkungan karena jembatan penyeberangan satwa menyebabkan kemacetan total kendaraan di jalan tol",
+            isCorrect: false,
+            rationale: "SALAH: Ecoduct dibangun melintas di atas (overpass) atau di bawah (underpass) badan jalan sehingga arus lalu lintas tetap lancar."
+          },
+          {
+            text: "Dapat menggantikan seluruh fungsi hutan lindung sehingga sisa hutan di kanan-kiri jalan tol boleh ditebang habis",
+            isCorrect: false,
+            rationale: "SALAH: Ecoduct hanya jalur penghubung; fungsinya hilang jika blok hutan utama di kedua sisinya ditebang."
+          }
+        ]
+      },
+      {
+        id: 38,
+        topic: "Flora Endemik Indonesia Tengah",
+        question: "Kawasan Indonesia Tengah (Wallacea) tidak hanya memiliki fauna unik, tetapi juga flora endemik bernilai ekonomi dan ekologis tinggi yang menjadi ciri khas wilayahnya. Pasangan flora endemik dan daerah asalnya yang paling tepat adalah...",
+        options: [
+          {
+            text: "Cendana (Santalum album) dari Nusa Tenggara dan Kayu Eboni (Diospyros celebica) dari Sulawesi",
+            isCorrect: true,
+            rationale: "BENAR: Cendana (penghasil minyak atsiri harum) merupakan flora endemik khas Nusa Tenggara (terutama NTT), sedangkan Kayu Eboni (kayu hitam bergaris mewah) merupakan flora endemik khas Sulawesi."
+          },
+          {
+            text: "Rafflesia arnoldii dari Papua dan Matoa dari Sumatra Barat",
+            isCorrect: false,
+            rationale: "SALAH: Rafflesia arnoldii merupakan flora khas Sumatra (Bengkulu/Sumbar), sedangkan Matoa merupakan flora khas Papua."
+          },
+          {
+            text: "Ulin (kayu besi) dari Bali dan Bunga Bangkai Raksasa dari Kepulauan Maluku",
+            isCorrect: false,
+            rationale: "SALAH: Kayu Ulin berasal dari Kalimantan dan Sumatra, sedangkan Bunga Bangkai Raksasa (Amorphophallus titanum) endemik Sumatra."
+          },
+          {
+            text: "Meranti Merah dari Nusa Tenggara Timur dan Anggrek Hitam dari Pulau Lombok",
+            isCorrect: false,
+            rationale: "SALAH: Meranti dan Anggrek Hitam (Coelogyne pandurata) merupakan flora khas hutan hujan Kalimantan/Paparan Sunda."
+          }
+        ]
+      },
+      {
+        id: 39,
+        topic: "Hutan Hujan Tropis & Siklus Hidrologi",
+        question: "Hutan hujan tropis sering dijuluki sebagai pompa air raksasa bagi atmosfer bumi karena perannya dalam siklus hidrologi global. Analisis mekanisme hutan hujan tropis dalam mengontrol evapotranspirasi dan pembentukan kelembapan atmosfer adalah...",
+        options: [
+          {
+            text: "Jutaan pohon menyerap air tanah melalui akar dan melepaskannya kembali sebagai uap air melalui transpirasi daun sehingga membentuk awan hujan bagi wilayah sekitarnya",
+            isCorrect: true,
+            rationale: "BENAR: Evapotranspirasi masif dari kanopi hutan hujan tropis mendaur ulang kelembapan ke atmosfer (flying rivers), menjaga curah hujan regional dan mendinginkan suhu permukaan bumi."
+          },
+          {
+            text: "Kanopi hutan hujan tropis menahan seluruh uap air di bawah tanah sehingga tidak pernah terbentuk awan di atmosfer",
+            isCorrect: false,
+            rationale: "SALAH: Justru pelepasan uap air melalui stomata daun memperkaya kelembapan udara pembentuk awan konvektif."
+          },
+          {
+            text: "Pepohonan tropis mengubah seluruh air hujan menjadi gas metana kering yang menghambat kondensasi",
+            isCorrect: false,
+            rationale: "SALAH: Proses transpirasi melepaskan uap air (H2O), bukan mengubah air menjadi gas metana."
+          },
+          {
+            text: "Akar pohon tropis memompa air laut langsung ke puncak gunung tanpa melalui proses penguapan",
+            isCorrect: false,
+            rationale: "SALAH: Siklus hidrologi menuju daratan tinggi terjadi melalui penguapan air laut dan transportasi uap air atmosferik."
+          }
+        ]
+      },
+      {
+        id: 40,
+        topic: "Dampak Pembukaan Lahan Gambut",
+        question: "Pembukaan lahan gambut rawa secara besar-besaran dengan membuat kanal-kanal drainase untuk proyek pertanian skala luas (food estate) sering berujung pada kegagalan panen sekaligus bencana ekologis. Evaluasi dampak ekologis utama dari pengeringan ekosistem gambut tersebut adalah...",
+        options: [
+          {
+            text: "Turunnya muka air tanah menyebabkan bahan organik gambut teroksidasi, amblas (subsidence), sangat mudah terbakar, melepas karbon masif, dan memusnahkan spesies spesialis gambut",
+            isCorrect: true,
+            rationale: "BENAR: Gambut alami harus selalu jenuh air (anaerob). Kanal drainase mengeringkan gambut sehingga mengalami oksidasi, penurunan permukaan tanah (subsidence), sifat kering tak balik (irreversible drying) yang rentan terbakar hebat, serta hilangnya habitat rawa gambut."
+          },
+          {
+            text: "Pengeringan lahan gambut membuat tanah menjadi sangat subur dengan pH netral sehingga cocok untuk semua jenis tanaman pangan",
+            isCorrect: false,
+            rationale: "SALAH: Gambut yang dikeringkan justru mengalami oksidasi pirit yang membuat tanah sangat masam (pH < 4) dan miskin unsur hara."
+          },
+          {
+            text: "Pembuatan kanal drainase meningkatkan kemampuan gambut menyimpan karbon hingga sepuluh kali lipat lebih banyak",
+            isCorrect: false,
+            rationale: "SALAH: Oksidasi dan kebakaran gambut kering justru melepaskan simpanan karbon ribuan tahun ke atmosfer sebagai CO2."
+          },
+          {
+            text: "Lahan gambut kering menjadi tahan api sepenuhnya meskipun terjadi musim kemarau panjang",
+            isCorrect: false,
+            rationale: "SALAH: Gambut kering bersifat seperti serbuk kayu kering yang sangat mudah terbakar dan apinya menjalar di bawah permukaan."
+          }
+        ]
+      },
+      {
+        id: 41,
+        topic: "Garis Khayal Weber",
+        question: "Dalam biogeografi Indonesia, Max Weber menarik garis khayal di sebelah timur Sulawesi dan Nusa Tenggara (melintasi Laut Maluku dan Laut Banda). Analisis dasar ilmiah penarikan Garis Weber tersebut adalah...",
+        options: [
+          {
+            text: "Menandai titik keseimbangan komposisi fauna vertebrata darat sebesar 50% bercorak Asiatis dan 50% bercorak Australis",
+            isCorrect: true,
+            rationale: "BENAR: Max Weber menghitung proporsi fauna vertebrata di kepulauan Indonesia dan menarik garis pada batas keseimbangan 50:50 antara unsur fauna Oriental (Asiatis) dan Australis."
+          },
+          {
+            text: "Membatasi wilayah dengan curah hujan di atas 5.000 mm/tahun dari wilayah gurun pasir di bagian timur",
+            isCorrect: false,
+            rationale: "SALAH: Garis Weber adalah garis batas biogeografi fauna, bukan garis isohyet curah hujan."
+          },
+          {
+            text: "Memisahkan zona waktu WIB dengan WITA berdasarkan garis bujur 120° BT",
+            isCorrect: false,
+            rationale: "SALAH: Batas zona waktu ditetapkan secara administratif berdasarkan garis bujur, tidak mengikuti Garis Weber."
+          },
+          {
+            text: "Menandai batas terluar penyebaran terumbu karang di Samudra Hindia bagian selatan",
+            isCorrect: false,
+            rationale: "SALAH: Garis Weber didasarkan pada distribusi fauna darat/vertebrata, bukan batas terumbu karang."
+          }
+        ]
+      },
+      {
+        id: 42,
+        topic: "Kawasan Zoogeografi Ethiopian",
+        question: "Sebuah tabel zoogeografi dunia mencantumkan ciri kawasan X: mencakup seluruh daratan Afrika di sebelah selatan Gurun Sahara, Pulau Madagaskar, serta ujung selatan Semenanjung Arab, dengan fauna khas seperti jerapah, zebra, singa, gorila, dan lemur. Berdasarkan ciri tersebut, kawasan X adalah...",
+        options: [
+          {
+            text: "Ethiopian (Afrotropik)",
+            isCorrect: true,
+            rationale: "BENAR: Kawasan Ethiopian atau Afrotropik meliputi Afrika Sub-Sahara, Madagaskar (endemik lemur), dan selatan Jazirah Arab, dengan fauna ikonik sabana dan hutan Afrika seperti jerapah, zebra, singa, dan gorila."
+          },
+          {
+            text: "Neotropik",
+            isCorrect: false,
+            rationale: "SALAH: Kawasan Neotropik mencakup Amerika Selatan dan Amerika Tengah dengan fauna seperti lama, alpaka, jaguar, dan anakonda."
+          },
+          {
+            text: "Oriental",
+            isCorrect: false,
+            rationale: "SALAH: Kawasan Oriental mencakup Asia Selatan, Asia Tenggara, dan Indonesia bagian barat dengan fauna seperti harimau, orangutan, dan gajah Asia."
+          },
+          {
+            text: "Palearktik",
+            isCorrect: false,
+            rationale: "SALAH: Kawasan Palearktik meliputi Eropa, Asia bagian utara/tengah, serta Afrika Utara di sebelah utara Gurun Sahara."
+          }
+        ]
+      },
+      {
+        id: 43,
+        topic: "Ancaman Spesies Invasif",
+        question: "Masuknya spesies asing invasif (Invasive Alien Species) seperti ikan sapu-sapu atau eceng gondok ke perairan tawar lokal sering menyebabkan punahnya spesies ikan endemik. Analisis faktor utama yang membuat spesies invasif mampu mendominasi ekosistem baru dengan sangat cepat adalah...",
+        options: [
+          {
+            text: "Tidak adanya predator alami di habitat baru, kemampuan adaptasi lingkungan yang luas, serta laju reproduksi yang sangat tinggi",
+            isCorrect: true,
+            rationale: "BENAR: Dalam ekologi invasi (Enemy Release Hypothesis), spesies pendatang terbebas dari predator/parasit asalnya, memiliki toleransi lingkungan tinggi, dan berkembang biak cepat sehingga mengalahkan spesies lokal dalam perebutan pakan dan ruang."
+          },
+          {
+            text: "Spesies invasif hanya mampu hidup pada air yang sangat bersih dan membutuhkan perawatan khusus dari manusia",
+            isCorrect: false,
+            rationale: "SALAH: Spesies invasif seperti ikan sapu-sapu justru tahan terhadap perairan tercemar dan miskin oksigen."
+          },
+          {
+            text: "Spesies invasif memiliki siklus perkembangbiakan yang sangat lambat sehingga tidak membutuhkan banyak makanan",
+            isCorrect: false,
+            rationale: "SALAH: Karakteristik utama spesies invasif adalah reproduksi sangat cepat (strategi r) dan konsumsi sumber daya tinggi."
+          },
+          {
+            text: "Ikan endemik lokal secara sukarela berhenti berkembang biak agar memberi ruang bagi spesies pendatang",
+            isCorrect: false,
+            rationale: "SALAH: Ikan lokal terdesak akibat kompetisi pakan, predasi telur, dan kerusakan habitat oleh spesies invasif."
+          }
+        ]
+      },
+      {
+        id: 44,
+        topic: "Konservasi In-Situ vs Ex-Situ",
+        question: "Pelestarian keanekaragaman hayati dibagi menjadi konservasi in-situ (di dalam habitat aslinya) dan ex-situ (di luar habitat aslinya). Evaluasi pasangan bentuk kawasan konservasi berikut yang keduanya tergolong strategi konservasi ex-situ adalah...",
+        options: [
+          {
+            text: "Taman Safari dan Kebun Raya",
+            isCorrect: true,
+            rationale: "BENAR: Taman Safari (koleksi satwa di luar habitat asli) dan Kebun Raya (koleksi tumbuhan hidup dari berbagai daerah di luar habitat aslinya, seperti Kebun Raya Bogor) keduanya merupakan konservasi ex-situ."
+          },
+          {
+            text: "Taman Nasional dan Cagar Alam",
+            isCorrect: false,
+            rationale: "SALAH: Taman Nasional dan Cagar Alam melindungi flora-fauna langsung di dalam habitat alaminya (konservasi in-situ)."
+          },
+          {
+            text: "Suaka Margasatwa dan Taman Hutan Raya",
+            isCorrect: false,
+            rationale: "SALAH: Suaka Margasatwa dan Taman Hutan Raya (Tahura) termasuk kawasan pelestarian alam di habitat aslinya (in-situ)."
+          },
+          {
+            text: "Cagar Biosfer dan Taman Wisata Alam",
+            isCorrect: false,
+            rationale: "SALAH: Cagar Biosfer dan Taman Wisata Alam berbasis ekosistem alami setempat (in-situ)."
+          }
+        ]
+      },
+      {
+        id: 45,
+        topic: "Pedologi Bioma Tundra",
+        question: "Pada bioma Tundra di zona arktik yang bersuhu sangat dingin, pepohonan berakar dalam tidak dapat tumbuh karena sebagian besar air tanah membeku menjadi lapisan keras sepanjang tahun. Istilah geografi untuk lapisan tanah yang membeku secara permanen tersebut adalah...",
+        options: [
+          {
+            text: "Permafrost",
+            isCorrect: true,
+            rationale: "BENAR: Permafrost (permanently frozen ground) adalah lapisan tanah atau batuan di bawah permukaan yang tetap berada pada suhu 0°C atau lebih rendah selama minimal dua tahun berturut-turut, ciri khas pedologi bioma Tundra."
+          },
+          {
+            text: "Laterit",
+            isCorrect: false,
+            rationale: "SALAH: Tanah laterit adalah tanah merah kaya besi dan aluminium yang terbentuk akibat pelapukan intensif di iklim tropis basah."
+          },
+          {
+            text: "Aluvial",
+            isCorrect: false,
+            rationale: "SALAH: Tanah aluvial adalah tanah subur hasil endapan lumpur dan pasir yang dibawa oleh aliran sungai."
+          },
+          {
+            text: "Podsolik",
+            isCorrect: false,
+            rationale: "SALAH: Tanah podsolik adalah tanah dengan pencucian unsur hara tinggi di wilayah bercurah hujan tinggi."
+          }
+        ]
+      },
+      {
+        id: 46,
+        topic: "Status Taman Nasional Lorentz",
+        question: "Taman Nasional Lorentz di Papua merupakan kawasan konservasi terbesar di Asia Tenggara yang membentang dari ekosistem pesisir laut hingga gletser puncak pegunungan Jaya Wijaya. Atas keunikan geologis dan keanekaragaman hayatinya yang luar biasa, UNESCO menetapkan Taman Nasional Lorentz sebagai...",
+        options: [
+          {
+            text: "Situs Warisan Alam Dunia (World Natural Heritage)",
+            isCorrect: true,
+            rationale: "BENAR: UNESCO menetapkan Taman Nasional Lorentz sebagai Situs Warisan Alam Dunia (World Natural Heritage Site) pada tahun 1999 karena memiliki transek ekosistem terlengkap dari laut tropis hingga puncak gletser."
+          },
+          {
+            text: "Kawasan Perdagangan Bebas Internasional",
+            isCorrect: false,
+            rationale: "SALAH: Kawasan perdagangan bebas adalah zona ekonomi/kepabeanan, bukan status konservasi UNESCO."
+          },
+          {
+            text: "Zona Eksploitasi Pertambangan Terbuka Global",
+            isCorrect: false,
+            rationale: "SALAH: Status UNESCO justru bertujuan melindungi kelestarian alam dari eksploitasi yang merusak."
+          },
+          {
+            text: "Pusat Industri Perikanan Tangkap Skala Besar",
+            isCorrect: false,
+            rationale: "SALAH: Taman Nasional Lorentz adalah kawasan pelestarian alam, bukan kawasan industri perikanan skala besar."
+          }
+        ]
+      },
+      {
+        id: 47,
+        topic: "Fauna Endemik Kawasan Neotropik",
+        question: "Kawasan zoogeografi Neotropik yang mencakup Amerika Selatan dan Amerika Tengah memiliki sejarah isolasi benua yang panjang sehingga melahirkan banyak fauna endemik unik. Kelompok fauna berikut yang seluruhnya merupakan fauna khas kawasan Neotropik adalah...",
+        options: [
+          {
+            text: "Lama, Alpaka, Tapir Neotropik, dan Ikan Piranha",
+            isCorrect: true,
+            rationale: "BENAR: Lama dan Alpaka (pegawai famili unta Pegunungan Andes), Tapir Amerika Selatan, serta Ikan Piranha (Sungai Amazon) seluruhnya merupakan fauna endemik khas kawasan Neotropik."
+          },
+          {
+            text: "Kanguru, Koala, Platipus, dan Burung Kiwi",
+            isCorrect: false,
+            rationale: "SALAH: Keempat satwa tersebut merupakan fauna khas kawasan Australis (Australia dan Selandia Baru)."
+          },
+          {
+            text: "Zebra, Jerapah, Kuda Nil, dan Singa Afrika",
+            isCorrect: false,
+            rationale: "SALAH: Keempat satwa tersebut merupakan fauna khas kawasan Ethiopian (Afrotropik)."
+          },
+          {
+            text: "Panda Raksasa, Harimau Siberia, dan Unta Baktria",
+            isCorrect: false,
+            rationale: "SALAH: Ketiganya merupakan fauna khas kawasan Palearktik (Asia Timur dan Asia Tengah/Utara)."
+          }
+        ]
+      },
+      {
+        id: 48,
+        topic: "Keunggulan Konservasi In-Situ",
+        question: "Dibandingkan dengan penangkaran di kebun binatang, pelestarian melalui taman nasional atau cagar alam (konservasi in-situ) memiliki keunggulan ekologis yang tidak tergantikan. Evaluasi keunggulan utama konservasi in-situ terhadap keberlanjutan proses evolusi ekosistem adalah...",
+        options: [
+          {
+            text: "Mempertahankan interaksi alami antarspesies dalam rantai makanan, seleksi alam, dan proses ko-evolusi di habitat aslinya",
+            isCorrect: true,
+            rationale: "BENAR: Di habitat alami, spesies tetap mengalami tekanan seleksi alam, kompetisi, predasi, dan simbiosis yang menjaga kemampuan bertahan hidup alami serta proses evolusi jangka panjang."
+          },
+          {
+            text: "Menghilangkan seluruh predator alami sehingga populasi herbivora dapat tumbuh tanpa batas di dalam kandang",
+            isCorrect: false,
+            rationale: "SALAH: Menghilangkan predator justru merusak keseimbangan trofik alami dan hanya terjadi pada penangkaran buatan."
+          },
+          {
+            text: "Menjamin setiap individu satwa mendapatkan pakan olahan pabrik setiap pagi dan sore hari",
+            isCorrect: false,
+            rationale: "SALAH: Pemberian pakan buatan oleh manusia adalah ciri konservasi ex-situ di kebun binatang/penangkaran."
+          },
+          {
+            text: "Menghentikan seluruh perubahan genetik spesies agar sifat satwa tidak pernah menyesuaikan diri dengan iklim",
+            isCorrect: false,
+            rationale: "SALAH: Konservasi in-situ justru membiarkan adaptasi genetik dan evolusi berlangsung secara dinamis."
+          }
+        ]
+      },
+      {
+        id: 49,
+        topic: "Community-Based Conservation (CBC)",
+        question: "Berbagai praktik kearifan lokal di Indonesia, seperti Sasi di Maluku dan Papua atau Lubuk Larangan di Sumatra Barat, mengatur waktu dan wilayah panen sumber daya alam berdasarkan hukum adat. Analisis alasan efektivitas pendekatan Community-Based Conservation (CBC) berbasis kearifan lokal tersebut adalah...",
+        options: [
+          {
+            text: "Masyarakat adat memiliki rasa kepemilikan langsung, pengawasan sosial melekat, dan sanksi adat yang dipatuhi karena menyatu dengan sistem nilai sehari-hari",
+            isCorrect: true,
+            rationale: "BENAR: Ketika masyarakat menjadi subjek pengelola (sense of ownership), pengawasan berjalan mandiri (self-policing) tanpa butuh ribuan polisi hutan, karena pelanggaran aturan adat membawa sanksi sosial dan moral yang kuat."
+          },
+          {
+            text: "Hukum adat mengizinkan penangkapan ikan dengan bahan peledak setiap hari sepanjang tahun tanpa pembatasan",
+            isCorrect: false,
+            rationale: "SALAH: Sasi dan Lubuk Larangan justru melarang pengambilan hasil pada periode tutup (sasi/larangan) untuk memberi waktu regenerasi biota."
+          },
+          {
+            text: "Kearifan lokal menghapus seluruh peran masyarakat desa dan menyerahkan pengawasan penuh kepada perusahaan asing",
+            isCorrect: false,
+            rationale: "SALAH: Community-Based Conservation menempatkan masyarakat lokal sebagai aktor utama pengelola sumber daya."
+          },
+          {
+            text: "Sanksi adat hanya berlaku bagi wisatawan asing dan membebaskan warga setempat untuk merusak ekosistem",
+            isCorrect: false,
+            rationale: "SALAH: Hukum adat mengikat seluruh warga komunitas maupun pendatang yang berada di wilayah ulayat tersebut."
+          }
+        ]
+      },
+      {
+        id: 50,
+        topic: "Adaptasi Hutan Musim Tropis",
+        question: "Pada bioma hutan musim tropis (seperti hutan jati di Jawa Tengah dan Jawa Timur), pepohonan tampak rimbun hijau saat musim hujan tetapi menggugurkan seluruh daunnya (meranggas) saat musim kemarau tiba. Penerapan konsep adaptasi fenologi vegetasi dari perilaku meranggas tersebut adalah...",
+        options: [
+          {
+            text: "Menekan laju transpirasi (penguapan air melalui daun) agar pohon tidak mati kekeringan saat pasokan air tanah menipis",
+            isCorrect: true,
+            rationale: "BENAR: Daun merupakan organ utama tempat keluarnya uap air melalui stomata. Dengan menggugurkan daun saat kemarau (tumbuhan tropofit), pohon jati menghemat cadangan air internal hingga musim hujan berikutnya."
+          },
+          {
+            text: "Mempercepat penguapan air dari dalam batang agar suhu udara di sekitar hutan menjadi sangat dingin",
+            isCorrect: false,
+            rationale: "SALAH: Meranggas bertujuan menahan/mengurangi penguapan air, bukan mempercepat penguapan."
+          },
+          {
+            text: "Menarik kawanan serangga pemakan kayu agar batang pohon menjadi berongga dan ringan",
+            isCorrect: false,
+            rationale: "SALAH: Perilaku meranggas adalah respons fisiologis terhadap defisit air tanah, bukan untuk mengundang hama kayu."
+          },
+          {
+            text: "Mengubah pohon jati menjadi tumbuhan air yang mengapung di permukaan sungai saat kemarau",
+            isCorrect: false,
+            rationale: "SALAH: Pohon jati tetap merupakan tumbuhan terestrial berakar dalam di tanah."
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // STATE MANAGEMENT & LOCALSTORAGE
+    // =========================================================================
+    const STORAGE_KEY = 'geografi_xi_sas1_state_v1';
+    const EXAM_DURATION_SECONDS = 90 * 60; // 90 menit sesuai kisi-kisi
+
+    let state = {
+      mode: 'latihan', // 'latihan' | 'ujian'
+      currentIndex: 0,
+      answers: {}, // { [questionId]: selectedOptionIndexInShuffled }
+      flags: {},   // { [questionId]: boolean }
+      shuffledOptionsMap: {}, // { [questionId]: [0, 1, 2, 3] } -> urutan indeks opsi
+      examSubmitted: false,
+      retryWrongOnly: false,
+      wrongFilterIds: [],
+      timeLeft: EXAM_DURATION_SECONDS,
+      timerRunning: true,
+      darkMode: false
+    };
+
+    let timerInterval = null;
+    let pendingModalAction = null;
+
+    // =========================================================================
+    // SHUFFLE ALGORITHM (BALANCED & DETERMINISTIC PER SESSION)
+    // =========================================================================
+    function generateBalancedShuffleMap() {
+      // Memastikan distribusi posisi jawaban benar (A, B, C, D) merata di seluruh 50 soal
+      const targetPositions = [];
+      for (let i = 0; i < RAW_QUESTIONS.length; i++) {
+        targetPositions.push(i % 4);
+      }
+      // Acak urutan targetPositions menggunakan Fisher-Yates
+      for (let i = targetPositions.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [targetPositions[i], targetPositions[j]] = [targetPositions[j], targetPositions[i]];
+      }
+
+      const map = {};
+      RAW_QUESTIONS.forEach((q, idx) => {
+        const correctIdx = q.options.findIndex(o => o.isCorrect);
+        const wrongIndices = [0, 1, 2, 3].filter(i => i !== correctIdx);
+        // Acak posisi pengecoh
+        for (let i = wrongIndices.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [wrongIndices[i], wrongIndices[j]] = [wrongIndices[j], wrongIndices[i]];
+        }
+        const desiredPos = targetPositions[idx];
+        const arranged = [];
+        let wPtr = 0;
+        for (let slot = 0; slot < 4; slot++) {
+          if (slot === desiredPos) {
+            arranged.push(correctIdx);
+          } else {
+            arranged.push(wrongIndices[wPtr++]);
+          }
+        }
+        map[q.id] = arranged;
+      });
+      return map;
+    }
+
+    // =========================================================================
+    // INITIALIZATION & PERSISTENCE
+    // =========================================================================
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          state = { ...state, ...parsed };
+        }
+      } catch (e) {
+        console.warn('Gagal membaca localStorage:', e);
+      }
+
+      // Pastikan setiap soal memiliki peta acakan opsi yang valid
+      if (!state.shuffledOptionsMap || Object.keys(state.shuffledOptionsMap).length !== RAW_QUESTIONS.length) {
+        state.shuffledOptionsMap = generateBalancedShuffleMap();
+      }
+
+      // Terapkan tema gelap/terang
+      applyTheme();
+      saveState();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn('Gagal menyimpan ke localStorage:', e);
+      }
+    }
+
+    function applyTheme() {
+      const htmlEl = document.documentElement;
+      if (state.darkMode) {
+        htmlEl.classList.add('dark');
+      } else {
+        htmlEl.classList.remove('dark');
+      }
+    }
+
+    function toggleTheme() {
+      state.darkMode = !state.darkMode;
+      applyTheme();
+      saveState();
+    }
+
+    // =========================================================================
+    // TIMER LOGIC (90 MENIT)
+    // =========================================================================
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function updateTimerUI() {
+      const display = document.getElementById('timerDisplay');
+      const pauseIcon = document.getElementById('pauseIcon');
+      const playIcon = document.getElementById('playIcon');
+      display.textContent = formatTime(state.timeLeft);
+
+      if (state.timeLeft <= 300) {
+        display.classList.add('text-rose-600', 'dark:text-rose-400');
+      } else {
+        display.classList.remove('text-rose-600', 'dark:text-rose-400');
+      }
+
+      if (state.timerRunning) {
+        pauseIcon.classList.remove('hidden');
+        playIcon.classList.add('hidden');
+      } else {
+        pauseIcon.classList.add('hidden');
+        playIcon.classList.remove('hidden');
+      }
+    }
+
+    function startTimerLoop() {
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (!state.timerRunning) return;
+        if (state.mode === 'ujian' && state.examSubmitted) return;
+
+        if (state.timeLeft > 0) {
+          state.timeLeft--;
+          updateTimerUI();
+          if (state.timeLeft % 5 === 0) saveState();
+        } else {
+          state.timerRunning = false;
+          updateTimerUI();
+          if (state.mode === 'ujian' && !state.examSubmitted) {
+            submitExam(true);
+          } else {
+            showToast('Waktu 90 menit telah habis!');
+          }
+        }
+      }, 1000);
+    }
+
+    function toggleTimer() {
+      state.timerRunning = !state.timerRunning;
+      updateTimerUI();
+      saveState();
+      showToast(state.timerRunning ? 'Timer dilanjutkan' : 'Timer dijeda');
+    }
+
+    function resetTimer() {
+      state.timeLeft = EXAM_DURATION_SECONDS;
+      state.timerRunning = true;
+      updateTimerUI();
+      saveState();
+      showToast('Timer direset ke 90:00');
+    }
+
+    // =========================================================================
+    // MODE & NAVIGATION HELPERS
+    // =========================================================================
+    function getActiveQuestionIndices() {
+      if (state.retryWrongOnly && state.wrongFilterIds.length > 0) {
+        return RAW_QUESTIONS
+          .map((q, idx) => ({ q, idx }))
+          .filter(item => state.wrongFilterIds.includes(item.q.id))
+          .map(item => item.idx);
+      }
+      return RAW_QUESTIONS.map((_, idx) => idx);
+    }
+
+    function setMode(newMode) {
+      if (state.mode === newMode) return;
+      state.mode = newMode;
+      saveState();
+      renderAll();
+      showToast(newMode === 'latihan' ? 'Beralih ke Mode Latihan (Pembahasan Langsung)' : 'Beralih ke Mode Ujian (Skor saat Submit)');
+    }
+
+    function selectOption(shuffledSlotIdx) {
+      const q = RAW_QUESTIONS[state.currentIndex];
+      // Jika mode ujian sudah disubmit, kunci jawaban agar tidak diubah
+      if (state.mode === 'ujian' && state.examSubmitted) return;
+
+      state.answers[q.id] = shuffledSlotIdx;
+      saveState();
+      renderAll();
+    }
+
+    function toggleFlag() {
+      const q = RAW_QUESTIONS[state.currentIndex];
+      state.flags[q.id] = !state.flags[q.id];
+      saveState();
+      renderAll();
+    }
+
+    function goToQuestion(idx) {
+      state.currentIndex = idx;
+      saveState();
+      renderAll();
+      closeMobileDrawer();
+    }
+
+    function prevQuestion() {
+      const activeList = getActiveQuestionIndices();
+      const pos = activeList.indexOf(state.currentIndex);
+      if (pos > 0) {
+        goToQuestion(activeList[pos - 1]);
+      }
+    }
+
+    function nextQuestion() {
+      const activeList = getActiveQuestionIndices();
+      const pos = activeList.indexOf(state.currentIndex);
+      if (pos < activeList.length - 1) {
+        goToQuestion(activeList[pos + 1]);
+      }
+    }
+
+    // =========================================================================
+    // EVALUATION, SUBMIT, RETRY WRONG & RESET
+    // =========================================================================
+    function isAnswerCorrect(questionId) {
+      const selectedSlot = state.answers[questionId];
+      if (selectedSlot === undefined) return false;
+      const q = RAW_QUESTIONS.find(item => item.id === questionId);
+      const originalOptIdx = state.shuffledOptionsMap[questionId][selectedSlot];
+      return q.options[originalOptIdx].isCorrect;
+    }
+
+    function calculateStats() {
+      let correct = 0;
+      let wrong = 0;
+      let unanswered = 0;
+      RAW_QUESTIONS.forEach(q => {
+        if (state.answers[q.id] === undefined) {
+          unanswered++;
+        } else if (isAnswerCorrect(q.id)) {
+          correct++;
+        } else {
+          wrong++;
+        }
+      });
+      const score = Math.round((correct / RAW_QUESTIONS.length) * 100);
+      return { correct, wrong, unanswered, score };
+    }
+
+    function submitExam(autoByTime = false) {
+      state.examSubmitted = true;
+      state.timerRunning = false;
+      saveState();
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      showToast(autoByTime ? 'Waktu habis! Ujian otomatis dikumpulkan.' : 'Ujian selesai! Skor & pembahasan ditampilkan.');
+    }
+
+    function retryWrongQuestions() {
+      const wrongIds = RAW_QUESTIONS
+        .filter(q => !isAnswerCorrect(q.id))
+        .map(q => q.id);
+
+      if (wrongIds.length === 0) {
+        showToast('Luar biasa! Semua 50 soal sudah dijawab benar.');
+        return;
+      }
+
+      // Hapus jawaban pada soal yang salah agar user bisa menjawab ulang
+      wrongIds.forEach(id => {
+        delete state.answers[id];
+        delete state.flags[id];
+      });
+
+      state.retryWrongOnly = true;
+      state.wrongFilterIds = wrongIds;
+      state.examSubmitted = false;
+      state.currentIndex = RAW_QUESTIONS.findIndex(q => q.id === wrongIds[0]);
+      saveState();
+      renderAll();
+      closeMobileDrawer();
+      showToast(`Mengulang ${wrongIds.length} soal yang salah/belum terjawab.`);
+    }
+
+    function resetQuiz() {
+      state.answers = {};
+      state.flags = {};
+      state.shuffledOptionsMap = generateBalancedShuffleMap();
+      state.examSubmitted = false;
+      state.retryWrongOnly = false;
+      state.wrongFilterIds = [];
+      state.currentIndex = 0;
+      state.timeLeft = EXAM_DURATION_SECONDS;
+      state.timerRunning = true;
+      saveState();
+      renderAll();
+      closeMobileDrawer();
+      showToast('Kuis berhasil direset dan opsi telah diacak ulang!');
+    }
+
+    // =========================================================================
+    // RENDER UI
+    // =========================================================================
+    function renderAll() {
+      const q = RAW_QUESTIONS[state.currentIndex];
+      const activeList = getActiveQuestionIndices();
+      const posInActive = activeList.indexOf(state.currentIndex);
+      const selectedSlot = state.answers[q.id];
+      const hasAnswered = selectedSlot !== undefined;
+      const showFeedback = (state.mode === 'latihan' && hasAnswered) || (state.mode === 'ujian' && state.examSubmitted);
+
+      // 1. Mode buttons styling
+      const activeModeClass = 'bg-emerald-600 text-white shadow-xs';
+      const inactiveModeClass = 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white';
+
+      document.getElementById('btnModeLatihan').className = `px-3 py-1.5 rounded-lg text-xs font-semibold transition ${state.mode === 'latihan' ? activeModeClass : inactiveModeClass}`;
+      document.getElementById('btnModeUjian').className = `px-3 py-1.5 rounded-lg text-xs font-semibold transition ${state.mode === 'ujian' ? activeModeClass : inactiveModeClass}`;
+      document.getElementById('btnModeLatihanMobile').className = `px-3 py-1 rounded-lg text-xs font-semibold transition ${state.mode === 'latihan' ? activeModeClass : inactiveModeClass}`;
+      document.getElementById('btnModeUjianMobile').className = `px-3 py-1 rounded-lg text-xs font-semibold transition ${state.mode === 'ujian' ? activeModeClass : inactiveModeClass}`;
+
+      // 2. Progress Bar & Badges
+      const stats = calculateStats();
+      const totalAnswered = stats.correct + stats.wrong;
+      const pct = Math.round((totalAnswered / RAW_QUESTIONS.length) * 100);
+      document.getElementById('questionBadge').textContent = `Soal ${q.id} dari ${RAW_QUESTIONS.length}`;
+      document.getElementById('topicBadge').textContent = q.topic;
+      document.getElementById('progressText').textContent = `Terjawab: ${totalAnswered} / ${RAW_QUESTIONS.length} (${pct}%)`;
+      document.getElementById('progressBar').style.width = `${pct}%`;
+
+      // Wrong filter notice
+      const wrongNotice = document.getElementById('wrongFilterNotice');
+      if (state.retryWrongOnly) {
+        wrongNotice.classList.remove('hidden');
+        wrongNotice.textContent = `Mode Perbaikan (${posInActive + 1} dari ${activeList.length} soal salah)`;
+      } else {
+        wrongNotice.classList.add('hidden');
+      }
+
+      // 3. Result Banner
+      const resultBanner = document.getElementById('resultBanner');
+      if (state.examSubmitted || (state.mode === 'latihan' && totalAnswered === RAW_QUESTIONS.length)) {
+        resultBanner.classList.remove('hidden');
+        document.getElementById('finalScoreText').textContent = stats.score;
+        document.getElementById('resultSubtext').textContent = `Benar: ${stats.correct} • Salah: ${stats.wrong} • Kosong: ${stats.unanswered}`;
+      } else {
+        resultBanner.classList.add('hidden');
+      }
+
+      // 4. Flag Button
+      const flagBtn = document.getElementById('flagBtn');
+      const isFlagged = !!state.flags[q.id];
+      if (isFlagged) {
+        flagBtn.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border bg-amber-100 border-amber-400 text-amber-900 dark:bg-amber-950 dark:border-amber-700 dark:text-amber-300 transition';
+        document.getElementById('flagBtnText').textContent = 'Ditandai Ragu-ragu';
+      } else {
+        flagBtn.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition';
+        document.getElementById('flagBtnText').textContent = 'Tandai Ragu-ragu';
+      }
+
+      // 5. Question Text & Options
+      document.getElementById('questionText').textContent = `${q.id}. ${q.question}`;
+
+      const optionsContainer = document.getElementById('optionsContainer');
+      optionsContainer.innerHTML = '';
+      const letters = ['A', 'B', 'C', 'D'];
+      const orderMap = state.shuffledOptionsMap[q.id];
+
+      orderMap.forEach((origIdx, slotIdx) => {
+        const opt = q.options[origIdx];
+        const isSelected = selectedSlot === slotIdx;
+
+        let cardStyle = 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-emerald-400 dark:hover:border-emerald-600 hover:bg-slate-50 dark:hover:bg-slate-800/60';
+        let badgeStyle = 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300';
+        let statusIcon = '';
+
+        if (showFeedback) {
+          if (opt.isCorrect) {
+            cardStyle = 'border-emerald-500 bg-emerald-50/80 dark:bg-emerald-950/50 dark:border-emerald-500';
+            badgeStyle = 'bg-emerald-600 text-white';
+            statusIcon = `<span class="ml-auto text-xs font-bold text-emerald-700 dark:text-emerald-300 shrink-0">✓ Kunci Benar</span>`;
+          } else if (isSelected && !opt.isCorrect) {
+            cardStyle = 'border-rose-500 bg-rose-50/80 dark:bg-rose-950/50 dark:border-rose-500';
+            badgeStyle = 'bg-rose-600 text-white';
+            statusIcon = `<span class="ml-auto text-xs font-bold text-rose-700 dark:text-rose-300 shrink-0">✕ Pilihanmu</span>`;
+          } else {
+            cardStyle = 'border-slate-200 dark:border-slate-800 opacity-75';
+          }
+        } else if (isSelected) {
+          cardStyle = 'border-emerald-600 bg-emerald-50/60 dark:bg-emerald-950/40 dark:border-emerald-500 ring-1 ring-emerald-500';
+          badgeStyle = 'bg-emerald-600 text-white';
+        }
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.onclick = () => selectOption(slotIdx);
+        btn.className = `w-full text-left p-4 rounded-2xl border-2 transition-all flex items-start gap-3.5 ${cardStyle}`;
+        btn.innerHTML = `
+          <span class="w-8 h-8 rounded-xl flex items-center justify-center font-bold text-sm shrink-0 transition ${badgeStyle}">
+            ${letters[slotIdx]}
+          </span>
+          <span class="text-sm sm:text-[15px] leading-relaxed pt-1 flex-1">${opt.text}</span>
+          ${statusIcon}
+        `;
+        optionsContainer.appendChild(btn);
+      });
+
+      // 6. Rationale / Pembahasan Tiap Opsi
+      const rationaleBox = document.getElementById('rationaleBox');
+      const rationaleList = document.getElementById('rationaleList');
+      if (showFeedback) {
+        rationaleBox.classList.remove('hidden');
+        rationaleList.innerHTML = '';
+        orderMap.forEach((origIdx, slotIdx) => {
+          const opt = q.options[origIdx];
+          const itemDiv = document.createElement('div');
+          itemDiv.className = opt.isCorrect
+            ? 'p-3 rounded-xl bg-emerald-100/70 dark:bg-emerald-950/70 border border-emerald-300 dark:border-emerald-800 text-emerald-950 dark:text-emerald-100'
+            : 'p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300';
+          itemDiv.innerHTML = `<span class="font-bold mr-1">Opsi ${letters[slotIdx]}:</span> ${opt.rationale}`;
+          rationaleList.appendChild(itemDiv);
+        });
+      } else {
+        rationaleBox.classList.add('hidden');
+      }
+
+      // 7. Prev / Next / Submit Buttons
+      document.getElementById('prevBtn').disabled = posInActive <= 0;
+      document.getElementById('nextBtn').disabled = posInActive >= activeList.length - 1;
+
+      const submitExamBtn = document.getElementById('submitExamBtn');
+      const sidebarSubmitBtn = document.getElementById('sidebarSubmitBtn');
+      if (state.mode === 'ujian' && !state.examSubmitted) {
+        sidebarSubmitBtn.classList.remove('hidden');
+        if (posInActive === activeList.length - 1) {
+          submitExamBtn.classList.remove('hidden');
+        } else {
+          submitExamBtn.classList.add('hidden');
+        }
+      } else {
+        submitExamBtn.classList.add('hidden');
+        if (state.examSubmitted) {
+          sidebarSubmitBtn.classList.add('hidden');
+        } else {
+          sidebarSubmitBtn.classList.remove('hidden');
+        }
+      }
+
+      // 8. Sidebar Question Grid (1-50)
+      renderQuestionGrid();
+      updateTimerUI();
+    }
+
+    function renderQuestionGrid() {
+      const grid = document.getElementById('questionGrid');
+      grid.innerHTML = '';
+
+      RAW_QUESTIONS.forEach((item, idx) => {
+        const isCurrent = idx === state.currentIndex;
+        const hasAns = state.answers[item.id] !== undefined;
+        const isFlagged = !!state.flags[item.id];
+        const correct = isAnswerCorrect(item.id);
+        const showStatusColor = (state.mode === 'latihan' && hasAns) || (state.mode === 'ujian' && state.examSubmitted);
+
+        let btnClass = 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-200 dark:hover:bg-slate-700';
+
+        if (showStatusColor) {
+          if (!hasAns) {
+            btnClass = 'bg-slate-100 dark:bg-slate-800 text-slate-500 border-slate-300 dark:border-slate-700';
+          } else if (correct) {
+            btnClass = 'bg-emerald-500 text-white border-emerald-600 font-bold';
+          } else {
+            btnClass = 'bg-rose-500 text-white border-rose-600 font-bold';
+          }
+        } else if (isFlagged) {
+          btnClass = 'bg-amber-400 text-slate-950 border-amber-500 font-bold';
+        } else if (hasAns) {
+          btnClass = 'bg-emerald-600 text-white border-emerald-700 font-bold';
+        }
+
+        if (isCurrent) {
+          btnClass += ' ring-2 ring-offset-2 ring-slate-900 dark:ring-white dark:ring-offset-slate-900';
+        }
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.onclick = () => goToQuestion(idx);
+        btn.className = `h-9 rounded-xl text-xs border transition flex items-center justify-center relative ${btnClass}`;
+        btn.textContent = item.id;
+
+        // Indikator titik kecil jika ditandai ragu-ragu pada mode latihan
+        if (isFlagged && showStatusColor) {
+          const dot = document.createElement('span');
+          dot.className = 'w-2 h-2 rounded-full bg-amber-300 border border-slate-900 absolute -top-0.5 -right-0.5';
+          btn.appendChild(dot);
+        }
+
+        grid.appendChild(btn);
+      });
+    }
+
+    // =========================================================================
+    // DRAWER, MODAL & TOAST CONTROLS
+    // =========================================================================
+    document.getElementById('mobileNavBtn').addEventListener('click', () => {
+      document.getElementById('navDrawer').classList.remove('translate-x-full');
+      document.getElementById('drawerBackdrop').classList.remove('hidden');
+    });
+
+    function closeMobileDrawer() {
+      document.getElementById('navDrawer').classList.add('translate-x-full');
+      document.getElementById('drawerBackdrop').classList.add('hidden');
+    }
+
+    function openConfirmModal(action) {
+      pendingModalAction = action;
+      const modal = document.getElementById('customModal');
+      const title = document.getElementById('modalTitle');
+      const msg = document.getElementById('modalMessage');
+      const confirmBtn = document.getElementById('modalConfirmBtn');
+
+      if (action === 'submit') {
+        const stats = calculateStats();
+        title.textContent = 'Kumpulkan & Selesaikan Ujian?';
+        msg.textContent = stats.unanswered > 0
+          ? `Kamu baru menjawab ${50 - stats.unanswered} dari 50 soal (masih ada ${stats.unanswered} soal kosong). Yakin ingin mengakhiri ujian dan melihat skor sekarang?`
+          : 'Semua 50 soal sudah terjawab. Yakin ingin mengakhiri ujian dan melihat skor akhir?';
+        confirmBtn.className = 'px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold shadow-sm transition';
+        confirmBtn.textContent = 'Ya, Kumpulkan';
+      } else if (action === 'reset') {
+        title.textContent = 'Reset Seluruh Kuis?';
+        msg.textContent = 'Semua jawaban, tanda ragu-ragu, dan timer 90 menit akan diulang dari awal dengan urutan opsi A, B, C, D yang diacak ulang.';
+        confirmBtn.className = 'px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold shadow-sm transition';
+        confirmBtn.textContent = 'Ya, Reset Sekarang';
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('customModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      pendingModalAction = null;
+    }
+
+    document.getElementById('modalConfirmBtn').addEventListener('click', () => {
+      const act = pendingModalAction;
+      closeModal();
+      if (act === 'submit') submitExam(false);
+      if (act === 'reset') resetQuiz();
+    });
+
+    let toastTimeout = null;
+    function showToast(text) {
+      const box = document.getElementById('toastBox');
+      box.textContent = text;
+      box.classList.remove('hidden');
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        box.classList.add('hidden');
+      }, 2800);
+    }
+
+    // =========================================================================
+    // START APPLICATION
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      renderAll();
+      startTimerLoop();
+    });
+  </script>
+</body>
+</html>
