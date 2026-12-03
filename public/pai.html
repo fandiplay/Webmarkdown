@@ -1,26 +1,39 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
   <title>Latihan SAS 1 PAI Kelas XI</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Inter & Amiri -->
+  <!-- Google Fonts: Plus Jakarta Sans & Amiri -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script>
     tailwind.config = {
+      darkMode: 'class',
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Inter', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
             arabic: ['Amiri', 'serif'],
           }
         }
       }
-    }
+    };
+    // Inisialisasi Tema Awal (LocalStorage atau Preferensi Sistem)
+    (function () {
+      try {
+        const savedTheme = localStorage.getItem('pai_xi_theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+          document.documentElement.classList.add('dark');
+        } else {
+          document.documentElement.classList.remove('dark');
+        }
+      } catch (e) {}
+    })();
   </script>
   <style>
     *, *::before, *::after {
@@ -39,6 +52,8 @@
     }
     .arabic-block {
       font-family: 'Amiri', serif;
+      font-size: 1.65rem;
+      line-height: 2.35;
       direction: rtl;
       text-align: right;
       max-width: 100%;
@@ -47,59 +62,56 @@
     }
     .arabic-inline {
       font-family: 'Amiri', serif;
-      font-size: 1.3rem;
-      line-height: 1.8rem;
+      font-size: 1.45rem;
+      line-height: 2.1;
       display: inline;
-      padding: 0 2px;
+      padding: 0 3px;
     }
-    /* Custom scrollbar */
     ::-webkit-scrollbar {
-      width: 5px;
-      height: 5px;
+      width: 6px;
+      height: 6px;
     }
     ::-webkit-scrollbar-track {
-      background: #f1f5f9;
+      background: transparent;
     }
     ::-webkit-scrollbar-thumb {
-      background: #cbd5e1;
+      background: rgba(148, 163, 184, 0.4);
       border-radius: 9999px;
     }
   </style>
 </head>
-<body class="bg-slate-100 text-slate-800 font-sans min-h-screen flex flex-col w-full">
+<body class="bg-[#F8FAFC] dark:bg-[#09090B] text-[#0F172A] dark:text-[#F4F4F5] font-sans min-h-screen flex flex-col w-full transition-colors duration-200 selection:bg-emerald-500/20 selection:text-emerald-700 dark:selection:text-emerald-300">
 
-  <!-- Sticky Compact Header (Muat rapi di layar 360px maupun desktop) -->
-  <header class="sticky top-0 z-30 w-full bg-white/95 backdrop-blur border-b border-slate-200 shadow-xs">
-    <div class="max-w-3xl mx-auto w-full px-3 sm:px-6 h-14 flex items-center justify-between gap-2">
-      <!-- Kiri: Ikon + Judul singkat -->
-      <div class="flex items-center gap-2 min-w-0 flex-1">
-        <div class="w-8 h-8 rounded-lg bg-emerald-600 text-white flex items-center justify-center shrink-0">
+  <!-- Sticky Glass Header -->
+  <header class="sticky top-0 z-30 w-full bg-white/85 dark:bg-[#09090B]/85 backdrop-blur-md border-b border-[#E2E8F0] dark:border-[#27272A] transition-colors">
+    <div class="max-w-2xl mx-auto w-full px-4 h-14 flex items-center justify-between gap-2">
+      <!-- Kiri: Brand & Progres -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white flex items-center justify-center shadow-sm shadow-emerald-600/20 shrink-0">
           <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
           </svg>
         </div>
         <div class="min-w-0">
-          <h1 class="text-xs sm:text-sm font-bold text-slate-900 truncate">SAS 1 PAI XI</h1>
-          <p class="text-[10px] text-slate-500 truncate hidden sm:block">Kurikulum Merdeka • 50 Soal</p>
+          <div class="flex items-center gap-1.5">
+            <h1 class="text-xs sm:text-sm font-extrabold tracking-tight text-slate-900 dark:text-zinc-100 truncate">SAS 1 PAI • XI</h1>
+            <span id="header-progress" class="px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 text-[11px] font-bold whitespace-nowrap">
+              1/50
+            </span>
+          </div>
+          <p class="text-[10px] text-slate-500 dark:text-zinc-400 hidden sm:block">Skor Live: <span id="header-score" class="font-bold text-emerald-600 dark:text-emerald-400">0</span></p>
         </div>
       </div>
 
-      <!-- Kanan: Progres 1/50, Skor, Timer, Tombol Daftar Soal -->
+      <!-- Kanan: Timer Badge, Navigasi 50 Soal, Toggle Dark/Light Mode -->
       <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-        <!-- Nomor Soal -->
-        <span id="header-progress" class="px-2 py-1 rounded-lg bg-slate-100 text-slate-700 text-[11px] sm:text-xs font-bold whitespace-nowrap">
-          1/50
-        </span>
-
-        <!-- Skor -->
-        <span class="px-2 py-1 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] sm:text-xs font-bold whitespace-nowrap">
-          Skor: <span id="header-score">0</span>
-        </span>
-
-        <!-- Timer -->
-        <div class="flex items-center gap-1 px-2 py-1 rounded-lg bg-amber-50 border border-amber-200 text-amber-900 text-[11px] sm:text-xs font-mono font-bold whitespace-nowrap">
+        <!-- Timer Badge -->
+        <div class="flex items-center gap-1 px-2.5 py-1 rounded-xl bg-slate-100 dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 text-slate-800 dark:text-zinc-200 text-xs font-mono font-bold whitespace-nowrap">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 text-amber-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
           <span id="timer-display">60:00</span>
-          <button id="btn-pause-timer" onclick="toggleTimer()" title="Jeda/Lanjut Timer" class="p-0.5 rounded hover:bg-amber-200/70 text-amber-800 transition">
+          <button id="btn-pause-timer" onclick="toggleTimer()" title="Jeda / Lanjut Timer" class="ml-0.5 p-0.5 rounded hover:bg-slate-200 dark:hover:bg-zinc-800 text-slate-500 dark:text-zinc-400 transition">
             <svg id="icon-pause" xmlns="http://www.w3.org/2000/svg" class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
               <path stroke-linecap="round" stroke-linejoin="round" d="M10 9v6m4-6v6" />
             </svg>
@@ -109,184 +121,196 @@
           </button>
         </div>
 
-        <!-- Tombol Daftar 50 Soal -->
-        <button onclick="openNavModal()" class="flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-[11px] sm:text-xs font-semibold transition whitespace-nowrap" aria-label="Daftar Nomor Soal">
-          <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <!-- Tombol Modal Navigasi 50 Soal -->
+        <button onclick="openNavModal()" title="Daftar 50 Soal" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-zinc-900 dark:hover:bg-zinc-800 border border-slate-200/80 dark:border-zinc-800 text-slate-700 dark:text-zinc-200 text-xs font-semibold transition">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
           </svg>
-          <span class="hidden sm:inline">Daftar Soal</span>
+          <span class="hidden sm:inline">Soal</span>
+        </button>
+
+        <!-- Tombol Toggle Dark / Light Mode -->
+        <button id="theme-toggle" onclick="toggleTheme()" title="Ganti Mode Gelap / Terang" aria-label="Toggle Dark Mode" class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-zinc-900 dark:hover:bg-zinc-800 border border-slate-200/80 dark:border-zinc-800 flex items-center justify-center text-slate-700 dark:text-amber-400 transition">
+          <!-- Ikon Matahari (Tampil saat Dark Mode untuk beralih ke Light) -->
+          <svg id="icon-sun" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 hidden dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <!-- Ikon Bulan (Tampil saat Light Mode untuk beralih ke Dark) -->
+          <svg id="icon-moon" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 block dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
         </button>
       </div>
     </div>
-    <!-- Progress Bar -->
-    <div class="w-full h-1 bg-slate-200 overflow-hidden">
-      <div id="top-progress-bar" class="h-full bg-emerald-600 transition-all duration-300" style="width: 2%"></div>
+
+    <!-- Progress Bar Tipis -->
+    <div class="w-full h-[3px] bg-slate-200/70 dark:bg-zinc-800 overflow-hidden">
+      <div id="top-progress-bar" class="h-full bg-gradient-to-r from-emerald-500 to-teal-500 transition-all duration-300 ease-out" style="width: 2%"></div>
     </div>
   </header>
 
-  <!-- Main Workspace (Terpusat max-w-3xl, anti-overflow, padding bawah cukup untuk bottom bar) -->
-  <main id="quiz-workspace" class="flex-1 max-w-3xl mx-auto w-full px-3 sm:px-6 pt-4 pb-28">
+  <!-- Main Workspace (Terpusat max-w-2xl) -->
+  <main id="quiz-workspace" class="flex-1 max-w-2xl mx-auto w-full px-4 pt-5 pb-28">
     
     <!-- Kartu Soal Utama -->
-    <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-4 sm:p-6 w-full overflow-hidden">
-      <!-- Baris Atas Kartu: Badge Nomor, Topik, Ragu-ragu & Reset -->
-      <div class="flex flex-wrap items-center justify-between gap-2 pb-3.5 mb-4 border-b border-slate-100">
-        <div class="flex items-center gap-1.5 min-w-0">
-          <span id="question-badge" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-xs font-bold shrink-0">
+    <article class="bg-white dark:bg-[#18181B] rounded-2xl border border-[#E2E8F0] dark:border-[#27272A] shadow-sm shadow-slate-200/50 dark:shadow-none p-5 sm:p-7 w-full transition-colors">
+      
+      <!-- Top Bar Kartu: Badge Bab & Tombol Petunjuk (Collapsible) -->
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-100 dark:border-zinc-800/90">
+        <div class="flex items-center gap-2 min-w-0">
+          <span id="question-badge" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-xs font-extrabold tracking-wide shrink-0">
             No. 1
           </span>
-          <span id="question-topic" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 text-xs font-medium truncate max-w-[160px] sm:max-w-none">
-            Berpikir Kritis
+          <span id="question-topic" class="px-2.5 py-1 rounded-lg bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20 text-xs font-semibold truncate">
+            Bab 1: Berpikir Kritis
           </span>
         </div>
 
         <div class="flex items-center gap-1.5 shrink-0">
-          <!-- Tombol Ragu-ragu -->
-          <button id="btn-flag" onclick="toggleFlag()" class="flex items-center gap-1 px-2.5 py-1 rounded-lg border border-amber-300 bg-amber-50 text-amber-800 hover:bg-amber-100 text-xs font-semibold transition">
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9" />
+          <!-- Tombol Petunjuk Collapsible -->
+          <button id="btn-hint-toggle" onclick="toggleHint()" class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-sky-500/10 hover:bg-sky-500/20 text-sky-700 dark:text-sky-400 border border-sky-500/20 text-xs font-semibold transition">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
             </svg>
-            <span id="flag-text">Ragu</span>
+            <span id="hint-btn-label">Petunjuk</span>
           </button>
 
           <!-- Tombol Reset -->
-          <button onclick="openModal('reset-modal')" title="Ulangi Kuis" class="p-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-600 transition">
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <button onclick="openModal('reset-modal')" title="Ulangi Kuis" class="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-zinc-800/80 dark:hover:bg-zinc-800 text-slate-600 dark:text-zinc-400 transition">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
             </svg>
           </button>
         </div>
       </div>
 
-      <!-- Kotak Petunjuk / Hint (Toggle dari tombol bawah atau atas) -->
-      <div id="hint-box" class="hidden mb-4 p-3.5 rounded-xl bg-sky-50 border border-sky-200 text-sky-900 text-xs sm:text-sm flex items-start gap-2.5 wrap-text">
-        <span class="text-base shrink-0">💡</span>
+      <!-- Panel Petunjuk (Collapsible) -->
+      <div id="hint-box" class="hidden mb-5 p-3.5 rounded-xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200/80 dark:border-sky-800/60 text-sky-900 dark:text-sky-200 text-xs sm:text-sm flex items-start gap-2.5 wrap-text transition-all">
+        <span class="text-base shrink-0 mt-0.5">💡</span>
         <div class="min-w-0 flex-1">
-          <p class="font-bold text-sky-800 mb-0.5">Petunjuk Soal:</p>
+          <p class="font-bold text-sky-800 dark:text-sky-300 text-xs uppercase tracking-wider mb-0.5">Petunjuk Soal</p>
           <p id="hint-text" class="leading-relaxed wrap-text"></p>
         </div>
       </div>
 
       <!-- Konten Pertanyaan -->
-      <div id="question-content" class="text-slate-800 text-sm sm:text-base leading-relaxed space-y-3 mb-5 wrap-text">
-        <!-- Diisi oleh JS -->
+      <div id="question-content" class="text-[#0F172A] dark:text-[#F4F4F5] text-[15px] sm:text-base leading-relaxed space-y-3.5 mb-6 wrap-text">
+        <!-- Diisi JS -->
       </div>
 
-      <!-- Daftar 4 Opsi Jawaban -->
-      <div id="options-container" class="space-y-2.5 w-full">
-        <!-- Diisi oleh JS -->
+      <!-- 4 Opsi Pilihan Ganda -->
+      <div id="options-container" class="space-y-3 w-full">
+        <!-- Diisi JS -->
       </div>
 
-      <!-- Kotak Pembahasan / Rationale (Muncul setelah menjawab) -->
-      <div id="rationale-box" class="hidden mt-5 p-4 rounded-xl border transition-all wrap-text">
+      <!-- Kartu Pembahasan (Langsung muncul setelah menjawab) -->
+      <div id="rationale-box" class="hidden mt-6 p-4 rounded-xl border transition-all wrap-text">
         <div class="flex items-center gap-2 mb-1.5">
-          <span id="rationale-icon" class="text-lg shrink-0"></span>
-          <h3 id="rationale-title" class="font-bold text-sm sm:text-base"></h3>
+          <span id="rationale-icon" class="text-base shrink-0"></span>
+          <h3 id="rationale-title" class="font-bold text-xs sm:text-sm uppercase tracking-wide"></h3>
         </div>
         <p id="rationale-text" class="text-xs sm:text-sm leading-relaxed wrap-text"></p>
       </div>
-    </div>
+    </article>
 
   </main>
 
-  <!-- Fixed Bottom Navigation Bar (Menempel rapi di bawah, max-w-3xl, anti-overflow) -->
-  <nav id="bottom-nav-bar" class="fixed bottom-0 left-0 right-0 z-30 bg-white/95 backdrop-blur border-t border-slate-200 shadow-lg">
-    <div class="max-w-3xl mx-auto w-full px-3 sm:px-6 py-2.5 flex items-center justify-between gap-2">
-      <!-- Tombol Sebelumnya -->
-      <button id="btn-prev" onclick="prevQuestion()" class="flex items-center justify-center gap-1 px-3 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 disabled:opacity-40 disabled:pointer-events-none text-slate-700 font-semibold text-xs sm:text-sm transition shrink-0">
+  <!-- Bottom Action Bar (Fixed di bawah, terpusat max-w-2xl) -->
+  <nav id="bottom-nav-bar" class="fixed bottom-0 left-0 right-0 z-30 bg-white/90 dark:bg-[#09090B]/90 backdrop-blur-md border-t border-[#E2E8F0] dark:border-[#27272A] transition-colors">
+    <div class="max-w-2xl mx-auto w-full px-4 py-3 flex items-center justify-between gap-2">
+      <!-- Sebelumnya -->
+      <button id="btn-prev" onclick="prevQuestion()" class="flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-zinc-900 dark:hover:bg-zinc-800 border border-slate-200/70 dark:border-zinc-800 disabled:opacity-40 disabled:pointer-events-none text-slate-700 dark:text-zinc-200 font-semibold text-xs sm:text-sm transition shrink-0">
         <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
           <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
         </svg>
         <span>Sebelumnya</span>
       </button>
 
-      <!-- Tombol Petunjuk (Hint) -->
-      <button onclick="toggleHint()" class="flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-sky-800 font-semibold text-xs sm:text-sm transition shrink-0">
+      <!-- Tandai Ragu-ragu -->
+      <button id="btn-flag" onclick="toggleFlag()" class="flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-amber-300/80 dark:border-amber-500/30 bg-amber-50 dark:bg-amber-500/10 text-amber-800 dark:text-amber-300 hover:bg-amber-100 dark:hover:bg-amber-500/20 font-semibold text-xs sm:text-sm transition shrink-0">
         <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9" />
         </svg>
-        <span>Petunjuk</span>
+        <span id="flag-text">Ragu</span>
       </button>
 
-      <!-- Tombol Selanjutnya / Selesai -->
-      <button id="btn-next-or-finish" onclick="handleNextOrFinish()" class="flex items-center justify-center gap-1 px-3.5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm transition shrink-0">
+      <!-- Selanjutnya / Selesai -->
+      <button id="btn-next-or-finish" onclick="handleNextOrFinish()" class="flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm shadow-sm shadow-emerald-600/20 transition shrink-0">
         <span id="btn-next-label">Selanjutnya</span>
-        <svg id="btn-next-icon" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
           <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
         </svg>
       </button>
     </div>
   </nav>
 
-  <!-- Modal Overlay Navigasi 50 Nomor Soal (Rapi 5 kolom di HP, 10 kolom di layar lebar) -->
-  <div id="nav-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-3 sm:p-4">
-    <div onclick="closeNavModal()" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs"></div>
-    <div class="relative bg-white rounded-2xl max-w-lg w-full p-4 sm:p-5 shadow-2xl border border-slate-200 z-10 flex flex-col max-h-[88vh]">
-      <!-- Header Modal -->
-      <div class="flex items-center justify-between pb-3 mb-3 border-b border-slate-100 shrink-0">
+  <!-- Modal Navigasi 50 Soal (Grid 5x10) -->
+  <div id="nav-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+    <div onclick="closeNavModal()" class="fixed inset-0 bg-slate-950/60 backdrop-blur-xs"></div>
+    <div class="relative bg-white dark:bg-[#18181B] rounded-2xl max-w-md w-full p-5 shadow-2xl border border-[#E2E8F0] dark:border-[#27272A] z-10 flex flex-col max-h-[88vh]">
+      <div class="flex items-center justify-between pb-3.5 mb-3.5 border-b border-slate-100 dark:border-zinc-800 shrink-0">
         <div>
-          <h2 class="font-bold text-slate-900 text-sm sm:text-base">Navigasi Nomor Soal</h2>
-          <p id="modal-answered-count" class="text-xs text-slate-500">0 dari 50 soal telah dijawab</p>
+          <h2 class="font-bold text-slate-900 dark:text-zinc-100 text-sm sm:text-base">Navigasi Nomor Soal</h2>
+          <p id="modal-answered-count" class="text-xs text-slate-500 dark:text-zinc-400">0 dari 50 soal telah dijawab</p>
         </div>
-        <button onclick="closeNavModal()" class="p-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 transition" aria-label="Tutup">
+        <button onclick="closeNavModal()" class="p-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-slate-600 dark:text-zinc-300 transition" aria-label="Tutup">
           <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
       </div>
 
-      <!-- Legenda Warna -->
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px] text-slate-600 mb-3 pb-3 border-b border-slate-100 shrink-0">
-        <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-100 border border-slate-300 shrink-0"></span> Belum</div>
+      <!-- Legenda Indikator -->
+      <div class="grid grid-cols-4 gap-2 text-[11px] text-slate-600 dark:text-zinc-400 mb-3.5 pb-3 border-b border-slate-100 dark:border-zinc-800 shrink-0">
+        <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-100 dark:bg-zinc-800 border border-slate-300 dark:border-zinc-700 shrink-0"></span> Belum</div>
         <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-500 shrink-0"></span> Benar</div>
         <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-rose-500 shrink-0"></span> Salah</div>
         <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amber-400 shrink-0"></span> Ragu</div>
       </div>
 
-      <!-- Grid 50 Nomor (5 kolom HP, 10 kolom desktop, max-h-[60vh] scroll internal) -->
-      <div id="modal-nav-grid" class="grid grid-cols-5 sm:grid-cols-10 gap-1.5 max-h-[60vh] overflow-y-auto p-1">
-        <!-- Diisi oleh JS -->
+      <!-- Grid 5x10 (5 kolom di HP, 10 kolom di tablet/desktop) -->
+      <div id="modal-nav-grid" class="grid grid-cols-5 sm:grid-cols-10 gap-1.5 max-h-[55vh] overflow-y-auto p-1">
+        <!-- Diisi JS -->
       </div>
 
-      <!-- Tombol Kumpulkan di Bawah Modal -->
-      <div class="mt-4 pt-3 border-t border-slate-100 flex items-center gap-2 shrink-0">
-        <button onclick="closeNavModal()" class="flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs sm:text-sm transition">
+      <div class="mt-4 pt-3.5 border-t border-slate-100 dark:border-zinc-800 flex items-center gap-2 shrink-0">
+        <button onclick="closeNavModal()" class="flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-slate-700 dark:text-zinc-200 font-semibold text-xs sm:text-sm transition">
           Tutup
         </button>
         <button onclick="closeNavModal(); openModal('finish-modal')" class="flex-1 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm transition">
-          Selesai & Rekap Hasil
+          Selesai & Lihat Nilai
         </button>
       </div>
     </div>
   </div>
 
-  <!-- Layar Rekap Hasil Akhir -->
-  <section id="result-screen" class="hidden flex-1 max-w-3xl mx-auto w-full px-3 sm:px-6 py-6">
-    <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden w-full">
-      <!-- Banner Skor -->
-      <div class="bg-gradient-to-br from-emerald-700 to-emerald-900 text-white p-5 sm:p-8 text-center">
-        <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-emerald-100 text-[11px] font-semibold tracking-wide uppercase mb-2">
+  <!-- Layar Hasil Akhir & Analisis Per Bab -->
+  <section id="result-screen" class="hidden flex-1 max-w-2xl mx-auto w-full px-4 py-6">
+    <div class="bg-white dark:bg-[#18181B] rounded-2xl border border-[#E2E8F0] dark:border-[#27272A] shadow-sm overflow-hidden w-full">
+      <!-- Banner Skor Utama -->
+      <div class="bg-gradient-to-br from-emerald-600 via-teal-700 to-emerald-900 text-white p-6 sm:p-8 text-center">
+        <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-emerald-100 text-[11px] font-bold tracking-wider uppercase mb-2.5">
           Hasil Latihan SAS 1 PAI Kelas XI
         </span>
-        <h2 class="text-xl sm:text-2xl font-extrabold mb-1.5">Rekapitulasi Nilai Akhir</h2>
-        <p id="kkm-status-text" class="text-emerald-100 text-xs sm:text-sm max-w-lg mx-auto mb-5 wrap-text">
+        <h2 class="text-xl sm:text-2xl font-extrabold mb-1.5">Rekapitulasi Nilai & Analisis Bab</h2>
+        <p id="kkm-status-text" class="text-emerald-100/90 text-xs sm:text-sm max-w-md mx-auto mb-6 wrap-text">
           Evaluasi pencapaian belajarmu berdasarkan KKM 75.
         </p>
 
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
-          <div class="bg-white/10 backdrop-blur rounded-xl p-3 border border-white/15">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          <div class="bg-white/10 backdrop-blur-xs rounded-xl p-3 border border-white/15">
             <p class="text-[11px] text-emerald-200 mb-0.5">Nilai Akhir</p>
             <p id="res-score" class="text-2xl sm:text-3xl font-extrabold">0</p>
           </div>
-          <div class="bg-white/10 backdrop-blur rounded-xl p-3 border border-white/15">
+          <div class="bg-white/10 backdrop-blur-xs rounded-xl p-3 border border-white/15">
             <p class="text-[11px] text-emerald-200 mb-0.5">Status KKM (75)</p>
-            <p id="res-kkm-badge" class="text-sm sm:text-base font-extrabold mt-1">-</p>
+            <p id="res-kkm-badge" class="text-sm sm:text-base font-extrabold mt-1.5">-</p>
           </div>
-          <div class="bg-white/10 backdrop-blur rounded-xl p-3 border border-white/15">
+          <div class="bg-white/10 backdrop-blur-xs rounded-xl p-3 border border-white/15">
             <p class="text-[11px] text-emerald-200 mb-0.5">Benar</p>
             <p id="res-correct" class="text-xl sm:text-2xl font-bold text-emerald-300">0</p>
           </div>
-          <div class="bg-white/10 backdrop-blur rounded-xl p-3 border border-white/15">
+          <div class="bg-white/10 backdrop-blur-xs rounded-xl p-3 border border-white/15">
             <p class="text-[11px] text-emerald-200 mb-0.5">Salah / Kosong</p>
             <p id="res-wrong" class="text-xl sm:text-2xl font-bold text-rose-300">0</p>
           </div>
@@ -294,70 +318,81 @@
 
         <div class="mt-6 flex flex-wrap items-center justify-center gap-2.5">
           <button onclick="resetQuiz()" class="px-4 py-2.5 rounded-xl bg-white text-emerald-900 hover:bg-emerald-50 font-bold text-xs sm:text-sm shadow-xs transition">
-            🔄 Ulangi Kuis (Acak Opsi)
+            🔄 Ulangi Kuis
           </button>
-          <button onclick="backToReviewMode()" class="px-4 py-2.5 rounded-xl bg-emerald-600/70 hover:bg-emerald-600 text-white border border-white/25 font-semibold text-xs sm:text-sm transition">
-            📋 Kembali ke Lembar Soal
+          <button onclick="backToReviewMode()" class="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white border border-white/25 font-semibold text-xs sm:text-sm transition">
+            📋 Kembali ke Soal
           </button>
         </div>
       </div>
 
-      <!-- Filter Ulasan Pembahasan -->
-      <div class="p-4 sm:p-6">
-        <div class="flex flex-wrap items-center justify-between gap-2.5 mb-5 pb-3.5 border-b border-slate-100">
+      <!-- Analisis Akurasi Per Bab (Bab 1 - Bab 5) -->
+      <div class="p-5 sm:p-6 border-b border-slate-100 dark:border-zinc-800">
+        <div class="mb-4">
+          <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-zinc-100">Analisis Penguasaan Materi Per Bab</h3>
+          <p class="text-xs text-slate-500 dark:text-zinc-400">Identifikasi bab yang sudah dikuasai dan bab yang perlu dipelajari ulang.</p>
+        </div>
+        <div id="chapter-analysis-list" class="space-y-3.5">
+          <!-- Bar akurasi per bab diisi JS -->
+        </div>
+      </div>
+
+      <!-- Filter & Ulasan Semua Soal -->
+      <div class="p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2.5 mb-5">
           <div>
-            <h3 class="text-base font-bold text-slate-900">Ulasan & Pembahasan Soal</h3>
-            <p class="text-xs text-slate-500">Pelajari kembali pembahasan setiap nomor.</p>
+            <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-zinc-100">Ulasan & Pembahasan Lengkap</h3>
+            <p class="text-xs text-slate-500 dark:text-zinc-400">Cek kembali kunci jawaban dan penjelasannya.</p>
           </div>
           <div class="flex flex-wrap items-center gap-1.5">
-            <button onclick="renderResultReview('all')" id="filter-all" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white transition">
+            <button onclick="renderResultReview('all')" id="filter-all" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 text-white transition">
               Semua (50)
             </button>
-            <button onclick="renderResultReview('wrong')" id="filter-wrong" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+            <button onclick="renderResultReview('wrong')" id="filter-wrong" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-zinc-300 transition">
               Salah / Kosong
             </button>
-            <button onclick="renderResultReview('correct')" id="filter-correct" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+            <button onclick="renderResultReview('correct')" id="filter-correct" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-zinc-300 transition">
               Benar
             </button>
           </div>
         </div>
 
-        <div id="review-list" class="space-y-3.5">
-          <!-- Daftar ulasan soal diisi JS -->
+        <div id="review-list" class="space-y-4">
+          <!-- Daftar ulasan diisi JS -->
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Custom Modal Konfirmasi Selesai -->
+  <!-- Modal Konfirmasi Selesai -->
   <div id="finish-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
-    <div onclick="closeModal('finish-modal')" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs"></div>
-    <div class="relative bg-white rounded-2xl max-w-sm w-full p-5 shadow-xl border border-slate-200 z-10">
-      <h3 class="text-base sm:text-lg font-bold text-slate-900 mb-2">Selesaikan Latihan Sekarang?</h3>
-      <p id="finish-modal-desc" class="text-xs sm:text-sm text-slate-600 mb-5 leading-relaxed">
+    <div onclick="closeModal('finish-modal')" class="fixed inset-0 bg-slate-950/60 backdrop-blur-xs"></div>
+    <div class="relative bg-white dark:bg-[#18181B] rounded-2xl max-w-sm w-full p-5 shadow-xl border border-[#E2E8F0] dark:border-[#27272A] z-10">
+      <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-zinc-100 mb-2">Selesaikan Latihan Sekarang?</h3>
+      <p id="finish-modal-desc" class="text-xs sm:text-sm text-slate-600 dark:text-zinc-400 mb-5 leading-relaxed">
         Pastikan semua soal telah dikerjakan sebelum melihat rekap nilai akhir.
       </p>
       <div class="flex items-center justify-end gap-2.5">
-        <button onclick="closeModal('finish-modal')" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs sm:text-sm transition">
+        <button onclick="closeModal('finish-modal')" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-slate-700 dark:text-zinc-200 font-semibold text-xs sm:text-sm transition">
           Cek Lagi
         </button>
         <button onclick="finishQuiz()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm transition">
-          Ya, Lihat Hasil
+          Ya, Lihat Nilai
         </button>
       </div>
     </div>
   </div>
 
-  <!-- Custom Modal Konfirmasi Reset -->
+  <!-- Modal Konfirmasi Reset -->
   <div id="reset-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
-    <div onclick="closeModal('reset-modal')" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs"></div>
-    <div class="relative bg-white rounded-2xl max-w-sm w-full p-5 shadow-xl border border-slate-200 z-10">
-      <h3 class="text-base sm:text-lg font-bold text-slate-900 mb-2">Ulangi Kuis dari Awal?</h3>
-      <p class="text-xs sm:text-sm text-slate-600 mb-5 leading-relaxed">
-        Semua jawaban, status ragu-ragu, dan timer 60:00 akan diatur ulang serta urutan opsi jawaban akan diacak kembali.
+    <div onclick="closeModal('reset-modal')" class="fixed inset-0 bg-slate-950/60 backdrop-blur-xs"></div>
+    <div class="relative bg-white dark:bg-[#18181B] rounded-2xl max-w-sm w-full p-5 shadow-xl border border-[#E2E8F0] dark:border-[#27272A] z-10">
+      <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-zinc-100 mb-2">Ulangi Kuis dari Awal?</h3>
+      <p class="text-xs sm:text-sm text-slate-600 dark:text-zinc-400 mb-5 leading-relaxed">
+        Semua jawaban, tanda ragu-ragu, dan timer 60:00 akan direset serta urutan opsi jawaban akan diacak kembali.
       </p>
       <div class="flex items-center justify-end gap-2.5">
-        <button onclick="closeModal('reset-modal')" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs sm:text-sm transition">
+        <button onclick="closeModal('reset-modal')" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-slate-700 dark:text-zinc-200 font-semibold text-xs sm:text-sm transition">
           Batal
         </button>
         <button onclick="closeModal('reset-modal'); resetQuiz()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs sm:text-sm transition">
@@ -369,12 +404,12 @@
 
   <!-- Modal Waktu Habis -->
   <div id="timeout-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
-    <div class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs"></div>
-    <div class="relative bg-white rounded-2xl max-w-sm w-full p-5 shadow-xl border border-slate-200 text-center z-10">
-      <div class="w-11 h-11 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center mx-auto mb-3 text-xl">⏰</div>
-      <h3 class="text-base sm:text-lg font-bold text-slate-900 mb-2">Waktu Ujian Telah Habis!</h3>
-      <p class="text-xs sm:text-sm text-slate-600 mb-5">
-        Durasi 60 menit telah selesai. Mari lihat rekapitulasi hasil latihanmu.
+    <div class="fixed inset-0 bg-slate-950/70 backdrop-blur-xs"></div>
+    <div class="relative bg-white dark:bg-[#18181B] rounded-2xl max-w-sm w-full p-5 shadow-xl border border-[#E2E8F0] dark:border-[#27272A] text-center z-10">
+      <div class="w-11 h-11 rounded-full bg-amber-500/15 text-amber-500 flex items-center justify-center mx-auto mb-3 text-xl">⏰</div>
+      <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-zinc-100 mb-2">Waktu Ujian Telah Habis!</h3>
+      <p class="text-xs sm:text-sm text-slate-600 dark:text-zinc-400 mb-5">
+        Durasi 60 menit telah berakhir. Mari lihat rekapitulasi hasil dan analisis per bab.
       </p>
       <button onclick="closeModal('timeout-modal'); finishQuiz()" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm transition">
         Lihat Rekap Hasil Akhir
@@ -384,663 +419,644 @@
 
   <script>
     // =========================================================================
-    // BANK DATA 50 SOAL (100% IDENTIK DENGAN KISI-KISI & JAWABAN SEBELUMNYA)
+    // BANK DATA 50 SOAL LENGKAP SESUAI SPESIFIKASI
     // =========================================================================
     const RAW_QUESTIONS = [
+      // BAB 1: BERPIKIR KRITIS (1 - 10)
       {
         id: 1,
-        topic: "Berpikir Kritis",
+        chapter: "Bab 1: Berpikir Kritis",
         question: "Perhatikan potongan Q.S. Ali 'Imrān/3: 190 berikut:\n\nإِنَّ فِي خَلْقِ السَّمَاوَاتِ وَالْأَرْضِ وَاخْتِلَافِ اللَّيْلِ وَالنَّهَارِ لَآيَاتٍ ...\n\nLafal yang tepat untuk melengkapi akhir ayat tersebut adalah ....",
         correct: "لِّأُولِي الْأَلْبَابِ",
-        distractors: [
-          "لِّقَوْمٍ يَعْقِلُونَ",
-          "لِّلْمُتَّقِينَ",
-          "لِّقَوْمٍ يُؤْمِنُونَ"
-        ],
-        hint: "Akhir ayat 190 Surah Ali 'Imran merujuk pada julukan bagi orang-orang yang berakal murni.",
-        rationale: "Potongan lengkap Q.S. Ali 'Imrān/3: 190 ditutup dengan lafal لِّأُولِي الْأَلْبَابِ (li'ulil-albāb) yang berarti 'bagi orang-orang yang berakal sehat/murni'."
+        distractors: ["لِّقَوْمٍ يَعْقِلُونَ", "لِّقَوْمٍ يُؤْمِنُونَ", "لِّلْعَالَمِينَ"],
+        hint: "Lafal ini bermakna \"bagi orang-orang yang berakal\" dan menjadi penutup Q.S. Ali 'Imrān/3: 190.",
+        rationale: "Akhir dari Q.S. Ali 'Imrān/3: 190 adalah لِّأُولِي الْأَلْبَابِ (li'ulil-albāb) yang artinya \"bagi orang-orang yang berakal\"."
       },
       {
         id: 2,
-        topic: "Berpikir Kritis",
-        question: "Rasulullah saw. bersabda dalam hadis riwayat Tirmidzi: 'Orang yang cerdas adalah orang yang mampu mengendalikan dirinya dan beramal untuk kehidupan setelah mati, sedangkan orang yang lemah adalah orang yang mengikuti hawa nafsunya serta berangan-angan kepada Allah.' Makna utama hadis tersebut terkait berpikir kritis adalah ....",
+        chapter: "Bab 1: Berpikir Kritis",
+        question: "Rasulullah saw. bersabda dalam hadis riwayat Tirmidzi: \"Orang yang cerdas adalah orang yang mampu mengendalikan dirinya dan beramal untuk kehidupan setelah mati, sedangkan orang yang lemah adalah orang yang mengikuti hawa nafsunya serta berangan-angan kepada Allah.\" Makna utama hadis tersebut terkait berpikir kritis adalah ....",
         correct: "Menggunakan akal untuk mengevaluasi diri dan berorientasi pada akhirat",
         distractors: [
-          "Mengandalkan kecerdasan intelektual semata untuk meraih jabatan duniawi",
-          "Menyerahkan seluruh nasib kepada takdir tanpa perlu melakukan perencanaan",
-          "Memperbanyak berangan-angan akan ampunan Allah meski terus bermaksiat"
+          "Mengutamakan kecerdasan akademik demi meraih kedudukan duniawi",
+          "Menuruti keinginan hati selama disertai doa agar diampuni Allah",
+          "Menghindari urusan duniawi sepenuhnya agar fokus beribadah"
         ],
-        hint: "Perhatikan frasa 'mengendalikan dirinya' (muhasabah) dan 'beramal untuk kehidupan setelah mati'.",
-        rationale: "Hadis riwayat Tirmidzi mendefinisikan orang cerdas (al-kayyis) sebagai pribadi yang kritis mengevaluasi hawa nafsunya dan visioner mempersiapkan bekal akhirat."
+        hint: "Perhatikan definisi \"orang yang cerdas\" (al-kayyis) dalam hadis riwayat Tirmidzi tersebut.",
+        rationale: "Hadis HR. Tirmidzi menjelaskan bahwa orang yang benar-benar cerdas (kritis) adalah yang mengendalikan hawa nafsunya, mengevaluasi diri, dan mempersiapkan amal untuk akhirat."
       },
       {
         id: 3,
-        topic: "Berpikir Kritis",
+        chapter: "Bab 1: Berpikir Kritis",
         question: "Pada potongan Q.S. Ali 'Imrān/3: 191 terdapat lafal رَبَّنَا مَا خَلَقْتَ هَٰذَا بَاطِلًا. Arti kata بَاطِلًا (bāṭilan) dalam konteks ayat tersebut adalah ....",
         correct: "Sia-sia",
-        distractors: [
-          "Terbatas",
-          "Sementara",
-          "Sempurna"
-        ],
-        hint: "Allah menciptakan seluruh langit dan bumi pasti memiliki tujuan dan hikmah, tidak ada yang percuma.",
-        rationale: "Kata بَاطِلًا (bāṭilan) dalam doa ulul albab pada Q.S. Ali 'Imrān/3: 191 bermakna 'sia-sia' atau tanpa tujuan yang hak."
+        distractors: ["Kekal", "Terbatas", "Kebetulan"],
+        hint: "Ulul albab meyakini bahwa setiap ciptaan Allah pasti memiliki tujuan dan hikmah.",
+        rationale: "Kata بَاطِلًا (bāṭilan) dalam Q.S. Ali 'Imrān/3: 191 berarti \"sia-sia\" atau tanpa tujuan yang benar."
       },
       {
         id: 4,
-        topic: "Berpikir Kritis",
+        chapter: "Bab 1: Berpikir Kritis",
         question: "Perhatikan potongan Q.S. Ali 'Imrān/3: 191 berikut:\n\nالَّذِينَ يَذْكُرُونَ اللَّهَ قِيَامًا وَقُعُودًا وَعَلَىٰ جُنُوبِهِمْ\n\nTerjemahan yang paling tepat untuk potongan ayat tersebut adalah ....",
         correct: "(Yaitu) orang-orang yang mengingat Allah sambil berdiri, duduk, atau dalam keadaan berbaring",
         distractors: [
           "(Yaitu) orang-orang yang memikirkan penciptaan langit dan bumi di waktu siang dan malam",
-          "(Yaitu) orang-orang yang mendirikan salat dengan khusyuk di masjid maupun di rumah",
-          "(Yaitu) orang-orang yang bertasbih memuji Allah ketika pagi dan petang hari"
+          "(Yaitu) orang-orang yang bertasbih memuji Allah ketika pagi dan petang",
+          "(Yaitu) orang-orang yang takut kepada azab neraka sambil bersujud dan berdiri"
         ],
-        hint: "Perhatikan tiga posisi tubuh yang disebutkan: قِيَامًا (berdiri), وَقُعُودًا (duduk), dan وَعَلَىٰ جُنُوبِهِمْ (berbaring).",
-        rationale: "Ayat tersebut menerangkan ciri utama ulul albab yang senantiasa berzikir mengingat Allah dalam segala kondisi: berdiri (qiyāman), duduk (qu'ūdan), maupun berbaring ('alā junūbihim)."
+        hint: "Perhatikan tiga posisi tubuh yang disebutkan setelah lafal يَذْكُرُونَ اللَّهَ.",
+        rationale: "قِيَامًا (berdiri), وَقُعُودًا (duduk), dan وَعَلَىٰ جُنُوبِهِمْ (dalam keadaan berbaring) menunjukkan bahwa ulul albab mengingat Allah dalam segala keadaan."
       },
       {
         id: 5,
-        topic: "Berpikir Kritis",
+        chapter: "Bab 1: Berpikir Kritis",
         question: "Pada lafal قِيَامًا وَقُعُودًا dalam Q.S. Ali 'Imrān/3: 191, terdapat tanwin fathah bertemu dengan huruf wau. Hukum bacaan tajwid pada pertemuan tersebut adalah ....",
         correct: "Idgham Bighunnah",
-        distractors: [
-          "Idgham Bilaghunnah",
-          "Ikhfa Haqiqi",
-          "Izhar Halqi"
-        ],
-        hint: "Huruf wau (و) termasuk dalam rangkaian huruf ي ن م و (yanmu).",
-        rationale: "Apabila nun sukun atau tanwin bertemu salah satu huruf ي، ن، م، و dalam dua kata terpisah, hukum bacaannya adalah Idgham Bighunnah (melebur disertai dengung)."
+        distractors: ["Idgham Bilaghunnah", "Ikhfa Haqiqi", "Izhar Halqi"],
+        hint: "Huruf wau (و) termasuk dalam rangkaian huruf ي ن م و.",
+        rationale: "Tanwin fathah pada قِيَامًا bertemu huruf و (wau) dibaca lebur disertai dengung, sehingga hukumnya adalah Idgham Bighunnah."
       },
       {
         id: 6,
-        topic: "Berpikir Kritis",
+        chapter: "Bab 1: Berpikir Kritis",
         question: "Berdasarkan Q.S. Ali 'Imrān/3: 190-191, dua aktivitas utama yang menyatu dalam diri seorang ulul albab ketika mengamati fenomena alam semesta adalah ....",
         correct: "Zikir kepada Allah secara konsisten dan tafakur atas ciptaan-Nya",
         distractors: [
-          "Berdiskusi tanpa henti dan berdebat mempertahankan pendapat pribadi",
-          "Mengasingkan diri dari masyarakat dan meninggalkan urusan dunia",
-          "Menghafal seluruh istilah ilmiah tanpa mengaitkannya dengan keimanan"
+          "Hafalan ayat Al-Qur'an dan penguasaan ilmu falak semata",
+          "Ibadah mahdah di masjid dan menjauhi interaksi sosial",
+          "Eksperimen sains murni tanpa mengaitkannya dengan keimanan"
         ],
-        hint: "Perpaduan antara dimensi spiritual (mengingat Allah) dan intelektual (memikirkan penciptaan langit dan bumi).",
-        rationale: "Ulul albab memadukan dzikrullah (kesadaran spiritual mengingat Allah) dan tafakkur (penalaran intelektual terhadap fenomena penciptaan alam semesta)."
+        hint: "Ayat 191 menyebutkan \"yażkurūnallāha\" dan \"yatafakkarūna\".",
+        rationale: "Ulul albab memadukan aspek spiritual berupa zikir (mengingat Allah) dan aspek intelektual berupa tafakur (memikirkan ciptaan langit dan bumi)."
       },
       {
         id: 7,
-        topic: "Berpikir Kritis",
+        chapter: "Bab 1: Berpikir Kritis",
         question: "Dalam perspektif Islam, hakikat berpikir kritis bukan sekadar mengkritik atau mencari kesalahan orang lain, melainkan ....",
         correct: "Menganalisis informasi dan fenomena secara objektif untuk menemukan kebenaran serta hikmah Ilahi",
         distractors: [
-          "Menolak seluruh pendapat ulama terdahulu demi kebebasan berpikir mutlak",
-          "Mempertanyakan seluruh ketetapan akidah yang sudah pasti kebenarannya",
-          "Menyalahkan keadaan sekitar setiap kali menghadapi kegagalan hidup"
+          "Membantah setiap pendapat yang berbeda dengan pemahaman pribadi",
+          "Menerima seluruh informasi secara langsung tanpa perlu verifikasi",
+          "Meragukan seluruh ajaran agama yang tidak terjangkau panca indra"
         ],
-        hint: "Berpikir kritis bertujuan menemukan kebenaran (al-haq) dan tanda kebesaran Allah secara objektif.",
-        rationale: "Berpikir kritis dalam Islam adalah olah pikir yang mendalam, objektif, dan terarah untuk menguji kebenaran informasi serta menangkap hikmah ciptaan Allah."
+        hint: "Berpikir kritis dalam Islam selalu berujung pada kebenaran, kerendahan hati, dan pengakuan atas kebesaran Allah.",
+        rationale: "Berpikir kritis dalam Islam adalah proses menganalisis fakta dan fenomena secara jernih dan objektif untuk meraih kebenaran dan mendekatkan diri kepada Allah."
       },
       {
         id: 8,
-        topic: "Berpikir Kritis",
+        chapter: "Bab 1: Berpikir Kritis",
         question: "Ketika menghadapi sebuah masalah kompleks di sekolah maupun masyarakat, urutan langkah melatih diri berpikir kritis yang paling sistematis adalah ....",
         correct: "Identifikasi masalah, kumpulkan data valid, analisis sebab-akibat, lalu evaluasi solusi terbaik",
         distractors: [
-          "Langsung mengambil kesimpulan cepat, sebarkan ke media sosial, lalu tunggu reaksi",
-          "Ikuti pendapat mayoritas teman tanpa memeriksa kebenaran sumber informasinya",
-          "Hindari masalah tersebut agar tidak perlu repot melakukan analisis mendalam"
+          "Ambil kesimpulan cepat, sebarkan ke grup kelas, lalu cari pembenaran",
+          "Ikuti opini mayoritas teman, abaikan fakta lapangan, lalu tetapkan keputusan",
+          "Kumpulkan rumor yang beredar, hakimi pelaku, lalu tutup diskusi"
         ],
-        hint: "Mulai dari mengenali akar masalah, tabayyun/mengumpulkan fakta, menganalisis, hingga mengevaluasi keputusan.",
-        rationale: "Langkah sistematis berpikir kritis diawali dengan merumuskan masalah, verifikasi data (tabayyun), analisis kausalitas, dan pemilihan solusi yang paling maslahat."
+        hint: "Mulailah dari memahami akar masalah dan memverifikasi fakta sebelum menarik kesimpulan.",
+        rationale: "Langkah berpikir kritis dimulai dengan merumuskan/mengidentifikasi masalah, mengumpulkan bukti valid (tabayyun), menganalisis argumen/sebab-akibat, dan mengevaluasi keputusan terbaik."
       },
       {
         id: 9,
-        topic: "Berpikir Kritis",
+        chapter: "Bab 1: Berpikir Kritis",
         question: "Manfaat utama membiasakan berpikir kritis bagi seorang pelajar muslim dalam kehidupan bermasyarakat adalah ....",
         correct: "Terhindar dari berita bohong (hoaks) serta mampu mengambil keputusan secara bijak",
         distractors: [
-          "Merasa paling pintar dibandingkan teman-teman yang berbeda pandangan",
-          "Mudah terpancing emosi ketika melihat perbedaan pendapat di media sosial",
-          "Menjadi ragu-ragu dalam setiap tindakan sehingga sulit bertindak"
+          "Mudah memenangkan perdebatan di media sosial",
+          "Bebas dari kewajiban bermusyawarah dengan orang lain",
+          "Dianggap paling pintar oleh teman sebaya di lingkungan sekolah"
         ],
-        hint: "Kemampuan menyaring informasi membuat seseorang tidak mudah tertipu kabar palsu.",
-        rationale: "Kebiasaan berpikir kritis melatih sikap tabayyun (klarifikasi) sehingga pelajar terlindung dari hoaks dan mampu bertindak secara bijaksana."
+        hint: "Pikirkan dampak positif sikap tabayyun dan analisis objektif di era banjir informasi.",
+        rationale: "Kebiasaan berpikir kritis melatih pelajar melakukan verifikasi (tabayyun) sehingga tidak mudah terprovokasi hoaks dan mampu memutuskan masalah secara bijaksana."
       },
       {
         id: 10,
-        topic: "Berpikir Kritis",
+        chapter: "Bab 1: Berpikir Kritis",
         question: "Rafi melihat sebuah unggahan viral tentang bencana alam yang dikaitkan dengan ramalan mistis tertentu. Sikap yang mencerminkan penerapan Q.S. Ali 'Imrān/3: 190-191 adalah ....",
         correct: "Mengkaji penjelasan ilmiah fenomena alam tersebut sembari bermuhasabah atas kebesaran Allah",
         distractors: [
-          "Langsung membagikan ulang unggahan tersebut agar teman-teman ikut merasa takut",
-          "Mempercayai ramalan mistis tersebut sepenuhnya tanpa mencari informasi resmi",
-          "Mengabaikan peristiwa bencana alam karena dianggap kejadian biasa tanpa makna"
+          "Langsung membagikan ulang unggahan tersebut agar teman-temannya merasa takut",
+          "Menganggap bencana alam murni gejala geologis tanpa kaitannya dengan kekuasaan Allah",
+          "Mempercayai ramalan mistis tersebut sepenuhnya tanpa memeriksa sumber berita"
         ],
-        hint: "Gabungkan pemahaman ilmu pengetahuan (sains) dengan kesadaran iman (muhasabah).",
-        rationale: "Penerapan Q.S. Ali 'Imrān/3: 190-191 terlihat dari sikap rasional mencari penjelasan ilmiah (tafakur) sekaligus menjadikannya pengingat kebesaran Allah (zikir)."
+        hint: "Gabungkan penalaran ilmiah yang rasional dengan kesadaran spiritual kepada Allah.",
+        rationale: "Penerapan Q.S. Ali 'Imrān/3: 190-191 terlihat dari sikap rasional mempelajari sebab ilmiah fenomena alam sekaligus menjadikannya sarana muhasabah dan zikir kepada Allah."
       },
+
+      // BAB 2: CABANG IMAN (11 - 25)
       {
         id: 11,
-        topic: "Cabang Iman",
+        chapter: "Bab 2: Cabang Iman",
         question: "Dalam kajian cabang-cabang iman (syu'ab al-īmān), memenuhi janji (al-wafā' bil-'ahdi) memiliki arti ....",
         correct: "Menunaikan setiap ucapan, kesepakatan, dan ikatan tanggung jawab sesuai yang telah disanggupi",
         distractors: [
-          "Membuat banyak janji manis agar disenangi oleh seluruh rekan pergaulan",
-          "Menunda pelaksanaan kesepakatan hingga pihak lain menagihnya berkali-kali",
-          "Membatalkan perjanjian secara sepihak apabila dirasa kurang menguntungkan"
+          "Mengucapkan janji manis untuk menyenangkan hati orang lain sementara waktu",
+          "Menunda pelaksanaan kesepakatan hingga situasi benar-benar menguntungkan",
+          "Membatalkan perjanjian secara sepihak apabila terasa memberatkan"
         ],
-        hint: "Al-wafa' bil-'ahdi berkaitan erat dengan amanah dan komitmen terhadap kesepakatan.",
-        rationale: "Memenuhi janji adalah melaksanakan dengan sungguh-sungguh setiap ikatan perjanjian, baik kepada Allah Swt. maupun sesama manusia."
+        hint: "Al-wafā' bil-'ahdi berkaitan erat dengan amanah dan konsistensi antara ucapan dan perbuatan.",
+        rationale: "Memenuhi janji berarti menepati dan melaksanakan setiap akad, sumpah, nazar, maupun kesepakatan yang telah diikrarkan dengan penuh tanggung jawab."
       },
       {
         id: 12,
-        topic: "Cabang Iman",
+        chapter: "Bab 2: Cabang Iman",
         question: "Perhatikan firman Allah Swt. dalam Q.S. Al-Isrā'/17: 34 berikut:\n\nوَأَوْفُوا بِالْعَهْدِ ۖ إِنَّ الْعَهْدَ كَانَ مَسْئُولًا\n\nKandungan hukum yang ditegaskan dalam ayat tersebut adalah ....",
         correct: "Perintah menepati janji karena setiap janji akan dimintai pertanggungjawaban di hadapan Allah",
         distractors: [
-          "Larangan melakukan transaksi utang piutang tanpa pencatatan notaris",
-          "Keringanan untuk mengingkari janji apabila kondisi ekonomi sedang sulit",
-          "Anjuran memperbanyak sumpah agar orang lain percaya pada ucapan kita"
+          "Anjuran mencatat seluruh utang piutang di hadapan dua orang saksi",
+          "Larangan membuat perjanjian bisnis dengan pihak yang berbeda keyakinan",
+          "Keringanan untuk membatalkan janji apabila lupa mengucapkannya"
         ],
-        hint: "Perhatikan kata وَأَوْفُوا (penuhilah) dan مَسْئُولًا (akan dimintai pertanggungjawaban).",
-        rationale: "Q.S. Al-Isrā'/17: 34 mewajibkan umat Islam menepati janji (wa aufū bil-'ahdi) karena kelak di akhirat setiap janji akan dipertanggungjawabkan."
+        hint: "Perhatikan kata أَوْفُوا (penuhilah) dan مَسْئُولًا (dimintai pertanggungjawaban).",
+        rationale: "Q.S. Al-Isrā'/17: 34 memerintahkan umat Islam untuk menepati janji karena kelak di akhirat setiap janji akan dimintai pertanggungjawaban."
       },
       {
         id: 13,
-        topic: "Cabang Iman",
+        chapter: "Bab 2: Cabang Iman",
         question: "Perhatikan pernyataan berikut:\n1) Melaksanakan salat lima waktu dengan khusyuk\n2) Mengembalikan buku pinjaman teman tepat pada waktunya\n3) Menunaikan nazar sedekah setelah lulus ujian\n4) Membayar upah pekerja sesuai kesepakatan awal\n\nContoh memenuhi janji kepada Allah Swt. ditunjukkan oleh nomor ....",
         correct: "1 dan 3",
-        distractors: [
-          "1 dan 2",
-          "2 dan 4",
-          "3 dan 4"
-        ],
-        hint: "Bedakan antara komitmen ibadah/nazar langsung kepada Allah dengan muamalah sesama manusia.",
-        rationale: "Salat lima waktu merupakan pemenuhan janji ketauhidan hamba kepada Allah, dan nazar adalah janji khusus seorang hamba kepada Allah Swt. (nomor 1 dan 3)."
+        distractors: ["1 dan 2", "2 dan 4", "3 dan 4"],
+        hint: "Bedakan antara komitmen ibadah/nazar langsung kepada Allah dengan akad muamalah sesama manusia.",
+        rationale: "Salat (ikrar tauhid/ibadah hamba) dan menunaikan nazar merupakan bentuk janji kepada Allah Swt., sedangkan mengembalikan pinjaman dan membayar upah adalah janji kepada sesama manusia."
       },
       {
         id: 14,
-        topic: "Cabang Iman",
+        chapter: "Bab 2: Cabang Iman",
         question: "Seseorang yang terbiasa mengingkari janji dalam pergaulan sehari-hari akan menanggung akibat buruk baik di dunia maupun di akhirat, di antaranya ....",
         correct: "Hilangnya kepercayaan masyarakat dan tergolong memiliki sifat orang munafik",
         distractors: [
-          "Dianggap sebagai pribadi yang cerdik dalam bernegosiasi bisnis",
-          "Mendapatkan kelonggaran hisab karena dianggap lupa secara tidak sengaja",
-          "Bertambahnya relasi pertemanan karena mudah menyanggupi permintaan"
+          "Mendapat keringanan hisab karena dianggap sekadar kelalaian lisan",
+          "Tetap dipercaya selama mampu memberikan alasan yang masuk akal",
+          "Terbebas dari dosa apabila orang yang dijanjikan tidak menagihnya"
         ],
-        hint: "Ingat hadis Rasulullah saw. tentang tiga tanda orang munafik.",
-        rationale: "Dalam hadis riwayat Bukhari dan Muslim, apabila berjanji lalu mengingkari (wa idzā wa'ada akhlafa) merupakan salah satu ciri kemunafikan, serta merusak kepercayaan sosial."
+        hint: "Ingat hadis Nabi saw. tentang tiga tanda orang munafik.",
+        rationale: "Dalam hadis sahih, mengingkari janji adalah salah satu ciri kemunafikan, serta secara sosial merusak kredibilitas dan kepercayaan orang lain."
       },
       {
         id: 15,
-        topic: "Cabang Iman",
+        chapter: "Bab 2: Cabang Iman",
         question: "Secara istilah syariat, mensyukuri nikmat bermakna ....",
         correct: "Mengakui segala karunia berasal dari Allah Swt. dan memanfaatkannya untuk ketaatan kepada-Nya",
         distractors: [
-          "Mengucapkan hamdalah di lisan meskipun harta digunakan untuk kemaksiatan",
-          "Memamerkan seluruh pencapaian hidup agar dipuji oleh masyarakat luas",
-          "Menyimpan seluruh harta benda tanpa mau berbagi kepada fakir miskin"
+          "Mengucapkan hamdalah berulang kali meskipun harta digunakan untuk bermaksiat",
+          "Merasa puas atas pencapaian pribadi karena hasil kerja keras sendiri",
+          "Memamerkan kenikmatan yang diperoleh agar orang lain termotivasi"
         ],
-        hint: "Syukur sejati tidak cukup di ucapan, tetapi diwujudkan dengan penggunaan nikmat di jalan yang diridai Allah.",
-        rationale: "Hakikat syukur adalah menyadari bahwa semua nikmat bersumber dari Allah Swt. dan menggunakannya sesuai tujuan penciptaannya dalam ketaatan."
+        hint: "Syukur tidak berhenti pada ucapan, tetapi juga pengakuan hati dan penggunaan nikmat di jalan Allah.",
+        rationale: "Hakikat syukur nikmat adalah mengakui dengan hati bahwa seluruh nikmat bersumber dari Allah, memuji-Nya dengan lisan, dan menggunakannya untuk ketaatan."
       },
       {
         id: 16,
-        topic: "Cabang Iman",
+        chapter: "Bab 2: Cabang Iman",
         question: "Dalam Q.S. Ibrāhīm/14: 7, Allah Swt. menjanjikan balasan bagi hamba yang bersyukur sekaligus peringatan bagi yang kufur nikmat. Kandungan ayat tersebut adalah ....",
         correct: "Jika kalian bersyukur pasti Aku akan menambah nikmat-Ku, dan jika kalian mengingkari maka azab-Ku sangat pedih",
         distractors: [
-          "Setiap manusia yang bersabar dalam kemiskinan akan langsung dilipatgandakan hartanya",
-          "Nikmat duniawi hanya diberikan kepada hamba yang rajin berzikir sepanjang malam",
-          "Azab Allah hanya ditimpakan kepada umat terdahulu yang mendustakan para nabi"
+          "Allah akan melipatgandakan pahala sedekah hingga tujuh ratus kali lipat",
+          "Sesungguhnya bersama kesulitan pasti ada kemudahan bagi orang yang bersabar",
+          "Nikmat Allah sangat luas sehingga manusia tidak akan pernah mampu menghitungnya"
         ],
-        hint: "Ingat bunyi ayat: لَئِن شَكَرْتُمْ لَأَزِيدَنَّكُمْ ۖ وَلَئِن كَفَرْتُمْ إِنَّ عَذَابِي لَشَدِيدٌ.",
-        rationale: "Q.S. Ibrāhīm/14: 7 menegaskan hukum pasti dari Allah: syukur mendatangkan tambahan nikmat (la'azīdannakum), sedangkan kufur nikmat mengundang azab yang pedih."
+        hint: "Ayat ini dimulai dengan lafal لَئِن شَكَرْتُمْ لَأَزِيدَنَّكُمْ.",
+        rationale: "Q.S. Ibrāhīm/14: 7 menegaskan janji Allah menambah nikmat bagi orang yang bersyukur (لَأَزِيدَنَّكُمْ) dan ancaman azab pedih bagi yang kufur (إِنَّ عَذَابِي لَشَدِيدٌ)."
       },
       {
         id: 17,
-        topic: "Cabang Iman",
+        chapter: "Bab 2: Cabang Iman",
         question: "Menurut Imam Al-Ghazali, cara mensyukuri nikmat terbagi menjadi tiga dimensi utama yang saling melengkapi, yaitu syukur dengan ....",
         correct: "Hati, lisan, dan anggota badan (perbuatan)",
         distractors: [
-          "Harta, jabatan, dan keturunan",
-          "Niat, ucapan salam, dan puasa sunah",
-          "Pikiran, perasaan, dan angan-angan"
+          "Harta, jabatan, dan ilmu pengetahuan",
+          "Niat, doa, dan puasa sunah",
+          "Zikir, tilawah, dan iktikaf"
         ],
-        hint: "Tiga unsur manusia: keyakinan batin, ucapan pujian, dan amal nyata.",
-        rationale: "Imam Al-Ghazali membagi syukur menjadi tiga: syukur dengan hati (meyakini nikmat dari Allah), lisan (memuji Allah/hamdalah), dan anggota badan (menggunakan nikmat untuk ketaatan)."
+        hint: "Ketiga dimensi ini mencakup keyakinan batin, ucapan, dan amal nyata.",
+        rationale: "Imam Al-Ghazali merumuskan syukur dalam tiga aspek: syukur bil-qalbi (hati), syukur bil-lisan (ucapan hamdalah), dan syukur bil-arkan/amal (perbuatan taat)."
       },
       {
         id: 18,
-        topic: "Cabang Iman",
+        chapter: "Bab 2: Cabang Iman",
         question: "Seseorang yang senantiasa mensyukuri nikmat Allah Swt. akan merasakan manfaat psikologis dan spiritual dalam hidupnya, yaitu ....",
         correct: "Hati menjadi tenang, terhindar dari sifat iri hati, dan nikmatnya semakin berkah",
         distractors: [
-          "Terbebas sepenuhnya dari segala bentuk ujian dan musibah kehidupan",
-          "Menjadi puas diri sehingga berhenti berusaha meningkatkan prestasi",
-          "Selalu merasa lebih mulia dibandingkan orang lain yang kurang mampu"
+          "Seluruh keinginan duniawinya langsung terwujud tanpa perlu berusaha",
+          "Tidak akan pernah diuji oleh Allah dengan musibah maupun kekurangan",
+          "Mendapat pujian tinggi dari lingkungan sekitar sebagai orang dermawan"
         ],
-        hint: "Syukur melahirkan rasa cukup (qana'ah) dan ketenangan batin.",
-        rationale: "Orang yang bersyukur memiliki jiwa qana'ah sehingga hatinya tenteram, jauh dari penyakit hasad (iri), dan nikmat yang dimiliki membawa keberkahan."
+        hint: "Orang yang bersyukur fokus pada karunia yang dimiliki, bukan membanding-bandingkan miliknya dengan orang lain.",
+        rationale: "Syukur melahirkan ketenangan batin (qana'ah), menjauhkan penyakit hasad/iri hati, serta mendatangkan keberkahan dan tambahan nikmat dari Allah."
       },
       {
         id: 19,
-        topic: "Cabang Iman",
+        chapter: "Bab 2: Cabang Iman",
         question: "Menjaga lisan (hifẓ al-lisān) sebagai salah satu cabang iman berarti ....",
         correct: "Mengendalikan ucapan agar hanya menuturkan perkataan yang benar, bermanfaat, dan tidak menyakiti",
         distractors: [
-          "Memilih diam seribu bahasa meskipun melihat kemungkaran terjadi di depan mata",
-          "Bebas berkomentar apa saja di ruang digital selama menggunakan akun anonim",
-          "Berbicara dengan nada tinggi agar pendapat kita selalu didengar orang lain"
+          "Membiasakan diri diam seribu bahasa dalam setiap forum diskusi",
+          "Berbicara dengan suara pelan meskipun isinya merendahkan orang lain",
+          "Menyampaikan semua informasi yang didengar tanpa menyaring kebenarannya"
         ],
-        hint: "Ingat sabda Nabi: 'Barang siapa beriman kepada Allah dan hari akhir, hendaklah ia berkata baik atau diam.'",
-        rationale: "Hifẓ al-lisān adalah kemampuan menjaga tutur kata (termasuk tulisan di media sosial) agar senantiasa jujur, santun, dan membawa maslahat."
+        hint: "Ingat sabda Nabi saw.: \"Barang siapa beriman kepada Allah dan hari akhir, hendaklah ia berkata baik atau diam.\"",
+        rationale: "Menjaga lisan berarti mengontrol setiap perkataan maupun tulisan agar bernilai kebaikan, jujur, santun, dan tidak menzalimi sesama."
       },
       {
         id: 20,
-        topic: "Cabang Iman",
+        chapter: "Bab 2: Cabang Iman",
         question: "Perhatikan firman Allah Swt. dalam Q.S. Qāf/50: 18 berikut:\n\nمَّا يَلْفِظُ مِن قَوْلٍ إِلَّا لَدَيْهِ رَقِيبٌ عَتِيدٌ\n\nPesan utama ayat tersebut bagi setiap mukmin dalam bertutur kata maupun bermedia sosial adalah ....",
         correct: "Setiap ucapan selalu dicatat oleh malaikat pengawas sehingga wajib dipertanggungjawabkan",
         distractors: [
-          "Hanya ucapan yang diucapkan secara lisan yang dicatat, sedangkan tulisan tidak",
-          "Malaikat hanya mencatat perkataan yang diucapkan di dalam tempat ibadah",
-          "Manusia diperbolehkan bergunjing selama tidak diketahui oleh orang yang dibicarakan"
+          "Hanya ucapan yang diucapkan secara lisan saja yang akan dicatat malaikat",
+          "Perkataan bercanda tidak termasuk dalam catatan amal perbuatan manusia",
+          "Malaikat hanya mencatat ucapan yang berkaitan dengan ibadah wajib"
         ],
-        hint: "Perhatikan kata رَقِيبٌ عَتِيدٌ (malaikat pengawas yang selalu hadir mencatat).",
-        rationale: "Q.S. Qāf/50: 18 mengingatkan bahwa tiada satu pun ucapan yang terucap melainkan di dekatnya ada malaikat pengawas (Raqib dan Atid) yang selalu mencatatnya."
+        hint: "Perhatikan kata رَقِيبٌ عَتِيدٌ (pengawas yang selalu hadir).",
+        rationale: "Q.S. Qāf/50: 18 mengingatkan bahwa tidak ada satu pun kata yang terucap melainkan dicatat oleh malaikat Raqib dan Atid yang selalu siap mengawasi."
       },
       {
         id: 21,
-        topic: "Cabang Iman",
+        chapter: "Bab 2: Cabang Iman",
         question: "Perbedaan mendasar antara ghibah dan buhtan dalam ajaran akhlak Islam terletak pada ....",
         correct: "Kesesuaian isi pembicaraan dengan fakta keburukan yang ada pada diri orang yang dibicarakan",
         distractors: [
-          "Jumlah orang yang mendengarkan pembicaraan tersebut di suatu majelis",
-          "Waktu dan tempat terjadinya pembicaraan mengenai keburukan seseorang",
-          "Status sosial antara pihak yang membicarakan dengan pihak yang dibicarakan"
+          "Jumlah orang yang mendengarkan pembicaraan tersebut",
+          "Waktu dan tempat terjadinya pembicaraan di ruang publik",
+          "Niat bercanda atau serius dari orang yang menyampaikan berita"
         ],
-        hint: "Jika sesuai kenyataan disebut ghibah; jika tidak sesuai kenyataan (mengada-ada) disebut buhtan.",
-        rationale: "Dalam hadis riwayat Muslim, ghibah adalah membicarakan keburukan saudara yang memang ada padanya, sedangkan jika keburukan itu tidak ada padanya maka itulah buhtan (fitnah/kebohongan besar)."
+        hint: "Dalam hadis riwayat Muslim, Nabi saw. membedakan antara membicarakan keburukan yang memang ada dan yang tidak ada pada saudaramu.",
+        rationale: "Ghibah adalah membicarakan keburukan orang lain yang memang benar ada pada dirinya (jika ia mendengar ia tidak suka), sedangkan buhtan (fitnah) adalah mengada-adakan keburukan yang tidak dilakukannya."
       },
       {
         id: 22,
-        topic: "Cabang Iman",
+        chapter: "Bab 2: Cabang Iman",
         question: "Dalam kajian akhlak Islam, yang dimaksud dengan aib seseorang adalah ....",
         correct: "Cacat, kekurangan, atau kekhilafan yang apabila diketahui orang lain dapat menimbulkan rasa malu dan terhina",
         distractors: [
-          "Prestasi akademik yang sengaja dirahasiakan agar tidak riya",
-          "Perbedaan suku bangsa dan bahasa daerah asal seseorang",
-          "Nasihat kebaikan yang disampaikan secara empat mata oleh guru"
+          "Prestasi dan kelebihan seseorang yang sengaja disembunyikan karena rendah hati",
+          "Kritik membangun yang disampaikan guru kepada murid di ruang bimbingan",
+          "Saran perbaikan yang diminta langsung oleh sahabat dekat secara pribadi"
         ],
-        hint: "Aib berkaitan dengan hal memalukan atau cela diri yang semestinya ditutupi.",
-        rationale: "Aib adalah segala bentuk cela, kekurangan, atau perbuatan salah di masa lalu yang apabila terungkap ke publik akan menjatuhkan kehormatan dan menimbulkan rasa malu."
+        hint: "Aib berkaitan dengan kehormatan (muru'ah) seseorang yang dijaga agar tidak tercemar di depan umum.",
+        rationale: "Aib adalah cela, kekurangan, atau kesalahan pribadi yang apabila dibuka ke khalayak umum akan menjatuhkan martabat dan mempermalukan pemiliknya."
       },
       {
         id: 23,
-        topic: "Cabang Iman",
-        question: "Rasulullah saw. bersabda dalam hadis riwayat Muslim: 'Barang siapa menutupi aib seorang muslim, maka Allah akan ....' Lanjutan janji Allah dalam hadis tersebut adalah ....",
+        chapter: "Bab 2: Cabang Iman",
+        question: "Rasulullah saw. bersabda dalam hadis riwayat Muslim: \"Barang siapa menutupi aib seorang muslim, maka Allah akan ....\" Lanjutan janji Allah dalam hadis tersebut adalah ....",
         correct: "Menutupi aibnya di dunia dan di akhirat",
         distractors: [
-          "Melipatgandakan harta kekayaannya dalam waktu singkat",
-          "Menjadikannya pemimpin di tengah kaumnya",
-          "Menghapuskan kewajiban ibadah sunah baginya"
+          "Melapangkan rezekinya dari arah yang tidak disangka-sangka",
+          "Mengangkat derajatnya menjadi pemimpin di tengah kaumnya",
+          "Menghapuskan seluruh utang piutangnya sebelum wafat"
         ],
-        hint: "Balasan Allah sejenis dengan perbuatan hamba: menutupi aib di dua alam kehidupan.",
-        rationale: "Dalam H.R. Muslim (وَمَنْ سَتَرَ مُسْلِمًا سَتَرَهُ اللَّهُ فِي الدُّنْيَا وَالْآخِرَةِ), Allah menjanjikan perlindungan dengan menutupi aib hamba tersebut di dunia maupun di akhirat."
+        hint: "Balasan Allah selaras dengan jenis amal perbuatan hamba-Nya (al-jazā' min jinsil-'amal).",
+        rationale: "Dalam HR. Muslim, Rasulullah saw. bersabda: \"Barang siapa menutupi aib seorang muslim, niscaya Allah akan menutupi aibnya di dunia dan di akhirat.\""
       },
       {
         id: 24,
-        topic: "Cabang Iman",
+        chapter: "Bab 2: Cabang Iman",
         question: "Aib yang melekat pada diri manusia dibedakan menjadi aib zahir dan aib tersembunyi (batin). Contoh aib tersembunyi yang wajib dijaga kerahasiaannya oleh orang yang mengetahuinya adalah ....",
         correct: "Kesalahan masa lalu seseorang yang telah ia tobati secara sungguh-sungguh",
         distractors: [
-          "Tindakan kriminal pencurian yang sedang meresahkan warga sekitar",
-          "Kecurangan massal dalam ujian yang merugikan seluruh siswa",
-          "Bahaya produk makanan kedaluwarsa yang dijual bebas ke masyarakat"
+          "Kecurangan pedagang yang merugikan banyak pembeli di pasar",
+          "Tindak pidana korupsi yang merampas hak masyarakat luas",
+          "Pelanggaran tata tertib yang membahayakan keselamatan siswa di sekolah"
         ],
-        hint: "Aib pribadi yang tidak merugikan publik dan pelakunya sudah bertobat wajib ditutup rapat.",
-        rationale: "Kekhilafan pribadi masa lalu yang telah ditobati merupakan aib batin/tersembunyi yang haram diungkit atau disebarkan."
+        hint: "Bedakan antara dosa pribadi yang telah ditobati dengan kejahatan publik yang merugikan orang banyak.",
+        rationale: "Dosa atau kekhilafan pribadi masa lalu yang telah ditobati merupakan aib tersembunyi yang haram diungkit-ungkit dan wajib ditutupi."
       },
       {
         id: 25,
-        topic: "Cabang Iman",
+        chapter: "Bab 2: Cabang Iman",
         question: "Orang yang gemar mencari-cari kesalahan dan menyebarkan aib orang lain akan mendapatkan ancaman keras dalam Islam, yaitu ....",
         correct: "Allah akan membongkar aibnya sendiri meskipun ia bersembunyi di dalam rumahnya",
         distractors: [
-          "Mendapatkan pujian karena dianggap berani mengungkap fakta",
-          "Diberi kelapangan rezeki selama niatnya hanya sekadar bercanda",
-          "Tidak akan dimintai pertanggungjawaban jika disebarkan secara anonim"
+          "Ibadah salatnya tidak sah selama empat puluh hari berturut-turut",
+          "Seluruh harta bendanya akan hilang dalam waktu singkat",
+          "Tidak diperbolehkan menjadi saksi dalam acara pernikahan"
         ],
-        hint: "Ingat peringatan Nabi saw. bagi orang yang suka mengorek aurat/aib saudaranya (tajassus).",
-        rationale: "Dalam H.R. Tirmidzi dan Abu Dawud, siapa yang mencari-cari aib saudaranya maka Allah akan membongkar aibnya sendiri walau ia berada di dalam rumahnya."
+        hint: "Ingat hadis riwayat Abu Dawud dan Tirmidzi tentang orang yang mengikuti/mencari-cari aurat (aib) saudaranya.",
+        rationale: "Rasulullah saw. memperingatkan bahwa siapa saja yang mencari-cari aib saudaranya, maka Allah akan membuka aibnya sendiri hingga mempermalukannya meski ia berada di dalam rumahnya."
       },
+
+      // BAB 3: PENYAKIT SOSIAL (26 - 33)
       {
         id: 26,
-        topic: "Penyakit Sosial",
+        chapter: "Bab 3: Penyakit Sosial",
         question: "Di sebuah sekolah, sekelompok siswa secara berulang kali mengucilkan salah satu teman sekelas, mengejek fisiknya setiap istirahat, dan mengancam agar tidak melapor kepada guru. Perilaku tersebut dikategorikan sebagai perundungan (bullying) karena memiliki unsur utama berupa ....",
         correct: "Tindakan agresif yang disengaja, dilakukan berulang, dan terdapat ketimpangan kuasa",
         distractors: [
-          "Perselisihan pendapat sesaat yang langsung diselesaikan secara damai",
-          "Candaan ringan antarteman akrab yang saling diterima kedua belah pihak",
-          "Kompetisi sehat dalam meraih peringkat tertinggi di dalam kelas"
+          "Perselisihan pendapat biasa yang diselesaikan pada hari yang sama",
+          "Candaan spontan antarteman akrab yang saling diterima kedua belah pihak",
+          "Teguran keras dari pengurus OSIS terhadap pelanggaran disiplin sekolah"
         ],
-        hint: "Ada 3 ciri khas bullying: disengaja untuk menyakiti, berulang-ulang, dan adanya ketidakseimbangan kekuatan.",
-        rationale: "Perundungan (bullying) ditandai oleh perilaku agresif yang disengaja, terjadi secara berulang (repetitif), serta melibatkan ketimpangan kuasa antara pelaku dan korban."
+        hint: "Perundungan memiliki tiga ciri khas: disengaja untuk menyakiti, berulang, dan ketidakseimbangan kekuatan.",
+        rationale: "Perundungan (bullying) didefinisikan sebagai perilaku agresif yang disengaja untuk menyakiti, terjadi berulang-ulang, serta melibatkan ketimpangan kuasa antara pelaku dan korban."
       },
       {
         id: 27,
-        topic: "Penyakit Sosial",
+        chapter: "Bab 3: Penyakit Sosial",
         question: "Menyebarkan rumor palsu agar seorang siswa dijauhi oleh teman-teman pergaulannya serta sengaja tidak melibatkannya dalam kegiatan kelompok merupakan bentuk perundungan ....",
         correct: "Sosial (relasional)",
-        distractors: [
-          "Fisik",
-          "Finansial",
-          "Institusional"
-        ],
-        hint: "Bentuk perundungan ini menyerang reputasi dan hubungan pertemanan korban.",
-        rationale: "Perundungan sosial atau relasional bertujuan merusak hubungan sosial, mengucilkan, atau menjatuhkan reputasi seseorang di lingkungannya."
+        distractors: ["Fisik", "Siber (cyberbullying)", "Finansial"],
+        hint: "Fokus tindakan ini adalah merusak reputasi dan hubungan pertemanan korban.",
+        rationale: "Pengucilan, penyebaran gosip, dan pemutusan hubungan pertemanan secara sengaja termasuk dalam kategori perundungan sosial (relasional)."
       },
       {
         id: 28,
-        topic: "Penyakit Sosial",
+        chapter: "Bab 3: Penyakit Sosial",
         question: "Dampak jangka panjang yang paling sering dialami korban perundungan di lingkungan pendidikan adalah ....",
         correct: "Penurunan rasa percaya diri, kecemasan berlebih, hingga menurunnya prestasi akademik",
         distractors: [
-          "Meningkatnya motivasi belajar karena merasa tertantang oleh ejekan",
-          "Bertambahnya kemampuan beradaptasi di berbagai kelompok sosial",
-          "Menjadi lebih berani membalas kekerasan dengan tindakan serupa"
+          "Meningkatnya kemampuan beradaptasi di lingkungan baru",
+          "Bertambahnya rasa empati pelaku terhadap kondisi korban",
+          "Terbentuknya kemandirian belajar tanpa bantuan guru"
         ],
-        hint: "Perhatikan dampak psikologis dan akademik yang dialami korban.",
-        rationale: "Korban perundungan rentan mengalami trauma psikologis, depresi, hilangnya kepercayaan diri, enggan bersekolah, hingga merosotnya prestasi belajar."
+        hint: "Perundungan menyerang kesehatan mental, emosional, dan motivasi belajar korban.",
+        rationale: "Korban perundungan rentan mengalami trauma psikologis, rendah diri, depresi/kecemasan, enggan masuk sekolah, hingga penurunan prestasi belajar."
       },
       {
         id: 29,
-        topic: "Penyakit Sosial",
+        chapter: "Bab 3: Penyakit Sosial",
         question: "Perkelahian antarpelajar (tawuran) sering dipicu oleh kombinasi berbagai faktor. Faktor eksternal dari lingkungan pergaulan yang paling dominan mendorong pelajar terlibat tawuran adalah ....",
         correct: "Solidaritas kelompok yang keliru (fanatisme sempit) dan tekanan teman sebaya",
         distractors: [
-          "Tingginya minat pelajar terhadap kegiatan ekstrakurikuler olahraga",
-          "Ketatnya pengawasan orang tua terhadap jadwal pulang sekolah anak",
-          "Banyaknya program literasi dan diskusi ilmiah di lingkungan sekolah"
+          "Kematangan emosi pelajar dalam mengelola konflik internal",
+          "Tingginya minat baca siswa terhadap sejarah perjuangan bangsa",
+          "Ketatnya jadwal kegiatan ekstrakurikuler keagamaan di sekolah"
         ],
-        hint: "Perasaan 'setia kawan' yang salah kaprah demi membela geng atau almamater secara anarkis.",
-        rationale: "Tekanan konformitas teman sebaya (peer pressure) dan fanatisme kelompok yang salah arah sering memaksa remaja ikut tawuran atas nama solidaritas."
+        hint: "Perhatikan pengaruh geng atau kelompok sebaya yang memaksakan \"kesetiakawanan\" buta.",
+        rationale: "Tekanan teman sebaya (peer pressure) dan solidaritas kelompok yang menyimpang merupakan faktor eksternal utama yang menyeret pelajar ke dalam tawuran."
       },
       {
         id: 30,
-        topic: "Penyakit Sosial",
+        chapter: "Bab 3: Penyakit Sosial",
         question: "Aksi tawuran antarpelajar di jalan raya tidak hanya menimbulkan luka fisik pada pelaku, tetapi juga merusak fasilitas umum, memacetkan lalu lintas, dan mencederai warga yang melintas. Dampak sosial yang tampak dari wacana tersebut adalah ....",
         correct: "Terganggunya ketertiban umum serta hilangnya rasa aman masyarakat sekitar",
         distractors: [
-          "Meningkatnya ketegasan aparat dalam menertibkan lalu lintas harian",
-          "Terjalinnya kerja sama antarwarga untuk memperbaiki jalan raya",
-          "Berkurangnya aktivitas kendaraan bermotor pada jam pulang sekolah"
+          "Meningkatnya kerja sama antarwarga dalam memperbaiki jalan raya",
+          "Berkurangnya angka pelanggaran lalu lintas di sekitar lokasi kejadian",
+          "Terjalinnya komunikasi harmonis antarlembaga pendidikan"
         ],
-        hint: "Fokus pada kerugian yang dirasakan masyarakat luas di ruang publik.",
-        rationale: "Tawuran di ruang publik menimbulkan keresahan sosial, merusak fasilitas umum, serta merampas hak rasa aman masyarakat."
+        hint: "Perhatikan akibat langsung yang dirasakan warga dan ruang publik dalam wacana.",
+        rationale: "Kerusakan fasilitas umum dan terancamnya keselamatan warga menunjukkan terganggunya ketertiban serta rasa aman masyarakat."
       },
       {
         id: 31,
-        topic: "Penyakit Sosial",
+        chapter: "Bab 3: Penyakit Sosial",
         question: "Dalam Q.S. Al-Mā'idah/5: 90, Allah Swt. menyejajarkan perjudian (al-maisir) dengan khamar, berhala, dan mengundi nasib sebagai perbuatan keji (rijsun) yang termasuk perbuatan setan. Hukum perjudian dalam Islam adalah ....",
         correct: "Haram secara mutlak meskipun dilakukan secara daring maupun dengan nominal kecil",
         distractors: [
-          "Makruh apabila dilakukan hanya untuk mengisi waktu luang bersama teman",
-          "Mubah selama hasil kemenangannya disumbangkan untuk kegiatan sosial",
-          "Haram hanya apabila dilakukan di tempat perjudian resmi secara langsung"
+          "Makruh apabila uang hasil taruhan disumbangkan untuk kegiatan sosial",
+          "Mubah selama tidak menimbulkan pertengkaran di antara para pemain",
+          "Haram hanya apabila dilakukan di tempat umum dengan nominal besar"
         ],
-        hint: "Perintah Allah dalam ayat tersebut adalah فَاجْتَنِبُوهُ (maka jauhilah perbuatan itu).",
-        rationale: "Perjudian (al-maisir) hukumnya haram mutlak dalam segala bentuknya, baik konvensional maupun judi online, tanpa memandang besar kecilnya taruhan."
+        hint: "Perintah \"fajtanibūhu\" (maka jauhilah perbuatan itu) menunjukkan keharaman yang tegas tanpa pengecualian media atau nominal.",
+        rationale: "Segala bentuk perjudian (baik konvensional maupun judi online, taruhan kecil maupun besar) hukumnya haram mutlak dalam syariat Islam."
       },
       {
         id: 32,
-        topic: "Penyakit Sosial",
+        chapter: "Bab 3: Penyakit Sosial",
         question: "Menurut Q.S. Al-Mā'idah/5: 91, salah satu bahaya besar perjudian yang dikehendaki setan di tengah kehidupan manusia adalah ....",
         correct: "Menimbulkan permusuhan dan kebencian antarsesama serta menghalangi dari mengingat Allah",
         distractors: [
-          "Membuat seseorang menjadi lebih teliti dalam menghitung peluang ekonomi",
-          "Mempererat hubungan persaudaraan di antara sesama pemain taruhan",
-          "Menumbuhkan semangat bekerja keras demi menebus kekalahan harta"
+          "Membuat pelakunya menjadi lebih teliti dalam menghitung peluang matematika",
+          "Melatih kesabaran seseorang saat mengalami kekalahan berulang kali",
+          "Mendorong pemerataan ekonomi antara pihak yang menang dan kalah"
         ],
-        hint: "Perhatikan kata الْعَدَاوَةَ وَالْبَغْضَاءَ (permusuhan dan kebencian) serta وَيَصُدَّكُمْ عَن ذِكْرِ اللَّهِ.",
-        rationale: "Q.S. Al-Mā'idah/5: 91 menegaskan tujuan setan lewat khamar dan judi adalah menanamkan permusuhan, kebencian, serta melalaikan manusia dari zikir dan salat."
+        hint: "Ayat 91 menyebutkan \"al-'adāwata wal-baghḍā'\" serta \"yaṣuddakum 'an żikrillāhi wa 'aniṣ-ṣalāh\".",
+        rationale: "Q.S. Al-Mā'idah/5: 91 menegaskan bahwa setan menggunakan judi dan khamar untuk menanamkan permusuhan dan kebencian serta melalaikan manusia dari zikir dan salat."
       },
       {
         id: 33,
-        topic: "Penyakit Sosial",
+        chapter: "Bab 3: Penyakit Sosial",
         question: "Di kelas XI, beberapa siswa mengajak teman-temannya memasang taruhan uang pada pertandingan futsal antarkelas serta mengejek tim yang kalah secara kasar di grup obrolan. Sebagai ketua kelas yang berpegang pada nilai Islam, tindakan preventif yang paling tepat adalah ....",
         correct: "Menegur secara persuasif, mengingatkan larangan judi dan perundungan, serta mengajak mendukung sportivitas",
         distractors: [
-          "Ikut memasang taruhan dengan nominal kecil agar tetap kompak dengan teman sekelas",
-          "Membiarkan saja karena menganggap taruhan dan ejekan hal wajar dalam pertandingan",
-          "Membalas ejekan tim lawan di grup obrolan demi membela kehormatan kelas"
+          "Ikut memasang taruhan kecil agar tetap dianggap kompak oleh teman sekelas",
+          "Membiarkan saja karena kegiatan tersebut berlangsung di luar jam pelajaran",
+          "Mengeluarkan seluruh anggota dari grup kelas tanpa memberikan penjelasan apa pun"
         ],
-        hint: "Pilih tindakan amar ma'ruf nahi munkar yang bijaksana, mencegah judi dan bullying sekaligus.",
-        rationale: "Sikap preventif yang mencerminkan pelajar muslim adalah menolak tegas praktik taruhan (judi) dan perundungan verbal dengan pendekatan persuasif serta menjunjung sportivitas."
+        hint: "Pilih langkah amar ma'ruf nahi munkar yang bijak, solutif, dan mencegah kedua penyakit sosial sekaligus.",
+        rationale: "Ketua kelas hendaknya mencegah taruhan (judi) dan ejekan (perundungan verbal/siber) secara persuasif serta mengarahkan teman-temannya pada dukungan yang sportif."
       },
+
+      // BAB 4: KHOTBAH, TABLIG & DAKWAH (34 - 44)
       {
         id: 34,
-        topic: "Khutbah, Tablig & Dakwah",
+        chapter: "Bab 4: Khotbah, Tablig & Dakwah",
         question: "Secara istilah syariat, khutbah adalah ....",
         correct: "Pidato keagamaan yang berisi nasihat ketakwaan dan disampaikan dengan syarat serta rukun tertentu dalam rangkaian ibadah",
         distractors: [
-          "Diskusi terbuka antara penceramah dan audiens mengenai persoalan politik aktual",
-          "Pesan singkat keagamaan yang ditulis melalui media cetak maupun poster digital",
-          "Kegiatan bakti sosial untuk membantu masyarakat yang tertimpa musibah alam"
+          "Diskusi bebas antarjamaah mengenai masalah sosial kemasyarakatan tanpa aturan baku",
+          "Ceramah umum di media sosial yang dapat dilakukan kapan saja tanpa syarat sah",
+          "Ajakan berbuat kebaikan melalui tindakan nyata seperti bakti sosial dan santunan"
         ],
-        hint: "Khutbah terikat waktu, syarat, dan rukun ibadah tertentu (seperti salat Jumat, Idulfitri, Iduladha).",
-        rationale: "Khutbah merupakan penyampaian nasihat keagamaan (wasiat takwa) yang menjadi bagian integral dari ibadah tertentu serta terikat syarat dan rukun sahnya."
+        hint: "Khutbah memiliki ikatan khusus dengan ibadah tertentu (seperti salat Jumat, Idulfitri, Iduladha) serta terikat rukun dan syarat.",
+        rationale: "Khutbah adalah penyampaian nasihat keagamaan (wasiat takwa) oleh khatib yang terikat syarat dan rukun tertentu dalam rangkaian ibadah."
       },
       {
         id: 35,
-        topic: "Khutbah, Tablig & Dakwah",
+        chapter: "Bab 4: Khotbah, Tablig & Dakwah",
         question: "Perhatikan pernyataan berikut:\n1) Mengucapkan hamdalah (pujian kepada Allah)\n2) Membaca shalawat atas Nabi Muhammad saw.\n3) Berwasiat tentang ketakwaan kepada Allah Swt.\n4) Membaca satu ayat Al-Qur'an pada salah satu khutbah\n5) Mendoakan kaum muslimin pada khutbah kedua\n\nKelima hal tersebut dalam ketentuan ibadah salat Jumat merupakan ....",
         correct: "Rukun khutbah Jumat",
-        distractors: [
-          "Sunah-sunah khatib Jumat",
-          "Syarat wajib salat Jumat",
-          "Adab jemaah salat Jumat"
-        ],
-        hint: "Apabila salah satu dari kelima poin ini tertinggal, maka khutbah Jumat tidak sah.",
-        rationale: "Kelima unsur tersebut adalah rukun khutbah Jumat yang wajib dipenuhi secara berurutan agar khutbah dan salat Jumat sah."
+        distractors: ["Syarat wajib salat Jumat", "Sunah-sunah khatib Jumat", "Adab makmum mendengarkan khutbah"],
+        hint: "Apabila salah satu dari kelima unsur ini ditinggalkan, khutbah Jumat menjadi tidak sah.",
+        rationale: "Kelima poin tersebut adalah rukun khutbah Jumat yang wajib dipenuhi oleh khatib agar khutbahnya sah."
       },
       {
         id: 36,
-        topic: "Khutbah, Tablig & Dakwah",
+        chapter: "Bab 4: Khotbah, Tablig & Dakwah",
         question: "Berikut ini yang termasuk syarat sah pelaksanaan dua khutbah Jumat adalah ....",
         correct: "Dilaksanakan setelah masuk waktu Zuhur dan khatib dalam keadaan suci dari hadas serta najis",
         distractors: [
-          "Disampaikan dengan durasi minimal satu jam menggunakan bahasa Arab sepenuhnya",
-          "Dilakukan setelah selesai melaksanakan dua rakaat salat Jumat berjemaah",
-          "Khatib harus berasal dari luar daerah setempat dan mengenakan jubah putih"
+          "Khatib wajib menyampaikan materi khutbah minimal selama tiga puluh menit",
+          "Jamaah diperbolehkan berbincang pelan selama khatib membacakan doa penutup",
+          "Khutbah pertama dan kedua disampaikan seluruhnya dalam posisi duduk"
         ],
-        hint: "Perhatikan waktu pelaksanaan (waktu Zuhur) dan kesucian khatib.",
-        rationale: "Di antara syarat sah khutbah Jumat ialah masuk waktu Zuhur, khutbah disampaikan sebelum salat Jumat, khatib suci dari hadas/najis, menutup aurat, dan rukun khutbah terdengar jemaah."
+        hint: "Perhatikan waktu pelaksanaan dan syarat kesucian diri seorang khatib.",
+        rationale: "Syarat dua khutbah Jumat antara lain masuk waktu Zuhur, khatib suci dari hadas dan najis, menutup aurat, berdiri jika mampu, dan duduk di antara dua khutbah."
       },
       {
         id: 37,
-        topic: "Khutbah, Tablig & Dakwah",
+        chapter: "Bab 4: Khotbah, Tablig & Dakwah",
         question: "Dalam praktik pelaksanaan khutbah Jumat, tindakan yang dilakukan khatib setelah selesai menyampaikan khutbah pertama sebelum berdiri menyampaikan khutbah kedua adalah ....",
         correct: "Duduk sebentar di antara dua khutbah kira-kira seukuran membaca surah Al-Ikhlash",
         distractors: [
-          "Turun dari mimbar untuk bersalaman dengan jemaah di saf pertama",
-          "Melaksanakan salat sunah tahiyatul masjid sebanyak dua rakaat",
-          "Membuka sesi tanya jawab singkat bersama jemaah yang hadir"
+          "Langsung mengumandangkan iqamah tanpa jeda waktu",
+          "Turun dari mimbar untuk bersalaman dengan jamaah saf pertama",
+          "Melaksanakan salat sunah tahiyatul masjid dua rakaat"
         ],
-        hint: "Pemisah antara khutbah pertama dan khutbah kedua disebut duduk di antara dua khutbah.",
-        rationale: "Setelah khutbah pertama selesai, khatib wajib duduk sejenak (tuma'ninah sekitar kadar bacaan surah Al-Ikhlash) sebelum berdiri menyampaikan khutbah kedua."
+        hint: "Jeda duduk singkat ini merupakan pemisah antara khutbah pertama dan kedua.",
+        rationale: "Khatib wajib duduk sebentar (tuma'ninah) di antara dua khutbah, disunahkan sekira lama membaca surah Al-Ikhlash."
       },
       {
         id: 38,
-        topic: "Khutbah, Tablig & Dakwah",
+        chapter: "Bab 4: Khotbah, Tablig & Dakwah",
         question: "Secara bahasa maupun istilah, tablig (tablīgh) memiliki pengertian ....",
         correct: "Menyampaikan ajaran Islam dari Allah dan Rasul-Nya kepada umat manusia agar diketahui dan diamalkan",
         distractors: [
-          "Memaksa seluruh masyarakat agar langsung memeluk agama Islam saat itu juga",
-          "Menetapkan fatwa hukum fikih baru tanpa merujuk pada Al-Qur'an dan sunah",
-          "Mengumpulkan dana zakat dan wakaf dari para dermawan untuk pembangunan masjid"
+          "Memaksa masyarakat memeluk agama Islam melalui jalur kekuasaan",
+          "Menafsirkan hukum-hukum fikih baru tanpa merujuk pada Al-Qur'an dan sunah",
+          "Melaksanakan ritual ibadah mahdah secara tertutup di lingkungan keluarga"
         ],
-        hint: "Kata dasar ballagha-yuballighu-tablīghan bermakna menyampaikan.",
-        rationale: "Tablig berasal dari kata ballagha yang berarti menyampaikan, yakni meneruskan risalah ajaran Islam kepada umat manusia."
+        hint: "Kata dasar \"ballagha - yuballighu\" berarti menyampaikan.",
+        rationale: "Tablig berarti menyampaikan wahyu dan ajaran Islam kepada umat manusia agar dipahami dan dijadikan pedoman hidup."
       },
       {
         id: 39,
-        topic: "Khutbah, Tablig & Dakwah",
-        question: "Rasulullah saw. bersabda dalam hadis riwayat Bukhari: 'بَلِّغُوا عَنِّي وَلَوْ آيَةً'. Pesan utama yang terkandung dalam dalil tablig tersebut adalah ....",
+        chapter: "Bab 4: Khotbah, Tablig & Dakwah",
+        question: "Rasulullah saw. bersabda dalam hadis riwayat Bukhari: \"بَلِّغُوا عَنِّي وَلَوْ آيَةً\". Pesan utama yang terkandung dalam dalil tablig tersebut adalah ....",
         correct: "Setiap muslim memiliki tanggung jawab menyampaikan kebenaran ajaran Islam sesuai ilmu yang dimilikinya",
         distractors: [
-          "Kewajiban menyampaikan agama hanya dibebankan kepada para ulama lulusan Timur Tengah",
-          "Seseorang dilarang menyampaikan nasihat kebaikan sebelum menghafal seluruh Al-Qur'an",
-          "Menyampaikan satu ayat Al-Qur'an sudah menggugurkan kewajiban menuntut ilmu"
+          "Kewajiban bertablig hanya dibebankan kepada ulama yang telah menguasai seluruh kitab tafsir",
+          "Umat Islam dilarang menyampaikan nasihat agama sebelum menghafal tiga puluh juz Al-Qur'an",
+          "Penyampaian ajaran Islam cukup dilakukan melalui tulisan tanpa perlu keteladanan sikap"
         ],
-        hint: "Arti hadis tersebut adalah 'Sampaikanlah dariku walau hanya satu ayat.'",
-        rationale: "Hadis 'Ballighū 'annī walau āyah' memotivasi setiap muslim untuk berpartisipasi menyampaikan ajaran Islam sesuai kapasitas ilmu yang dipahami secara benar."
+        hint: "Terjemahan hadis ini adalah \"Sampaikanlah dariku walau hanya satu ayat.\"",
+        rationale: "Hadis HR. Bukhari tersebut menegaskan bahwa setiap muslim wajib menyampaikan ajaran Islam sesuai kapasitas ilmunya, meskipun hanya satu ayat yang dipahami dengan benar."
       },
       {
         id: 40,
-        topic: "Khutbah, Tablig & Dakwah",
+        chapter: "Bab 4: Khotbah, Tablig & Dakwah",
         question: "Salah satu etika utama yang wajib dijunjung tinggi oleh seorang mubalig saat bertablig di hadapan masyarakat majemuk adalah ....",
         correct: "Menggunakan bahasa yang santun, tidak menghina keyakinan lain, dan mencocokkan ucapan dengan perbuatan",
         distractors: [
-          "Menyindir kesalahan pribadi jemaah secara terbuka agar merasa jera",
-          "Menggunakan diksi provokatif supaya ceramah menjadi viral di media sosial",
-          "Menonjolkan keunggulan golongan sendiri sambil merendahkan kelompok lain"
+          "Menggunakan sindiran keras agar pendengar merasa terpojok di depan umum",
+          "Menonjolkan kelebihan kelompok sendiri sambil merendahkan kelompok lainnya",
+          "Menyampaikan kisah-kisah tanpa memeriksa kesahihan sumber riwayatnya"
         ],
-        hint: "Keteladanan sikap (uswah) dan kelembutan tutur kata menjadi kunci keberhasilan tablig.",
-        rationale: "Dalam bertablig, mubalig wajib menjaga kesantunan bahasa, menghormati keberagaman tanpa mencela keyakinan lain, serta meneladankan apa yang disampaikan."
+        hint: "Tablig yang efektif mengedepankan kelembutan budi pekerti, kesesuaian kata-perbuatan, dan toleransi.",
+        rationale: "Etika bertablig meliputi bertutur santun, menjauhi ujaran kebencian/penghinaan terhadap keyakinan lain, serta mengamalkan apa yang disampaikan."
       },
       {
         id: 41,
-        topic: "Khutbah, Tablig & Dakwah",
+        chapter: "Bab 4: Khotbah, Tablig & Dakwah",
         question: "Pengertian dakwah secara komprehensif dalam Islam adalah ....",
         correct: "Segala upaya mengajak, menyeru, dan membimbing manusia ke jalan Allah Swt. demi meraih kebahagiaan dunia dan akhirat",
         distractors: [
-          "Kegiatan ceramah lisan yang hanya boleh dilakukan di atas mimbar masjid",
-          "Perdebatan terbuka untuk mengalahkan argumen lawan bicara di depan umum",
-          "Upaya menyeragamkan budaya seluruh bangsa dengan tradisi Arab"
+          "Kegiatan ceramah keagamaan yang hanya boleh dilakukan di atas mimbar masjid",
+          "Perdebatan teologis untuk mencari pihak yang paling unggul dalam berargumen",
+          "Pengumpulan dana sosial keagamaan untuk pembangunan fisik tempat ibadah semata"
         ],
-        hint: "Dakwah memiliki cakupan paling luas: meliputi lisan, tulisan, hingga perbuatan nyata.",
-        rationale: "Dakwah (da'ā-yad'ū-da'watan) berarti mengajak atau menyeru manusia dengan hikmah menuju jalan Allah guna mencapai keselamatan dunia dan akhirat."
+        hint: "Dakwah memiliki cakupan paling luas: meliputi lisan, tulisan, maupun keteladanan perbuatan.",
+        rationale: "Dakwah adalah seruan dan ajakan sistematis kepada jalan Allah (Islam) baik melalui lisan, tulisan, maupun keteladanan amal demi keselamatan dunia akhirat."
       },
       {
         id: 42,
-        topic: "Khutbah, Tablig & Dakwah",
+        chapter: "Bab 4: Khotbah, Tablig & Dakwah",
         question: "Sekelompok remaja masjid mengadakan program layanan kesehatan gratis, santunan anak yatim, dan pelatihan kewirausahaan bagi warga kurang mampu sebagai wujud nyata kepedulian Islam. Bentuk dakwah tersebut dinamakan ....",
         correct: "Dakwah bil-hal",
-        distractors: [
-          "Dakwah bil-lisan",
-          "Dakwah bil-qalam",
-          "Dakwah sirriyah"
-        ],
-        hint: "Dakwah yang diwujudkan melalui aksi nyata, keteladanan perilaku, dan pemberdayaan sosial.",
-        rationale: "Dakwah bil-hal adalah metode dakwah melalui perbuatan nyata, amal sosial, dan pemberdayaan masyarakat yang langsung dirasakan manfaatnya."
+        distractors: ["Dakwah bil-lisan", "Dakwah bil-qalam", "Dakwah sirriyah"],
+        hint: "\"Al-hal\" berarti perbuatan, tindakan nyata, atau pemberdayaan langsung.",
+        rationale: "Dakwah bil-hal adalah dakwah yang diwujudkan melalui tindakan nyata, keteladanan perilaku, dan aksi sosial yang menyejahterakan umat."
       },
       {
         id: 43,
-        topic: "Khutbah, Tablig & Dakwah",
+        chapter: "Bab 4: Khotbah, Tablig & Dakwah",
         question: "Dalam Q.S. An-Naḥl/16: 125, Allah Swt. menjelaskan tiga metode utama dalam berdakwah, yaitu al-hikmah, mau'izhah hasanah, dan mujadalah. Metode mujadalah diterapkan dengan cara ....",
         correct: "Berdiskusi atau bertukar pikiran dengan cara yang paling baik, santun, dan berbasis argumen rasional",
         distractors: [
-          "Memberikan nasihat menyentuh hati melalui kisah-kisah teladan masa lalu",
-          "Menyampaikan ceramah satu arah tanpa memberi kesempatan audiens bertanya",
-          "Memaksakan pendapat dengan suara keras agar lawan diskusi merasa tertekan"
+          "Memberikan nasihat lembut melalui kisah-kisah teladan kepada masyarakat awam",
+          "Menyampaikan ketetapan hukum secara tegas tanpa membuka ruang dialog",
+          "Memberikan bantuan ekonomi secara langsung kepada fakir miskin"
         ],
-        hint: "Perhatikan lanjutan ayat: وَجَادِلْهُم بِالَّتِي هِيَ أَحْسَنُ.",
-        rationale: "Al-mujadalah billati hiya ahsan berarti berdialog atau berdiskusi dengan cara yang paling santun, logis, dan menghargai lawan bicara."
+        hint: "Ayat tersebut berbunyi \"wa jādilhum billatī hiya aḥsan\".",
+        rationale: "Mujadalah billatī hiya aḥsan berarti berdialog atau berdiskusi dengan cara yang santun, elegan, dan rasional untuk mencari kebenaran."
       },
       {
         id: 44,
-        topic: "Khutbah, Tablig & Dakwah",
+        chapter: "Bab 4: Khotbah, Tablig & Dakwah",
         question: "Persamaan dan perbedaan yang paling tepat antara khutbah, tablig, dan dakwah adalah ....",
         correct: "Ketiganya bertujuan menyeru pada kebaikan Islam, namun hanya khutbah yang terikat syarat dan rukun ibadah khusus",
         distractors: [
-          "Ketiganya wajib dilakukan di dalam masjid setelah masuk waktu salat Zuhur",
-          "Khutbah dapat dilakukan oleh siapa saja tanpa syarat, sedangkan dakwah terikat rukun",
-          "Tablig hanya dilakukan melalui tulisan, sedangkan dakwah hanya melalui pidato mimbar"
+          "Ketiganya wajib didahului dengan azan dan iqamah sebelum dimulai",
+          "Tablig terikat waktu salat wajib, sedangkan khutbah dapat dilakukan setiap saat tanpa rukun",
+          "Dakwah hanya dilakukan oleh laki-laki dewasa, sedangkan khutbah boleh oleh siapa saja"
         ],
-        hint: "Persamaannya pada misi amar ma'ruf; perbedaannya pada aturan formal (syarat & rukun).",
-        rationale: "Khutbah, tablig, dan dakwah sama-sama mengajak pada ajaran Islam, tetapi khutbah memiliki ketentuan syarat dan rukun yang mengikat sahnya ibadah."
+        hint: "Bandungkan tujuan bersama ketiganya dengan aturan formal rukun/syarat yang melekat pada khutbah.",
+        rationale: "Persamaan khutbah, tablig, dan dakwah adalah sama-sama mengajak umat menaati Allah; perbedaannya terletak pada ikatan syarat, rukun, dan waktu khusus yang hanya berlaku pada khutbah."
       },
+
+      // BAB 5: ULAMA NUSANTARA (45 - 50)
       {
         id: 45,
-        topic: "Ulama Nusantara",
+        chapter: "Bab 5: Ulama Nusantara",
         question: "Hamzah Fansuri dikenal sebagai ulama sufi dan sastrawan besar Kesultanan Aceh pada abad ke-16/17 M. Kontribusi monumental beliau dalam perkembangan peradaban Islam di Nusantara adalah ....",
         correct: "Mempelopori penggunaan bahasa Melayu sebagai bahasa ilmu pengetahuan, sastra sufi, dan syair keislaman",
         distractors: [
-          "Mendirikan organisasi Muhammadiyah di Yogyakarta pada awal abad ke-20",
-          "Memimpin perlawanan bersenjata melawan penjajah Belanda di Makassar",
-          "Menyusun kitab tafsir Al-Qur'an pertama dalam bahasa Jawa beraksara Pegon"
+          "Mendirikan organisasi Muhammadiyah untuk pembaruan pendidikan modern di Yogyakarta",
+          "Menyusun kitab tafsir Al-Ibriz berbahasa Jawa dengan aksara Arab Pegon",
+          "Memimpin perlawanan bersenjata melawan Belanda di Banten bersama Sultan Ageng Tirtayasa"
         ],
-        hint: "Beliau terkenal dengan karya syair-syair tasawuf seperti Syair Perahu dan Syair Burung Pingai.",
-        rationale: "Hamzah Fansuri berjasa besar mengangkat bahasa Melayu menjadi bahasa intelektual, sastra tasawuf, dan medium dakwah Islam di Asia Tenggara."
+        hint: "Beliau terkenal dengan karya-karya seperti Syair Perahu dan Syarab al-'Asyiqin dalam bahasa Melayu.",
+        rationale: "Hamzah Fansuri berjasa besar mengangkat bahasa Melayu menjadi bahasa intelektual, keilmuan, dan sastra Islam di Asia Tenggara melalui syair-syair tasawufnya."
       },
       {
         id: 46,
-        topic: "Ulama Nusantara",
+        chapter: "Bab 5: Ulama Nusantara",
         question: "Syekh Nuruddin Ar-Raniri menjabat sebagai Mufti Kesultanan Aceh pada masa Sultan Iskandar Tsani. Keteladanan dan peran penting beliau dalam sejarah keilmuan Islam di Nusantara adalah ....",
         correct: "Menulis kitab Bustanus Salatin dan meluruskan pemahaman tasawuf agar selaras dengan syariat",
         distractors: [
-          "Menjadi ulama Indonesia pertama yang diangkat sebagai imam besar Masjidil Haram",
-          "Mendirikan pesantren Darat di Semarang yang mendidik para tokoh pergerakan",
-          "Menyebarkan Islam hingga ke Afrika Selatan saat diasingkan oleh Belanda"
+          "Mengasingkan diri dari kehidupan pemerintahan dan menolak menulis karya ilmiah",
+          "Menerjemahkan seluruh kitab fikih ke dalam bahasa Bugis dan Makassar",
+          "Memimpin delegasi diplomatik Kesultanan Demak ke Kerajaan Samudera Pasai"
         ],
-        hint: "Karya terkenalnya berjudul Bustanus Salatin (Taman Raja-Raja) serta kitab fikih Sirat al-Mustaqim.",
-        rationale: "Syekh Nuruddin Ar-Raniri produktif menulis karya monumental seperti Bustanus Salatin dan mengintegrasikan tasawuf dengan syariat Islam."
+        hint: "Karya ensiklopedis terkenalnya berjudul Bustanus Salatin (Taman Para Raja).",
+        rationale: "Syekh Nuruddin Ar-Raniri menulis karya besar Bustanus Salatin serta berperan meluruskan paham tasawuf wujudiyah agar tetap berpegang teguh pada syariat Islam."
       },
       {
         id: 47,
-        topic: "Ulama Nusantara",
+        chapter: "Bab 5: Ulama Nusantara",
         question: "Syekh Abdurrauf As-Singkili adalah ulama besar asal Singkil, Aceh, yang menuntut ilmu di Haramain selama belasan tahun. Keteladanan sikap beliau ketika kembali ke Aceh adalah ....",
         correct: "Menjadi penengah yang bijaksana dalam meredakan konflik paham keagamaan dan menyusun tafsir berbahasa Melayu",
         distractors: [
-          "Menghukum mati seluruh kelompok yang berbeda pendapat dalam masalah tasawuf",
-          "Menolak seluruh jabatan keagamaan di kesultanan agar fokus berdagang",
-          "Memindahkan pusat penyebaran Islam Nusantara dari Aceh ke Pulau Jawa"
+          "Menghukum keras seluruh pihak yang pernah berbeda pandangan dengan gurunya",
+          "Membubarkan lembaga pendidikan dayah dan menggantinya dengan sistem militer",
+          "Menolak jabatan mufti kerajaan karena enggan terlibat dalam pembinaan masyarakat"
         ],
-        hint: "Beliau dikenal moderat, sejuk, dan menulis tafsir Tarjuman al-Mustafid.",
-        rationale: "Syekh Abdurrauf As-Singkili meneladankan sikap moderat dan bijaksana dalam mendamaikan polemik keagamaan di Aceh serta menulis tafsir lengkap berbahasa Melayu (Tarjuman al-Mustafid)."
+        hint: "Beliau menulis kitab tafsir lengkap pertama dalam bahasa Melayu berjudul Turjuman al-Mustafid dan dijuluki Teungku Syiah Kuala.",
+        rationale: "Syekh Abdurrauf As-Singkili dikenal moderat, bijaksana dalam mendamaikan konflik keagamaan di Aceh, serta menulis tafsir Turjuman al-Mustafid."
       },
       {
         id: 48,
-        topic: "Ulama Nusantara",
+        chapter: "Bab 5: Ulama Nusantara",
         question: "Syekh Yusuf Abul Mahasin Tajul Khalwati Al-Makasari merupakan ulama besar asal Sulawesi Selatan yang dianugerahi gelar Pahlawan Nasional Indonesia maupun Afrika Selatan. Keteladanan utama yang dapat dipetik dari perjalanan hidup beliau adalah ....",
         correct: "Memadukan kedalaman ilmu tasawuf dengan semangat jihad pantang menyerah melawan penjajahan",
         distractors: [
-          "Menulis puluhan kitab nahwu dan sharaf saat menetap di Kesultanan Banten",
-          "Mengembangkan seni wayang kulit sebagai media dakwah di pedalaman Jawa",
-          "Merintis penerbitan surat kabar Islam pertama di Batavia pada masa kolonial"
+          "Mengutamakan kompromi politik dengan VOC demi mempertahankan jabatan mufti",
+          "Membatasi dakwah Islam hanya di kalangan bangsawan istana Gowa dan Banten",
+          "Menghentikan seluruh aktivitas pengajaran agama selama menjalani masa pengasingan"
         ],
-        hint: "Beliau berjuang bersama Sultan Ageng Tirtayasa hingga diasingkan ke Sri Lanka dan Afrika Selatan.",
-        rationale: "Syekh Yusuf Al-Makasari membuktikan bahwa seorang ahli tasawuf sejati tidak pasif, melainkan gigih berjuang melawan penjajahan di Banten hingga tempat pengasingannya di Afrika Selatan."
+        hint: "Beliau diasingkan Belanda hingga ke Sri Lanka dan Afrika Selatan, namun tetap berdakwah dan menginspirasi perjuangan kemerdekaan.",
+        rationale: "Syekh Yusuf Al-Makasari meneladankan perpaduan ulama sufi dan pejuang sejati yang gigih melawan penjajah di Banten hingga tetap menyebarkan Islam di pengasingan Afrika Selatan."
       },
       {
         id: 49,
-        topic: "Ulama Nusantara",
+        chapter: "Bab 5: Ulama Nusantara",
         question: "Syekh Nawawi Al-Bantani berasal dari Tanara, Serang, Banten, dan berkarier keilmuan di Makkah hingga mendapat julukan Sayyid Ulama al-Hijaz. Bukti besarnya pengaruh beliau dalam peradaban Islam dunia adalah ....",
         correct: "Menulis lebih dari seratus kitab dalam berbagai disiplin ilmu Islam yang dipelajari di pesantren dan dunia internasional",
         distractors: [
-          "Memimpin langsung pasukan kerajaan Banten dalam mengusir armada Portugis",
-          "Menerjemahkan seluruh karya sastra Melayu kuno ke dalam bahasa Belanda",
-          "Mendirikan sekolah kedokteran modern pertama bagi kaum pribumi di Batavia"
+          "Menjadi gubernur jenderal pertama di wilayah Banten pada masa kolonial Belanda",
+          "Mendirikan universitas modern pertama di Mesir bersama para orientalis Eropa",
+          "Menghapus penggunaan kitab kuning dalam kurikulum pendidikan pesantren Nusantara"
         ],
-        hint: "Beliau dijuluki Bapak Kitab Kuning Indonesia dan gurunya para pendiri pesantren Nusantara.",
-        rationale: "Syekh Nawawi Al-Bantani melahirkan lebih dari 100 karya kitab berbahasa Arab (seperti Tafsir Marah Labid, Safinatun Naja, Nashaihul Ibad) yang menjadi rujukan utama di dunia Islam."
+        hint: "Julukan Sayyid Ulama al-Hijaz (Pemimpin Ulama Hijaz) lahir dari produktivitas karya ilmiahnya yang mendunia.",
+        rationale: "Syekh Nawawi Al-Bantani mengarang lebih dari 100 kitab (seperti Tafsir Marah Labid, Nashaihul 'Ibad, dan Safinatun Naja/Kasyifatus Saja) yang menjadi rujukan utama di pesantren hingga Timur Tengah."
       },
       {
         id: 50,
-        topic: "Ulama Nusantara",
+        chapter: "Bab 5: Ulama Nusantara",
         question: "Muhammad Sholeh bin Umar Al-Samarani (Kiai Sholeh Darat) merupakan ulama besar asal Semarang pada abad ke-19 M. Salah satu terobosan dakwah beliau yang mempermudah masyarakat Jawa memahami ajaran Islam dan menginspirasi R.A. Kartini adalah ....",
         correct: "Menerjemahkan dan menafsirkan Al-Qur'an serta kitab keagamaan ke dalam bahasa Jawa beraksara Arab Pegon",
         distractors: [
-          "Menjabat sebagai mufti besar Kesultanan Aceh pada abad ke-17 Masehi",
-          "Menyusun syair-syair sufistik berbahasa Melayu di Barus, Sumatera Utara",
-          "Menjadi ulama Nusantara pertama yang diasingkan VOC ke Tanjung Harapan"
+          "Mewajibkan masyarakat pesisir Jawa berkomunikasi menggunakan bahasa Arab fusha sehari-hari",
+          "Melarang kaum perempuan mempelajari terjemahan Al-Qur'an di luar lingkungan keraton",
+          "Mengganti seluruh tradisi budaya Jawa dengan adat istiadat Timur Tengah secara total"
         ],
-        hint: "Karya tafsir beliau berjudul Faidh ar-Rahman yang dihadiahkan kepada R.A. Kartini.",
-        rationale: "Kiai Sholeh Darat memelopori penulisan tafsir Al-Qur'an (Faidh ar-Rahman) dan kitab fikih dalam bahasa Jawa beraksara Arab Pegon agar Islam mudah dipahami masyarakat awam, termasuk menginspirasi R.A. Kartini."
+        hint: "Beliau menulis Tafsir Faidhur Rahman dalam bahasa Jawa dengan tulisan Pegon dan menghadiahkannya kepada R.A. Kartini.",
+        rationale: "Kiai Sholeh Darat memelopori penulisan tafsir Al-Qur'an (Faidhur Rahman) dan kitab fikih/akhlak dalam bahasa Jawa beraksara Arab Pegon agar mudah dipahami rakyat awam serta R.A. Kartini."
       }
     ];
 
     // =========================================================================
-    // STATE APLIKASI
+    // STATE & DARK/LIGHT MODE
     // =========================================================================
     let questions = [];
     let currentIndex = 0;
@@ -1050,6 +1066,15 @@
     let timerInterval = null;
     let isTimerPaused = false;
     let isFinished = false;
+    let isHintOpen = false;
+
+    function toggleTheme() {
+      const htmlEl = document.documentElement;
+      const isDark = htmlEl.classList.toggle('dark');
+      try {
+        localStorage.setItem('pai_xi_theme', isDark ? 'dark' : 'light');
+      } catch (e) {}
+    }
 
     function shuffleArray(array) {
       const arr = [...array];
@@ -1069,9 +1094,9 @@
       return paragraphs.map(p => {
         const trimmed = p.trim();
         if (hasArabic(trimmed) && !/[a-zA-Z]{4,}/.test(trimmed)) {
-          return `<div dir="rtl" class="arabic-block text-xl sm:text-2xl leading-loose bg-slate-50 border border-slate-200/80 rounded-xl px-3.5 py-2.5 my-2 text-slate-900 select-all">${trimmed}</div>`;
+          return `<div dir="rtl" class="arabic-block bg-slate-50 dark:bg-[#1E293B]/50 border border-slate-200 dark:border-zinc-800 border-r-4 border-r-emerald-500 dark:border-r-[#10B981] rounded-xl px-4 py-3 my-2 text-slate-900 dark:text-zinc-100 select-all">${trimmed}</div>`;
         }
-        const formattedInline = trimmed.replace(/([\u0600-\u06FF\s\u064B-\u065F\u0670ۖۗۘۙۚۛۜ]+[\u0600-\u06FF\u064B-\u065F\u0670])/g, '<span dir="rtl" class="arabic-inline font-normal text-slate-900">$1</span>');
+        const formattedInline = trimmed.replace(/([\u0600-\u06FF\s\u064B-\u065F\u0670ۖۗۘۙۚۛۜ]+[\u0600-\u06FF\u064B-\u065F\u0670])/g, '<span dir="rtl" class="arabic-inline font-normal text-slate-900 dark:text-zinc-100">$1</span>');
         return `<p class="whitespace-pre-line wrap-text">${formattedInline}</p>`;
       }).join('');
     }
@@ -1087,10 +1112,11 @@
       timerSeconds = 60 * 60;
       isTimerPaused = false;
       isFinished = false;
+      isHintOpen = false;
     }
 
     // =========================================================================
-    // TIMER LOGIC
+    // TIMER
     // =========================================================================
     function startTimer() {
       clearInterval(timerInterval);
@@ -1116,9 +1142,9 @@
       el.textContent = formatted;
 
       if (timerSeconds <= 300) {
-        el.classList.add('text-rose-600', 'animate-pulse');
+        el.classList.add('text-rose-500', 'animate-pulse');
       } else {
-        el.classList.remove('text-rose-600', 'animate-pulse');
+        el.classList.remove('text-rose-500', 'animate-pulse');
       }
     }
 
@@ -1137,32 +1163,33 @@
       const hasAnswered = answeredVal !== undefined;
       const isFlagged = flaggedQuestions.has(currentIndex);
 
-      // Update Header & Badge
+      // Update Header & Progress Bar
       document.getElementById('header-progress').textContent = `${currentIndex + 1}/${questions.length}`;
       document.getElementById('question-badge').textContent = `No. ${currentIndex + 1}`;
-      document.getElementById('question-topic').textContent = q.topic;
+      document.getElementById('question-topic').textContent = q.chapter;
       document.getElementById('top-progress-bar').style.width = `${((currentIndex + 1) / questions.length) * 100}%`;
 
-      // Update Flag Button
+      // Update Flag Button di Bottom Bar
       const btnFlag = document.getElementById('btn-flag');
       const flagText = document.getElementById('flag-text');
       if (isFlagged) {
-        btnFlag.className = "flex items-center gap-1 px-2.5 py-1 rounded-lg border border-amber-500 bg-amber-400 text-slate-900 text-xs font-bold transition";
+        btnFlag.className = "flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-amber-500 bg-amber-400 text-slate-950 font-bold text-xs sm:text-sm transition shrink-0";
         flagText.textContent = "Ragu ✓";
       } else {
-        btnFlag.className = "flex items-center gap-1 px-2.5 py-1 rounded-lg border border-amber-300 bg-amber-50 text-amber-800 hover:bg-amber-100 text-xs font-semibold transition";
+        btnFlag.className = "flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-amber-300/80 dark:border-amber-500/30 bg-amber-50 dark:bg-amber-500/10 text-amber-800 dark:text-amber-300 hover:bg-amber-100 dark:hover:bg-amber-500/20 font-semibold text-xs sm:text-sm transition shrink-0";
         flagText.textContent = "Ragu";
       }
 
-      // Reset Hint Box
-      const hintBox = document.getElementById('hint-box');
-      hintBox.classList.add('hidden');
+      // Reset Panel Petunjuk (Collapsible)
+      isHintOpen = false;
+      document.getElementById('hint-box').classList.add('hidden');
+      document.getElementById('hint-btn-label').textContent = "Petunjuk";
       document.getElementById('hint-text').textContent = q.hint;
 
       // Render Pertanyaan
       document.getElementById('question-content').innerHTML = formatQuestionHTML(q.question);
 
-      // Render 4 Opsi (A, B, C, D) dengan pembungkusan teks aman
+      // Render 4 Opsi (A, B, C, D)
       const letters = ['A', 'B', 'C', 'D'];
       const optionsContainer = document.getElementById('options-container');
       optionsContainer.innerHTML = '';
@@ -1173,21 +1200,22 @@
         const isCorrectOpt = optText === q.correct;
         const optHasArabic = hasArabic(optText) && !/[a-zA-Z]{4,}/.test(optText);
 
-        let btnStyle = "border-slate-200 bg-white hover:border-emerald-400 hover:bg-emerald-50/40 text-slate-800";
-        let badgeStyle = "bg-slate-100 text-slate-700 border-slate-200";
+        let btnStyle = "border-slate-200 dark:border-zinc-800 bg-slate-50/50 dark:bg-zinc-900/60 hover:border-emerald-500 dark:hover:border-emerald-500 hover:bg-emerald-50/40 dark:hover:bg-emerald-500/10 text-slate-800 dark:text-zinc-200";
+        let badgeStyle = "bg-white dark:bg-zinc-800 text-slate-700 dark:text-zinc-300 border-slate-200 dark:border-zinc-700 group-hover:border-emerald-500 group-hover:text-emerald-600 dark:group-hover:text-emerald-400";
         let statusTag = "";
 
         if (hasAnswered) {
           if (isCorrectOpt) {
-            btnStyle = "border-emerald-500 bg-emerald-50 text-emerald-950 ring-1 ring-emerald-500";
+            btnStyle = "border-emerald-500 dark:border-emerald-500 bg-emerald-50 dark:bg-emerald-500/15 text-emerald-950 dark:text-emerald-100 ring-1 ring-emerald-500";
             badgeStyle = "bg-emerald-600 text-white border-emerald-600";
-            statusTag = `<span class="text-emerald-700 font-bold text-xs shrink-0">✓ Benar</span>`;
+            statusTag = `<span class="text-emerald-600 dark:text-emerald-400 font-bold text-xs shrink-0">✓ Benar</span>`;
           } else if (isSelected && !isCorrectOpt) {
-            btnStyle = "border-rose-500 bg-rose-50 text-rose-950 ring-1 ring-rose-500";
+            btnStyle = "border-rose-500 dark:border-rose-500 bg-rose-50 dark:bg-rose-500/15 text-rose-950 dark:text-rose-100 ring-1 ring-rose-500";
             badgeStyle = "bg-rose-600 text-white border-rose-600";
-            statusTag = `<span class="text-rose-700 font-bold text-xs shrink-0">✕ Salah</span>`;
+            statusTag = `<span class="text-rose-600 dark:text-rose-400 font-bold text-xs shrink-0">✕ Salah</span>`;
           } else {
-            btnStyle = "border-slate-200 bg-slate-50/70 text-slate-500 opacity-80";
+            btnStyle = "border-slate-200/70 dark:border-zinc-800/70 bg-slate-50/30 dark:bg-zinc-900/30 text-slate-400 dark:text-zinc-500 opacity-75";
+            badgeStyle = "bg-slate-100 dark:bg-zinc-800/60 text-slate-400 dark:text-zinc-500 border-slate-200 dark:border-zinc-800";
           }
         }
 
@@ -1195,14 +1223,14 @@
         button.type = "button";
         button.disabled = hasAnswered;
         button.onclick = () => selectAnswer(optText);
-        button.className = `w-full max-w-full text-left p-3 sm:p-3.5 rounded-xl border transition-all flex items-center gap-3 ${btnStyle} ${hasAnswered ? 'cursor-default' : 'cursor-pointer'}`;
+        button.className = `group w-full max-w-full text-left p-3.5 sm:p-4 rounded-xl border transition-all duration-150 flex items-center gap-3.5 ${btnStyle} ${hasAnswered ? 'cursor-default' : 'cursor-pointer active:scale-[0.995]'}`;
 
         const textClass = optHasArabic
-          ? 'font-arabic text-xl sm:text-2xl leading-loose'
+          ? 'font-arabic text-2xl leading-loose'
           : 'text-xs sm:text-sm font-medium leading-snug';
 
         button.innerHTML = `
-          <span class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg border flex items-center justify-center font-bold text-xs sm:text-sm shrink-0 ${badgeStyle}">
+          <span class="w-8 h-8 rounded-lg border flex items-center justify-center font-bold text-xs sm:text-sm shrink-0 transition-colors ${badgeStyle}">
             ${letter}
           </span>
           <span class="${textClass} flex-1 min-w-0 wrap-text" ${optHasArabic ? 'dir="rtl"' : ''}>${optText}</span>
@@ -1211,37 +1239,37 @@
         optionsContainer.appendChild(button);
       });
 
-      // Render Rationale / Pembahasan jika sudah dijawab
+      // Render Pembahasan jika sudah menjawab
       const rationaleBox = document.getElementById('rationale-box');
       if (hasAnswered) {
         const isUserCorrect = answeredVal === q.correct;
         rationaleBox.classList.remove('hidden');
         if (isUserCorrect) {
-          rationaleBox.className = "mt-5 p-3.5 sm:p-4 rounded-xl border border-emerald-200 bg-emerald-50/90 text-emerald-950 wrap-text";
+          rationaleBox.className = "mt-6 p-4 rounded-xl border border-emerald-200 dark:border-emerald-800/60 bg-emerald-50/80 dark:bg-emerald-950/30 text-emerald-950 dark:text-emerald-100 wrap-text";
           document.getElementById('rationale-icon').textContent = "✅";
-          document.getElementById('rationale-title').textContent = "Tepat Sekali! Jawabanmu Benar.";
-          document.getElementById('rationale-title').className = "font-bold text-sm sm:text-base text-emerald-800";
+          document.getElementById('rationale-title').textContent = "Tepat Sekali! Pembahasan:";
+          document.getElementById('rationale-title').className = "font-bold text-xs sm:text-sm uppercase tracking-wide text-emerald-700 dark:text-emerald-400";
         } else {
-          rationaleBox.className = "mt-5 p-3.5 sm:p-4 rounded-xl border border-rose-200 bg-rose-50/90 text-rose-950 wrap-text";
+          rationaleBox.className = "mt-6 p-4 rounded-xl border border-rose-200 dark:border-rose-800/60 bg-rose-50/80 dark:bg-rose-950/30 text-rose-950 dark:text-rose-100 wrap-text";
           document.getElementById('rationale-icon').textContent = "📘";
-          document.getElementById('rationale-title').textContent = "Kurang Tepat — Simak Pembahasannya:";
-          document.getElementById('rationale-title').className = "font-bold text-sm sm:text-base text-rose-800";
+          document.getElementById('rationale-title').textContent = "Kurang Tepat — Pembahasan:";
+          document.getElementById('rationale-title').className = "font-bold text-xs sm:text-sm uppercase tracking-wide text-rose-700 dark:text-rose-400";
         }
         document.getElementById('rationale-text').textContent = q.rationale;
       } else {
         rationaleBox.classList.add('hidden');
       }
 
-      // Prev & Next/Finish Bottom Button
+      // Prev & Next / Finish Button
       document.getElementById('btn-prev').disabled = currentIndex === 0;
       const nextLabel = document.getElementById('btn-next-label');
       const nextBtn = document.getElementById('btn-next-or-finish');
       if (currentIndex === questions.length - 1) {
-        nextLabel.textContent = "Selesai";
-        nextBtn.className = "flex items-center justify-center gap-1 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm transition shrink-0";
+        nextLabel.textContent = "Selesai & Lihat Nilai";
+        nextBtn.className = "flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm shadow-sm shadow-emerald-600/20 transition shrink-0";
       } else {
         nextLabel.textContent = "Selanjutnya";
-        nextBtn.className = "flex items-center justify-center gap-1 px-3.5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs sm:text-sm transition shrink-0";
+        nextBtn.className = "flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm shadow-sm shadow-emerald-600/20 transition shrink-0";
       }
 
       updateScoreAndGrid();
@@ -1263,8 +1291,11 @@
     }
 
     function toggleHint() {
+      isHintOpen = !isHintOpen;
       const hintBox = document.getElementById('hint-box');
-      hintBox.classList.toggle('hidden');
+      const label = document.getElementById('hint-btn-label');
+      hintBox.classList.toggle('hidden', !isHintOpen);
+      label.textContent = isHintOpen ? "Tutup Petunjuk" : "Petunjuk";
     }
 
     function prevQuestion() {
@@ -1318,7 +1349,7 @@
         const isCurrent = idx === currentIndex;
         const isFlagged = flaggedQuestions.has(idx);
 
-        let cellClass = "bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200";
+        let cellClass = "bg-slate-100 dark:bg-zinc-800/80 text-slate-700 dark:text-zinc-300 border-slate-200 dark:border-zinc-700/80 hover:bg-slate-200 dark:hover:bg-zinc-700";
         if (ans !== undefined) {
           if (ans === q.correct) {
             cellClass = "bg-emerald-500 text-white border-emerald-600";
@@ -1326,11 +1357,11 @@
             cellClass = "bg-rose-500 text-white border-rose-600";
           }
         } else if (isFlagged) {
-          cellClass = "bg-amber-400 text-slate-900 border-amber-500 font-bold";
+          cellClass = "bg-amber-400 text-slate-950 border-amber-500 font-bold";
         }
 
         if (isCurrent) {
-          cellClass += " ring-2 ring-offset-1 ring-slate-900 font-extrabold";
+          cellClass += " ring-2 ring-offset-1 ring-emerald-500 dark:ring-offset-zinc-900 font-extrabold";
         }
 
         const btn = document.createElement('button');
@@ -1340,7 +1371,7 @@
         btn.textContent = idx + 1;
 
         if (ans !== undefined && isFlagged) {
-          btn.innerHTML = `${idx + 1}<span class="absolute -top-1 -right-1 w-2 h-2 rounded-full bg-amber-400 border border-white"></span>`;
+          btn.innerHTML = `${idx + 1}<span class="absolute -top-1 -right-1 w-2 h-2 rounded-full bg-amber-400 border border-white dark:border-zinc-900"></span>`;
         }
 
         grid.appendChild(btn);
@@ -1348,7 +1379,7 @@
     }
 
     // =========================================================================
-    // MODAL & REKAP HASIL AKHIR
+    // MODAL & LAYAR REKAP + ANALISIS PER BAB
     // =========================================================================
     function openNavModal() {
       updateScoreAndGrid();
@@ -1365,9 +1396,9 @@
         const unanswered = questions.length - answeredCount;
         const desc = document.getElementById('finish-modal-desc');
         if (unanswered > 0) {
-          desc.innerHTML = `Kamu baru menjawab <strong>${answeredCount} dari 50 soal</strong> (masih ada <strong class="text-rose-600">${unanswered} soal kosong</strong>). Yakin ingin mengakhiri latihan sekarang?`;
+          desc.innerHTML = `Kamu baru menjawab <strong>${answeredCount} dari 50 soal</strong> (masih ada <strong class="text-rose-500">${unanswered} soal kosong</strong>). Yakin ingin melihat nilai akhir sekarang?`;
         } else {
-          desc.innerHTML = `Luar biasa! Kamu sudah menjawab seluruh <strong>50 soal</strong>. Siap melihat skor akhir dan ulasan pembahasan?`;
+          desc.innerHTML = `Luar biasa! Kamu sudah menjawab seluruh <strong>50 soal</strong>. Siap melihat nilai akhir dan analisis penguasaan per bab?`;
         }
       }
       document.getElementById(id).classList.remove('hidden');
@@ -1398,13 +1429,15 @@
       const kkmDesc = document.getElementById('kkm-status-text');
       if (passed) {
         kkmBadge.textContent = "LULUS KKM ✓";
-        kkmBadge.className = "text-sm sm:text-base font-extrabold mt-1 text-emerald-300";
-        kkmDesc.textContent = "Alhamdulillah! Nilaimu sudah melampaui KKM (75). Pertahankan dan pelajari kembali beberapa soal yang masih keliru agar siap ujian besok.";
+        kkmBadge.className = "text-sm sm:text-base font-extrabold mt-1.5 text-emerald-300";
+        kkmDesc.textContent = "Alhamdulillah! Nilaimu melampaui KKM (75). Cek analisis per bab di bawah untuk memantapkan persiapan ujian besok.";
       } else {
         kkmBadge.textContent = "BELUM KKM";
-        kkmBadge.className = "text-sm sm:text-base font-extrabold mt-1 text-amber-300";
-        kkmDesc.textContent = "Terus semangat! Pelajari pembahasan di bawah ini terutama pada soal yang masih salah, lalu coba ulangi kuis untuk menembus KKM 75.";
+        kkmBadge.className = "text-sm sm:text-base font-extrabold mt-1.5 text-amber-300";
+        kkmDesc.textContent = "Tetap semangat! Perhatikan bab dengan akurasi rendah di bawah ini, pelajari pembahasannya, lalu coba ulangi kuis.";
       }
+
+      renderChapterAnalysis();
 
       document.getElementById('quiz-workspace').classList.add('hidden');
       document.getElementById('bottom-nav-bar').classList.add('hidden');
@@ -1412,6 +1445,56 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
 
       renderResultReview('all');
+    }
+
+    function renderChapterAnalysis() {
+      const chapters = [
+        "Bab 1: Berpikir Kritis",
+        "Bab 2: Cabang Iman",
+        "Bab 3: Penyakit Sosial",
+        "Bab 4: Khotbah, Tablig & Dakwah",
+        "Bab 5: Ulama Nusantara"
+      ];
+
+      const container = document.getElementById('chapter-analysis-list');
+      container.innerHTML = '';
+
+      chapters.forEach(chapName => {
+        const chapItems = questions.map((q, idx) => ({ q, idx })).filter(item => item.q.chapter === chapName);
+        const total = chapItems.length;
+        const correct = chapItems.filter(item => userAnswers[item.idx] === item.q.correct).length;
+        const pct = Math.round((correct / total) * 100);
+
+        let barColor = "bg-emerald-500";
+        let badgeColor = "text-emerald-600 dark:text-emerald-400 bg-emerald-500/10";
+        let statusNote = "Sangat Baik";
+
+        if (pct < 60) {
+          barColor = "bg-rose-500";
+          badgeColor = "text-rose-600 dark:text-rose-400 bg-rose-500/10";
+          statusNote = "Perlu Pendalaman";
+        } else if (pct < 75) {
+          barColor = "bg-amber-500";
+          badgeColor = "text-amber-600 dark:text-amber-400 bg-amber-500/10";
+          statusNote = "Cukup";
+        }
+
+        const row = document.createElement('div');
+        row.className = "p-3.5 rounded-xl bg-slate-50 dark:bg-zinc-900/70 border border-slate-200/70 dark:border-zinc-800";
+        row.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="text-xs sm:text-sm font-bold text-slate-800 dark:text-zinc-200">${chapName}</span>
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded-md text-[11px] font-bold ${badgeColor}">${statusNote}</span>
+              <span class="text-xs font-extrabold text-slate-700 dark:text-zinc-300">${correct}/${total} (${pct}%)</span>
+            </div>
+          </div>
+          <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-zinc-800 overflow-hidden">
+            <div class="h-full ${barColor} rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+          </div>
+        `;
+        container.appendChild(row);
+      });
     }
 
     function backToReviewMode() {
@@ -1425,9 +1508,9 @@
       ['all', 'wrong', 'correct'].forEach(type => {
         const btn = document.getElementById(`filter-${type}`);
         if (type === filterType) {
-          btn.className = "px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white transition";
+          btn.className = "px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 text-white transition";
         } else {
-          btn.className = "px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition";
+          btn.className = "px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-zinc-300 hover:bg-slate-200 dark:hover:bg-zinc-700 transition";
         }
       });
 
@@ -1444,7 +1527,7 @@
 
       if (filtered.length === 0) {
         listEl.innerHTML = `
-          <div class="text-center py-8 bg-slate-50 rounded-xl border border-slate-200 text-slate-500 text-xs sm:text-sm">
+          <div class="text-center py-8 bg-slate-50 dark:bg-zinc-900/50 rounded-xl border border-slate-200 dark:border-zinc-800 text-slate-500 dark:text-zinc-400 text-xs sm:text-sm">
             Tidak ada butir soal dalam kategori filter ini.
           </div>
         `;
@@ -1455,38 +1538,38 @@
         const ans = userAnswers[idx];
         const isCorrect = ans === q.correct;
         const statusBadge = isCorrect
-          ? `<span class="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 text-xs font-bold">✓ Benar</span>`
-          : `<span class="px-2 py-0.5 rounded-md bg-rose-100 text-rose-800 text-xs font-bold">${ans === undefined ? '○ Kosong' : '✕ Salah'}</span>`;
+          ? `<span class="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 text-xs font-bold">✓ Benar</span>`
+          : `<span class="px-2 py-0.5 rounded-md bg-rose-500/15 text-rose-700 dark:text-rose-400 text-xs font-bold">${ans === undefined ? '○ Kosong' : '✕ Salah'}</span>`;
 
         const card = document.createElement('div');
-        card.className = `p-4 rounded-xl border wrap-text ${isCorrect ? 'border-emerald-200 bg-emerald-50/20' : 'border-rose-200 bg-rose-50/20'}`;
+        card.className = `p-4 rounded-xl border wrap-text ${isCorrect ? 'border-emerald-200/80 dark:border-emerald-900/50 bg-emerald-50/20 dark:bg-emerald-950/10' : 'border-rose-200/80 dark:border-rose-900/50 bg-rose-50/20 dark:bg-rose-950/10'}`;
         card.innerHTML = `
           <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-            <div class="flex items-center gap-1.5">
-              <span class="px-2 py-0.5 rounded-md bg-slate-800 text-white text-xs font-bold">No. ${idx + 1}</span>
-              <span class="text-xs font-medium text-slate-500">${q.topic}</span>
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded-md bg-slate-800 dark:bg-zinc-800 text-white text-xs font-bold">No. ${idx + 1}</span>
+              <span class="text-xs font-medium text-slate-500 dark:text-zinc-400">${q.chapter}</span>
             </div>
             ${statusBadge}
           </div>
-          <div class="text-xs sm:text-sm text-slate-800 mb-3 space-y-2 wrap-text">
+          <div class="text-xs sm:text-sm text-slate-800 dark:text-zinc-200 mb-3 space-y-2 wrap-text">
             ${formatQuestionHTML(q.question)}
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs mb-2.5">
-            <div class="p-2.5 rounded-lg bg-white border border-slate-200 wrap-text">
-              <span class="text-slate-500 block text-[11px] mb-0.5">Jawaban Kamu:</span>
-              <span class="font-semibold ${isCorrect ? 'text-emerald-700' : 'text-rose-700'} ${ans && hasArabic(ans) ? 'font-arabic text-lg' : ''}">
-                ${ans !== undefined ? ans : '— (Kosong)'}
+            <div class="p-2.5 rounded-lg bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 wrap-text">
+              <span class="text-slate-500 dark:text-zinc-400 block text-[11px] mb-0.5">Jawaban Kamu:</span>
+              <span class="font-semibold ${isCorrect ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'} ${ans && hasArabic(ans) ? 'font-arabic text-xl' : ''}">
+                ${ans !== undefined ? ans : '— (Tidak Dijawab)'}
               </span>
             </div>
-            <div class="p-2.5 rounded-lg bg-emerald-50 border border-emerald-200 wrap-text">
-              <span class="text-emerald-700 block text-[11px] mb-0.5">Kunci Jawaban Benar:</span>
-              <span class="font-bold text-emerald-900 ${hasArabic(q.correct) ? 'font-arabic text-lg' : ''}">
+            <div class="p-2.5 rounded-lg bg-emerald-50/80 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/50 wrap-text">
+              <span class="text-emerald-700 dark:text-emerald-400 block text-[11px] mb-0.5">Kunci Jawaban Benar:</span>
+              <span class="font-bold text-emerald-950 dark:text-emerald-100 ${hasArabic(q.correct) ? 'font-arabic text-xl' : ''}">
                 ${q.correct}
               </span>
             </div>
           </div>
-          <div class="p-3 rounded-lg bg-slate-100/90 text-slate-700 text-xs leading-relaxed wrap-text">
-            <strong class="text-slate-900">Pembahasan:</strong> ${q.rationale}
+          <div class="p-3 rounded-lg bg-slate-100/90 dark:bg-zinc-900/90 text-slate-700 dark:text-zinc-300 text-xs leading-relaxed wrap-text">
+            <strong class="text-slate-900 dark:text-zinc-100">Pembahasan:</strong> ${q.rationale}
           </div>
         `;
         listEl.appendChild(card);
