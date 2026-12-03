@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+<title>Jam Interaktif — Belajar AM & PM</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  html, body { margin: 0; min-height: 100%; }
+
+  body {
+    font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", sans-serif;
+    color: #eef1ff;
+    background: #0a0e27;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 18px 14px 34px;
+  }
+
+  .app {
+    width: 100%;
+    max-width: 480px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  /* ================= LANGIT ================= */
+  .sky {
+    position: relative;
+    width: 100%;
+    height: 168px;
+    border-radius: 22px;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,.12);
+    box-shadow: 0 18px 45px rgba(0,0,0,.45), inset 0 0 60px rgba(0,0,0,.18);
+    background: linear-gradient(180deg, #06091c 0%, #12183a 100%);
+    flex-shrink: 0;
+  }
+
+  .stars { position: absolute; inset: 0; z-index: 1; opacity: 0; }
+
+  .star {
+    position: absolute;
+    background: #fff;
+    border-radius: 50%;
+    animation: twinkle linear infinite;
+  }
+
+  @keyframes twinkle {
+    0%, 100% { opacity: .15; }
+    50%      { opacity: 1; }
+  }
+
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .sun {
+    width: 38px; height: 38px;
+    background: radial-gradient(circle at 38% 32%, #fffbe0, #ffd54a 45%, #ff9f1c 100%);
+    box-shadow: 0 0 22px 6px rgba(255,200,80,.55),
+                0 0 70px 24px rgba(255,170,60,.26);
+  }
+
+  .moon {
+    width: 30px; height: 30px;
+    background: radial-gradient(circle at 34% 28%, #ffffff, #e2e9ff 45%, #a9b8ec 100%);
+    box-shadow: 0 0 20px 5px rgba(190,210,255,.45),
+                0 0 62px 18px rgba(140,170,255,.18);
+  }
+
+  .hills {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    width: 100%;
+    height: 44%;
+    z-index: 3;
+    pointer-events: none;
+  }
+
+  .sky-label {
+    position: absolute;
+    top: 10px; left: 12px;
+    z-index: 4;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: rgba(0,0,0,.3);
+    border: 1px solid rgba(255,255,255,.16);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+  }
+
+  /* ================= JAM ================= */
+  .clock {
+    position: relative;
+    width: 280px;
+    height: 280px;
+    margin: 0 auto;
+    border-radius: 50%;
+    background: radial-gradient(circle at 50% 35%,
+                rgba(255,255,255,.13),
+                rgba(255,255,255,.04) 55%,
+                rgba(0,0,0,.34) 100%);
+    border: 1.5px solid rgba(255,255,255,.18);
+    box-shadow: 0 22px 55px rgba(0,0,0,.5),
+                inset 0 0 50px rgba(255,255,255,.05);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    cursor: grab;
+    flex-shrink: 0;
+  }
+  .clock.dragging { cursor: grabbing; }
+
+  .ticks, .numbers { position: absolute; inset: 0; pointer-events: none; }
+
+  .tick {
+    position: absolute;
+    inset: 0;
+    transform-origin: 50% 50%;
+    border-radius: 50%;
+  }
+  .tick::before {
+    content: '';
+    position: absolute;
+    top: 7px; left: 50%;
+    width: 2px; height: 5px;
+    margin-left: -1px;
+    border-radius: 2px;
+    background: rgba(255,255,255,.22);
+  }
+  .tick.major::before {
+    width: 3px; height: 10px;
+    margin-left: -1.5px;
+    background: rgba(255,255,255,.55);
+  }
+
+  .num {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    font-size: 15px;
+    font-weight: 700;
+    color: rgba(255,255,255,.78);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .hand {
+    position: absolute;
+    left: 50%;
+    bottom: 50%;
+    transform-origin: 50% 100%;
+    border-radius: 999px;
+    pointer-events: none;
+    z-index: 5;
+  }
+
+  .hour-hand {
+    width: 10px;
+    height: 27%;
+    margin-left: -5px;
+    background: linear-gradient(to top, #e8931a, #ffd98a);
+    box-shadow: 0 0 14px rgba(255,190,90,.55);
+    --c: #ffd98a;
+  }
+
+  .minute-hand {
+    width: 7px;
+    height: 38%;
+    margin-left: -3.5px;
+    background: linear-gradient(to top, #2f9fd6, #a9e9ff);
+    box-shadow: 0 0 14px rgba(90,200,255,.55);
+    --c: #a9e9ff;
+    z-index: 6;
+  }
+
+  .hand::after {
+    content: '';
+    position: absolute;
+    top: -8px; left: 50%;
+    width: 17px; height: 17px;
+    margin-left: -8.5px;
+    border-radius: 50%;
+    background: var(--c);
+    box-shadow: 0 0 12px var(--c);
+  }
+
+  .pin {
+    position: absolute;
+    left: 50%; top: 50%;
+    width: 18px; height: 18px;
+    margin: -9px 0 0 -9px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #ffffff, #8b95c9);
+    box-shadow: 0 0 16px rgba(255,255,255,.5);
+    z-index: 8;
+    pointer-events: none;
+  }
+
+  /* ================= DIGITAL ================= */
+  .digital { text-align: center; }
+
+  .dig-time {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-size: clamp(34px, 11vw, 44px);
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 1px;
+    line-height: 1;
+  }
+  .colon { opacity: .55; margin: 0 1px; }
+
+  .ampm {
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: .5px;
+    padding: 4px 10px;
+    border-radius: 9px;
+  }
+  .ampm.am {
+    background: rgba(255,196,80,.16);
+    color: #ffce6b;
+    border: 1px solid rgba(255,196,80,.42);
+  }
+  .ampm.pm {
+    background: rgba(130,150,255,.18);
+    color: #aebcff;
+    border: 1px solid rgba(130,150,255,.45);
+  }
+
+  .dig-sub {
+    margin-top: 8px;
+    font-size: 13.5px;
+    color: rgba(238,241,255,.66);
+    font-weight: 600;
+  }
+
+  .note {
+    display: none;
+    margin-top: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #ffd166;
+    background: rgba(255,209,102,.1);
+    border: 1px solid rgba(255,209,102,.3);
+    padding: 7px 12px;
+    border-radius: 10px;
+  }
+
+  /* ================= KONTROL ================= */
+  .controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .controls .wide { grid-column: span 2; }
+
+  button {
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    color: #eef1ff;
+    padding: 13px 12px;
+    border-radius: 14px;
+    border: 1px solid rgba(255,255,255,.14);
+    background: rgba(255,255,255,.07);
+    cursor: pointer;
+    transition: background .18s, transform .12s, border-color .18s;
+  }
+  button:hover  { background: rgba(255,255,255,.14); }
+  button:active { transform: scale(.97); }
+
+  button.active {
+    background: rgba(76,201,240,.2);
+    border-color: rgba(76,201,240,.6);
+    color: #b8f0ff;
+  }
+
+  /* ================= INFO ================= */
+  .info {
+    font-size: 13px;
+    line-height: 1.75;
+    color: rgba(238,241,255,.72);
+    background: rgba(255,255,255,.045);
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: 16px;
+    padding: 14px 16px;
+  }
+  .info-title {
+    font-weight: 800;
+    color: #eef1ff;
+    margin-bottom: 6px;
+    font-size: 13.5px;
+  }
+  .am-txt { color: #ffce6b; }
+  .pm-txt { color: #aebcff; }
+  .warn {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px dashed rgba(255,255,255,.14);
+    color: #ffd166;
+    font-weight: 600;
+  }
+</style>
+</head>
+<body>
+
+<div class="app">
+
+  <!-- ====== LANGIT SIANG / MALAM ====== -->
+  <div class="sky" id="sky">
+    <div class="stars" id="stars"></div>
+    <div class="orb sun"  id="sun"></div>
+    <div class="orb moon" id="moon"></div>
+    <svg class="hills" viewBox="0 0 400 70" preserveAspectRatio="none">
+      <path d="M0,70 L0,46 C40,38 72,54 112,46 C152,38 184,22 232,32 C280,42 322,54 400,42 L400,70 Z"
+            fill="rgba(8,12,30,.70)"/>
+      <path d="M0,70 L0,60 C48,52 92,64 142,58 C200,50 242,40 300,52 C342,60 372,62 400,56 L400,70 Z"
+            fill="rgba(3,6,18,.92)"/>
+    </svg>
+    <div class="sky-label" id="skyLabel">🌅 PAGI</div>
+  </div>
+
+  <!-- ====== JAM ====== -->
+  <div class="clock" id="clock">
+    <div class="ticks" id="ticks"></div>
+    <div class="numbers" id="numbers"></div>
+    <div class="hand hour-hand"   id="hourHand"></div>
+    <div class="hand minute-hand" id="minuteHand"></div>
+    <div class="pin"></div>
+  </div>
+
+  <!-- ====== DIGITAL ====== -->
+  <div class="digital">
+    <div class="dig-time">
+      <span id="digH">10</span><span class="colon">:</span><span id="digM">30</span>
+      <span class="ampm am" id="ampm">AM</span>
+    </div>
+    <div class="dig-sub" id="digSub">🌅 Pagi • format 24 jam: 10:30</div>
+    <div class="note" id="note"></div>
+  </div>
+
+  <!-- ====== KONTROL ====== -->
+  <div class="controls">
+    <button id="btnMinusH">− 1 jam</button>
+    <button id="btnPlusH">+ 1 jam</button>
+    <button id="btnToggle" class="wide">Ganti AM ⇄ PM</button>
+    <button id="btnNow">Sekarang</button>
+    <button id="btnPlay">▶ Animasi 24 Jam</button>
+  </div>
+
+  <!-- ====== PENJELASAN ====== -->
+  <div class="info">
+    <div class="info-title">📚 AM vs PM</div>
+    <div><b class="am-txt">AM</b> → 00:00 – 11:59 (tengah malam sampai pagi)</div>
+    <div><b class="pm-txt">PM</b> → 12:00 – 23:59 (siang sampai malam)</div>
+    <div class="warn">⚠️ 12:00 AM = tengah malam &nbsp;•&nbsp; 12:00 PM = tengah hari</div>
+  </div>
+
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ---------------- ELEMEN ---------------- */
+  const skyEl      = document.getElementById('sky');
+  const starsEl    = document.getElementById('stars');
+  const sunEl      = document.getElementById('sun');
+  const moonEl     = document.getElementById('moon');
+  const skyLabelEl = document.getElementById('skyLabel');
+  const clockEl    = document.getElementById('clock');
+  const hourHandEl = document.getElementById('hourHand');
+  const minuteHandEl = document.getElementById('minuteHand');
+  const digHEl     = document.getElementById('digH');
+  const digMEl     = document.getElementById('digM');
+  const ampmEl     = document.getElementById('ampm');
+  const digSubEl   = document.getElementById('digSub');
+  const noteEl     = document.getElementById('note');
+  const btnPlay    = document.getElementById('btnPlay');
+
+  /* ---------------- STATE ---------------- */
+  const now = new Date();
+  let totalMin = now.getHours() * 60 + now.getMinutes();  // 0 .. 1439
+
+  /* ---------------- BIKIN ANGKA JAM ---------------- */
+  const numbersEl = document.getElementById('numbers');
+  for (let i = 1; i <= 12; i++) {
+    const a = (i * 30) * Math.PI / 180;
+    const R = 0.385;
+    const el = document.createElement('div');
+    el.className = 'num';
+    el.textContent = i;
+    el.style.left = (50 + Math.sin(a) * R * 100) + '%';
+    el.style.top  = (50 - Math.cos(a) * R * 100) + '%';
+    numbersEl.appendChild(el);
+  }
+
+  /* ---------------- BIKIN TICK MARKS ---------------- */
+  const ticksEl = document.getElementById('ticks');
+  for (let i = 0; i < 60; i++) {
+    const t = document.createElement('div');
+    t.className = 'tick' + (i % 5 === 0 ? ' major' : '');
+    t.style.transform = 'rotate(' + (i * 6) + 'deg)';
+    ticksEl.appendChild(t);
+  }
+
+  /* ---------------- BIKIN BINTANG ---------------- */
+  for (let i = 0; i < 70; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    const size = (Math.random() * 2 + 1).toFixed(2);
+    s.style.width  = size + 'px';
+    s.style.height = size + 'px';
+    s.style.left = (Math.random() * 100) + '%';
+    s.style.top  = (Math.random() * 75) + '%';
+    s.style.animationDelay    = (Math.random() * 3).toFixed(2) + 's';
+    s.style.animationDuration = (2 + Math.random() * 3).toFixed(2) + 's';
+    starsEl.appendChild(s);
+  }
+
+  /* ---------------- HELPER ---------------- */
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const lerp  = (a, b, t) => a + (b - a) * t;
+
+  function hourAngle()   { return ((totalMin % 720) / 720) * 360; }
+  function minuteAngle() { return ((totalMin % 60) / 60) * 360; }
+
+  /* ---------------- WARNA LANGIT ---------------- */
+  const SKY_STOPS = [
+    { h: 0,    top: [  6,   9,  28], bot: [ 18,  24,  58] },
+    { h: 4.5,  top: [  8,  12,  40], bot: [ 32,  40,  88] },
+    { h: 5.8,  top: [ 40,  40,  95], bot: [150, 100, 130] },
+    { h: 6.6,  top: [120, 130, 220], bot: [255, 175, 120] },
+    { h: 8,    top: [ 90, 165, 240], bot: [190, 225, 255] },
+    { h: 12,   top: [ 56, 140, 235], bot: [150, 205, 255] },
+    { h: 16,   top: [ 80, 150, 235], bot: [180, 215, 255] },
+    { h: 17.8, top: [180, 140, 220], bot: [255, 175, 120] },
+    { h: 18.6, top: [ 70,  60, 130], bot: [220, 110, 100] },
+    { h: 19.6, top: [ 20,  22,  62], bot: [ 70,  50, 100] },
+    { h: 21,   top: [  8,  11,  34], bot: [ 24,  28,  66] },
+    { h: 24,   top: [  6,   9,  28], bot: [ 18,  24,  58] }
+  ];
+
+  function skyColors(h) {
+    let i = 0;
+    while (i < SKY_STOPS.length - 1 && h >= SKY_STOPS[i + 1].h) i++;
+    const a = SKY_STOPS[i];
+    const b = SKY_STOPS[Math.min(i + 1, SKY_STOPS.length - 1)];
+    const t = b.h === a.h ? 0 : clamp((h - a.h) / (b.h - a.h), 0, 1);
+    return {
+      top: a.top.map((v, k) => Math.round(lerp(v, b.top[k], t))),
+      bot: a.bot.map((v, k) => Math.round(lerp(v, b.bot[k], t)))
+    };
+  }
+
+  /* ---------------- RENDER LANGIT ---------------- */
+  function renderSky() {
+    const h = totalMin / 60;
+
+    /* gradasi langit */
+    const c = skyColors(h);
+    skyEl.style.background =
+      'linear-gradient(180deg, rgb(' + c.top.join(',') + ') 0%, rgb(' + c.bot.join(',') + ') 100%)';
+
+    /* background halaman ikut berubah */
+    const p1 = c.top.map(v => Math.round(v * 0.28 + 8  * 0.72));
+    const p2 = c.bot.map(v => Math.round(v * 0.22 + 12 * 0.78));
+    document.body.style.background =
+      'linear-gradient(165deg, rgb(' + p1.join(',') + ') 0%, rgb(' + p2.join(',') + ') 100%)';
+
+    /* geometri busur */
+    const sw = skyEl.clientWidth;
+    const sh = skyEl.clientHeight;
+    const cx = sw / 2;
+    const cy = sh * 0.98;
+    const R  = Math.min(sw * 0.44, sh * 0.80);
+
+    /* MATAHARI : 06:00 → 18:00 */
+    if (h >= 6 && h <= 18) {
+      const t = (h - 6) / 12;
+      const a = Math.PI * (1 - t);
+      sunEl.style.left = (cx + R * Math.cos(a)) + 'px';
+      sunEl.style.top  = (cy - R * Math.sin(a)) + 'px';
+      sunEl.style.opacity = clamp(Math.sin(Math.PI * t) * 5 + 0.15, 0, 1);
+    } else {
+      sunEl.style.opacity = 0;
+    }
+
+    /* BULAN : 18:00 → 06:00 */
+    if (h >= 18 || h <= 6) {
+      const t = h >= 18 ? (h - 18) / 12 : (h + 6) / 12;
+      const a = Math.PI * (1 - t);
+      moonEl.style.left = (cx + R * Math.cos(a)) + 'px';
+      moonEl.style.top  = (cy - R * Math.sin(a)) + 'px';
+      moonEl.style.opacity = clamp(Math.sin(Math.PI * t) * 5 + 0.15, 0, 1);
+    } else {
+      moonEl.style.opacity = 0;
+    }
+
+    /* BINTANG */
+    const night = clamp(-Math.sin(Math.PI * (h - 6) / 12) * 2.6, 0, 1);
+    starsEl.style.opacity = night;
+  }
+
+  /* ---------------- RENDER DIGITAL ---------------- */
+  function periodInfo(h24) {
+    if (h24 === 0)  return { emoji: '🌑', name: 'Tengah Malam' };
+    if (h24 < 4)    return { emoji: '🌙', name: 'Dini Hari' };
+    if (h24 < 6)    return { emoji: '🌄', name: 'Subuh' };
+    if (h24 < 11)   return { emoji: '🌅', name: 'Pagi' };
+    if (h24 < 15)   return { emoji: '☀️', name: 'Siang' };
+    if (h24 < 18)   return { emoji: '🌤️', name: 'Sore' };
+    if (h24 < 19)   return { emoji: '🌇', name: 'Senja' };
+    return { emoji: '🌙', name: 'Malam' };
+  }
+
+  function renderDigital() {
+    const h24 = Math.floor(totalMin / 60) % 24;
+    const m   = Math.floor(totalMin % 60);
+    const isPM = h24 >= 12;
+    let h12 = h24 % 12;
+    if (h12 === 0) h12 = 12;
+
+    digHEl.textContent = h12;
+    digMEl.textContent = String(m).padStart(2, '0');
+    ampmEl.textContent = isPM ? 'PM' : 'AM';
+    ampmEl.className = 'ampm ' + (isPM ? 'pm' : 'am');
+
+    const p = periodInfo(h24);
+    digSubEl.textContent =
+      p.emoji + ' ' + p.name + ' • format 24 jam: ' +
+      String(h24).padStart(2, '0') + ':' + String(m).padStart(2, '0');
+
+    if (h24 === 0) {
+      noteEl.textContent = '⚠️ 12:00 AM = tengah malam (awal hari)';
+      noteEl.style.display = 'block';
+    } else if (h24 === 12) {
+      noteEl.textContent = '⚠️ 12:00 PM = tengah hari (bukan tengah malam!)';
+      noteEl.style.display = 'block';
+    } else {
+      noteEl.style.display = 'none';
+    }
+
+    skyLabelEl.textContent = p.emoji + ' ' + p.name.toUpperCase();
+  }
+
+  /* ---------------- RENDER UTAMA ---------------- */
+  function render() {
+    hourHandEl.style.transform   = 'rotate(' + hourAngle() + 'deg)';
+    minuteHandEl.style.transform = 'rotate(' + minuteAngle() + 'deg)';
+    renderDigital();
+    renderSky();
+  }
+
+  /* ==================================================
+     DRAG JARUM
+     ================================================== */
+  let dragging = null;
+
+  function getGeom() {
+    const r = clockEl.getBoundingClientRect();
+    return { cx: r.left + r.width / 2, cy: r.top + r.height / 2, rad: r.width / 2 };
+  }
+
+  function pointerDeg(e) {
+    const g  = getGeom();
+    const dx = e.clientX - g.cx;
+    const dy = e.clientY - g.cy;
+    const deg = Math.atan2(dy, dx) * 180 / Math.PI + 90;
+    return ((deg % 360) + 360) % 360;
+  }
+
+  function angDiff(a, b) {
+    const d = Math.abs(a - b) % 360;
+    return d > 180 ? 360 - d : d;
+  }
+
+  function applyDrag(deg) {
+    if (dragging === 'minute') {
+      const base = Math.floor(totalMin / 60) * 60;
+      const m = Math.round(deg / 6) % 60;
+      totalMin = (base + m + 1440) % 1440;
+    } else {
+      const frac = deg / 30;                 // 0 .. 12 (jam pecahan)
+      let h12 = Math.floor(frac);
+      let m   = Math.round((frac - h12) * 60);
+      if (m === 60) { m = 0; h12 += 1; }
+      h12 = h12 % 12;
+      const isPM = totalMin >= 720;
+      totalMin = (isPM ? 720 : 0) + h12 * 60 + m;
+      if (totalMin >= 1440) totalMin -= 1440;
+    }
+    render();
+  }
+
+  clockEl.addEventListener('pointerdown', function (e) {
+    const g = getGeom();
+    const dist = Math.hypot(e.clientX - g.cx, e.clientY - g.cy);
+    if (dist < g.rad * 0.12) return;          // terlalu dekat tengah
+
+    const deg = pointerDeg(e);
+    const dH = angDiff(deg, hourAngle());
+    const dM = angDiff(deg, minuteAngle());
+
+    // kalau jauh di luar jangkauan jarum pendek → pasti jarum panjang
+    dragging = (dist > g.rad * 0.56) ? 'minute' : (dH < dM ? 'hour' : 'minute');
+
+    stopAuto();
+    clockEl.setPointerCapture(e.pointerId);
+    clockEl.classList.add('dragging');
+    applyDrag(deg);
+    e.preventDefault();
+  });
+
+  clockEl.addEventListener('pointermove', function (e) {
+    if (!dragging) return;
+    applyDrag(pointerDeg(e));
+    e.preventDefault();
+  });
+
+  function endDrag(e) {
+    if (!dragging) return;
+    dragging = null;
+    clockEl.classList.remove('dragging');
+    if (clockEl.hasPointerCapture(e.pointerId)) {
+      clockEl.releasePointerCapture(e.pointerId);
+    }
+  }
+  clockEl.addEventListener('pointerup', endDrag);
+  clockEl.addEventListener('pointercancel', endDrag);
+
+  /* ==================================================
+     ANIMASI 24 JAM
+     ================================================== */
+  let auto = false;
+  let lastTs = null;
+
+  function stopAuto() {
+    if (!auto) return;
+    auto = false;
+    lastTs = null;
+    btnPlay.textContent = '▶ Animasi 24 Jam';
+    btnPlay.classList.remove('active');
+  }
+
+  function toggleAuto() {
+    auto = !auto;
+    lastTs = null;
+    btnPlay.textContent = auto ? '⏸ Stop Animasi' : '▶ Animasi 24 Jam';
+    btnPlay.classList.toggle('active', auto);
+  }
+
+  function frame(ts) {
+    if (auto) {
+      if (lastTs === null) lastTs = ts;
+      const dt = Math.min(ts - lastTs, 100) / 1000;
+      lastTs = ts;
+      totalMin = (totalMin + dt * (1440 / 20)) % 1440;   // 1 hari = 20 detik
+      render();
+    } else {
+      lastTs = null;
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+
+  /* ==================================================
+     TOMBOL
+     ================================================== */
+  document.getElementById('btnMinusH').onclick = function () {
+    stopAuto();
+    totalMin = (totalMin - 60 + 1440) % 1440;
+    render();
+  };
+
+  document.getElementById('btnPlusH').onclick = function () {
+    stopAuto();
+    totalMin = (totalMin + 60) % 1440;
+    render();
+  };
+
+  document.getElementById('btnToggle').onclick = function () {
+    stopAuto();
+    totalMin = (totalMin + 720) % 1440;
+    render();
+  };
+
+  document.getElementById('btnNow').onclick = function () {
+    stopAuto();
+    const d = new Date();
+    totalMin = d.getHours() * 60 + d.getMinutes();
+    render();
+  };
+
+  btnPlay.onclick = toggleAuto;
+
+  /* ---------------- RESIZE & INIT ---------------- */
+  window.addEventListener('resize', renderSky);
+  render();
+
+})();
+</script>
+</body>
+</html>
