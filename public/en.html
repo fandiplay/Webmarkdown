@@ -1,0 +1,1920 @@
+<!DOCTYPE html>
+<html lang="id" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Simulasi PAS Bahasa Inggris Kelas XI (50 Soal)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Custom scrollbar & smooth transitions */
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background-color: rgba(156, 163, 175, 0.4);
+      border-radius: 9999px;
+    }
+    .dark .custom-scroll::-webkit-scrollbar-thumb {
+      background-color: rgba(100, 116, 139, 0.4);
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade {
+      animation: fadeIn 0.2s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 min-h-screen flex flex-col">
+
+  <!-- TOP STICKY HEADER -->
+  <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2">
+      <!-- Brand / Title -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold text-sm shrink-0 shadow-sm">
+          XI
+        </div>
+        <div class="min-w-0">
+          <h1 class="font-bold text-sm sm:text-base truncate leading-tight">PAS Bahasa Inggris XI</h1>
+          <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 truncate" id="headerSubtitle">50 Soal • Kurikulum Merdeka</p>
+        </div>
+      </div>
+
+      <!-- Center / Right Controls -->
+      <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+        <!-- Timer Pill (Visible in Exam Mode) -->
+        <div id="timerBox" class="hidden items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800/60 text-amber-700 dark:text-amber-300 text-xs sm:text-sm font-semibold">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <span id="timerDisplay">90:00</span>
+          <button onclick="toggleTimerPause()" id="timerPauseBtn" title="Jeda/Lanjut Timer" class="ml-0.5 p-0.5 rounded hover:bg-amber-200/60 dark:hover:bg-amber-800/50">
+            <svg id="pauseIcon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 9v6m4-6v6"/></svg>
+          </button>
+        </div>
+
+        <!-- Mode Switcher Button -->
+        <button onclick="openModeModal()" id="modeBadgeBtn" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-indigo-50 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 hover:bg-indigo-100 dark:hover:bg-indigo-900/70 transition">
+          <span id="currentModeLabel">Mode Latihan</span>
+          <svg class="w-3.5 h-3.5 opacity-75" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l4-4 4 4m0 6l-4 4-4-4"/></svg>
+        </button>
+
+        <!-- History Button -->
+        <button onclick="openHistoryModal()" title="Riwayat Pengerjaan" class="relative p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 transition">
+          <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <span id="historyCountBadge" class="hidden absolute -top-1 -right-1 w-4 h-4 rounded-full bg-indigo-600 text-white text-[10px] font-bold flex items-center justify-center">0</span>
+        </button>
+
+        <!-- Theme Toggle Button -->
+        <button onclick="toggleTheme()" title="Ganti Tema Gelap/Terang" class="p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 transition">
+          <!-- Sun icon (shown in dark mode) -->
+          <svg class="w-4 h-4 sm:w-5 sm:h-5 hidden dark:block text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+          <!-- Moon icon (shown in light mode) -->
+          <svg class="w-4 h-4 sm:w-5 sm:h-5 block dark:hidden text-slate-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Top Progress Bar -->
+    <div class="w-full h-1.5 bg-slate-200 dark:bg-slate-800 overflow-hidden">
+      <div id="topProgressBar" class="h-full bg-indigo-600 dark:bg-indigo-500 transition-all duration-300" style="width: 2%"></div>
+    </div>
+  </header>
+
+  <!-- MAIN WORKSPACE -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 pt-4 pb-24 lg:pb-8">
+    
+    <!-- RESULT SUMMARY BANNER (Shown when submitted) -->
+    <section id="resultSummaryView" class="hidden mb-6 animate-fade">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-7 shadow-sm">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-200 dark:border-slate-800">
+          <div>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 mb-2">
+              ✓ Hasil Evaluasi Tersimpan ke Riwayat
+            </span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">Hasil Simulasi PAS Bahasa Inggris XI</h2>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1" id="resultMetaText">Selesai dikerjakan dalam 00:00</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="text-center px-5 py-3 rounded-2xl bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800">
+              <div class="text-xs font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Skor Akhir</div>
+              <div class="text-3xl sm:text-4xl font-extrabold text-indigo-700 dark:text-indigo-300" id="finalScoreText">0</div>
+            </div>
+            <div class="grid grid-cols-2 gap-2 text-xs">
+              <div class="px-3 py-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/60">
+                <div class="text-emerald-600 dark:text-emerald-400 font-medium">Benar</div>
+                <div class="text-base font-bold text-emerald-700 dark:text-emerald-300" id="finalCorrectText">0</div>
+              </div>
+              <div class="px-3 py-2 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800/60">
+                <div class="text-rose-600 dark:text-rose-400 font-medium">Salah/Kosong</div>
+                <div class="text-base font-bold text-rose-700 dark:text-rose-300" id="finalWrongText">0</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Breakdown per Kisi-kisi -->
+        <div class="mt-5">
+          <h3 class="text-sm font-bold text-slate-700 dark:text-slate-300 mb-3">Analisis Penguasaan per Materi Kisi-Kisi:</h3>
+          <div id="topicBreakdownGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5"></div>
+        </div>
+
+        <!-- Review Filters & Actions -->
+        <div class="mt-6 pt-5 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-1.5" id="reviewFilterButtons">
+            <button onclick="setReviewFilter('all')" data-filter="all" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 text-white">Semua (50)</button>
+            <button onclick="setReviewFilter('wrong')" data-filter="wrong" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Salah / Kosong</button>
+            <button onclick="setReviewFilter('correct')" data-filter="correct" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Benar</button>
+            <button onclick="setReviewFilter('flagged')" data-filter="flagged" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Ditandai Ragu</button>
+          </div>
+          <button onclick="confirmResetQuiz()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:opacity-90 transition">
+            Ulangi Kuis Baru
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TWO-COLUMN QUIZ LAYOUT -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      
+      <!-- LEFT / MAIN QUESTION CARD (8 cols on lg) -->
+      <div class="lg:col-span-8 space-y-4">
+        
+        <!-- Topic & Question Header Card -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-6 shadow-sm animate-fade" id="questionCard">
+          
+          <!-- Meta row -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-100 dark:border-slate-800">
+            <div class="flex items-center gap-2">
+              <span class="px-3 py-1 rounded-xl bg-indigo-600 text-white font-bold text-xs sm:text-sm" id="qNumberBadge">Soal 1 / 50</span>
+              <span class="px-2.5 py-1 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-medium" id="qTopicBadge">Opinion & Agreement</span>
+            </div>
+            
+            <!-- Flag & Shortcut Hint -->
+            <div class="flex items-center gap-2">
+              <button onclick="toggleFlagCurrent()" id="flagBtnDesktop" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-amber-50 dark:hover:bg-amber-950/40 transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9"/></svg>
+                <span id="flagBtnText">Ragu-ragu</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Reading Passage / Dialogue Box (Separated cleanly for readability) -->
+          <div id="passageBox" class="hidden mb-5 p-4 sm:p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80">
+            <div class="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 mb-2" id="passageLabel">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+              <span>Bacaan / Teks Acuan</span>
+            </div>
+            <div id="passageContent" class="text-sm sm:text-[15px] leading-relaxed text-slate-700 dark:text-slate-200 whitespace-pre-line font-normal"></div>
+          </div>
+
+          <!-- Question Prompt -->
+          <div id="questionText" class="text-base sm:text-lg font-semibold leading-relaxed text-slate-900 dark:text-white mb-5 whitespace-pre-line"></div>
+
+          <!-- Options List (A, B, C, D) -->
+          <div id="optionsContainer" class="space-y-3"></div>
+
+          <!-- Detailed Explanation Box (Shown in Practice Mode after answering, or after Exam submission) -->
+          <div id="explanationBox" class="hidden mt-6 p-4 sm:p-5 rounded-2xl border transition-all animate-fade">
+            <div class="flex items-center gap-2 mb-2.5">
+              <span id="explanationStatusBadge" class="px-2.5 py-0.5 rounded-lg text-xs font-bold uppercase tracking-wide"></span>
+              <h4 class="font-bold text-sm sm:text-base text-slate-900 dark:text-white">Pembahasan Lengkap</h4>
+            </div>
+            <div id="explanationContent" class="text-sm leading-relaxed text-slate-700 dark:text-slate-200 space-y-2.5"></div>
+          </div>
+
+          <!-- Desktop Bottom Navigation Controls -->
+          <div class="hidden lg:flex items-center justify-between gap-3 mt-6 pt-5 border-t border-slate-100 dark:border-slate-800">
+            <button onclick="prevQuestion()" id="prevBtnDesktop" class="flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-40 disabled:pointer-events-none transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+              <span>Sebelumnya</span>
+            </button>
+
+            <div class="text-xs text-slate-400 dark:text-slate-500">
+              Shortcut: <kbd class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono">A-D</kbd> Pilih • <kbd class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono">←/→</kbd> Pindah • <kbd class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono">F</kbd> Ragu
+            </div>
+
+            <button onclick="nextQuestion()" id="nextBtnDesktop" class="flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold bg-indigo-600 text-white hover:bg-indigo-700 transition shadow-sm">
+              <span id="nextBtnDesktopText">Selanjutnya</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- RIGHT SIDEBAR: NAVIGATION GRID & ACTIONS (Desktop) -->
+      <aside class="hidden lg:block lg:col-span-4 sticky top-20 space-y-4">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="font-bold text-sm text-slate-900 dark:text-white">Navigasi Nomor Soal</h3>
+            <span class="text-xs font-semibold text-indigo-600 dark:text-indigo-400" id="answeredCounterDesktop">0 / 50 Terjawab</span>
+          </div>
+
+          <!-- Legend -->
+          <div class="grid grid-cols-2 gap-1.5 text-[11px] text-slate-500 dark:text-slate-400 mb-4 pb-3 border-b border-slate-100 dark:border-slate-800">
+            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-indigo-600 inline-block"></span> Sedang Dibuka</div>
+            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span> Benar / Terjawab</div>
+            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-rose-500 inline-block"></span> Salah</div>
+            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amber-400 inline-block"></span> Ragu-ragu</div>
+          </div>
+
+          <!-- Grouped Grid Container -->
+          <div id="desktopGridContainer" class="max-h-[380px] overflow-y-auto custom-scroll pr-1 space-y-4"></div>
+
+          <!-- Action Buttons -->
+          <div class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800 space-y-2">
+            <button onclick="openSubmitModal()" id="submitBtnDesktop" class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm transition flex items-center justify-center gap-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              <span>Selesai & Nilai Sekarang</span>
+            </button>
+            <button onclick="confirmResetQuiz()" class="w-full py-2 px-4 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 font-semibold text-xs transition">
+              Reset Semua Jawaban
+            </button>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- THUMB-FRIENDLY MOBILE BOTTOM BAR -->
+  <nav class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 px-2.5 py-2 shadow-lg">
+    <div class="max-w-lg mx-auto grid grid-cols-4 gap-1.5">
+      <!-- Prev -->
+      <button onclick="prevQuestion()" id="prevBtnMobile" class="flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-35 transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+        <span class="text-[10px] font-semibold mt-0.5">Prev</span>
+      </button>
+
+      <!-- Open Grid Drawer -->
+      <button onclick="openMobileGridDrawer()" class="flex flex-col items-center justify-center py-1.5 px-1 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-100 font-semibold transition">
+        <div class="flex items-center gap-1">
+          <svg class="w-4 h-4 text-indigo-600 dark:text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+          <span class="text-xs font-bold" id="mobileGridLabel">1/50</span>
+        </div>
+        <span class="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5" id="mobileAnsweredLabel">0 diisi</span>
+      </button>
+
+      <!-- Flag -->
+      <button onclick="toggleFlagCurrent()" id="flagBtnMobile" class="flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-slate-700 dark:text-slate-200 hover:bg-amber-50 dark:hover:bg-amber-950/40 transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9"/></svg>
+        <span class="text-[10px] font-semibold mt-0.5">Ragu</span>
+      </button>
+
+      <!-- Next / Submit -->
+      <button onclick="handleMobileNextOrSubmit()" id="nextBtnMobile" class="flex flex-col items-center justify-center py-1.5 px-1 rounded-xl bg-indigo-600 text-white font-semibold shadow-sm transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+        <span class="text-[10px] font-semibold mt-0.5" id="nextBtnMobileText">Next</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- MOBILE GRID DRAWER MODAL -->
+  <div id="mobileGridModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-end sm:items-center justify-center">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-lg rounded-t-3xl sm:rounded-3xl border border-slate-200 dark:border-slate-800 p-5 max-h-[85vh] flex flex-col animate-fade">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
+        <div>
+          <h3 class="font-bold text-base">Daftar Soal (1–50)</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400" id="mobileDrawerProgress">0 dari 50 soal terjawab</p>
+        </div>
+        <button onclick="closeMobileGridDrawer()" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div id="mobileGridContainer" class="flex-1 overflow-y-auto custom-scroll py-4 space-y-4"></div>
+
+      <div class="pt-3 border-t border-slate-100 dark:border-slate-800 grid grid-cols-2 gap-2.5">
+        <button onclick="closeMobileGridDrawer(); confirmResetQuiz();" class="py-2.5 px-3 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-600 dark:text-slate-300">
+          Reset Kuis
+        </button>
+        <button onclick="closeMobileGridDrawer(); openSubmitModal();" class="py-2.5 px-3 rounded-xl bg-emerald-600 text-white text-xs font-bold shadow-sm">
+          Selesai & Nilai
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODE SELECTION MODAL -->
+  <div id="modeModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-3xl border border-slate-200 dark:border-slate-800 p-6 shadow-xl animate-fade">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-bold text-lg">Pilih Mode Pengerjaan</h3>
+        <button onclick="closeModeModal()" class="p-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      
+      <div class="space-y-3">
+        <button onclick="switchMode('practice')" id="selectPracticeBtn" class="w-full text-left p-4 rounded-2xl border-2 transition flex items-start gap-3.5">
+          <div class="w-10 h-10 rounded-xl bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0 font-bold">
+            📖
+          </div>
+          <div>
+            <div class="font-bold text-sm sm:text-base">Mode Latihan (Langsung Pembahasan)</div>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">Cocok untuk belajar. Begitu memilih opsi A/B/C/D, status Benar/Salah dan pembahasan lengkap langsung muncul.</p>
+          </div>
+        </button>
+
+        <button onclick="switchMode('exam')" id="selectExamBtn" class="w-full text-left p-4 rounded-2xl border-2 transition flex items-start gap-3.5">
+          <div class="w-10 h-10 rounded-xl bg-amber-100 dark:bg-amber-950 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0 font-bold">
+            ⏱️
+          </div>
+          <div>
+            <div class="font-bold text-sm sm:text-base">Mode Ujian (Simulasi PAS)</div>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">Simulasi ujian sesungguhnya dengan timer 90 menit. Kunci & pembahasan baru dibuka setelah klik "Selesai & Nilai".</p>
+          </div>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUBMIT CONFIRMATION MODAL -->
+  <div id="submitModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-3xl border border-slate-200 dark:border-slate-800 p-6 shadow-xl animate-fade">
+      <h3 class="font-bold text-lg mb-2">Selesaikan & Nilai Kuis?</h3>
+      <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4" id="submitModalDesc">
+        Pastikan semua soal sudah kamu periksa sebelum mengakhiri simulasi.
+      </p>
+      <div class="grid grid-cols-3 gap-2 mb-5 text-center">
+        <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800">
+          <div class="text-xs text-slate-500">Terjawab</div>
+          <div class="font-bold text-base text-indigo-600 dark:text-indigo-400" id="modalAnsweredCount">0</div>
+        </div>
+        <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800">
+          <div class="text-xs text-slate-500">Kosong</div>
+          <div class="font-bold text-base text-rose-600 dark:text-rose-400" id="modalUnansweredCount">50</div>
+        </div>
+        <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800">
+          <div class="text-xs text-slate-500">Ragu-ragu</div>
+          <div class="font-bold text-base text-amber-600 dark:text-amber-400" id="modalFlaggedCount">0</div>
+        </div>
+      </div>
+      <div class="flex items-center justify-end gap-2.5">
+        <button onclick="closeSubmitModal()" class="px-4 py-2.5 rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800">
+          Kembali Cek
+        </button>
+        <button onclick="finalizeQuiz()" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm">
+          Ya, Lihat Nilai & Pembahasan
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESET CONFIRMATION MODAL -->
+  <div id="resetModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-sm rounded-3xl border border-slate-200 dark:border-slate-800 p-6 shadow-xl animate-fade">
+      <h3 class="font-bold text-lg mb-2">Mulai Ulang Kuis?</h3>
+      <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-5">
+        Semua jawaban pada sesi aktif saat ini akan dihapus dan timer di-reset. Riwayat nilai yang sudah tersimpan sebelumnya tetap aman.
+      </p>
+      <div class="flex items-center justify-end gap-2.5">
+        <button onclick="closeResetModal()" class="px-4 py-2 rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700">Batal</button>
+        <button onclick="executeResetQuiz()" class="px-4 py-2 rounded-xl text-sm font-bold bg-rose-600 hover:bg-rose-700 text-white">Reset Sekarang</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HISTORY MODAL -->
+  <div id="historyModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-2xl rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-xl max-h-[88vh] flex flex-col animate-fade">
+      <div class="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-800">
+        <div>
+          <h3 class="font-bold text-lg">Riwayat Pengerjaan Kuis</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Tersimpan otomatis di browser (localStorage)</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="clearAllHistory()" id="clearHistoryBtn" class="hidden px-3 py-1.5 rounded-xl text-xs font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/50 border border-rose-200 dark:border-rose-900">
+            Hapus Semua
+          </button>
+          <button onclick="closeHistoryModal()" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="historyListContainer" class="flex-1 overflow-y-auto custom-scroll py-4 space-y-3"></div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toastBox" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-opacity duration-200">
+    <div id="toastMessage" class="px-4 py-2 rounded-full bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-semibold shadow-lg"></div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. BANK DATA 50 SOAL LENGKAP + PEMBAHASAN MENDALAM BAHASA INDONESIA
+    // =========================================================================
+    const TOPICS = [
+      { id: 1, name: "Opinion & Agreement", range: [1, 10], label: "No. 1–10: Asking/Giving Opinion, Agreement & Disagreement" },
+      { id: 2, name: "Descriptive Text", range: [11, 20], label: "No. 11–20: Descriptive Text (Topic, Detail, Purpose)" },
+      { id: 3, name: "Simple Present Tense", range: [21, 30], label: "No. 21–30: Simple Present Tense (Cloze Text)" },
+      { id: 4, name: "Adj. Phrase & Clause", range: [31, 40], label: "No. 31–40: Adjective Phrase & Adjective Clause" },
+      { id: 5, name: "Analytical Exposition", range: [41, 50], label: "No. 41–50: Analytical Exposition Text" }
+    ];
+
+    const PASSAGES = {
+      harau: {
+        title: "Teks Deskriptif — Harau Valley (Untuk Soal No. 11–12)",
+        text: "Harau Valley, located in Lima Puluh Kota Regency, West Sumatra, is a breathtaking canyon surrounded by towering granite cliffs that reach up to 150 meters high. Lush green rice fields stretch across the valley floor, creating a striking contrast against the steep red-and-gray rock walls. Several crystal-clear waterfalls cascade down the cliffs, filling the valley with a soothing natural symphony."
+      },
+      rafflesia: {
+        title: "Teks Deskriptif — Rafflesia arnoldii (Untuk Soal No. 13–15)",
+        text: "The Rafflesia arnoldii, native to the rainforests of Sumatra and Borneo, is famous for producing the largest individual flower on Earth. This parasitic plant has no visible leaves, stems, or roots; instead, it lives inside the tissue of a host vine. When it blooms, its thick, reddish-brown petals with white spots can grow over one meter in diameter and emit a strong odor of decaying flesh to attract carrion flies for pollination."
+      },
+      jamgadang: {
+        title: "Teks Deskriptif — Jam Gadang (Untuk Soal No. 16–17)",
+        text: "Jam Gadang is an iconic clock tower situated in the heart of Bukittinggi, West Sumatra. Built in 1926 during the Dutch colonial era, the tower stands 26 meters tall and features a distinctive roof shaped like the traditional Minangkabau rumah gadang horn. Interestingly, the clock mechanism inside is identical to the one used in London's Big Ben, and the number four on its dial is written as 'IIII' instead of the standard Roman numeral 'IV'."
+      },
+      komodo: {
+        title: "Teks Deskriptif — Komodo Island (Untuk Soal No. 18–20)",
+        text: "Komodo Island, part of Komodo National Park in East Nusa Tenggara, is world-renowned as the natural habitat of the Komodo dragon, the largest living lizard species. The island's landscape is dominated by dry savannah hills, rugged volcanic slopes, and pink-sand beaches formed by crushed red coral mixed with white sand. Despite its arid climate, the island supports diverse wildlife, including Timor deer, wild boars, and various tropical birds."
+      },
+      cloze1: {
+        title: "Cloze Text 1 — Pak Rahmat's Coffee Plantation (Untuk Soal No. 21–25)",
+        text: "Every morning, Pak Rahmat (21) _____ up at 5:00 AM to tend his coffee plantation. He carefully (22) _____ the soil moisture and removes any weeds around the young trees. His wife usually (23) _____ him a thermos of warm tea before she goes to the market. Together, they (24) _____ the farm with great dedication because quality coffee beans (25) _____ consistent care."
+      },
+      cloze2: {
+        title: "Cloze Text 2 — Boiling Point of Water (Untuk Soal No. 26–30)",
+        text: "Water (26) _____ at 100 degrees Celsius under standard atmospheric pressure. However, it (27) _____ at a lower temperature on high mountains because air pressure (28) _____ with altitude. Scientists (29) _____ this principle in many industrial processes, and every high school student (30) _____ it in physics class."
+      },
+      finlit: {
+        title: "Analytical Exposition Text 1 — Financial Literacy (Untuk Soal No. 41–45)",
+        text: "Financial literacy should be taught as a mandatory subject in high schools. First, many teenagers graduate without understanding basic concepts such as budgeting, compound interest, and debt management. As a result, young adults often fall into financial traps like high-interest consumer loans. Second, early financial education builds disciplined saving habits that protect students from future economic shocks. Therefore, integrating financial literacy into the high school curriculum is essential to prepare students for independent adulthood."
+      },
+      exercise: {
+        title: "Analytical Exposition Text 2 — Regular Physical Exercise (Untuk Soal No. 46–50)",
+        text: "Regular physical exercise is vital for maintaining both mental sharpness and physical health among teenagers. Firstly, aerobic activities like running or swimming increase blood flow to the brain, which enhances memory retention and concentration during study sessions. Secondly, physical workouts trigger the release of endorphins, natural chemicals that reduce stress and anxiety caused by academic pressure. Furthermore, consistent exercise strengthens the immune system and prevents sedentary lifestyle diseases. In conclusion, making time for exercise every week is a smart investment for every student's well-being."
+      }
+    };
+
+    const QUESTIONS = [
+      // BAGIAN 1: ASKING & GIVING OPINION, AGREEMENT, DISAGREEMENT (1-10)
+      {
+        id: 1, topicId: 1,
+        question: "Rani: \"Our school plans to ban plastic bottles in the canteen next month. _____?\"\nDika: \"I think it is a brilliant idea to reduce plastic waste.\"\n\nWhich expression best completes the dialogue?",
+        options: [
+          "What do you think about it",
+          "Do you agree with me",
+          "Why did you buy it",
+          "Where is the canteen"
+        ],
+        answer: 0,
+        explanation: "<b>Jawaban Benar: A (What do you think about it)</b><br><b>Analisis Konteks:</b> Dika menjawab dengan ungkapan <i>giving opinion</i> (<i>\"I think it is a brilliant idea...\"</i>). Oleh karena itu, Rani sedang menanyakan pendapat (<i>asking for opinion</i>) tentang rencana sekolah melarang botol plastik.<br><b>Mengapa opsi lain salah:</b><br>• <b>B:</b> Meminta persetujuan (<i>asking for agreement</i>), biasanya dijawab dengan <i>Yes, I agree</i> atau <i>No, I don't</i>.<br>• <b>C & D:</b> Tidak nyambung dengan topik rencana larangan botol plastik."
+      },
+      {
+        id: 2, topicId: 1,
+        question: "Bima: \"Do you agree if we hold our study group at the city library this Saturday?\"\nSari: \"_____. It is quiet and has free Wi-Fi, so we can focus better.\"\n\nWhich expression best completes Sari's response?",
+        options: [
+          "I strongly disagree",
+          "That's a great idea",
+          "I don't think so",
+          "That's out of the question"
+        ],
+        answer: 1,
+        explanation: "<b>Jawaban Benar: B (That's a great idea)</b><br><b>Analisis Konteks:</b> Kalimat lanjutan Sari (<i>\"It is quiet and has free Wi-Fi, so we can focus better\"</i>) menunjukkan alasan yang mendukung usulan Bima. Maka, ungkapan yang tepat adalah persetujuan (<i>agreement</i>).<br><b>Mengapa opsi lain salah:</b><br>• <b>A, C, dan D:</b> Semuanya adalah ungkapan ketidaksetujuan/penolakan (<i>disagreement</i>) yang bertentangan dengan kalimat pendukung setelahnya."
+      },
+      {
+        id: 3, topicId: 1,
+        question: "Teacher: \"Some students believe that using AI tools makes learners lazy. What is your perspective, Arfan?\"\nArfan: \"_____, AI can actually boost productivity if students use it ethically as a learning assistant.\"\n\nWhich expression best fits the blank?",
+        options: [
+          "What is your opinion",
+          "Do you mind if",
+          "From my point of view",
+          "I couldn't agree less"
+        ],
+        answer: 2,
+        explanation: "<b>Jawaban Benar: C (From my point of view)</b><br><b>Analisis Konteks:</b> Guru menanyakan sudut pandang Arfan (<i>\"What is your perspective, Arfan?\"</i>). Arfan kemudian menyampaikan pendapat pribadinya menggunakan frasa <i>giving opinion</i>: <i>\"From my point of view...\"</i> (Menurut sudut pandang saya...).<br><b>Mengapa opsi lain salah:</b><br>• <b>A:</b> Ungkapan menanyakan pendapat, bukan memberi pendapat.<br>• <b>B:</b> Ungkapan meminta izin.<br>• <b>D:</b> Ungkapan ketidaksetujuan total."
+      },
+      {
+        id: 4, topicId: 1,
+        question: "Nadia: \"I believe watching movies without subtitles is the fastest way to master English.\"\nRafi: \"_____. For beginners, removing subtitles right away can make them frustrated because they miss the context.\"\n\nWhich expression shows polite disagreement?",
+        options: [
+          "You are completely right",
+          "I couldn't agree more",
+          "I see your point, but I beg to differ",
+          "That's exactly what I think"
+        ],
+        answer: 2,
+        explanation: "<b>Jawaban Benar: C (I see your point, but I beg to differ)</b><br><b>Analisis Konteks:</b> Rafi memberikan argumen yang berlawanan dengan pendapat Nadia (menghapus subtitle langsung membuat pemula frustrasi). Frasa <i>\"I see your point, but I beg to differ\"</i> adalah ungkapan ketidaksetujuan secara sopan (<i>polite disagreement</i>) yang artinya \"Saya mengerti maksudmu, tetapi saya berbeda pendapat\".<br><b>Mengapa opsi lain salah:</b><br>• <b>A, B, dan D:</b> Semuanya menyatakan persetujuan penuh (<i>strong agreement</i>)."
+      },
+      {
+        id: 5, topicId: 1,
+        question: "Razaq: \"Social media algorithms often trap users in echo chambers.\"\nFajar: \"_____. People end up only seeing content that reinforces their existing beliefs.\"\n\nWhich expression best completes the dialogue?",
+        options: [
+          "You took the words right out of my mouth",
+          "I'm afraid I disagree",
+          "That doesn't make sense",
+          "Are you sure about that"
+        ],
+        answer: 0,
+        explanation: "<b>Jawaban Benar: A (You took the words right out of my mouth)</b><br><b>Analisis Konteks:</b> Fajar memperkuat pernyataan Razaq dengan menjelaskan dampak <i>echo chambers</i>. Idiom <i>\"You took the words right out of my mouth\"</i> berarti \"Kamu baru saja mengatakan persis apa yang ada di pikiranku\" (ungkapan persetujuan kuat).<br><b>Mengapa opsi lain salah:</b><br>• <b>B, C, dan D:</b> Menyatakan ketidaksetujuan atau keraguan."
+      },
+      {
+        id: 6, topicId: 1,
+        question: "Lina: \"In my _____, public transportation in our city needs better integration.\"\nTono: \"I agree. Connecting bus routes with train stations would save a lot of time.\"\n\nWhich word best completes Lina's sentence?",
+        options: [
+          "agree",
+          "opinion",
+          "thinking",
+          "argue"
+        ],
+        answer: 1,
+        explanation: "<b>Jawaban Benar: B (opinion)</b><br><b>Analisis Tata Bahasa (Collocation):</b> Pola baku untuk mengawali opini adalah <i>\"In my opinion, ...\"</i> (Menurut pendapat saya) atau <i>\"In my view, ...\"</i>. Kata setelah kata ganti kepunyaan <i>my</i> harus berupa kata benda (<i>noun</i>).<br><b>Mengapa opsi lain salah:</b><br>• <b>A & D:</b> Kata kerja (<i>verb</i>).<br>• <b>C:</b> Tidak membentuk kolokasi baku setelah <i>In my...</i>."
+      },
+      {
+        id: 7, topicId: 1,
+        question: "Maya: \"Do you think electric motorcycles are practical for long-distance trips?\"\nAndi: \"To be _____, I doubt it because charging stations are still rare outside big cities.\"\n\nWhich word best completes Andi's response?",
+        options: [
+          "agree",
+          "honest",
+          "opinion",
+          "believe"
+        ],
+        answer: 1,
+        explanation: "<b>Jawaban Benar: B (honest)</b><br><b>Analisis Tata Bahasa:</b> Frasa idiomatik untuk menyampaikan pendapat secara jujur dan terus terang adalah <i>\"To be honest, ...\"</i> (Jujur saja...). Setelah <i>to be</i> diperlukan kata sifat (<i>adjective</i>).<br><b>Mengapa opsi lain salah:</b><br>• <b>A & D:</b> Kata kerja (<i>verb</i>).<br>• <b>C:</b> Kata benda (<i>noun</i>)."
+      },
+      {
+        id: 8, topicId: 1,
+        question: "Deni: \"We should allocate more budget for the school science fair.\"\nPutri: \"I _____ agree with you. Our physics and chemistry clubs need better equipment to showcase their projects.\"\n\nWhich word best completes Putri's sentence?",
+        options: [
+          "hardly",
+          "never",
+          "totally",
+          "rarely"
+        ],
+        answer: 2,
+        explanation: "<b>Jawaban Benar: C (totally)</b><br><b>Analisis Makna & Grammar:</b> Putri mendukung usulan Deni dengan memberikan alasan kuat. Kata keterangan (<i>adverb</i>) yang memperkuat kata kerja <i>agree</i> adalah <i>totally</i> (<i>\"I totally agree with you\"</i> = Saya sepenuhnya setuju denganmu).<br><b>Mengapa opsi lain salah:</b><br>• <b>A (hardly), B (never), D (rarely):</b> Semuanya bermakna negatif/jarang sehingga berlawanan dengan alasan yang diberikan Putri."
+      },
+      {
+        id: 9, topicId: 1,
+        question: "Eko: \"What is your _____ on the new school uniform policy?\"\nSinta: \"Personally, I find the new design much more comfortable for outdoor activities.\"\n\nWhich word best completes Eko's question?",
+        options: [
+          "take",
+          "agree",
+          "say",
+          "tell"
+        ],
+        answer: 0,
+        explanation: "<b>Jawaban Benar: A (take)</b><br><b>Analisis Kosakata:</b> Dalam bahasa Inggris, kata benda <i>take</i> dalam frasa <i>\"What is your take on...?\"</i> berarti \"Apa pandangan/pendapatmu mengenai...?\". Setelah <i>your</i> dibutuhkan kata benda (<i>noun</i>).<br><b>Mengapa opsi lain salah:</b><br>• <b>B, C, dan D:</b> Merupakan kata kerja (<i>verb</i>) yang tidak tepat diletakkan setelah <i>your</i> dalam konteks ini."
+      },
+      {
+        id: 10, topicId: 1,
+        question: "Rian: \"Online learning is far superior to face-to-face classes.\"\nGita: \"I _____ with that statement. Direct interaction with teachers helps students grasp complex concepts faster.\"\n\nWhich word best completes Gita's response?",
+        options: [
+          "support",
+          "concur",
+          "disagree",
+          "approve"
+        ],
+        answer: 2,
+        explanation: "<b>Jawaban Benar: C (disagree)</b><br><b>Analisis Konteks:</b> Rian menyebut belajar daring jauh lebih unggul, sedangkan Gita membantahnya dengan menekankan keunggulan interaksi tatap muka langsung dengan guru. Kata kerja yang diikuti preposisi <i>with</i> untuk menyatakan ketidaksetujuan adalah <i>disagree</i> (<i>\"I disagree with that statement\"</i>).<br><b>Mengapa opsi lain salah:</b><br>• <b>A, B (concur = setuju), dan D:</b> Semuanya bermakna setuju/mendukung."
+      },
+
+      // BAGIAN 2: DESCRIPTIVE TEXT (11-20)
+      {
+        id: 11, topicId: 2, passageKey: "harau",
+        question: "What is the main topic of the text?",
+        options: [
+          "The history of Lima Puluh Kota Regency",
+          "The natural beauty and landscape of Harau Valley",
+          "How granite cliffs are formed in Sumatra",
+          "Rice farming techniques in West Sumatra"
+        ],
+        answer: 1,
+        explanation: "<b>Jawaban Benar: B (The natural beauty and landscape of Harau Valley)</b><br><b>Analisis Teks:</b> Seluruh kalimat dalam paragraf menggambarkan keindahan alam dan bentang alam (<i>landscape</i>) Lembah Harau: ngarai yang memukau, tebing granit menjulang, hamparan sawah hijau, dan air terjun jernih.<br><b>Mengapa opsi lain salah:</b><br>• <b>A, C, dan D:</b> Tidak dibahas sama sekali di dalam teks (sejarah kabupaten, proses geologis tebing, maupun teknik bertani)."
+      },
+      {
+        id: 12, topicId: 2, passageKey: "harau",
+        question: "Based on the text about Harau Valley in question 11, how tall can the granite cliffs reach?",
+        options: [
+          "Up to 50 meters high",
+          "More than 500 meters high",
+          "Up to 150 meters high",
+          "Around 15 meters high"
+        ],
+        answer: 2,
+        explanation: "<b>Jawaban Benar: C (Up to 150 meters high)</b><br><b>Analisis Informasi Rinci:</b> Pada kalimat pertama tertulis secara eksplisit: <i>\"...surrounded by towering granite cliffs that reach up to 150 meters high.\"</i> (dikelilingi oleh tebing granit menjulang yang mencapai ketinggian hingga 150 meter).<br><b>Mengapa opsi lain salah:</b><br>• <b>A, B, dan D:</b> Angka ketinggian tidak sesuai dengan data di dalam teks."
+      },
+      {
+        id: 13, topicId: 2, passageKey: "rafflesia",
+        question: "What is the communicative purpose of the text?",
+        options: [
+          "To persuade people to plant Rafflesia in gardens",
+          "To describe the specific characteristics of Rafflesia arnoldii",
+          "To narrate a story about finding a rare flower",
+          "To explain how to cure parasitic plant diseases"
+        ],
+        answer: 1,
+        explanation: "<b>Jawaban Benar: B (To describe the specific characteristics of Rafflesia arnoldii)</b><br><b>Analisis Tujuan Teks (Communicative Purpose):</b> Teks tersebut merupakan <i>Descriptive Text</i> yang bertujuan mendeskripsikan ciri-ciri spesifik dari subjek tertentu (<i>Rafflesia arnoldii</i>), mulai dari habitat, sifat parasit, ukuran kelopak, hingga baunya.<br><b>Mengapa opsi lain salah:</b><br>• <b>A:</b> Tujuan teks <i>Hortatory/Analytical Exposition</i>.<br>• <b>C:</b> Tujuan teks <i>Narrative/Recount</i>.<br>• <b>D:</b> Tujuan teks <i>Procedure/Explanation</i>."
+      },
+      {
+        id: 14, topicId: 2, passageKey: "rafflesia",
+        question: "Based on the text about Rafflesia arnoldii in question 13, why does the flower release a foul smell?",
+        options: [
+          "To protect its leaves from hungry herbivores",
+          "To keep bees away from its host vine",
+          "To draw carrion flies that help pollinate the flower",
+          "To absorb nutrients from decaying wood"
+        ],
+        answer: 2,
+        explanation: "<b>Jawaban Benar: C (To draw carrion flies that help pollinate the flower)</b><br><b>Analisis Informasi Rinci:</b> Kalimat terakhir menyebutkan: <i>\"...emit a strong odor of decaying flesh to attract carrion flies for pollination.\"</i> Kata <i>draw</i> bersinonim dengan <i>attract</i> (menarik perhatian lalat bangkai untuk membantu penyerbukan).<br><b>Mengapa opsi lain salah:</b><br>• <b>A:</b> Rafflesia tidak memiliki daun (<i>no visible leaves</i>).<br>• <b>B & D:</b> Tidak sesuai dengan informasi dalam bacaan."
+      },
+      {
+        id: 15, topicId: 2, passageKey: "rafflesia",
+        question: "Based on the text in question 13, which statement is TRUE about Rafflesia arnoldii?",
+        options: [
+          "It grows tall green stems and wide leaves.",
+          "It is native to the deserts of eastern Indonesia.",
+          "Its flower diameter can exceed one meter when blooming.",
+          "It attracts butterflies with a sweet floral scent."
+        ],
+        answer: 2,
+        explanation: "<b>Jawaban Benar: C (Its flower diameter can exceed one meter when blooming.)</b><br><b>Analisis Pernyataan Benar:</b> Dalam teks tertulis <i>\"When it blooms, its thick, reddish-brown petals with white spots can grow over one meter in diameter...\"</i> (<i>exceed</i> = melebihi = <i>over</i>).<br><b>Mengapa opsi lain salah:</b><br>• <b>A:</b> Salah, teks menyebut <i>\"has no visible leaves, stems, or roots\"</i>.<br>• <b>B:</b> Salah, asalnya dari hutan hujan Sumatra dan Kalimantan, bukan gurun.<br>• <b>D:</b> Salah, mengeluarkan bau daging busuk untuk menarik lalat bangkai, bukan aroma manis untuk kupu-kupu."
+      },
+      {
+        id: 16, topicId: 2, passageKey: "jamgadang",
+        question: "What makes the clock face of Jam Gadang unique according to the text?",
+        options: [
+          "It has digital LED hands that glow at night.",
+          "The number four is written as 'IIII' rather than 'IV'.",
+          "It only displays twelve Roman numerals in reverse.",
+          "The clock face is shaped like a buffalo horn."
+        ],
+        answer: 1,
+        explanation: "<b>Jawaban Benar: B (The number four is written as 'IIII' rather than 'IV'.)</b><br><b>Analisis Informasi Rinci:</b> Kalimat terakhir menjelaskan keunikan pada permukaan jam (<i>dial / clock face</i>): <i>\"...and the number four on its dial is written as 'IIII' instead of the standard Roman numeral 'IV'.\"</i><br><b>Mengapa opsi lain salah:</b><br>• <b>A & C:</b> Tidak disebutkan dalam teks.<br>• <b>D:</b> Yang berbentuk seperti tanduk rumah gadang adalah atap menaranya (<i>roof</i>), bukan permukaan jamnya."
+      },
+      {
+        id: 17, topicId: 2, passageKey: "jamgadang",
+        question: "In the Jam Gadang text (question 16), the word \"distinctive\" in \"features a distinctive roof\" is closest in meaning to _____.",
+        options: [
+          "ordinary",
+          "characteristic",
+          "hidden",
+          "temporary"
+        ],
+        answer: 1,
+        explanation: "<b>Jawaban Benar: B (characteristic)</b><br><b>Analisis Kosakata (Synonym):</b> Kata <i>distinctive</i> berarti \"khas, unik, atau mudah dibedakan dari yang lain\". Sinonim yang paling tepat adalah <i>characteristic</i> (khas/berciri khas).<br><b>Mengapa opsi lain salah:</b><br>• <b>A (ordinary):</b> Biasa saja (antonim).<br>• <b>C (hidden):</b> Tersembunyi.<br>• <b>D (temporary):</b> Sementara."
+      },
+      {
+        id: 18, topicId: 2, passageKey: "komodo",
+        question: "What is the main focus of the text?",
+        options: [
+          "The feeding habits of Komodo dragons in zoos",
+          "The history of East Nusa Tenggara tourism",
+          "The geographical features and wildlife of Komodo Island",
+          "How volcanic eruptions destroyed Komodo National Park"
+        ],
+        answer: 2,
+        explanation: "<b>Jawaban Benar: C (The geographical features and wildlife of Komodo Island)</b><br><b>Analisis Topik:</b> Teks mendeskripsikan kondisi geografis Pulau Komodo (bukit sabana kering, lereng vulkanik, pantai pasir merah muda) serta satwa liar yang hidup di sana (komodo, rusa Timor, babi hutan, burung tropis).<br><b>Mengapa opsi lain salah:</b><br>• <b>A, B, dan D:</b> Tidak dibahas dalam teks."
+      },
+      {
+        id: 19, topicId: 2, passageKey: "komodo",
+        question: "According to the text in question 18, how are the pink-sand beaches on Komodo Island formed?",
+        options: [
+          "From red volcanic lava cooling in the ocean",
+          "From pink algae washed ashore during storms",
+          "From crushed red coral blending with white sand",
+          "From dyed sand imported for tourism"
+        ],
+        answer: 2,
+        explanation: "<b>Jawaban Benar: C (From crushed red coral blending with white sand)</b><br><b>Analisis Informasi Rinci:</b> Kalimat kedua menyatakan: <i>\"...pink-sand beaches formed by crushed red coral mixed with white sand.\"</i> (terbentuk dari pecahan karang merah yang bercampur dengan pasir putih).<br><b>Mengapa opsi lain salah:</b><br>• <b>A, B, dan D:</b> Informasi rekaan yang tidak ada di dalam teks."
+      },
+      {
+        id: 20, topicId: 2, passageKey: "komodo",
+        question: "Which of the following is NOT mentioned as wildlife living on Komodo Island in question 18?",
+        options: [
+          "Timor deer",
+          "Wild boars",
+          "Sumatran tigers",
+          "Tropical birds"
+        ],
+        answer: 2,
+        explanation: "<b>Jawaban Benar: C (Sumatran tigers)</b><br><b>Analisis Pengecualian (NOT mentioned):</b> Kalimat terakhir menyebutkan: <i>\"...including Timor deer, wild boars, and various tropical birds\"</i> serta <i>Komodo dragon</i> di kalimat pertama. Harimau Sumatra (<i>Sumatran tigers</i>) tidak disebutkan dan memang tidak hidup di Pulau Komodo.<br><b>Mengapa opsi lain salah:</b><br>• <b>A, B, dan D:</b> Semuanya disebutkan secara eksplisit dalam teks."
+      },
+
+      // BAGIAN 3: SIMPLE PRESENT TENSE CLOZE TEXT (21-30)
+      {
+        id: 21, topicId: 3, passageKey: "cloze1",
+        question: "Which verb best fills blank (21)?\n\"Every morning, Pak Rahmat (21) _____ up at 5:00 AM to tend his coffee plantation.\"",
+        options: [
+          "wakes",
+          "wake",
+          "woke",
+          "waking"
+        ],
+        answer: 0,
+        explanation: "<b>Jawaban Benar: A (wakes)</b><br><b>Analisis Grammar (Simple Present Tense):</b> Penanda waktu <i>\"Every morning\"</i> menunjukkan kebiasaan rutin (<i>habitual action</i>) sehingga menggunakan <b>Simple Present Tense</b>. Karena subjeknya tunggal orang ketiga (<i>Pak Rahmat = He</i>), kata kerja dasar wajib ditambah akhiran <b>-s</b> menjadi <i>wakes</i>.<br><b>Mengapa opsi lain salah:</b><br>• <b>B (wake):</b> Untuk subjek jamak (I/You/We/They).<br>• <b>C (woke):</b> Bentuk lampau (Verb 2).<br>• <b>D (waking):</b> Participle tanpa auxiliary <i>is</i>."
+      },
+      {
+        id: 22, topicId: 3, passageKey: "cloze1",
+        question: "Referring to the cloze text in question 21, which verb best fills blank (22)?\n\"He carefully (22) _____ the soil moisture and removes any weeds around the young trees.\"",
+        options: [
+          "inspect",
+          "inspects",
+          "inspected",
+          "inspecting"
+        ],
+        answer: 1,
+        explanation: "<b>Jawaban Benar: B (inspects)</b><br><b>Analisis Grammar:</b> Subjek kalimat adalah <i>He</i> (orang ketiga tunggal) dalam konteks Simple Present Tense (sejajar dengan kata kerja <i>removes</i> setelah kata hubung <i>and</i>). Maka kata kerja <i>inspect</i> mendapat akhiran <b>-s</b> menjadi <i>inspects</i>.<br><b>Mengapa opsi lain salah:</b><br>• <b>A:</b> Tanpa akhiran -s.<br>• <b>C:</b> Past tense (Verb 2).<br>• <b>D:</b> Bentuk -ing."
+      },
+      {
+        id: 23, topicId: 3, passageKey: "cloze1",
+        question: "Referring to the cloze text in question 21, which verb best fills blank (23)?\n\"His wife usually (23) _____ him a thermos of warm tea before she goes to the market.\"",
+        options: [
+          "bring",
+          "brought",
+          "brings",
+          "bringing"
+        ],
+        answer: 2,
+        explanation: "<b>Jawaban Benar: C (brings)</b><br><b>Analisis Grammar:</b> Adverb of frequency <i>\"usually\"</i> dan klausa <i>\"before she goes\"</i> menandakan Simple Present Tense. Subjek <i>His wife</i> (<i>She</i>, tunggal) membutuhkan kata kerja berakhiran <b>-s</b>: <i>brings</i>.<br><b>Mengapa opsi lain salah:</b><br>• <b>A:</b> Untuk subjek jamak.<br>• <b>B:</b> Past tense.<br>• <b>D:</b> Bentuk -ing."
+      },
+      {
+        id: 24, topicId: 3, passageKey: "cloze1",
+        question: "Referring to the cloze text in question 21, which verb best fills blank (24)?\n\"Together, they (24) _____ the farm with great dedication...\"",
+        options: [
+          "manages",
+          "manage",
+          "managed",
+          "managing"
+        ],
+        answer: 1,
+        explanation: "<b>Jawaban Benar: B (manage)</b><br><b>Analisis Grammar:</b> Subjek kalimat ini adalah <i>they</i> (jamak: Pak Rahmat dan istrinya). Dalam Simple Present Tense, subjek jamak menggunakan kata kerja bentuk dasar (<i>base verb / Verb 1</i>) tanpa akhiran -s/-es, yaitu <i>manage</i>.<br><b>Mengapa opsi lain salah:</b><br>• <b>A (manages):</b> Hanya untuk subjek tunggal (He/She/It).<br>• <b>C:</b> Past tense.<br>• <b>D:</b> Bentuk -ing."
+      },
+      {
+        id: 25, topicId: 3, passageKey: "cloze1",
+        question: "Referring to the cloze text in question 21, which verb best fills blank (25)?\n\"...because quality coffee beans (25) _____ consistent care.\"",
+        options: [
+          "requires",
+          "required",
+          "require",
+          "requiring"
+        ],
+        answer: 2,
+        explanation: "<b>Jawaban Benar: C (require)</b><br><b>Analisis Grammar:</b> Subjek klausa ini adalah <i>quality coffee beans</i> (jamak, ditandai dengan kata benda jamak <i>beans</i>). Karena merupakan kebenaran umum/fakta dalam Simple Present Tense dengan subjek jamak, kata kerjanya adalah <i>require</i> (tanpa -s).<br><b>Mengapa opsi lain salah:</b><br>• <b>A (requires):</b> Untuk subjek tunggal.<br>• <b>B:</b> Past tense.<br>• <b>D:</b> Bentuk -ing."
+      },
+      {
+        id: 26, topicId: 3, passageKey: "cloze2",
+        question: "Which verb best fills blank (26)?\n\"Water (26) _____ at 100 degrees Celsius under standard atmospheric pressure.\"",
+        options: [
+          "boil",
+          "boils",
+          "boiled",
+          "boiling"
+        ],
+        answer: 1,
+        explanation: "<b>Jawaban Benar: B (boils)</b><br><b>Analisis Grammar:</b> Kalimat ini menyatakan fakta ilmiah (<i>general truth</i>), sehingga wajib memakai <b>Simple Present Tense</b>. Subjek <i>Water</i> adalah kata benda tak dapat dihitung (<i>uncountable noun</i>) yang dianggap tunggal (<i>It</i>), sehingga kata kerjanya ditambah <b>-s</b> menjadi <i>boils</i>.<br><b>Mengapa opsi lain salah:</b><br>• <b>A:</b> Untuk subjek jamak.<br>• <b>C:</b> Past tense.<br>• <b>D:</b> Bentuk -ing."
+      },
+      {
+        id: 27, topicId: 3, passageKey: "cloze2",
+        question: "Referring to the cloze text in question 26, which verb best fills blank (27)?\n\"However, it (27) _____ at a lower temperature on high mountains...\"",
+        options: [
+          "evaporate",
+          "evaporated",
+          "evaporates",
+          "evaporating"
+        ],
+        answer: 2,
+        explanation: "<b>Jawaban Benar: C (evaporates)</b><br><b>Analisis Grammar:</b> Kata ganti <i>it</i> merujuk pada <i>water</i> (tunggal) dan menjelaskan fakta sains dalam Simple Present Tense. Maka kata kerja <i>evaporate</i> ditambah <b>-s</b> menjadi <i>evaporates</i>.<br><b>Mengapa opsi lain salah:</b><br>• <b>A:</b> Tanpa -s.<br>• <b>B:</b> Past tense.<br>• <b>D:</b> Bentuk -ing."
+      },
+      {
+        id: 28, topicId: 3, passageKey: "cloze2",
+        question: "Referring to the cloze text in question 26, which verb best fills blank (28)?\n\"...because air pressure (28) _____ with altitude.\"",
+        options: [
+          "decrease",
+          "decreases",
+          "decreased",
+          "decreasing"
+        ],
+        answer: 1,
+        explanation: "<b>Jawaban Benar: B (decreases)</b><br><b>Analisis Grammar:</b> Subjek klausa adalah <i>air pressure</i> (tunggal / uncountable noun) dalam pernyataan fakta ilmiah. Maka kata kerja <i>decrease</i> memperoleh akhiran <b>-s</b> menjadi <i>decreases</i>.<br><b>Mengapa opsi lain salah:</b><br>• <b>A:</b> Untuk subjek jamak.<br>• <b>C:</b> Past tense.<br>• <b>D:</b> Bentuk -ing."
+      },
+      {
+        id: 29, topicId: 3, passageKey: "cloze2",
+        question: "Referring to the cloze text in question 26, which verb best fills blank (29)?\n\"Scientists (29) _____ this principle in many industrial processes...\"",
+        options: [
+          "applies",
+          "applied",
+          "apply",
+          "applying"
+        ],
+        answer: 2,
+        explanation: "<b>Jawaban Benar: C (apply)</b><br><b>Analisis Grammar:</b> Subjek kalimat adalah <i>Scientists</i> (jamak, berakhir dengan -s). Dalam Simple Present Tense, subjek jamak memakai kata kerja dasar tanpa imbuhan: <i>apply</i>.<br><b>Mengapa opsi lain salah:</b><br>• <b>A (applies):</b> Untuk subjek tunggal (<i>A scientist applies</i>).<br>• <b>B:</b> Past tense.<br>• <b>D:</b> Bentuk -ing."
+      },
+      {
+        id: 30, topicId: 3, passageKey: "cloze2",
+        question: "Referring to the cloze text in question 26, which verb best fills blank (30)?\n\"...and every high school student (30) _____ it in physics class.\"",
+        options: [
+          "learn",
+          "learned",
+          "learns",
+          "learning"
+        ],
+        answer: 2,
+        explanation: "<b>Jawaban Benar: C (learns)</b><br><b>Analisis Grammar:</b> Kata penentu <i>\"every\"</i> (<i>every high school student</i>) selalu diikuti kata benda tunggal dan diperlakukan sebagai subjek tunggal (<i>He/She</i>). Oleh karena itu, kata kerja mendapat akhiran <b>-s</b> menjadi <i>learns</i>.<br><b>Mengapa opsi lain salah:</b><br>• <b>A:</b> Untuk subjek jamak.<br>• <b>B:</b> Past tense.<br>• <b>D:</b> Bentuk -ing."
+      },
+
+      // BAGIAN 4: ADJECTIVE PHRASE & ADJECTIVE CLAUSE (31-40)
+      {
+        id: 31, topicId: 4,
+        question: "Identify the adjective phrase in the following sentence:\n\"The laptop sitting on the wooden desk belongs to my older brother.\"",
+        options: [
+          "The laptop",
+          "sitting on the wooden desk",
+          "belongs to",
+          "my older brother"
+        ],
+        answer: 1,
+        explanation: "<b>Jawaban Benar: B (sitting on the wooden desk)</b><br><b>Analisis Struktur:</b> <i>Adjective phrase</i> adalah kelompok kata tanpa subjek+predikat finit yang berfungsi menerangkan kata benda (<i>noun</i>). Frasa partisipial <i>\"sitting on the wooden desk\"</i> menerangkan kata benda <i>\"The laptop\"</i> (hasil reduksi dari klausa <i>that is sitting on the wooden desk</i>).<br><b>Mengapa opsi lain salah:</b><br>• <b>A & D:</b> Merupakan <i>Noun Phrase</i>.<br>• <b>C:</b> Merupakan kata kerja utama (<i>main verb</i>)."
+      },
+      {
+        id: 32, topicId: 4,
+        question: "Which of the following sentences contains an adjective phrase (NOT an adjective clause)?",
+        options: [
+          "The book that Dan Ariely wrote explains irrational human behavior.",
+          "The book written by Dan Ariely explains irrational human behavior.",
+          "Students who study consistently achieve higher scores.",
+          "The city where I was born is famous for its culinary heritage."
+        ],
+        answer: 1,
+        explanation: "<b>Jawaban Benar: B (The book written by Dan Ariely explains irrational human behavior.)</b><br><b>Analisis Struktur:</b> Frasa <i>\"written by Dan Ariely\"</i> adalah <i>Adjective Phrase</i> (past participle phrase) yang menerangkan <i>The book</i> tanpa menggunakan relative pronoun maupun kata kerja finit.<br><b>Mengapa opsi lain salah:</b><br>• <b>A:</b> Mengandung <i>adjective clause</i> (<i>that Dan Ariely wrote</i>).<br>• <b>C:</b> Mengandung <i>adjective clause</i> (<i>who study consistently</i>).<br>• <b>D:</b> Mengandung <i>adjective clause</i> (<i>where I was born</i>)."
+      },
+      {
+        id: 33, topicId: 4,
+        question: "In the sentence \"Students extremely eager to learn will always find good resources,\" what is the function of the phrase \"extremely eager to learn\"?",
+        options: [
+          "An adverbial clause modifying 'find'",
+          "A noun phrase acting as the object",
+          "An adjective phrase modifying 'Students'",
+          "An adjective clause with a relative pronoun"
+        ],
+        answer: 2,
+        explanation: "<b>Jawaban Benar: C (An adjective phrase modifying 'Students')</b><br><b>Analisis Struktur:</b> Inti dari frasa <i>\"extremely eager to learn\"</i> adalah kata sifat (<i>adjective</i>) <i>eager</i> yang diperluas dengan adverb <i>extremely</i> dan infinitive <i>to learn</i>. Frasa ini diletakkan tepat setelah kata benda <i>Students</i> untuk menerangkannya.<br><b>Mengapa opsi lain salah:</b><br>• <b>A:</b> Bukan klausa keterangan.<br>• <b>B:</b> Bukan frasa benda/objek.<br>• <b>D:</b> Tidak memiliki <i>relative pronoun</i> (who/that) maupun finite verb."
+      },
+      {
+        id: 34, topicId: 4,
+        question: "How can the adjective clause in \"The documents that are stored in the cloud can be accessed anywhere\" be reduced into an adjective phrase?",
+        options: [
+          "The documents storing in the cloud can be accessed anywhere.",
+          "The documents stored in the cloud can be accessed anywhere.",
+          "The documents that stored in the cloud can be accessed anywhere.",
+          "The documents are stored in the cloud can be accessed anywhere."
+        ],
+        answer: 1,
+        explanation: "<b>Jawaban Benar: B (The documents stored in the cloud can be accessed anywhere.)</b><br><b>Rumus Reduksi Adjective Clause (Pasif):</b> Jika <i>adjective clause</i> berbentuk pasif (<i>relative pronoun + to be + V3</i>: <i>that are stored</i>), cara meringkasnya menjadi <i>adjective phrase</i> adalah dengan menghapus <i>relative pronoun</i> (<i>that</i>) dan <i>to be</i> (<i>are</i>), menyisakan bentuk <b>Verb 3 (Past Participle)</b>: <i>stored in the cloud</i>.<br><b>Mengapa opsi lain salah:</b><br>• <b>A:</b> Menggunakan V-ing (bermakna aktif, padahal dokumen disimpan secara pasif).<br>• <b>C & D:</b> Struktur kalimat tidak gramatikal."
+      },
+      {
+        id: 35, topicId: 4,
+        question: "Identify the adjective phrase in the sentence:\n\"The bridge across the river was renovated last year.\"",
+        options: [
+          "The bridge",
+          "across the river",
+          "was renovated",
+          "last year"
+        ],
+        answer: 1,
+        explanation: "<b>Jawaban Benar: B (across the river)</b><br><b>Analisis Struktur:</b> Frasa preposisional <i>\"across the river\"</i> diletakkan tepat setelah kata benda <i>\"The bridge\"</i> untuk menjelaskan jembatan yang mana yang dimaksud. Karena berfungsi menerangkan kata benda, frasa ini berperan sebagai <i>Adjective Phrase</i>.<br><b>Mengapa opsi lain salah:</b><br>• <b>A:</b> Subjek (<i>Noun Phrase</i>).<br>• <b>C:</b> Predikat pasif (<i>Verb Phrase</i>).<br>• <b>D:</b> Keterangan waktu (<i>Adverbial Phrase</i>)."
+      },
+      {
+        id: 36, topicId: 4,
+        question: "Which sentence contains an adjective clause?",
+        options: [
+          "The girl wearing a blue jacket is my classmate.",
+          "The girl in the blue jacket is my classmate.",
+          "The girl who is wearing a blue jacket is my classmate.",
+          "Wearing a blue jacket, the girl entered the room."
+        ],
+        answer: 2,
+        explanation: "<b>Jawaban Benar: C (The girl who is wearing a blue jacket is my classmate.)</b><br><b>Analisis Struktur:</b> Klausa <i>\"who is wearing a blue jacket\"</i> memiliki <i>relative pronoun</i> (<i>who</i> sebagai subjek klausa) dan kata kerja finit (<i>is wearing</i>), serta menerangkan kata benda <i>The girl</i>. Itulah ciri khas <b>Adjective Clause</b>.<br><b>Mengapa opsi lain salah:</b><br>• <b>A & D:</b> Menggunakan <i>participial phrase</i> (adjective phrase).<br>• <b>B:</b> Menggunakan <i>prepositional phrase</i> (adjective phrase)."
+      },
+      {
+        id: 37, topicId: 4,
+        question: "Choose the correct relative pronoun to complete the adjective clause:\n\"The scientist _____ discovered the vaccine received an international award.\"",
+        options: [
+          "which",
+          "who",
+          "whom",
+          "whose"
+        ],
+        answer: 1,
+        explanation: "<b>Jawaban Benar: B (who)</b><br><b>Rumus Relative Pronoun:</b> Kata benda yang diterangkan adalah orang (<i>The scientist</i>), dan posisi yang kosong berfungsi sebagai <b>subjek</b> bagi kata kerja <i>discovered</i>. Maka relative pronoun yang tepat adalah <b>who</b>.<br><b>Mengapa opsi lain salah:</b><br>• <b>A (which):</b> Untuk benda atau hewan.<br>• <b>C (whom):</b> Untuk orang yang berposisi sebagai objek (diikuti subjek baru).<br>• <b>D (whose):</b> Untuk menyatakan kepemilikan (diikuti kata benda)."
+      },
+      {
+        id: 38, topicId: 4,
+        question: "Choose the correct relative pronoun to complete the sentence:\n\"The student _____ essay won first place was invited to speak at the seminar.\"",
+        options: [
+          "who",
+          "whom",
+          "whose",
+          "which"
+        ],
+        answer: 2,
+        explanation: "<b>Jawaban Benar: C (whose)</b><br><b>Rumus Relative Pronoun (Possessive):</b> Kata <i>essay</i> setelah bagian rumpang merupakan milik dari <i>The student</i> (esai milik siswa tersebut). Untuk menyatakan kepemilikan dalam <i>adjective clause</i>, digunakan <b>whose + noun</b>.<br><b>Mengapa opsi lain salah:</b><br>• <b>A (who) & B (whom):</b> Tidak bisa langsung diikuti kata benda milik (<i>essay</i>).<br>• <b>D (which):</b> Untuk benda, bukan kepemilikan orang."
+      },
+      {
+        id: 39, topicId: 4,
+        question: "What is the key structural difference between an adjective phrase and an adjective clause?",
+        options: [
+          "An adjective phrase always starts with 'who' or 'which', while a clause never does.",
+          "An adjective clause contains a subject and a finite verb, while an adjective phrase does not.",
+          "An adjective clause modifies verbs, while an adjective phrase modifies nouns.",
+          "An adjective phrase must be placed at the very end of a sentence."
+        ],
+        answer: 1,
+        explanation: "<b>Jawaban Benar: B (An adjective clause contains a subject and a finite verb, while an adjective phrase does not.)</b><br><b>Konsep Dasar Grammar:</b> Baik <i>adjective phrase</i> maupun <i>adjective clause</i> sama-sama berfungsi menerangkan kata benda (<i>noun/pronoun</i>). Perbedaan utamanya terletak pada struktur internal: <b>Clause</b> memiliki <i>subject + finite verb</i> (sering diawali relative pronoun), sedangkan <b>Phrase</b> hanyalah kumpulan kata tanpa <i>subject + finite verb</i>.<br><b>Mengapa opsi lain salah:</b><br>• <b>A:</b> Terbalik; justru <i>clause</i> yang diawali <i>who/which</i>.<br>• <b>C:</b> Keduanya menerangkan <i>noun</i>, bukan <i>verb</i>.<br>• <b>D:</b> Posisinya fleksibel tepat di dekat kata benda yang diterangkan."
+      },
+      {
+        id: 40, topicId: 4,
+        question: "Identify the adjective clause in the sentence:\n\"The application that Arfan built helps local UMKM sellers manage their orders.\"",
+        options: [
+          "The application",
+          "that Arfan built",
+          "helps local UMKM sellers",
+          "manage their orders"
+        ],
+        answer: 1,
+        explanation: "<b>Jawaban Benar: B (that Arfan built)</b><br><b>Analisis Struktur:</b> Bagian <i>\"that Arfan built\"</i> diawali oleh relative pronoun <i>that</i>, memiliki subjek (<i>Arfan</i>) dan kata kerja finit (<i>built</i>), serta berfungsi menjelaskan kata benda <i>\"The application\"</i>.<br><b>Mengapa opsi lain salah:</b><br>• <b>A:</b> Subjek utama kalimat (<i>Noun Phrase</i>).<br>• <b>C & D:</b> Bagian dari predikat utama kalimat."
+      },
+
+      // BAGIAN 5: ANALYTICAL EXPOSITION TEXT (41-50)
+      {
+        id: 41, topicId: 5, passageKey: "finlit",
+        question: "What is the main topic of the text?",
+        options: [
+          "How banks calculate compound interest for loans",
+          "The history of high school curriculum reforms",
+          "The importance of teaching financial literacy in high schools",
+          "Why teenagers prefer consumer loans over saving"
+        ],
+        answer: 2,
+        explanation: "<b>Jawaban Benar: C (The importance of teaching financial literacy in high schools)</b><br><b>Analisis Topik & Thesis:</b> Kalimat pertama (<i>Thesis</i>) menyatakan posisi penulis secara jelas: <i>\"Financial literacy should be taught as a mandatory subject in high schools\"</i>, yang kemudian didukung argumen dan ditegaskan kembali di akhir sebagai sesuatu yang <i>essential</i> (penting).<br><b>Mengapa opsi lain salah:</b><br>• <b>A, B, dan D:</b> Tidak menjadi fokus pembahasan teks."
+      },
+      {
+        id: 42, topicId: 5, passageKey: "finlit",
+        question: "What is the communicative purpose of the text in question 41?",
+        options: [
+          "To entertain readers with a story about a young investor",
+          "To describe the daily routine of an economics teacher",
+          "To persuade readers that financial literacy is an important subject for high schoolers",
+          "To report the statistics of national student debt"
+        ],
+        answer: 2,
+        explanation: "<b>Jawaban Benar: C (To persuade readers that financial literacy is an important subject for high schoolers)</b><br><b>Analisis Tujuan Teks (Analytical Exposition):</b> Teks <i>Analytical Exposition</i> bertujuan meyakinkan/mempersuasi pembaca (<i>to persuade/convince readers</i>) bahwa suatu topik atau gagasan itu penting dan layak diperhatikan berdasarkan argumen-argumen logis.<br><b>Mengapa opsi lain salah:</b><br>• <b>A:</b> Tujuan teks <i>Narrative</i>.<br>• <b>B:</b> Tujuan teks <i>Descriptive</i>.<br>• <b>D:</b> Tujuan teks <i>Report</i>."
+      },
+      {
+        id: 43, topicId: 5, passageKey: "finlit",
+        question: "According to the text in question 41, what happens when teenagers graduate without basic financial knowledge?",
+        options: [
+          "They immediately start successful investment firms.",
+          "They receive government grants for higher education.",
+          "They frequently fall into financial traps such as high-interest consumer loans.",
+          "They avoid using digital banking applications."
+        ],
+        answer: 2,
+        explanation: "<b>Jawaban Benar: C (They frequently fall into financial traps such as high-interest consumer loans.)</b><br><b>Analisis Informasi Rinci:</b> Kalimat kedua dan ketiga menyatakan: <i>\"First, many teenagers graduate without understanding basic concepts... As a result, young adults often fall into financial traps like high-interest consumer loans.\"</i> (<i>often</i> = <i>frequently</i>).<br><b>Mengapa opsi lain salah:</b><br>• <b>A, B, dan D:</b> Tidak disebutkan di dalam bacaan."
+      },
+      {
+        id: 44, topicId: 5, passageKey: "finlit",
+        question: "Based on the text in question 41, how does early financial education benefit students in the long run?",
+        options: [
+          "It guarantees high-paying jobs right after graduation.",
+          "It eliminates the need for mathematics classes.",
+          "It fosters disciplined saving habits that shield them from future economic shocks.",
+          "It allows students to take unlimited bank loans."
+        ],
+        answer: 2,
+        explanation: "<b>Jawaban Benar: C (It fosters disciplined saving habits that shield them from future economic shocks.)</b><br><b>Analisis Informasi Rinci:</b> Pada argumen kedua tertulis: <i>\"Second, early financial education builds disciplined saving habits that protect students from future economic shocks.\"</i> (<i>builds</i> = <i>fosters</i>; <i>protect</i> = <i>shield</i>).<br><b>Mengapa opsi lain salah:</b><br>• <b>A, B, dan D:</b> Bertentangan dengan isi teks."
+      },
+      {
+        id: 45, topicId: 5, passageKey: "finlit",
+        question: "Which part of the text in question 41 serves as the reiteration (conclusion)?",
+        options: [
+          "Financial literacy should be taught as a mandatory subject in high schools.",
+          "First, many teenagers graduate without understanding basic concepts such as budgeting, compound interest, and debt management.",
+          "Second, early financial education builds disciplined saving habits that protect students from future economic shocks.",
+          "Therefore, integrating financial literacy into the high school curriculum is essential to prepare students for independent adulthood."
+        ],
+        answer: 3,
+        explanation: "<b>Jawaban Benar: D (Therefore, integrating financial literacy into the high school curriculum is essential to prepare students for independent adulthood.)</b><br><b>Analisis Struktur Generik (Generic Structure):</b> Struktur <i>Analytical Exposition</i> terdiri atas:<br>1. <b>Thesis</b> (Opsi A)<br>2. <b>Arguments</b> (Opsi B dan C)<br>3. <b>Reiteration</b> (Penegasan kembali posisi penulis di akhir paragraf, biasanya diawali konjungsi penyimpul seperti <i>Therefore</i> / <i>In conclusion</i> — Opsi D)."
+      },
+      {
+        id: 46, topicId: 5, passageKey: "exercise",
+        question: "What is the thesis of the text?",
+        options: [
+          "Running and swimming are the only effective sports for students.",
+          "Academic pressure is the main cause of immune system failure.",
+          "Regular physical exercise is crucial for teenagers' mental and physical health.",
+          "Teenagers should spend all their free time at the gym."
+        ],
+        answer: 2,
+        explanation: "<b>Jawaban Benar: C (Regular physical exercise is crucial for teenagers' mental and physical health.)</b><br><b>Analisis Struktur (Thesis):</b> Bagian <i>Thesis</i> berada di kalimat pembuka yang memperkenalkan topik sekaligus sudut pandang penulis: <i>\"Regular physical exercise is vital for maintaining both mental sharpness and physical health among teenagers.\"</i> (<i>vital</i> = <i>crucial</i> = sangat penting).<br><b>Mengapa opsi lain salah:</b><br>• <b>A, B, dan D:</b> Pernyataan ekstrem yang tidak sesuai dengan isi teks."
+      },
+      {
+        id: 47, topicId: 5, passageKey: "exercise",
+        question: "According to the text in question 46, how do aerobic activities improve students' study performance?",
+        options: [
+          "By replacing the need for sleeping at night",
+          "By boosting blood flow to the brain, improving memory and focus",
+          "By lowering endorphin levels before exams",
+          "By reducing physical stamina during classes"
+        ],
+        answer: 1,
+        explanation: "<b>Jawaban Benar: B (By boosting blood flow to the brain, improving memory and focus)</b><br><b>Analisis Informasi Rinci:</b> Kalimat kedua menyebutkan: <i>\"Firstly, aerobic activities like running or swimming increase blood flow to the brain, which enhances memory retention and concentration during study sessions.\"</i> (<i>increase</i> = <i>boosting</i>; <i>concentration</i> = <i>focus</i>).<br><b>Mengapa opsi lain salah:</b><br>• <b>A, C, dan D:</b> Bertentangan dengan fakta dalam teks."
+      },
+      {
+        id: 48, topicId: 5, passageKey: "exercise",
+        question: "Based on the text in question 46, what role do endorphins play when teenagers work out?",
+        options: [
+          "They increase blood pressure during intense exams.",
+          "They help lower stress and anxiety from academic demands.",
+          "They cause muscle fatigue and drowsiness.",
+          "They block oxygen from reaching the brain."
+        ],
+        answer: 1,
+        explanation: "<b>Jawaban Benar: B (They help lower stress and anxiety from academic demands.)</b><br><b>Analisis Informasi Rinci:</b> Kalimat ketiga menjelaskan: <i>\"Secondly, physical workouts trigger the release of endorphins, natural chemicals that reduce stress and anxiety caused by academic pressure.\"</i> (<i>reduce</i> = <i>lower</i>; <i>academic pressure</i> = <i>academic demands</i>).<br><b>Mengapa opsi lain salah:</b><br>• <b>A, C, dan D:</b> Tidak benar dan tidak ada di dalam bacaan."
+      },
+      {
+        id: 49, topicId: 5, passageKey: "exercise",
+        question: "In the text in question 46, the word \"sedentary\" in \"prevents sedentary lifestyle diseases\" refers to a lifestyle characterized by _____.",
+        options: [
+          "intense daily athletic training",
+          "too much sitting and little physical movement",
+          "healthy balanced nutrition",
+          "frequent outdoor traveling"
+        ],
+        answer: 1,
+        explanation: "<b>Jawaban Benar: B (too much sitting and little physical movement)</b><br><b>Analisis Kosakata:</b> Dalam istilah kesehatan, <i>sedentary lifestyle</i> adalah gaya hidup kurang gerak atau terlalu banyak duduk/berbaring (misalnya menatap layar seharian tanpa aktivitas fisik). Olahraga rutin mencegah penyakit akibat gaya hidup kurang gerak tersebut.<br><b>Mengapa opsi lain salah:</b><br>• <b>A, C, dan D:</b> Justru merupakan kebalikan dari gaya hidup sedentari."
+      },
+      {
+        id: 50, topicId: 5, passageKey: "exercise",
+        question: "Why does the author write the text in question 46?",
+        options: [
+          "To describe the rules of competitive swimming",
+          "To compare aerobic workouts with weightlifting",
+          "To convince teenagers that regular exercise is essential for their overall well-being",
+          "To narrate an athlete's journey to a championship"
+        ],
+        answer: 2,
+        explanation: "<b>Jawaban Benar: C (To convince teenagers that regular exercise is essential for their overall well-being)</b><br><b>Analisis Tujuan Penulis:</b> Selaras dengan bagian <i>Reiteration</i> di akhir teks (<i>\"making time for exercise every week is a smart investment for every student's well-being\"</i>), penulis menulis teks <i>Analytical Exposition</i> ini untuk meyakinkan (<i>to convince</i>) remaja bahwa olahraga teratur sangat penting bagi kesejahteraan fisik maupun mental mereka.<br><b>Mengapa opsi lain salah:</b><br>• <b>A, B, dan D:</b> Bukan tujuan penulisan teks ini."
+      }
+    ];
+
+    // =========================================================================
+    // 2. APPLICATION STATE & LOCALSTORAGE KEYS
+    // =========================================================================
+    const STORAGE_KEYS = {
+      THEME: 'pas_inggris_xi_theme_v1',
+      SESSION: 'pas_inggris_xi_session_v1',
+      HISTORY: 'pas_inggris_xi_history_v1'
+    };
+
+    const EXAM_DURATION_SECONDS = 90 * 60; // 90 menit
+
+    let state = {
+      mode: 'practice', // 'practice' | 'exam'
+      currentIndex: 0,
+      answers: {},      // { questionId: optionIndex }
+      flags: {},        // { questionId: true }
+      submitted: false,
+      reviewFilter: 'all', // 'all' | 'wrong' | 'correct' | 'flagged'
+      remainingSeconds: EXAM_DURATION_SECONDS,
+      elapsedSeconds: 0,
+      timerPaused: false,
+      viewingHistoryId: null
+    };
+
+    let timerInterval = null;
+
+    // =========================================================================
+    // 3. INITIALIZATION & THEME MANAGEMENT
+    // =========================================================================
+    function initTheme() {
+      const savedTheme = localStorage.getItem(STORAGE_KEYS.THEME);
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const isDark = savedTheme ? savedTheme === 'dark' : prefersDark;
+      document.documentElement.classList.toggle('dark', isDark);
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem(STORAGE_KEYS.THEME, isDark ? 'dark' : 'light');
+      showToast(isDark ? 'Tema Gelap diaktifkan' : 'Tema Terang diaktifkan');
+    }
+
+    function loadSession() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.SESSION);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = { ...state, ...parsed, viewingHistoryId: null };
+        }
+      } catch (e) {
+        console.error('Gagal memuat sesi:', e);
+      }
+    }
+
+    function saveSession() {
+      if (state.viewingHistoryId) return; // Don't overwrite active session when inspecting old history
+      try {
+        const toSave = {
+          mode: state.mode,
+          currentIndex: state.currentIndex,
+          answers: state.answers,
+          flags: state.flags,
+          submitted: state.submitted,
+          remainingSeconds: state.remainingSeconds,
+          elapsedSeconds: state.elapsedSeconds
+        };
+        localStorage.setItem(STORAGE_KEYS.SESSION, JSON.stringify(toSave));
+      } catch (e) {
+        console.error('Gagal menyimpan sesi:', e);
+      }
+    }
+
+    function getHistory() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.HISTORY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveHistoryRecord(record) {
+      const list = getHistory();
+      list.unshift(record);
+      if (list.length > 30) list.pop(); // Keep latest 30 attempts
+      localStorage.setItem(STORAGE_KEYS.HISTORY, JSON.stringify(list));
+      updateHistoryBadge();
+    }
+
+    function updateHistoryBadge() {
+      const count = getHistory().length;
+      const badge = document.getElementById('historyCountBadge');
+      if (count > 0) {
+        badge.textContent = count > 9 ? '9+' : count;
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+    }
+
+    // =========================================================================
+    // 4. TIMER LOGIC
+    // =========================================================================
+    function startTimerLoop() {
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (state.submitted || state.timerPaused || state.viewingHistoryId) return;
+        
+        state.elapsedSeconds += 1;
+
+        if (state.mode === 'exam') {
+          if (state.remainingSeconds > 0) {
+            state.remainingSeconds -= 1;
+            updateTimerUI();
+            if (state.remainingSeconds % 5 === 0) saveSession();
+            if (state.remainingSeconds === 0) {
+              showToast('Waktu ujian habis! Mengoreksi otomatis...');
+              finalizeQuiz();
+            }
+          }
+        } else {
+          if (state.elapsedSeconds % 10 === 0) saveSession();
+        }
+      }, 1000);
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function updateTimerUI() {
+      const timerBox = document.getElementById('timerBox');
+      const timerDisplay = document.getElementById('timerDisplay');
+      if (state.mode === 'exam' && !state.submitted && !state.viewingHistoryId) {
+        timerBox.classList.remove('hidden');
+        timerBox.classList.add('flex');
+        timerDisplay.textContent = formatTime(state.remainingSeconds);
+        if (state.remainingSeconds <= 300) {
+          timerBox.classList.add('animate-pulse');
+        } else {
+          timerBox.classList.remove('animate-pulse');
+        }
+      } else {
+        timerBox.classList.add('hidden');
+        timerBox.classList.remove('flex');
+      }
+    }
+
+    function toggleTimerPause() {
+      state.timerPaused = !state.timerPaused;
+      const icon = document.getElementById('pauseIcon');
+      if (state.timerPaused) {
+        icon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/>';
+        showToast('Timer dijeda');
+      } else {
+        icon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 9v6m4-6v6"/>';
+        showToast('Timer dilanjutkan');
+      }
+    }
+
+    // =========================================================================
+    // 5. RENDERING ENGINE
+    // =========================================================================
+    function renderAll() {
+      updateHeaderAndProgress();
+      renderQuestion();
+      renderNavigationGrids();
+      renderResultSummaryIfNeeded();
+      updateTimerUI();
+      updateHistoryBadge();
+    }
+
+    function updateHeaderAndProgress() {
+      const answeredCount = Object.keys(state.answers).length;
+      const pct = Math.round((answeredCount / QUESTIONS.length) * 100);
+      document.getElementById('topProgressBar').style.width = `${Math.max(2, pct)}%`;
+
+      const modeLabel = document.getElementById('currentModeLabel');
+      const sub = document.getElementById('headerSubtitle');
+      if (state.viewingHistoryId) {
+        modeLabel.textContent = 'Tinjau Riwayat';
+        sub.textContent = 'Mode Pembahasan Riwayat Tersimpan';
+      } else if (state.mode === 'practice') {
+        modeLabel.textContent = 'Mode Latihan';
+        sub.textContent = `Terjawab ${answeredCount}/50 (${pct}%) • Langsung Pembahasan`;
+      } else {
+        modeLabel.textContent = 'Mode Ujian';
+        sub.textContent = `Terjawab ${answeredCount}/50 (${pct}%) • Simulasi PAS`;
+      }
+
+      document.getElementById('answeredCounterDesktop').textContent = `${answeredCount} / 50 Terjawab`;
+      document.getElementById('mobileGridLabel').textContent = `${state.currentIndex + 1}/50`;
+      document.getElementById('mobileAnsweredLabel').textContent = `${answeredCount} diisi`;
+      document.getElementById('mobileDrawerProgress').textContent = `${answeredCount} dari 50 soal terjawab`;
+    }
+
+    function renderQuestion() {
+      const q = QUESTIONS[state.currentIndex];
+      const topic = TOPICS.find(t => t.id === q.topicId);
+      const userAns = state.answers[q.id];
+      const isAnswered = userAns !== undefined;
+      const isFlagged = !!state.flags[q.id];
+      const showFeedback = state.submitted || (state.mode === 'practice' && isAnswered);
+
+      // Badges
+      document.getElementById('qNumberBadge').textContent = `Soal ${q.id} / 50`;
+      document.getElementById('qTopicBadge').textContent = topic ? topic.name : '';
+
+      // Flag buttons state
+      const flagDesktop = document.getElementById('flagBtnDesktop');
+      const flagMobile = document.getElementById('flagBtnMobile');
+      if (isFlagged) {
+        flagDesktop.className = "flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border border-amber-400 bg-amber-100 dark:bg-amber-950/80 text-amber-800 dark:text-amber-300 transition";
+        document.getElementById('flagBtnText').textContent = "Ditandai Ragu";
+        flagMobile.className = "flex flex-col items-center justify-center py-1.5 px-1 rounded-xl bg-amber-100 dark:bg-amber-950/80 text-amber-700 dark:text-amber-300 font-bold transition";
+      } else {
+        flagDesktop.className = "flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-amber-50 dark:hover:bg-amber-950/40 transition";
+        document.getElementById('flagBtnText').textContent = "Ragu-ragu";
+        flagMobile.className = "flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-slate-700 dark:text-slate-200 hover:bg-amber-50 dark:hover:bg-amber-950/40 transition";
+      }
+
+      // Passage Box
+      const passageBox = document.getElementById('passageBox');
+      if (q.passageKey && PASSAGES[q.passageKey]) {
+        const p = PASSAGES[q.passageKey];
+        passageBox.classList.remove('hidden');
+        document.querySelector('#passageLabel span').textContent = p.title;
+        document.getElementById('passageContent').textContent = p.text;
+      } else {
+        passageBox.classList.add('hidden');
+      }
+
+      // Question Text
+      document.getElementById('questionText').textContent = q.question;
+
+      // Options
+      const letters = ['A', 'B', 'C', 'D'];
+      const optionsContainer = document.getElementById('optionsContainer');
+      optionsContainer.innerHTML = '';
+
+      q.options.forEach((optText, idx) => {
+        const isSelected = userAns === idx;
+        const isCorrectOpt = q.answer === idx;
+
+        let cardClass = "w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 transition-all flex items-start gap-3.5 group ";
+        let badgeClass = "w-8 h-8 rounded-xl flex items-center justify-center font-bold text-sm shrink-0 transition-colors ";
+        let statusIcon = "";
+
+        if (showFeedback) {
+          if (isCorrectOpt) {
+            cardClass += "border-emerald-500 bg-emerald-50/80 dark:bg-emerald-950/40 text-emerald-950 dark:text-emerald-100";
+            badgeClass += "bg-emerald-600 text-white";
+            statusIcon = `<span class="ml-auto text-emerald-600 dark:text-emerald-400 font-bold text-xs sm:text-sm shrink-0 self-center">✓ Kunci</span>`;
+          } else if (isSelected && !isCorrectOpt) {
+            cardClass += "border-rose-500 bg-rose-50/80 dark:bg-rose-950/40 text-rose-950 dark:text-rose-100";
+            badgeClass += "bg-rose-600 text-white";
+            statusIcon = `<span class="ml-auto text-rose-600 dark:text-rose-400 font-bold text-xs sm:text-sm shrink-0 self-center">✕ Jawabanmu</span>`;
+          } else {
+            cardClass += "border-slate-200/80 dark:border-slate-800 opacity-65";
+            badgeClass += "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400";
+          }
+        } else {
+          if (isSelected) {
+            cardClass += "border-indigo-600 bg-indigo-50/70 dark:bg-indigo-950/50 text-indigo-950 dark:text-white shadow-xs";
+            badgeClass += "bg-indigo-600 text-white";
+          } else {
+            cardClass += "border-slate-200 dark:border-slate-800 hover:border-indigo-400 dark:hover:border-indigo-600 hover:bg-slate-50 dark:hover:bg-slate-800/50";
+            badgeClass += "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 group-hover:bg-indigo-100 dark:group-hover:bg-indigo-900/60 group-hover:text-indigo-700 dark:group-hover:text-indigo-300";
+          }
+        }
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = cardClass;
+        btn.onclick = () => selectOption(idx);
+        btn.innerHTML = `
+          <span class="${badgeClass}">${letters[idx]}</span>
+          <span class="text-sm sm:text-[15px] leading-relaxed pt-1 font-medium">${optText}</span>
+          ${statusIcon}
+        `;
+        optionsContainer.appendChild(btn);
+      });
+
+      // Explanation Box
+      const expBox = document.getElementById('explanationBox');
+      if (showFeedback) {
+        expBox.classList.remove('hidden');
+        const badge = document.getElementById('explanationStatusBadge');
+        if (!isAnswered) {
+          expBox.className = "mt-6 p-4 sm:p-5 rounded-2xl border border-amber-300 dark:border-amber-800 bg-amber-50/60 dark:bg-amber-950/30 animate-fade";
+          badge.className = "px-2.5 py-0.5 rounded-lg text-xs font-bold uppercase tracking-wide bg-amber-200 text-amber-900 dark:bg-amber-900 dark:text-amber-200";
+          badge.textContent = "Tidak Dijawab";
+        } else if (userAns === q.answer) {
+          expBox.className = "mt-6 p-4 sm:p-5 rounded-2xl border border-emerald-300 dark:border-emerald-800 bg-emerald-50/60 dark:bg-emerald-950/30 animate-fade";
+          badge.className = "px-2.5 py-0.5 rounded-lg text-xs font-bold uppercase tracking-wide bg-emerald-200 text-emerald-900 dark:bg-emerald-900 dark:text-emerald-200";
+          badge.textContent = "✓ Jawaban Benar";
+        } else {
+          expBox.className = "mt-6 p-4 sm:p-5 rounded-2xl border border-rose-300 dark:border-rose-800 bg-rose-50/60 dark:bg-rose-950/30 animate-fade";
+          badge.className = "px-2.5 py-0.5 rounded-lg text-xs font-bold uppercase tracking-wide bg-rose-200 text-rose-900 dark:bg-rose-900 dark:text-rose-200";
+          badge.textContent = "✕ Jawaban Kurang Tepat";
+        }
+        document.getElementById('explanationContent').innerHTML = q.explanation;
+      } else {
+        expBox.classList.add('hidden');
+      }
+
+      // Prev/Next buttons state
+      const isFirst = state.currentIndex === 0;
+      const isLast = state.currentIndex === QUESTIONS.length - 1;
+      document.getElementById('prevBtnDesktop').disabled = isFirst;
+      document.getElementById('prevBtnMobile').disabled = isFirst;
+
+      if (isLast && !state.submitted) {
+        document.getElementById('nextBtnDesktopText').textContent = 'Selesai & Nilai';
+        document.getElementById('nextBtnMobileText').textContent = 'Selesai';
+        document.getElementById('nextBtnMobile').className = "flex flex-col items-center justify-center py-1.5 px-1 rounded-xl bg-emerald-600 text-white font-bold shadow-sm transition";
+      } else {
+        document.getElementById('nextBtnDesktopText').textContent = isLast ? 'Lihat Ringkasan' : 'Selanjutnya';
+        document.getElementById('nextBtnMobileText').textContent = isLast ? 'Skor' : 'Next';
+        document.getElementById('nextBtnMobile').className = "flex flex-col items-center justify-center py-1.5 px-1 rounded-xl bg-indigo-600 text-white font-semibold shadow-sm transition";
+      }
+    }
+
+    function renderNavigationGrids() {
+      const containers = [
+        document.getElementById('desktopGridContainer'),
+        document.getElementById('mobileGridContainer')
+      ];
+
+      containers.forEach(container => {
+        if (!container) return;
+        container.innerHTML = '';
+
+        TOPICS.forEach(topic => {
+          const section = document.createElement('div');
+          const title = document.createElement('div');
+          title.className = "text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-2";
+          title.textContent = topic.label;
+          section.appendChild(title);
+
+          const grid = document.createElement('div');
+          grid.className = "grid grid-cols-5 gap-1.5";
+
+          for (let num = topic.range[0]; num <= topic.range[1]; num++) {
+            const idx = num - 1;
+            const q = QUESTIONS[idx];
+            const userAns = state.answers[q.id];
+            const isAnswered = userAns !== undefined;
+            const isFlagged = !!state.flags[q.id];
+            const isCurrent = state.currentIndex === idx;
+            const showFeedback = state.submitted || (state.mode === 'practice' && isAnswered);
+
+            // Filter dimming when reviewing results
+            let dimmed = false;
+            if (state.submitted && state.reviewFilter !== 'all') {
+              if (state.reviewFilter === 'wrong' && userAns === q.answer) dimmed = true;
+              if (state.reviewFilter === 'correct' && userAns !== q.answer) dimmed = true;
+              if (state.reviewFilter === 'flagged' && !isFlagged) dimmed = true;
+            }
+
+            let btnClass = "relative h-9 rounded-xl font-bold text-xs transition flex items-center justify-center border ";
+            if (dimmed) btnClass += "opacity-25 ";
+
+            if (isCurrent) {
+              btnClass += "bg-indigo-600 text-white border-indigo-600 ring-2 ring-indigo-400/50 scale-105 z-10";
+            } else if (showFeedback) {
+              if (!isAnswered) {
+                btnClass += "bg-slate-100 dark:bg-slate-800 text-slate-500 border-slate-300 dark:border-slate-700";
+              } else if (userAns === q.answer) {
+                btnClass += "bg-emerald-500/15 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 border-emerald-400 dark:border-emerald-700";
+              } else {
+                btnClass += "bg-rose-500/15 dark:bg-rose-500/20 text-rose-700 dark:text-rose-300 border-rose-400 dark:border-rose-700";
+              }
+            } else if (isAnswered) {
+              btnClass += "bg-emerald-600 text-white border-emerald-600";
+            } else {
+              btnClass += "bg-slate-50 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-indigo-400";
+            }
+
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = btnClass;
+            btn.textContent = num;
+            btn.onclick = () => {
+              goToQuestion(idx);
+              closeMobileGridDrawer();
+            };
+
+            if (isFlagged) {
+              const dot = document.createElement('span');
+              dot.className = "absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-amber-400 border border-white dark:border-slate-900";
+              btn.appendChild(dot);
+            }
+
+            grid.appendChild(btn);
+          }
+
+          section.appendChild(grid);
+          container.appendChild(section);
+        });
+      });
+
+      // Hide submit button if already submitted
+      const subBtn = document.getElementById('submitBtnDesktop');
+      if (state.submitted) {
+        subBtn.classList.add('hidden');
+      } else {
+        subBtn.classList.remove('hidden');
+      }
+    }
+
+    function renderResultSummaryIfNeeded() {
+      const summarySection = document.getElementById('resultSummaryView');
+      if (!state.submitted) {
+        summarySection.classList.add('hidden');
+        return;
+      }
+      summarySection.classList.remove('hidden');
+
+      let correctCount = 0;
+      const topicStats = TOPICS.map(t => ({ ...t, correct: 0, total: t.range[1] - t.range[0] + 1 }));
+
+      QUESTIONS.forEach(q => {
+        if (state.answers[q.id] === q.answer) {
+          correctCount++;
+          const ts = topicStats.find(t => t.id === q.topicId);
+          if (ts) ts.correct++;
+        }
+      });
+
+      const score = Math.round((correctCount / QUESTIONS.length) * 100);
+      document.getElementById('finalScoreText').textContent = score;
+      document.getElementById('finalCorrectText').textContent = `${correctCount} / 50`;
+      document.getElementById('finalWrongText').textContent = `${50 - correctCount} / 50`;
+      document.getElementById('resultMetaText').textContent = `Mode: ${state.mode === 'exam' ? 'Simulasi Ujian PAS' : 'Latihan'} • Durasi: ${formatTime(state.elapsedSeconds)}`;
+
+      const breakdownGrid = document.getElementById('topicBreakdownGrid');
+      breakdownGrid.innerHTML = '';
+      topicStats.forEach(ts => {
+        const pct = Math.round((ts.correct / ts.total) * 100);
+        const colorClass = pct >= 80 ? 'text-emerald-600 dark:text-emerald-400' : pct >= 60 ? 'text-amber-600 dark:text-amber-400' : 'text-rose-600 dark:text-rose-400';
+        const barColor = pct >= 80 ? 'bg-emerald-500' : pct >= 60 ? 'bg-amber-500' : 'bg-rose-500';
+        const card = document.createElement('div');
+        card.className = "p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70";
+        card.innerHTML = `
+          <div class="text-xs font-bold text-slate-700 dark:text-slate-200 truncate">${ts.name}</div>
+          <div class="flex items-baseline justify-between mt-1">
+            <span class="text-sm font-extrabold ${colorClass}">${ts.correct}/${ts.total}</span>
+            <span class="text-[11px] font-semibold text-slate-500">${pct}%</span>
+          </div>
+          <div class="w-full h-1.5 bg-slate-200 dark:bg-slate-700 rounded-full mt-1.5 overflow-hidden">
+            <div class="h-full ${barColor}" style="width: ${pct}%"></div>
+          </div>
+        `;
+        breakdownGrid.appendChild(card);
+      });
+
+      // Update filter button styles
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        const f = btn.getAttribute('data-filter');
+        if (f === state.reviewFilter) {
+          btn.className = "filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 text-white";
+        } else {
+          btn.className = "filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700";
+        }
+      });
+    }
+
+    // =========================================================================
+    // 6. USER INTERACTIONS
+    // =========================================================================
+    function selectOption(optionIdx) {
+      if (state.submitted) {
+        showToast('Kuis sudah selesai dinilai. Klik "Ulangi Kuis Baru" untuk mengerjakan ulang.');
+        return;
+      }
+      const q = QUESTIONS[state.currentIndex];
+      // In practice mode, lock answer once selected so user learns from immediate feedback, or allow changing?
+      // Allowing change in exam mode; in practice mode lock once answered so feedback stays clear
+      if (state.mode === 'practice' && state.answers[q.id] !== undefined) {
+        return;
+      }
+
+      state.answers[q.id] = optionIdx;
+      saveSession();
+      renderAll();
+    }
+
+    function goToQuestion(idx) {
+      if (idx < 0 || idx >= QUESTIONS.length) return;
+      state.currentIndex = idx;
+      saveSession();
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function prevQuestion() {
+      if (state.currentIndex > 0) goToQuestion(state.currentIndex - 1);
+    }
+
+    function nextQuestion() {
+      if (state.currentIndex < QUESTIONS.length - 1) {
+        goToQuestion(state.currentIndex + 1);
+      } else if (!state.submitted) {
+        openSubmitModal();
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function handleMobileNextOrSubmit() {
+      nextQuestion();
+    }
+
+    function toggleFlagCurrent() {
+      const q = QUESTIONS[state.currentIndex];
+      if (state.flags[q.id]) {
+        delete state.flags[q.id];
+        showToast(`Tanda ragu soal ${q.id} dihapus`);
+      } else {
+        state.flags[q.id] = true;
+        showToast(`Soal ${q.id} ditandai ragu-ragu`);
+      }
+      saveSession();
+      renderAll();
+    }
+
+    function setReviewFilter(filter) {
+      state.reviewFilter = filter;
+      renderResultSummaryIfNeeded();
+      renderNavigationGrids();
+
+      // Jump to first question matching filter
+      const firstMatchIdx = QUESTIONS.findIndex(q => {
+        const ans = state.answers[q.id];
+        if (filter === 'wrong') return ans !== q.answer;
+        if (filter === 'correct') return ans === q.answer;
+        if (filter === 'flagged') return !!state.flags[q.id];
+        return true;
+      });
+      if (firstMatchIdx !== -1) {
+        state.currentIndex = firstMatchIdx;
+        renderQuestion();
+        renderNavigationGrids();
+      }
+    }
+
+    // =========================================================================
+    // 7. MODALS & QUIZ SUBMISSION / HISTORY
+    // =========================================================================
+    function openMobileGridDrawer() {
+      document.getElementById('mobileGridModal').classList.remove('hidden');
+    }
+    function closeMobileGridDrawer() {
+      document.getElementById('mobileGridModal').classList.add('hidden');
+    }
+
+    function openModeModal() {
+      if (state.viewingHistoryId) {
+        showToast('Keluar dari tinjauan riwayat terlebih dahulu');
+        return;
+      }
+      const pBtn = document.getElementById('selectPracticeBtn');
+      const eBtn = document.getElementById('selectExamBtn');
+      const activeClass = "w-full text-left p-4 rounded-2xl border-2 border-indigo-600 bg-indigo-50/50 dark:bg-indigo-950/40 transition flex items-start gap-3.5";
+      const inactiveClass = "w-full text-left p-4 rounded-2xl border-2 border-slate-200 dark:border-slate-800 hover:border-indigo-400 transition flex items-start gap-3.5";
+
+      pBtn.className = state.mode === 'practice' ? activeClass : inactiveClass;
+      eBtn.className = state.mode === 'exam' ? activeClass : inactiveClass;
+      document.getElementById('modeModal').classList.remove('hidden');
+    }
+
+    function closeModeModal() {
+      document.getElementById('modeModal').classList.add('hidden');
+    }
+
+    function switchMode(newMode) {
+      if (state.mode === newMode) {
+        closeModeModal();
+        return;
+      }
+      state.mode = newMode;
+      if (newMode === 'exam' && state.remainingSeconds <= 0) {
+        state.remainingSeconds = EXAM_DURATION_SECONDS;
+      }
+      closeModeModal();
+      saveSession();
+      renderAll();
+      showToast(newMode === 'practice' ? 'Beralih ke Mode Latihan' : 'Beralih ke Mode Ujian PAS');
+    }
+
+    function openSubmitModal() {
+      const answered = Object.keys(state.answers).length;
+      const unanswered = QUESTIONS.length - answered;
+      const flagged = Object.keys(state.flags).length;
+
+      document.getElementById('modalAnsweredCount').textContent = answered;
+      document.getElementById('modalUnansweredCount').textContent = unanswered;
+      document.getElementById('modalFlaggedCount').textContent = flagged;
+
+      document.getElementById('submitModalDesc').textContent = unanswered > 0
+        ? `Masih ada ${unanswered} soal yang belum kamu jawab. Yakin ingin mengakhiri kuis sekarang?`
+        : 'Hebat! Semua 50 soal sudah terjawab. Siap melihat nilai dan pembahasan lengkap?';
+
+      document.getElementById('submitModal').classList.remove('hidden');
+    }
+
+    function closeSubmitModal() {
+      document.getElementById('submitModal').classList.add('hidden');
+    }
+
+    function finalizeQuiz() {
+      closeSubmitModal();
+      state.submitted = true;
+      state.reviewFilter = 'all';
+
+      // Calculate score & breakdown for history
+      let correctCount = 0;
+      const topicBreakdown = TOPICS.map(t => {
+        let c = 0;
+        const tot = t.range[1] - t.range[0] + 1;
+        for (let i = t.range[0]; i <= t.range[1]; i++) {
+          if (state.answers[i] === QUESTIONS[i - 1].answer) c++;
+        }
+        correctCount += c;
+        return { name: t.name, correct: c, total: tot };
+      });
+
+      const score = Math.round((correctCount / QUESTIONS.length) * 100);
+      const now = new Date();
+      const dateStr = now.toLocaleDateString('id-ID', {
+        day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit'
+      });
+
+      const historyRecord = {
+        id: 'hist_' + Date.now(),
+        date: dateStr,
+        mode: state.mode,
+        score: score,
+        correct: correctCount,
+        total: QUESTIONS.length,
+        durationSeconds: state.elapsedSeconds,
+        topicBreakdown: topicBreakdown,
+        answers: { ...state.answers },
+        flags: { ...state.flags }
+      };
+
+      saveHistoryRecord(historyRecord);
+      saveSession();
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      showToast(`Selesai! Skor kamu: ${score}/100`);
+    }
+
+    function confirmResetQuiz() {
+      document.getElementById('resetModal').classList.remove('hidden');
+    }
+
+    function closeResetModal() {
+      document.getElementById('resetModal').classList.add('hidden');
+    }
+
+    function executeResetQuiz() {
+      closeResetModal();
+      state.currentIndex = 0;
+      state.answers = {};
+      state.flags = {};
+      state.submitted = false;
+      state.reviewFilter = 'all';
+      state.remainingSeconds = EXAM_DURATION_SECONDS;
+      state.elapsedSeconds = 0;
+      state.timerPaused = false;
+      state.viewingHistoryId = null;
+
+      saveSession();
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      showToast('Kuis berhasil di-reset. Selamat mengerjakan!');
+    }
+
+    // =========================================================================
+    // 8. HISTORY MODAL & INSPECTION
+    // =========================================================================
+    function openHistoryModal() {
+      const list = getHistory();
+      const container = document.getElementById('historyListContainer');
+      const clearBtn = document.getElementById('clearHistoryBtn');
+
+      if (list.length === 0) {
+        clearBtn.classList.add('hidden');
+        container.innerHTML = `
+          <div class="text-center py-12 px-4">
+            <div class="text-4xl mb-3">📋</div>
+            <h4 class="font-bold text-slate-800 dark:text-slate-200">Belum Ada Riwayat Pengerjaan</h4>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Selesaikan kuis dan klik "Selesai & Nilai" untuk menyimpan hasil latihanmu di sini.</p>
+          </div>
+        `;
+      } else {
+        clearBtn.classList.remove('hidden');
+        container.innerHTML = '';
+        list.forEach(item => {
+          const badgeColor = item.score >= 80
+            ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 border-emerald-300 dark:border-emerald-800'
+            : item.score >= 60
+              ? 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300 border-amber-300 dark:border-amber-800'
+              : 'bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300 border-rose-300 dark:border-rose-800';
+
+          const card = document.createElement('div');
+          card.className = "p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3";
+          card.innerHTML = `
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="px-2.5 py-0.5 rounded-lg text-xs font-extrabold border ${badgeColor}">Skor: ${item.score}</span>
+                <span class="text-xs font-semibold text-slate-700 dark:text-slate-200">${item.correct}/${item.total} Benar</span>
+                <span class="text-[11px] px-2 py-0.5 rounded bg-slate-200/70 dark:bg-slate-700 text-slate-600 dark:text-slate-300">${item.mode === 'exam' ? 'Mode Ujian' : 'Mode Latihan'}</span>
+              </div>
+              <div class="text-xs text-slate-500 dark:text-slate-400 mt-1.5">
+                📅 ${item.date} • ⏱️ Durasi ${formatTime(item.durationSeconds || 0)}
+              </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button onclick="inspectHistoryItem('${item.id}')" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition">
+                Lihat Pembahasan
+              </button>
+              <button onclick="deleteHistoryItem('${item.id}')" title="Hapus item ini" class="p-1.5 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/50 transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+              </button>
+            </div>
+          `;
+          container.appendChild(card);
+        });
+      }
+
+      document.getElementById('historyModal').classList.remove('hidden');
+    }
+
+    function closeHistoryModal() {
+      document.getElementById('historyModal').classList.add('hidden');
+    }
+
+    function inspectHistoryItem(id) {
+      const item = getHistory().find(h => h.id === id);
+      if (!item) return;
+      closeHistoryModal();
+
+      state.viewingHistoryId = item.id;
+      state.mode = item.mode;
+      state.answers = { ...item.answers };
+      state.flags = { ...(item.flags || {}) };
+      state.elapsedSeconds = item.durationSeconds || 0;
+      state.submitted = true;
+      state.reviewFilter = 'all';
+      state.currentIndex = 0;
+
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      showToast(`Menampilkan pembahasan riwayat (${item.date})`);
+    }
+
+    function deleteHistoryItem(id) {
+      const updated = getHistory().filter(h => h.id !== id);
+      localStorage.setItem(STORAGE_KEYS.HISTORY, JSON.stringify(updated));
+      updateHistoryBadge();
+      openHistoryModal();
+      showToast('Riwayat dihapus');
+    }
+
+    function clearAllHistory() {
+      localStorage.removeItem(STORAGE_KEYS.HISTORY);
+      updateHistoryBadge();
+      openHistoryModal();
+      showToast('Semua riwayat berhasil dihapus');
+    }
+
+    // =========================================================================
+    // 9. KEYBOARD SHORTCUTS & TOAST HELPER
+    // =========================================================================
+    document.addEventListener('keydown', (e) => {
+      // Ignore if typing in an input or modal is open
+      if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+      const modals = ['mobileGridModal', 'modeModal', 'submitModal', 'resetModal', 'historyModal'];
+      if (modals.some(id => !document.getElementById(id).classList.contains('hidden'))) {
+        if (e.key === 'Escape') {
+          modals.forEach(id => document.getElementById(id).classList.add('hidden'));
+        }
+        return;
+      }
+
+      const key = e.key.toLowerCase();
+      if (key === 'a' || key === '1') selectOption(0);
+      else if (key === 'b' || key === '2') selectOption(1);
+      else if (key === 'c' || key === '3') selectOption(2);
+      else if (key === 'd' || key === '4') selectOption(3);
+      else if (e.key === 'ArrowLeft') prevQuestion();
+      else if (e.key === 'ArrowRight') nextQuestion();
+      else if (key === 'f') toggleFlagCurrent();
+    });
+
+    let toastTimeout = null;
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      const text = document.getElementById('toastMessage');
+      text.textContent = msg;
+      box.classList.remove('opacity-0');
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        box.classList.add('opacity-0');
+      }, 2200);
+    }
+
+    // =========================================================================
+    // 10. BOOTSTRAP APPLICATION
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      initTheme();
+      loadSession();
+      renderAll();
+      startTimerLoop();
+    });
+  </script>
+</body>
+</html>
