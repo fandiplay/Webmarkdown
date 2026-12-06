@@ -1287,9 +1287,9 @@
       const btnFlag = document.getElementById("btnToggleFlag");
       const btnHint = document.getElementById("btnToggleHint");
       const flagText = document.getElementById("flagBtnText");
-      btnFlag.disabled = state.isFinished;
+      const isHistorySpectator = Boolean(state.viewingHistoryItem);
+      btnFlag.disabled = state.isFinished && !isHistorySpectator;
       btnHint.disabled = state.isFinished;
-      btnFlag.classList.toggle("opacity-50", state.isFinished);
       btnHint.classList.toggle("opacity-50", state.isFinished);
       if (isFlagged) {
         btnFlag.className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-amber-400 text-slate-950 border border-amber-500 shadow-xs transition-colors";
@@ -1298,6 +1298,10 @@
         btnFlag.className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 transition-colors";
         flagText.textContent = "Ragu-ragu";
       }
+      btnFlag.classList.toggle(
+        "opacity-50",
+        state.isFinished && !state.viewingHistoryItem
+      );
 
       // Hint box
       const hintBox = document.getElementById("hintBox");
@@ -1438,14 +1442,33 @@
     }
 
     function toggleFlagCurrent() {
-      if (state.isFinished || state.viewingHistoryItem) return;
+      // Sesi yang sudah selesai tidak bisa diubah, tetapi penanda pada History
+      // boleh diperbaiki dan langsung disimpan kembali ke record riwayat.
+      if (state.isFinished && !state.viewingHistoryItem) return;
+
       const q = QUIZ_DATA[state.currentIndex];
       if (state.flagged[q.id]) {
         delete state.flagged[q.id];
       } else {
         state.flagged[q.id] = true;
       }
-      saveActiveSession();
+
+      if (state.viewingHistoryItem) {
+        const flags = { ...state.flagged };
+        state.viewingHistoryItem.flagged = flags;
+
+        const history = getHistoryList();
+        const recordIndex = history.findIndex(
+          (item) => item.id === state.viewingHistoryItem.id
+        );
+        if (recordIndex !== -1) {
+          history[recordIndex].flagged = flags;
+          localStorage.setItem(STORAGE_KEYS.HISTORY, JSON.stringify(history));
+        }
+      } else {
+        saveActiveSession();
+      }
+
       renderCurrentQuestion();
       renderNavGrids();
     }
