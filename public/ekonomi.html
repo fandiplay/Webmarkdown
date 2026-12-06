@@ -1,0 +1,1984 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Latihan Ujian Ekonomi Kelas XI (40 Soal)</title>
+
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              200: '#c7d2fe',
+              300: '#a5b4fc',
+              400: '#818cf8',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              800: '#3730a3',
+              900: '#312e81',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- KaTeX CSS & JS CDN untuk rumus matematika -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <style>
+    /* Custom scrollbar ergonomis */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.4);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(148, 163, 184, 0.65);
+    }
+    .katex {
+      font-size: 1.05em;
+    }
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-fade-slide {
+      animation: fadeSlideUp 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 min-h-screen flex flex-col selection:bg-brand-500 selection:text-white">
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Brand / Title -->
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-600 to-indigo-700 text-white flex items-center justify-center shadow-md shadow-brand-500/20 shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <h1 class="font-display font-bold text-base sm:text-lg text-slate-900 dark:text-white truncate">
+            Latihan Ujian Ekonomi Kelas XI
+          </h1>
+          <p class="text-xs text-slate-500 dark:text-slate-400 hidden sm:block">
+            40 Soal Kisi-Kisi Lengkap • Pembahasan &amp; Analisis Opsi
+          </p>
+        </div>
+      </div>
+
+      <!-- Header Controls -->
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <!-- Mode Switcher Pill -->
+        <div class="hidden md:flex items-center bg-slate-100 dark:bg-slate-800 p-1 rounded-xl border border-slate-200/70 dark:border-slate-700/70" title="Pilih mode belajar">
+          <button id="btnModePractice" onclick="setQuizMode('practice')" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all">
+            Mode Latihan
+          </button>
+          <button id="btnModeExam" onclick="setQuizMode('exam')" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all">
+            Simulasi Ujian
+          </button>
+        </div>
+
+        <!-- Timer Badge -->
+        <div id="timerContainer" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-mono font-semibold text-slate-700 dark:text-slate-200">
+          <svg class="w-4 h-4 text-brand-600 dark:text-brand-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span id="timerDisplay">00:00</span>
+        </div>
+
+        <!-- History Button -->
+        <button onclick="openHistoryModal()" class="relative flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200/80 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-medium transition-colors" title="Riwayat Hasil Ujian">
+          <svg class="w-4 h-4 text-brand-600 dark:text-brand-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2m6-2a10 10 0 11-20 0 10 10 0 0120 0z" />
+          </svg>
+          <span class="hidden sm:inline">Riwayat</span>
+          <span id="historyBadgeCount" class="hidden px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-brand-600 text-white">0</span>
+        </button>
+
+        <!-- Theme Toggle Button -->
+        <button id="themeToggleBtn" onclick="toggleTheme()" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200/80 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors" aria-label="Ganti Tema Gelap atau Terang" title="Ganti Tema (Gelap/Terang)">
+          <!-- Sun icon (shown in dark mode) -->
+          <svg id="iconSun" class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
+          </svg>
+          <!-- Moon icon (shown in light mode) -->
+          <svg id="iconMoon" class="w-4 h-4 block dark:hidden text-slate-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
+          </svg>
+        </button>
+
+        <!-- Mobile Question Grid Trigger -->
+        <button onclick="toggleMobileDrawer(true)" class="lg:hidden p-2.5 rounded-xl bg-brand-50 dark:bg-brand-950/60 text-brand-700 dark:text-brand-300 border border-brand-200 dark:border-brand-800" title="Daftar Nomor Soal">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Mode Switcher Bar -->
+    <div class="md:hidden px-4 py-2 bg-slate-100/80 dark:bg-slate-900 border-t border-slate-200/70 dark:border-slate-800 flex items-center justify-between gap-2">
+      <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Mode Belajar:</span>
+      <div class="flex items-center bg-white dark:bg-slate-800 p-0.5 rounded-lg border border-slate-200 dark:border-slate-700">
+        <button id="btnModePracticeMobile" onclick="setQuizMode('practice')" class="px-2.5 py-1 rounded-md text-xs font-semibold transition-all">
+          Latihan (Langsung Bahas)
+        </button>
+        <button id="btnModeExamMobile" onclick="setQuizMode('exam')" class="px-2.5 py-1 rounded-md text-xs font-semibold transition-all">
+          Simulasi Ujian
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- TOAST NOTIFICATION BANNER -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- MAIN WORKSPACE -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6">
+    <!-- VIEW 1: ACTIVE QUIZ VIEW -->
+    <div id="quizWorkspace" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      
+      <!-- LEFT / MAIN COLUMN: QUESTION CARD (8 cols) -->
+      <div class="lg:col-span-8 flex flex-col gap-5">
+        
+        <!-- Progress & Filter Strip -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+            <div class="flex items-center gap-2">
+              <span id="progressText" class="text-xs font-semibold text-slate-600 dark:text-slate-300">
+                Terjawab: 0 / 40 Soal
+              </span>
+              <span id="autoSaveIndicator" class="inline-flex items-center gap-1 text-[11px] text-emerald-600 dark:text-emerald-400 font-medium">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Tersimpan otomatis
+              </span>
+            </div>
+            <span id="progressPercent" class="text-xs font-bold text-brand-600 dark:text-brand-400">0%</span>
+          </div>
+          <div class="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+            <div id="progressBarFill" class="h-full bg-gradient-to-r from-brand-500 to-indigo-600 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- Question Card -->
+        <article id="questionCard" class="bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-7 border border-slate-200/80 dark:border-slate-800 shadow-sm animate-fade-slide">
+          <!-- Question Meta Header -->
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-slate-100 dark:border-slate-800">
+            <div class="flex items-center gap-2.5 flex-wrap">
+              <span id="questionNumberBadge" class="px-3 py-1 rounded-lg bg-brand-600 text-white font-display font-bold text-sm shadow-sm">
+                Soal 1 / 40
+              </span>
+              <span id="questionTopicBadge" class="px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-semibold border border-slate-200/70 dark:border-slate-700">
+                Literasi Ekonomi &amp; Keuangan Digital
+              </span>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <!-- Hint Button -->
+              <button id="btnToggleHint" onclick="toggleHint()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-amber-50 hover:bg-amber-100 text-amber-700 dark:bg-amber-950/50 dark:hover:bg-amber-900/60 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/70 transition-colors">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 18v-5.25m0 0a6.01 6.01 0 001.5-.189m-1.5.189a6.01 6.01 0 01-1.5-.189m3.75 7.478a12.06 12.06 0 01-4.5 0m3.75 2.383a14.406 14.406 0 01-3 0M14.25 18v-.192c0-.983.658-1.823 1.508-2.316a7.5 7.5 0 10-7.517 0c.85.493 1.509 1.333 1.509 2.316V18" />
+                </svg>
+                Petunjuk
+              </button>
+
+              <!-- Flag / Ragu-ragu Button -->
+              <button id="btnToggleFlag" onclick="toggleFlagCurrent()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 transition-colors">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 3v1.5M3 21v-6m0 0l2.77-.693a9 9 0 016.208.682l.108.054a9 9 0 006.086.71l3.114-.732a48.524 48.524 0 01-.005-10.499l-3.11.732a9 9 0 01-6.085-.711l-.108-.054a9 9 0 00-6.208-.682L3 4.5M3 15V4.5" />
+                </svg>
+                <span id="flagBtnText">Ragu-ragu</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Hint Box (Hidden by default) -->
+          <div id="hintBox" class="hidden mb-5 p-4 rounded-xl bg-amber-50/90 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/70 text-amber-900 dark:text-amber-200 text-sm">
+            <div class="flex items-start gap-2.5">
+              <span class="font-bold shrink-0">💡 Petunjuk:</span>
+              <p id="hintText" class="leading-relaxed"></p>
+            </div>
+          </div>
+
+          <!-- Question Text -->
+          <div id="questionText" class="text-base sm:text-[17px] leading-relaxed font-medium text-slate-900 dark:text-slate-100 mb-6">
+            <!-- Rendered dynamically -->
+          </div>
+
+          <!-- Options Container -->
+          <div id="optionsContainer" class="flex flex-col gap-3">
+            <!-- Rendered dynamically -->
+          </div>
+
+          <!-- Comprehensive Explanation Box -->
+          <div id="explanationBox" class="hidden mt-7 pt-6 border-t border-slate-200 dark:border-slate-800 animate-fade-slide">
+            <div id="explanationStatusBanner" class="flex items-center justify-between gap-3 px-4 py-3 rounded-xl mb-4 font-semibold text-sm">
+              <!-- Status banner -->
+            </div>
+
+            <!-- Step-by-step Concept & Calculation -->
+            <div class="bg-slate-50 dark:bg-slate-800/60 rounded-2xl p-4 sm:p-5 border border-slate-200/80 dark:border-slate-700/80 mb-4">
+              <h3 class="font-display font-bold text-sm uppercase tracking-wider text-brand-700 dark:text-brand-400 mb-2.5 flex items-center gap-2">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 002.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 00-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 00.75-.75 2.25 2.25 0 00-.1-.664m-5.8 0A2.251 2.251 0 0113.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c0-.621-.504-1.125-1.125-1.125H8.25z" />
+                </svg>
+                Konsep &amp; Langkah Penyelesaian
+              </h3>
+              <div id="explanationConcept" class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed space-y-2"></div>
+            </div>
+
+            <!-- Per-Option Breakdown -->
+            <div class="bg-slate-50 dark:bg-slate-800/60 rounded-2xl p-4 sm:p-5 border border-slate-200/80 dark:border-slate-700/80">
+              <h3 class="font-display font-bold text-sm uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-3 flex items-center gap-2">
+                <svg class="w-4 h-4 text-brand-600 dark:text-brand-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 12h16.5m-16.5 3.75h16.5M3.75 19.5h16.5M5.625 4.5h12.75a1.875 1.875 0 010 3.75H5.625a1.875 1.875 0 010-3.75z" />
+                </svg>
+                Analisis Setiap Pilihan Jawaban
+              </h3>
+              <div id="explanationOptionsList" class="space-y-2.5 text-sm"></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Bottom Navigation Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-3 bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm">
+          <button id="btnPrev" onclick="prevQuestion()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-200 disabled:opacity-40 disabled:pointer-events-none transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+            </svg>
+            Sebelumnya
+          </button>
+
+          <div class="hidden sm:flex items-center gap-2 text-xs text-slate-400 dark:text-slate-500">
+            <span>Shortcut:</span>
+            <kbd class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono">A-D</kbd>
+            <span>Jawab</span>
+            <kbd class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono">←/→</kbd>
+            <span>Pindah</span>
+          </div>
+
+          <div class="flex items-center gap-2.5">
+            <button id="btnFinishTop" onclick="confirmFinishQuiz()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm shadow-emerald-600/20 transition-colors">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              Selesai &amp; Nilai
+            </button>
+
+            <button id="btnNext" onclick="nextQuestion()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-brand-600 hover:bg-brand-700 text-white shadow-sm shadow-brand-600/20 disabled:opacity-40 disabled:pointer-events-none transition-colors">
+              Selanjutnya
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN: SIDEBAR NAVIGATOR (4 cols on desktop) -->
+      <aside class="hidden lg:block lg:col-span-4 sticky top-22 space-y-4">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="font-display font-bold text-sm text-slate-900 dark:text-white">Navigasi Nomor Soal</h2>
+            <button onclick="openResetConfirm()" class="text-xs font-medium text-rose-600 hover:text-rose-700 dark:text-rose-400 hover:underline">
+              Reset Sesi
+            </button>
+          </div>
+
+          <!-- Topic Filter -->
+          <div class="mb-4">
+            <label for="topicFilterSelect" class="sr-only">Filter Bab Materi</label>
+            <select id="topicFilterSelect" onchange="handleTopicFilterChange(this.value)" class="w-full text-xs font-medium rounded-xl px-3 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500">
+              <option value="ALL">Semua Bab Materi (40 Soal)</option>
+              <option value="Literasi Ekonomi & Keuangan Digital">1. Literasi Keuangan Digital (1–8)</option>
+              <option value="Badan Usaha & Koperasi">2. Badan Usaha &amp; Koperasi (9–14)</option>
+              <option value="Manajemen Usaha">3. Manajemen Usaha (15–16)</option>
+              <option value="Pendapatan Nasional & Kesenjangan">4. Pendapatan Nasional &amp; Kesenjangan (17–24)</option>
+              <option value="Pertumbuhan & Pembangunan Ekonomi">5. Pertumbuhan &amp; Pembangunan (25–32)</option>
+              <option value="Ketenagakerjaan">6. Ketenagakerjaan (33–40)</option>
+            </select>
+          </div>
+
+          <!-- Question Number Grid -->
+          <div id="desktopNavGrid" class="grid grid-cols-5 gap-2 max-h-[340px] overflow-y-auto pr-1">
+            <!-- Buttons 1-40 rendered dynamically -->
+          </div>
+
+          <!-- Legend -->
+          <div class="mt-4 pt-4 border-t border-slate-100 dark:border-slate-800 grid grid-cols-2 gap-2 text-[11px] text-slate-600 dark:text-slate-400">
+            <div class="flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded bg-brand-600 inline-block"></span> Sedang dibuka
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span> Benar / Terjawab
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded bg-rose-500 inline-block"></span> Salah (Mode Latihan)
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded bg-amber-400 inline-block"></span> Ragu-ragu
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- VIEW 2: SUMMARY & REVIEW SCREEN (Shown after finishing quiz or inspecting history) -->
+    <section id="resultWorkspace" class="hidden space-y-6 animate-fade-slide">
+      <!-- Top Score Banner -->
+      <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+        <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-50 dark:bg-brand-950/70 text-brand-700 dark:text-brand-300 text-xs font-bold mb-3">
+              <span id="resultModeBadge">Hasil Evaluasi Ujian</span>
+              <span>•</span>
+              <span id="resultDateBadge">-</span>
+            </div>
+            <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 dark:text-white mb-2">
+              Rekapitulasi Hasil &amp; Analisis Penguasaan
+            </h2>
+            <p id="resultFeedbackMessage" class="text-sm text-slate-600 dark:text-slate-300 max-w-2xl">
+              Evaluasi capaian belajarmu berdasarkan 6 kompetensi utama kisi-kisi Ekonomi Kelas XI.
+            </p>
+          </div>
+
+          <div class="flex items-center gap-4 self-stretch md:self-auto justify-between md:justify-end bg-slate-50 dark:bg-slate-800/80 p-5 rounded-2xl border border-slate-200/70 dark:border-slate-700/70">
+            <div class="text-center px-2">
+              <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Skor Akhir</div>
+              <div id="resultScoreValue" class="font-display font-extrabold text-4xl sm:text-5xl text-brand-600 dark:text-brand-400 mt-1">0</div>
+              <div class="text-[11px] text-slate-400 mt-0.5">Skala 0 - 100</div>
+            </div>
+            <div class="h-14 w-px bg-slate-200 dark:bg-slate-700"></div>
+            <div class="space-y-1.5 text-xs sm:text-sm">
+              <div class="flex items-center justify-between gap-4">
+                <span class="text-slate-500 dark:text-slate-400">Benar:</span>
+                <span id="resultCorrectCount" class="font-bold text-emerald-600 dark:text-emerald-400">0</span>
+              </div>
+              <div class="flex items-center justify-between gap-4">
+                <span class="text-slate-500 dark:text-slate-400">Salah / Kosong:</span>
+                <span id="resultWrongCount" class="font-bold text-rose-600 dark:text-rose-400">0</span>
+              </div>
+              <div class="flex items-center justify-between gap-4">
+                <span class="text-slate-500 dark:text-slate-400">Durasi:</span>
+                <span id="resultDurationText" class="font-mono font-semibold text-slate-700 dark:text-slate-200">00:00</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="mt-6 pt-6 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button onclick="startNewAttempt()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold bg-brand-600 hover:bg-brand-700 text-white shadow-sm transition-colors">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
+              </svg>
+              Ulangi Ujian Baru
+            </button>
+            <button onclick="openHistoryModal()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-200 transition-colors">
+              Lihat Semua Riwayat
+            </button>
+          </div>
+
+          <!-- Filter Review -->
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Filter Review:</span>
+            <select id="reviewFilterSelect" onchange="renderFullReviewList()" class="text-xs font-semibold rounded-xl px-3 py-2 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200">
+              <option value="ALL">Semua Soal (40)</option>
+              <option value="WRONG">Hanya Jawaban Salah / Kosong</option>
+              <option value="CORRECT">Hanya Jawaban Benar</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Topic Mastery Breakdown Cards -->
+      <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+        <h3 class="font-display font-bold text-base sm:text-lg text-slate-900 dark:text-white mb-4">
+          Analisis Penguasaan per Bab Materi
+        </h3>
+        <div id="topicBreakdownGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+
+      <!-- Detailed Full Review List -->
+      <div class="space-y-4">
+        <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white px-1">
+          Pembahasan Lengkap Seluruh Soal
+        </h3>
+        <div id="fullReviewContainer" class="space-y-5">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MOBILE DRAWER FOR QUESTION GRID -->
+  <div id="mobileNavDrawer" class="fixed inset-0 z-50 hidden">
+    <div onclick="toggleMobileDrawer(false)" class="absolute inset-0 bg-slate-950/60 backdrop-blur-xs"></div>
+    <div class="absolute right-0 top-0 bottom-0 w-80 max-w-[85vw] bg-white dark:bg-slate-900 p-5 shadow-2xl flex flex-col justify-between overflow-y-auto">
+      <div>
+        <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-200 dark:border-slate-800">
+          <h3 class="font-display font-bold text-base text-slate-900 dark:text-white">Daftar Nomor Soal</h3>
+          <button onclick="toggleMobileDrawer(false)" class="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <select id="mobileTopicFilterSelect" onchange="handleTopicFilterChange(this.value)" class="w-full text-xs font-medium rounded-xl px-3 py-2 mb-4 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200">
+          <option value="ALL">Semua Bab Materi (40 Soal)</option>
+          <option value="Literasi Ekonomi & Keuangan Digital">1. Literasi Keuangan Digital (1–8)</option>
+          <option value="Badan Usaha & Koperasi">2. Badan Usaha &amp; Koperasi (9–14)</option>
+          <option value="Manajemen Usaha">3. Manajemen Usaha (15–16)</option>
+          <option value="Pendapatan Nasional & Kesenjangan">4. Pendapatan Nasional &amp; Kesenjangan (17–24)</option>
+          <option value="Pertumbuhan & Pembangunan Ekonomi">5. Pertumbuhan &amp; Pembangunan (25–32)</option>
+          <option value="Ketenagakerjaan">6. Ketenagakerjaan (33–40)</option>
+        </select>
+
+        <div id="mobileNavGrid" class="grid grid-cols-5 gap-2">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+
+      <div class="pt-4 mt-4 border-t border-slate-200 dark:border-slate-800 flex flex-col gap-2">
+        <button onclick="toggleMobileDrawer(false); confirmFinishQuiz();" class="w-full py-2.5 rounded-xl bg-emerald-600 text-white text-sm font-semibold">
+          Selesai &amp; Lihat Nilai
+        </button>
+        <button onclick="toggleMobileDrawer(false); openResetConfirm();" class="w-full py-2 rounded-xl bg-rose-50 dark:bg-rose-950/50 text-rose-600 dark:text-rose-400 text-xs font-semibold">
+          Reset Progres Saat Ini
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ATTEMPT HISTORY MODAL -->
+  <div id="historyModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+    <div onclick="closeHistoryModal()" class="absolute inset-0 bg-slate-950/60 backdrop-blur-xs"></div>
+    <div class="relative w-full max-w-2xl bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden flex flex-col max-h-[85vh] animate-fade-slide">
+      <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <div>
+          <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">Riwayat Hasil Ujian</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Tersimpan otomatis di browser perangkatmu</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="btnClearHistory" onclick="clearAllHistory()" class="px-3 py-1.5 rounded-xl text-xs font-semibold text-rose-600 hover:bg-rose-50 dark:text-rose-400 dark:hover:bg-rose-950/50 transition-colors">
+            Hapus Semua
+          </button>
+          <button onclick="closeHistoryModal()" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="historyListContainer" class="p-6 overflow-y-auto space-y-3">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- CUSTOM CONFIRMATION MODAL (Replaces window.confirm/alert) -->
+  <div id="confirmModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+    <div onclick="closeConfirmModal()" class="absolute inset-0 bg-slate-950/60 backdrop-blur-xs"></div>
+    <div class="relative w-full max-w-md bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-2xl animate-fade-slide">
+      <h3 id="confirmModalTitle" class="font-display font-bold text-lg text-slate-900 dark:text-white mb-2">Konfirmasi</h3>
+      <p id="confirmModalMessage" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-6"></p>
+      <div class="flex items-center justify-end gap-2.5">
+        <button onclick="closeConfirmModal()" class="px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-200 transition-colors">
+          Batal
+        </button>
+        <button id="confirmModalActionBtn" class="px-4 py-2 rounded-xl text-sm font-semibold bg-brand-600 hover:bg-brand-700 text-white transition-colors">
+          Ya, Lanjutkan
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- APPLICATION SCRIPT -->
+  <script>
+    // =========================================================================
+    // 1. DATA BANK: 40 SOAL EXACT + PEMBAHASAN LENGKAP PER OPSI & LANGKAH HITUNG
+    // =========================================================================
+    const QUIZ_DATA = [
+      {
+        id: 1,
+        topic: "Literasi Ekonomi & Keuangan Digital",
+        question: "Kemampuan seseorang dalam memahami, mengevaluasi, serta menerapkan pengetahuan dan keterampilan untuk mengambil keputusan finansial yang efektif demi mencapai kesejahteraan disebut ....",
+        options: [
+          { key: "A", text: "Inklusi keuangan", isCorrect: false, reason: "Salah. Inklusi keuangan merujuk pada ketersediaan akses masyarakat terhadap berbagai lembaga, produk, dan layanan jasa keuangan formal yang berkualitas dan terjangkau." },
+          { key: "B", text: "Literasi keuangan", isCorrect: true, reason: "Benar. Literasi keuangan mencakup pengetahuan, keterampilan, dan keyakinan yang memengaruhi sikap dan perilaku untuk meningkatkan kualitas pengambilan keputusan dan pengelolaan keuangan guna mencapai kesejahteraan." },
+          { key: "C", text: "Perencanaan investasi", isCorrect: false, reason: "Salah. Perencanaan investasi hanyalah salah satu sub-bagian teknis dari pengelolaan keuangan untuk mengembangkan aset di masa depan." },
+          { key: "D", text: "Manajemen risiko keuangan", isCorrect: false, reason: "Salah. Manajemen risiko berfokus pada perlindungan aset atau pendapatan dari potensi kerugian tak terduga (misalnya melalui asuransi dan dana darurat)." }
+        ],
+        hint: "Fokus pada kata kunci 'kemampuan memahami, mengevaluasi, dan mengambil keputusan finansial'.",
+        conceptExplanation: "Menurut Otoritas Jasa Keuangan (OJK) dan OECD, <strong>literasi keuangan</strong> adalah rangkaian proses atau aktivitas untuk meningkatkan pengetahuan (<em>knowledge</em>), keterampilan (<em>skill</em>), dan keyakinan (<em>confidence</em>) konsumen serta masyarakat luas sehingga mereka mampu mengelola keuangan pribadi secara lebih baik dan terhindar dari investasi bodong maupun jerat utang konsumtif."
+      },
+      {
+        id: 2,
+        topic: "Literasi Ekonomi & Keuangan Digital",
+        question: "Manakah di bawah ini yang merupakan contoh transaksi keuangan digital berbasis uang elektronik berbasis server (*server-based e-money*)?",
+        options: [
+          { key: "A", text: "Pembayaran gerbang tol menggunakan kartu uang elektronik yang ditempelkan pada mesin pembaca", isCorrect: false, reason: "Salah. Kartu tol (seperti e-Money Mandiri, Flazz, Brizzi) adalah uang elektronik berbasis cip (chip-based) di mana saldo tersimpan langsung di dalam cip kartu." },
+          { key: "B", text: "Pembayaran belanja menggunakan aplikasi dompet digital melalui pemindaian QRIS", isCorrect: true, reason: "Benar. Dompet digital (e-wallet seperti GoPay, OVO, DANA, ShopeePay) menyimpan data saldo di server penerbit sehingga membutuhkan koneksi internet dan verifikasi akun saat memindai QRIS." },
+          { key: "C", text: "Pembayaran tiket KRL Commuter Line menggunakan Kartu Multi Trip (KMT)", isCorrect: false, reason: "Salah. Kartu Multi Trip (KMT) menggunakan teknologi kartu pintar nirsentuh berbasis cip (chip-based) yang bekerja secara offline pada gate stasiun." },
+          { key: "D", text: "Pembayaran pesanan paket belanja daring secara tunai kepada kurir saat barang tiba (COD)", isCorrect: false, reason: "Salah. Cash on Delivery (COD) menggunakan uang kartal fisik sehingga bukan merupakan transaksi uang elektronik." }
+        ],
+        hint: "Bedakan antara uang elektronik berbentuk kartu fisik (chip-based) dengan aplikasi ponsel yang terhubung ke internet (server-based).",
+        conceptExplanation: "Uang elektronik (<em>e-money</em>) dibagi menjadi dua berdasarkan media penyimpanannya:<br>1. <strong>Berbasis Cip (<em>Chip-based</em>):</strong> Nilai uang disimpan di dalam cip kartu fisik (contoh: Flazz, e-Money, Brizzi, KMT). Dapat dipakai tanpa koneksi internet.<br>2. <strong>Berbasis Server (<em>Server-based</em>):</strong> Nilai uang disimpan di server penerbit dan diakses melalui aplikasi ponsel atau QRIS (contoh: OVO, GoPay, DANA, LinkAja)."
+      },
+      {
+        id: 3,
+        topic: "Literasi Ekonomi & Keuangan Digital",
+        question: "Raka memiliki penghasilan bulanan sebesar Rp4.800.000,00. Jika ia menerapkan metode anggaran 50-30-20 dan menambah alokasi tabungan sebesar Rp240.000,00 dari pos keinginan, berapa persentase total tabungan Raka sekarang terhadap penghasilannya?",
+        options: [
+          { key: "A", text: "20%", isCorrect: false, reason: "Salah. 20% adalah persentase tabungan awal sebelum ditambah Rp240.000,00 dari pos keinginan." },
+          { key: "B", text: "22,5%", isCorrect: false, reason: "Salah. Kekeliruan menghitung tambahan persentase (Rp240.000 adalah 5% dari Rp4.800.000, bukan 2,5%)." },
+          { key: "C", text: "25%", isCorrect: true, reason: "Benar. Tabungan awal 20% × Rp4.800.000 = Rp960.000. Setelah ditambah Rp240.000 menjadi Rp1.200.000, atau (Rp1.200.000 / Rp4.800.000) × 100% = 25%." },
+          { key: "D", text: "30%", isCorrect: false, reason: "Salah. 30% adalah alokasi awal untuk pos keinginan (wants) dalam aturan 50-30-20." }
+        ],
+        hint: "Hitung nominal tabungan awal (20% dari Rp4.800.000), jumlahkan dengan Rp240.000, lalu bagi kembali dengan total penghasilan.",
+        conceptExplanation: "<strong>Langkah Perhitungan Matematis:</strong><br>• Penghasilan bulanan = $\\text{Rp}4.800.000,00$<br>• Alokasi tabungan awal ($20\\%$) = $20\\% \\times \\text{Rp}4.800.000 = \\text{Rp}960.000,00$<br>• Tambahan dari pos keinginan = $\\text{Rp}240.000,00$<br>• Total tabungan sekarang = $\\text{Rp}960.000 + \\text{Rp}240.000 = \\text{Rp}1.200.000,00$<br>• Persentase tabungan baru = $\\frac{\\text{Rp}1.200.000}{\\text{Rp}4.800.000} \\times 100\\% = \\frac{1}{4} \\times 100\\% = \\mathbf{25\\%}$"
+      },
+      {
+        id: 4,
+        topic: "Literasi Ekonomi & Keuangan Digital",
+        question: "Perilaku pengelolaan keuangan pribadi yang sehat ditunjukkan oleh tindakan ....",
+        options: [
+          { key: "A", text: "Menyisihkan dana darurat dan investasi di awal menerima penghasilan sebelum belanja", isCorrect: true, reason: "Benar. Prinsip 'pay yourself first' memastikan tujuan tabungan dan proteksi terpenuhi sebelum dana terpakai untuk konsumsi." },
+          { key: "B", text: "Menabung hanya jika terdapat sisa uang belanja di akhir bulan", isCorrect: false, reason: "Salah. Menabung dari sisa belanja sering kali gagal karena pengeluaran cenderung membengkak mengikuti ketersediaan saldo." },
+          { key: "C", text: "Menggunakan layanan paylater untuk membeli barang fesyen agar arus kas bulanan terlihat longgar", isCorrect: false, reason: "Salah. Menggunakan utang konsumtif (paylater) untuk gaya hidup justru menambah beban bunga dan mengurangi kemampuan menabung." },
+          { key: "D", text: "Mengajukan pinjaman daring berbunga tinggi demi mengikuti tren liburan bersama teman", isCorrect: false, reason: "Salah. Berutang untuk konsumsi non-produktif berisiko memicu gagal bayar dan merusak skor kredit." }
+        ],
+        hint: "Terapkan prinsip 'Pay Yourself First' dalam menyusun anggaran bulanan.",
+        conceptExplanation: "Pengelolaan keuangan pribadi yang sehat berlandaskan prinsip <strong>Pay Yourself First</strong>, yaitu langsung memisahkan pos tabungan, dana darurat (ideal 3–6 kali pengeluaran bulanan), dan investasi segera setelah menerima penghasilan, lalu menggunakan sisanya untuk kebutuhan pokok dan keinginan sesuai anggaran."
+      },
+      {
+        id: 5,
+        topic: "Literasi Ekonomi & Keuangan Digital",
+        question: "Salah satu risiko utama dari penggunaan layanan pinjaman daring (*peer-to-peer lending*) ilegal adalah ....",
+        options: [
+          { key: "A", text: "Diawasi secara ketat oleh Otoritas Jasa Keuangan (OJK) dengan batas bunga maksimal", isCorrect: false, reason: "Salah. Ciri tersebut dimiliki oleh fintech P2P lending yang legal dan berizin OJK, bukan yang ilegal." },
+          { key: "B", text: "Penyalahgunaan data pribadi kontak ponsel untuk intimidasi penagihan", isCorrect: true, reason: "Benar. Pinjol ilegal sering meminta izin akses seluruh kontak, galeri, dan lokasi di ponsel peminjam untuk melakukan teror dan penyebaran data saat penagihan." },
+          { key: "C", text: "Mendapatkan jaminan perlindungan konsumen penuh dari Bank Indonesia", isCorrect: false, reason: "Salah. Layanan ilegal beroperasi tanpa izin regulator sehingga tidak berada dalam kerangka perlindungan hukum." },
+          { key: "D", text: "Suku bunga pinjaman sangat rendah dan tenor pelunasan selalu di atas lima tahun", isCorrect: false, reason: "Salah. Pinjol ilegal justru menetapkan bunga dan denda harian yang mencekik dengan tenor sangat singkat (misalnya 7–14 hari)." }
+        ],
+        hint: "Perhatikan dampak akses izin aplikasi (contacts & gallery) pada aplikasi pinjol tidak berizin OJK.",
+        conceptExplanation: "Pinjaman daring (<em>pinjol</em>) ilegal tidak terdaftar dan tidak diawasi OJK. Risiko utamanya meliputi: (1) pencurian dan penyalahgunaan data pribadi seluruh daftar kontak ponsel untuk intimidasi/mempermalukan peminjam, (2) bunga dan denda keterlambatan tidak terbatas, serta (3) penagihan yang melanggar etika dan hukum."
+      },
+      {
+        id: 6,
+        topic: "Literasi Ekonomi & Keuangan Digital",
+        question: "Sinta menerima pesan WhatsApp berisi tautan file APK berkedok undangan pernikahan digital. Setelah file tersebut diinstal, saldo mobile banking Sinta terkuras habis. Modus kejahatan siber ini terjadi karena pelaku berhasil mencuri ....",
+        options: [
+          { key: "A", text: "Kode OTP dan kredensial akses melalui malware yang membaca notifikasi SMS", isCorrect: true, reason: "Benar. File APK berbahaya (sniffing malware) meminta izin akses membaca SMS/notifikasi sehingga pelaku dapat menyadap kode OTP perbankan dan mengambil alih akun." },
+          { key: "B", text: "Kartu ATM fisik milik Sinta melalui mesin pembaca magnetik", isCorrect: false, reason: "Salah. Kasus ini terjadi secara daring melalui instalasi file APK di ponsel tanpa kontak fisik dengan kartu ATM." },
+          { key: "C", text: "Database pusat server bank secara langsung melalui serangan jaringan", isCorrect: false, reason: "Salah. Pelaku mengeksploitasi kelengahan pengguna (social engineering + malware) di perangkat korban, bukan meretas server inti bank." },
+          { key: "D", text: "Dokumen fisik KTP dan buku tabungan dari tempat tinggal korban", isCorrect: false, reason: "Salah. Tidak ada pencurian dokumen fisik dalam skenario penipuan pesan WhatsApp tersebut." }
+        ],
+        hint: "Ingat bagaimana aplikasi APK berbahaya bekerja setelah diberi izin 'Read SMS / Notifications' di ponsel.",
+        conceptExplanation: "Modus kejahatan siber berkedok file <code>.apk</code> (undangan pernikahan, resi paket, surat tilang) merupakan kombinasi <strong>social engineering</strong> dan <strong>malware sniffing</strong>. Begitu korban menginstal dan menyetujui izin akses SMS/notifikasi, malware meneruskan SMS berisi <strong>kode OTP (One-Time Password)</strong> transaksi perbankan kepada pelaku secara diam-diam."
+      },
+      {
+        id: 7,
+        topic: "Literasi Ekonomi & Keuangan Digital",
+        question: "Dalam evaluasi anggaran bulanan, diketahui pengeluaran wajib Dimas mencapai 65% dari pendapatan, cicilan konsumtif 25%, dan tabungan 10%. Langkah analisis paling tepat untuk menyehatkan kondisi keuangan Dimas adalah ....",
+        options: [
+          { key: "A", text: "Menambah cicilan baru untuk membeli instrumen investasi berisiko tinggi", isCorrect: false, reason: "Salah. Berutang untuk berinvestasi pada aset berisiko tinggi akan memperburuk rasio utang (debt service ratio) yang sudah terlalu tinggi." },
+          { key: "B", text: "Menghapus seluruh pos tabungan 10% agar pengeluaran bulanan terasa lebih ringan", isCorrect: false, reason: "Salah. Menghapus tabungan menghilangkan jaring pengaman finansial ketika terjadi kondisi darurat." },
+          { key: "C", text: "Melunasi cicilan konsumtif secara bertahap dan menekan pos pengeluaran wajib yang fleksibel", isCorrect: true, reason: "Benar. Rasio utang konsumtif 25% mendekati batas kritis (maksimal sehat 30% untuk total semua utang, dan idealnya <15% untuk utang konsumtif). Melunasi cicilan serta efisiensi biaya hidup wajib akan mengembalikan rasio tabungan ideal ke 20%." },
+          { key: "D", text: "Mengambil pinjaman daring baru untuk menutup cicilan konsumtif yang sedang berjalan", isCorrect: false, reason: "Salah. Praktik gali lubang tutup lubang dengan pinjol berbunga tinggi hanya memperbesar pokok utang." }
+        ],
+        hint: "Bandingkan struktur 65% wajib - 25% cicilan - 10% tabungan dengan standar ideal 50-30-20.",
+        conceptExplanation: "<strong>Analisis Rasio Keuangan:</strong><br>• Standar anggaran sehat adalah <strong>50% kebutuhan pokok, 30% keinginan/cicilan produktif, dan 20% tabungan/investasi</strong>.<br>• Pada kasus Dimas, pos tabungan tertekan menjadi hanya 10% karena beban pengeluaran wajib (65%) dan cicilan konsumtif (25%) terlalu besar.<br>• Solusi rasionalnya adalah memprioritaskan pelunasan utang konsumtif dan memangkas pengeluaran wajib yang masih bisa diefisienkan (misalnya biaya listrik, paket data, atau transportasi) agar porsi tabungan kembali naik ke minimal 20%."
+      },
+      {
+        id: 8,
+        topic: "Literasi Ekonomi & Keuangan Digital",
+        question: "Kemudahan fitur *one-click checkout*, gratis ongkir bersyarat, dan *paylater* pada lokapasar (*e-commerce*) sering memicu *impulsive buying*. Dampak ekonomi mikro jangka panjang dari perilaku konsumsi digital ini bagi rumah tangga adalah ....",
+        options: [
+          { key: "A", text: "Peningkatan rasio tabungan rumah tangga secara berkelanjutan", isCorrect: false, reason: "Salah. Pembelian impulsif justru menggerus porsi pendapatan yang seharusnya ditabung." },
+          { key: "B", text: "Penurunan kemampuan akumulasi aset produktif akibat meningkatnya beban utang konsumsi", isCorrect: true, reason: "Benar. Pendapatan masa depan rumah tangga terserap untuk membayar cicilan dan bunga paylater atas barang konsumsi yang nilainya menyusut, sehingga dana untuk investasi aset produktif berkurang." },
+          { key: "C", text: "Efisiensi alokasi pendapatan rumah tangga berdasarkan skala prioritas", isCorrect: false, reason: "Salah. Impulsive buying bertentangan dengan prinsip skala prioritas karena didorong dorongan emosional sesaat." },
+          { key: "D", text: "Kenaikan nilai kekayaan bersih (net worth) keluarga dalam jangka panjang", isCorrect: false, reason: "Salah. Kekayaan bersih (aset dikurangi kewajiban/utang) akan menurun ketika utang konsumtif bertambah sementara aset produktif stagnan." }
+        ],
+        hint: "Pikirkan hubungan antara utang konsumtif (paylater) dan kemampuan keluarga mengumpulkan aset di masa depan.",
+        conceptExplanation: "Dalam ekonomi mikro rumah tangga, perilaku <strong>impulsive buying</strong> yang difasilitasi kemudahan transaksi digital dan <em>paylater</em> mengalihkan pendapatan dari tabungan/investasi ke konsumsi barang yang nilainya cepat turun (<em>depreciating goods</em>). Akibatnya, beban kewajiban utang meningkat dan kapasitas rumah tangga untuk melakukan <strong>akumulasi aset produktif</strong> (seperti dana pendidikan, modal usaha, atau properti) menurun."
+      },
+      {
+        id: 9,
+        topic: "Badan Usaha & Koperasi",
+        question: "Badan usaha yang seluruh atau sebagian besar modalnya dimiliki oleh negara melalui penyertaan secara langsung yang berasal dari kekayaan negara yang dipisahkan disebut ....",
+        options: [
+          { key: "A", text: "Badan Usaha Milik Daerah (BUMD)", isCorrect: false, reason: "Salah. BUMD modalnya berasal dari kekayaan daerah yang dipisahkan (pemerintah provinsi/kabupaten/kota)." },
+          { key: "B", text: "Badan Usaha Milik Negara (BUMN)", isCorrect: true, reason: "Benar. Sesuai UU No. 19 Tahun 2003 tentang BUMN, BUMN adalah badan usaha yang seluruh atau sebagian besar modalnya (minimal 51%) dimiliki oleh negara melalui penyertaan secara langsung dari kekayaan negara yang dipisahkan." },
+          { key: "C", text: "Badan Usaha Milik Swasta (BUMS)", isCorrect: false, reason: "Salah. BUMS seluruh modalnya dimiliki oleh pihak swasta perorangan maupun persekutuan." },
+          { key: "D", text: "Koperasi Simpan Pinjam", isCorrect: false, reason: "Salah. Koperasi adalah badan usaha beranggotakan orang-seorang atau badan hukum koperasi yang berlandaskan asas kekeluargaan." }
+        ],
+        hint: "Perhatikan frasa 'modalnya dimiliki oleh negara' dan 'kekayaan negara yang dipisahkan'.",
+        conceptExplanation: "Berdasarkan <strong>UU No. 19 Tahun 2003 Pasal 1</strong>, <strong>Badan Usaha Milik Negara (BUMN)</strong> adalah badan usaha yang seluruh atau sebagian besar modalnya dimiliki oleh negara melalui penyertaan secara langsung yang berasal dari kekayaan negara yang dipisahkan. Contohnya meliputi PT Pertamina (Persero), PT PLN (Persero), dan Perum Bulog."
+      },
+      {
+        id: 10,
+        topic: "Badan Usaha & Koperasi",
+        question: "Berdasarkan UU No. 25 Tahun 1992, tujuan utama didirikannya koperasi di Indonesia adalah ....",
+        options: [
+          { key: "A", text: "Memaksimalkan perolehan laba sebesar-besarnya bagi para pemegang saham utama", isCorrect: false, reason: "Salah. Orientasi memaksimalkan laba pemegang saham merupakan tujuan utama badan usaha berbentuk Perseroan Terbatas (PT)." },
+          { key: "B", text: "Memajukan kesejahteraan anggota pada khususnya dan masyarakat pada umumnya serta ikut membangun tatanan perekonomian nasional", isCorrect: true, reason: "Benar. Bunyi ini sesuai dengan Pasal 3 UU No. 25 Tahun 1992 tentang Perkoperasian." },
+          { key: "C", text: "Memonopoli jalur distribusi seluruh barang kebutuhan pokok di pasar domestik", isCorrect: false, reason: "Salah. Koperasi berasaskan demokrasi ekonomi dan kekeluargaan, bukan praktik monopoli." },
+          { key: "D", text: "Menghimpun modal investasi asing untuk menguasai sektor industri strategis", isCorrect: false, reason: "Salah. Koperasi mengutamakan kemandirian dan partisipasi modal dari para anggotanya sendiri." }
+        ],
+        hint: "Ingat bunyi Pasal 3 UU No. 25 Tahun 1992: kesejahteraan anggota, masyarakat, dan tatanan perekonomian nasional.",
+        conceptExplanation: "Menurut <strong>Pasal 3 UU No. 25 Tahun 1992 tentang Perkoperasian</strong>, koperasi bertujuan <strong>memajukan kesejahteraan anggota pada khususnya dan masyarakat pada umumnya serta ikut membangun tatanan perekonomian nasional</strong> dalam rangka mewujudkan masyarakat yang maju, adil, dan makmur berlandaskan Pancasila dan UUD 1945."
+      },
+      {
+        id: 11,
+        topic: "Badan Usaha & Koperasi",
+        question: "Perusahaan daerah seperti PDAM dan Bank Pembangunan Daerah (BPD) merupakan bagian dari BUMD yang didirikan dengan dasar hukum ....",
+        options: [
+          { key: "A", text: "Undang-Undang (UU)", isCorrect: false, reason: "Salah. Undang-Undang dibentuk oleh DPR bersama Presiden untuk mengatur hal berskala nasional." },
+          { key: "B", text: "Peraturan Pemerintah (PP)", isCorrect: false, reason: "Salah. Peraturan Pemerintah diterbitkan oleh Presiden untuk menjalankan Undang-Undang (misalnya pendirian BUMN)." },
+          { key: "C", text: "Peraturan Daerah (Perda)", isCorrect: true, reason: "Benar. Pendirian BUMD (baik Perusahaan Umum Daerah maupun Perusahaan Perseroan Daerah) ditetapkan melalui Peraturan Daerah (Perda) oleh Kepala Daerah bersama DPRD." },
+          { key: "D", text: "Keputusan Presiden (Keppres)", isCorrect: false, reason: "Salah. Keppres bersifat penetapan administratif tingkat pusat, bukan dasar hukum pendirian badan usaha milik pemerintah daerah." }
+        ],
+        hint: "BUMD dikelola di tingkat provinsi atau kabupaten/kota sehingga aturan pembentukannya ditetapkan di tingkat daerah.",
+        conceptExplanation: "Berdasarkan <strong>UU No. 23 Tahun 2014 tentang Pemerintahan Daerah</strong> dan <strong>PP No. 54 Tahun 2017 tentang BUMD</strong>, pendirian Badan Usaha Milik Daerah (BUMD) ditetapkan dengan <strong>Peraturan Daerah (Perda)</strong> yang disusun oleh Pemerintah Daerah bersama DPRD."
+      },
+      {
+        id: 12,
+        topic: "Badan Usaha & Koperasi",
+        question: "Perbedaan mendasar antara BUMN berbentuk Perusahaan Umum (Perum) dan Perusahaan Perseroan (Persero) terletak pada ....",
+        options: [
+          { key: "A", text: "Tujuan utama Perum untuk kemanfaatan umum, sedangkan Persero berorientasi mengejar keuntungan", isCorrect: true, reason: "Benar. Perum mengutamakan pelayanan kemanfaatan umum (public service) sekaligus memupuk keuntungan, sedangkan Persero bertujuan utama mengejar keuntungan (profit oriented)." },
+          { key: "B", text: "Modal Perum terbagi atas saham-saham publik, sedangkan modal Persero tidak terbagi atas saham", isCorrect: false, reason: "Salah. Justru kebalikannya: modal Persero terbagi atas saham (minimal 51% milik negara), sedangkan modal Perum seluruhnya dimiliki negara dan tidak terbagi atas saham." },
+          { key: "C", text: "Seluruh pegawai Persero berstatus Aparatur Sipil Negara (ASN), sedangkan pegawai Perum adalah karyawan swasta", isCorrect: false, reason: "Salah. Pegawai BUMN (baik Persero maupun Perum) berstatus sebagai pekerja BUMN yang tunduk pada UU Ketenagakerjaan, bukan ASN." },
+          { key: "D", text: "Perum boleh dimiliki sebagian oleh investor asing, sedangkan Persero wajib 100% dimiliki negara", isCorrect: false, reason: "Salah. Modal Perum 100% dimiliki negara, sedangkan Persero dapat menjual sebagian sahamnya (maksimal 49%) kepada publik/swasta." }
+        ],
+        hint: "Bandingkan orientasi tujuan (pelayanan publik vs laba) dan struktur modal saham antara Perum dan Persero.",
+        conceptExplanation: "<strong>Perbedaan Utama Perum vs Persero (UU No. 19 Tahun 2003):</strong><br>1. <strong>Tujuan:</strong> Perum bertujuan menyelenggarakan usaha kemanfaatan umum (penyediaan barang/jasa bermutu bagi masyarakat) sekaligus memupuk keuntungan; Persero bertujuan utama mengejar keuntungan (<em>profit oriented</em>).<br>2. <strong>Modal:</strong> Modal Perum seluruhnya (100%) dimiliki negara dan tidak terbagi atas saham; modal Persero terbagi atas saham yang paling sedikit 51% dimiliki negara."
+      },
+      {
+        id: 13,
+        topic: "Badan Usaha & Koperasi",
+        question: "Dalam rapat anggota tahunan (RAT) sebuah koperasi, seorang anggota yang memiliki simpanan wajib Rp10.000.000,00 tetap hanya memiliki satu hak suara, sama seperti anggota yang memiliki simpanan wajib Rp500.000,00. Hal ini mencerminkan prinsip koperasi yaitu ....",
+        options: [
+          { key: "A", text: "Pembagian SHU dilakukan secara adil sebanding dengan besarnya jasa usaha masing-masing anggota", isCorrect: false, reason: "Salah. Prinsip ini berkaitan dengan pembagian keuntungan (Sisa Hasil Usaha), bukan hak suara pengambilan keputusan." },
+          { key: "B", text: "Pengelolaan dilakukan secara demokratis", isCorrect: true, reason: "Benar. Dalam koperasi berlaku asas 'one member one vote' (satu anggota satu suara) tanpa memandang besar kecilnya simpanan modal, berbeda dengan PT yang berdasarkan jumlah lembar saham." },
+          { key: "C", text: "Pemberian balas jasa yang terbatas terhadap modal", isCorrect: false, reason: "Salah. Prinsip ini mengatur bahwa imbalan atas simpanan modal anggota dibatasi agar tidak mengalahkan imbalan atas partisipasi transaksi anggota." },
+          { key: "D", text: "Kemandirian dalam menjalankan organisasi usaha", isCorrect: false, reason: "Salah. Kemandirian berarti koperasi dapat berdiri sendiri tanpa bergantung pada pihak luar." }
+        ],
+        hint: "Asas 'satu anggota satu suara' (one member one vote) dalam RAT.",
+        conceptExplanation: "Salah satu prinsip dasar koperasi dalam <strong>Pasal 5 UU No. 25 Tahun 1992</strong> adalah <strong>pengelolaan dilakukan secara demokratis</strong>. Wujud nyatanya adalah setiap anggota memiliki hak suara yang sama (<strong>1 anggota = 1 suara</strong>) dalam Rapat Anggota Tahunan (RAT), terlepas dari seberapa besar simpanan pokok maupun simpanan wajib yang disetorkannya."
+      },
+      {
+        id: 14,
+        topic: "Badan Usaha & Koperasi",
+        question: "Koperasi Maju Bersama memperoleh SHU sebesar Rp60.000.000,00 pada tahun 2026. Berdasarkan AD/ART, dialokasikan 25% untuk jasa modal dan 30% untuk jasa anggota. Total simpanan anggota Rp150.000.000,00 dan total penjualan koperasi Rp200.000.000,00. Jika Bu Ani memiliki simpanan Rp3.000.000,00 dan berbelanja di koperasi sebesar Rp4.000.000,00, berapa total SHU yang diterima Bu Ani?",
+        options: [
+          { key: "A", text: "Rp300.000,00", isCorrect: false, reason: "Salah. Rp300.000,00 hanya merupakan bagian SHU jasa modal Bu Ani saja, belum ditambah SHU jasa anggota." },
+          { key: "B", text: "Rp360.000,00", isCorrect: false, reason: "Salah. Rp360.000,00 hanya merupakan bagian SHU jasa anggota (belanja) Bu Ani saja, belum ditambah SHU jasa modal." },
+          { key: "C", text: "Rp660.000,00", isCorrect: true, reason: "Benar. Jasa Modal Bu Ani = (3jt / 150jt) × (25% × 60jt) = Rp300.000. Jasa Anggota Bu Ani = (4jt / 200jt) × (30% × 60jt) = Rp360.000. Total = Rp660.000,00." },
+          { key: "D", text: "Rp720.000,00", isCorrect: false, reason: "Salah. Terjadi kekeliruan saat mengalikan proporsi belanja dengan persentase alokasi SHU." }
+        ],
+        hint: "Hitung SHU Jasa Modal dan SHU Jasa Anggota secara terpisah, lalu jumlahkan keduanya.",
+        conceptExplanation: "<strong>Langkah Perhitungan SHU Bu Ani:</strong><br>1. <strong>Alokasi Pos SHU:</strong><br>   • Bagian Jasa Modal = $25\\% \\times \\text{Rp}60.000.000 = \\text{Rp}15.000.000$<br>   • Bagian Jasa Anggota = $30\\% \\times \\text{Rp}60.000.000 = \\text{Rp}18.000.000$<br>2. <strong>SHU Jasa Modal Bu Ani:</strong><br>   $$\\text{Jasa Modal} = \\frac{\\text{Simpanan Bu Ani}}{\\text{Total Simpanan}} \\times \\text{Pos Jasa Modal} = \\frac{3.000.000}{150.000.000} \\times 15.000.000 = \\text{Rp}300.000$$<br>3. <strong>SHU Jasa Anggota (Belanja) Bu Ani:</strong><br>   $$\\text{Jasa Anggota} = \\frac{\\text{Belanja Bu Ani}}{\\text{Total Penjualan}} \\times \\text{Pos Jasa Anggota} = \\frac{4.000.000}{200.000.000} \\times 18.000.000 = \\text{Rp}360.000$$<br>4. <strong>Total SHU Diterima:</strong> $\\text{Rp}300.000 + \\text{Rp}360.000 = \\mathbf{\\text{Rp}660.000,00}$"
+      },
+      {
+        id: 15,
+        topic: "Manajemen Usaha",
+        question: "Sebuah perusahaan ritel mengalami penurunan penjualan karena banyak staf lapangan tidak memahami prosedur layanan pelanggan yang baru ditetapkan manajer. Setelah ditelusuri, manajer hanya mengirimkan dokumen SOP lewat email tanpa pelatihan maupun pengarahan langsung. Fungsi manajemen yang tidak berjalan optimal pada kasus tersebut adalah ....",
+        options: [
+          { key: "A", text: "Planning (Perencanaan)", isCorrect: false, reason: "Salah. Fungsi perencanaan sudah berjalan karena manajer telah merumuskan dan menyusun dokumen SOP layanan pelanggan yang baru." },
+          { key: "B", text: "Organizing (Pengorganisasian)", isCorrect: false, reason: "Salah. Pengorganisasian berkaitan dengan pembagian tugas dan struktur wewenang departemen." },
+          { key: "C", text: "Actuating (Penggerakan/Pengarahan)", isCorrect: true, reason: "Benar. Actuating adalah fungsi menggerakkan, membimbing, melatih, dan memotivasi bawahan agar mau dan mampu bekerja sesuai rencana (SOP) yang telah ditetapkan." },
+          { key: "D", text: "Controlling (Pengawasan)", isCorrect: false, reason: "Salah. Pengawasan dilakukan untuk mengevaluasi kesesuaian hasil kerja dengan standar, sedangkan akar masalah di soal adalah ketiadaan bimbingan dan pelatihan saat implementasi." }
+        ],
+        hint: "Ingat 4 fungsi manajemen POAC (Planning, Organizing, Actuating, Controlling). Mana yang berkaitan dengan membimbing dan melatih staf?",
+        conceptExplanation: "Menurut George R. Terry, fungsi manajemen terdiri dari <strong>POAC</strong>:<br>• <strong>Planning:</strong> Menetapkan tujuan dan prosedur (SOP sudah dibuat manajer).<br>• <strong>Organizing:</strong> Membagi tugas dan sumber daya.<br>• <strong>Actuating (Penggerakan):</strong> Membimbing, melatih, berkomunikasi, dan memotivasi anggota agar menjalankan rencana secara efektif. Ketiadaan pelatihan dan pengarahan langsung menunjukkan lemahnya fungsi <em>Actuating</em>.<br>• <strong>Controlling:</strong> Memantau dan mengoreksi penyimpangan hasil kerja."
+      },
+      {
+        id: 16,
+        topic: "Manajemen Usaha",
+        question: "Pabrik garmen menghadapi lonjakan biaya produksi akibat tingginya sisa kain terbuang dan mesin jahit yang sering macet saat pesanan meningkat. Solusi strategis pengelolaan unsur manajemen (*6M*) yang paling tepat untuk mengatasi masalah tersebut adalah ....",
+        options: [
+          { key: "A", text: "Menambah anggaran promosi pada unsur Market dan memperbesar pinjaman modal pada unsur Money", isCorrect: false, reason: "Salah. Menambah promosi saat kapasitas mesin bermasalah justru akan memperparah keterlambatan produksi dan pembengkakan biaya." },
+          { key: "B", text: "Memperbaiki teknik pemotongan pola pada unsur Method dan menjadwalkan perawatan berkala pada unsur Machine", isCorrect: true, reason: "Benar. Sisa kain terbuang (pemborosan Material) diatasi dengan optimasi tata letak pola (Method), sedangkan mesin jahit yang sering macet diatasi melalui pemeliharaan preventif pada unsur Machine." },
+          { key: "C", text: "Mengganti seluruh pekerja jahit pada unsur Man tanpa mengubah alur kerja produksi", isCorrect: false, reason: "Salah. Jika metode pemotongan pola dan kondisi mesin tetap rusak, mengganti pekerja tidak akan menyelesaikan sumber pemborosan." },
+          { key: "D", text: "Mengurangi kualitas bahan baku pada unsur Material dan menghentikan sementara pemasaran pada unsur Market", isCorrect: false, reason: "Salah. Menurunkan kualitas bahan baku akan menurunkan kepuasan pelanggan dan daya saing produk." }
+        ],
+        hint: "Petakan masalah 'sisa kain terbuang' (teknik kerja/Method) dan 'mesin macet' (peralatan/Machine) ke dalam unsur 6M.",
+        conceptExplanation: "Unsur-unsur manajemen dikenal sebagai <strong>6M</strong> (<em>Man, Money, Material, Machine, Method, Market</em>):<br>• <strong>Method (Metode/Cara Kerja):</strong> Perbaikan teknik pemotongan pola (<em>marker layout</em>) menekan limbah bahan baku kain (<em>Material</em>).<br>• <strong>Machine (Mesin/Peralatan):</strong> Penjadwalan perawatan rutin (<em>preventive maintenance</em>) mencegah kerusakan mendadak saat beban produksi tinggi."
+      },
+      {
+        id: 17,
+        topic: "Pendapatan Nasional & Kesenjangan",
+        question: "Nilai seluruh barang dan jasa akhir yang diproduksi oleh suatu negara dalam periode satu tahun yang diukur dengan satuan uang disebut ....",
+        options: [
+          { key: "A", text: "Pendapatan per kapita", isCorrect: false, reason: "Salah. Pendapatan per kapita adalah pendapatan nasional yang sudah dibagi dengan jumlah penduduk." },
+          { key: "B", text: "Pendapatan nasional", isCorrect: true, reason: "Benar. Pendapatan nasional (baik diukur melalui konsep PDB maupun PNB) merupakan total nilai pasar seluruh barang dan jasa akhir yang dihasilkan suatu perekonomian dalam kurun waktu satu tahun." },
+          { key: "C", text: "Pendapatan disposabel", isCorrect: false, reason: "Salah. Pendapatan disposabel (Disposable Income) adalah pendapatan perseorangan yang sudah dikurangi pajak langsung dan siap dibelanjakan." },
+          { key: "D", text: "Pendapatan perseorangan", isCorrect: false, reason: "Salah. Pendapatan perseorangan (Personal Income) adalah pendapatan yang benar-benar diterima oleh setiap individu/rumah tangga dalam masyarakat." }
+        ],
+        hint: "Definisi umum dari total output barang dan jasa akhir suatu negara selama satu tahun.",
+        conceptExplanation: "<strong>Pendapatan nasional</strong> adalah jumlah total nilai seluruh barang dan jasa akhir (<em>final goods and services</em>) yang diproduksi oleh suatu negara selama periode satu tahun dan dinyatakan dalam satuan mata uang. Penghitungannya hanya mencakup barang akhir agar tidak terjadi penghitungan ganda (<em>double counting</em>)."
+      },
+      {
+        id: 18,
+        topic: "Pendapatan Nasional & Kesenjangan",
+        question: "Rumus yang paling tepat digunakan untuk menghitung pendapatan per kapita suatu negara secara umum adalah ....",
+        options: [
+          { key: "A", text: "$\\text{IPC} = \\frac{\\text{Jumlah Penduduk}}{\\text{PDB atau PNB}}$", isCorrect: false, reason: "Salah. Rumus ini terbalik antara pembilang dan penyebut." },
+          { key: "B", text: "$\\text{IPC} = \\text{PDB atau PNB} \\times \\text{Jumlah Penduduk}$", isCorrect: false, reason: "Salah. Pendapatan per kapita adalah nilai rata-rata per jiwa, sehingga harus dibagi dengan jumlah penduduk, bukan dikalikan." },
+          { key: "C", text: "$\\text{IPC} = \\frac{\\text{PDB atau PNB}}{\\text{Jumlah Penduduk}}$", isCorrect: true, reason: "Benar. Income Per Capita (IPC) diperoleh dengan membagi total Produk Domestik Bruto (PDB) atau Produk Nasional Bruto (PNB) dengan total jumlah penduduk pada tahun yang sama." },
+          { key: "D", text: "$\\text{IPC} = \\frac{\\text{Pendapatan Disposabel}}{\\text{Jumlah Angkatan Kerja}}$", isCorrect: false, reason: "Salah. Pembaginya adalah seluruh jumlah penduduk (bukan hanya angkatan kerja) dan pembilangnya menggunakan PDB atau PNB." }
+        ],
+        hint: "Kata 'per kapita' berasal dari bahasa Latin yang berarti 'per kepala' atau 'per jiwa penduduk'.",
+        conceptExplanation: "<strong>Pendapatan per kapita</strong> (<em>Income Per Capita</em> / IPC) menggambarkan besarnya pendapatan rata-rata penduduk di suatu negara dalam satu tahun. Rumus bakunya adalah:<br>$$\\text{IPC} = \\frac{\\text{PDB (atau PNB) Tahun } t}{\\text{Jumlah Penduduk Tahun } t}$$"
+      },
+      {
+        id: 19,
+        topic: "Pendapatan Nasional & Kesenjangan",
+        question: "Negara Astina pada tahun 2026 mencatat Produk Nasional Bruto (PNB) sebesar US$450 miliar dengan jumlah penduduk sebanyak 150 juta jiwa. Besar pendapatan per kapita Negara Astina adalah ....",
+        options: [
+          { key: "A", text: "US$300", isCorrect: false, reason: "Salah. Kurang satu angka nol saat mengonversi miliar (10^9) dibagi juta (10^6)." },
+          { key: "B", text: "US$3.000", isCorrect: true, reason: "Benar. US$450.000.000.000 dibagi 150.000.000 jiwa = US$3.000 per jiwa." },
+          { key: "C", text: "US$30.000", isCorrect: false, reason: "Salah. Kelebihan satu angka nol pada hasil pembagian." },
+          { key: "D", text: "US$3.333", isCorrect: false, reason: "Salah. Kekeliruan pembagian (450 dibagi 150 adalah tepat 3, bukan 3,333)." }
+        ],
+        hint: "Ingat bahwa 1 miliar = 1.000 juta. Jadi US$450 miliar = US$450.000 juta.",
+        conceptExplanation: "<strong>Langkah Perhitungan Matematis:</strong><br>• $\\text{PNB} = \\text{US\\$}450\\text{ miliar} = \\text{US\\$}450.000.000.000$<br>• $\\text{Jumlah Penduduk} = 150\\text{ juta jiwa} = 150.000.000\\text{ jiwa}$<br>$$\\text{Pendapatan Per Kapita} = \\frac{\\text{US\\$}450.000.000.000}{150.000.000} = \\frac{450.000}{150} = \\mathbf{\\text{US\\$}3.000}$$"
+      },
+      {
+        id: 20,
+        topic: "Pendapatan Nasional & Kesenjangan",
+        question: "Manfaat utama penghitungan pendapatan nasional bagi pemerintah dalam merumuskan kebijakan ekonomi adalah ....",
+        options: [
+          { key: "A", text: "Menentukan harga saham perusahaan swasta yang terdaftar di bursa efek", isCorrect: false, reason: "Salah. Harga saham ditentukan oleh mekanisme pasar modal dan kinerja fundamental masing-masing emiten." },
+          { key: "B", text: "Mengetahui struktur perekonomian negara serta membandingkan kemajuan ekonomi antarwaktu dan antarnegara", isCorrect: true, reason: "Benar. Data pendapatan nasional menunjukkan kontribusi tiap sektor (agraris, industri, jasa) serta menjadi dasar mengukur pertumbuhan ekonomi dari tahun ke tahun maupun perbandingan antarnegara." },
+          { key: "C", text: "Menghitung laba bersih harian setiap Badan Usaha Milik Negara (BUMN)", isCorrect: false, reason: "Salah. Laba bersih BUMN dihitung melalui laporan keuangan akuntansi masing-masing perusahaan." },
+          { key: "D", text: "Menetapkan besaran upah minimum provinsi secara tunggal tanpa mempertimbangkan inflasi", isCorrect: false, reason: "Salah. Penetapan upah minimum mempertimbangkan berbagai indikator termasuk inflasi, pertumbuhan ekonomi daerah, dan kebutuhan hidup layak." }
+        ],
+        hint: "Pikirkan fungsi makroekonomi dari data PDB: memetakan sektor unggulan dan membandingkan kinerja ekonomi.",
+        conceptExplanation: "Penghitungan pendapatan nasional memiliki manfaat strategis bagi pemerintah, antara lain:<br>1. Mengetahui dan menelaah <strong>struktur perekonomian</strong> (apakah didominasi sektor pertanian, industri manufaktur, atau jasa).<br>2. Membandingkan tingkat kemakmuran dan <strong>kemajuan ekonomi antarwaktu</strong> (dari tahun ke tahun) maupun <strong>antarnegara</strong>.<br>3. Menjadi landasan perumusan kebijakan fiskal, moneter, dan alokasi anggaran pembangunan."
+      },
+      {
+        id: 21,
+        topic: "Pendapatan Nasional & Kesenjangan",
+        question: "Diketahui data perekonomian suatu negara (dalam triliun rupiah): Konsumsi rumah tangga Rp1.200, Investasi swasta Rp450, Pengeluaran pemerintah Rp350, Upah tenaga kerja Rp800, Ekspor Rp250, dan Impor Rp300. Besar pendapatan nasional berdasarkan pendekatan pengeluaran adalah ....",
+        options: [
+          { key: "A", text: "Rp1.950 triliun", isCorrect: true, reason: "Benar. Menggunakan rumus Y = C + I + G + (X - M) = 1.200 + 450 + 350 + (250 - 300) = 2.000 - 50 = Rp1.950 triliun. Komponen 'Upah tenaga kerja' tidak dihitung karena termasuk pendekatan pendapatan." },
+          { key: "B", text: "Rp2.750 triliun", isCorrect: false, reason: "Salah. Angka ini muncul jika 'Upah tenaga kerja' (Rp800 triliun) ikut dijumlahkan, padahal upah merupakan komponen pendekatan pendapatan." },
+          { key: "C", text: "Rp2.050 triliun", isCorrect: false, reason: "Salah. Angka ini muncul jika nilai Impor (Rp300 triliun) ditambahkan alih-alih dikurangkan dari Ekspor (Rp250 triliun)." },
+          { key: "D", text: "Rp2.550 triliun", isCorrect: false, reason: "Salah. Terjadi pencampuran komponen pendekatan pendapatan dan kesalahan tanda ekspor neto." }
+        ],
+        hint: "Gunakan rumus Y = C + I + G + (X - M). Abaikan komponen 'Upah tenaga kerja' karena itu jebakan dari pendekatan pendapatan!",
+        conceptExplanation: "<strong>Langkah Perhitungan Pendekatan Pengeluaran:</strong><br>Rumus baku pendekatan pengeluaran adalah:<br>$$Y = C + I + G + (X - M)$$<br>• $C$ (Konsumsi rumah tangga) = $\\text{Rp}1.200\\text{ triliun}$<br>• $I$ (Investasi swasta) = $\\text{Rp}450\\text{ triliun}$<br>• $G$ (Pengeluaran pemerintah) = $\\text{Rp}350\\text{ triliun}$<br>• $X - M$ (Ekspor neto) = $\\text{Rp}250 - \\text{Rp}300 = -\\text{Rp}50\\text{ triliun}$<br>*(Catatan: Upah Rp800 triliun adalah komponen pendekatan pendapatan sehingga tidak dimasukkan)*<br>$$Y = 1.200 + 450 + 350 + (-50) = 2.000 - 50 = \\mathbf{\\text{Rp}1.950\\text{ triliun}}$$"
+      },
+      {
+        id: 22,
+        topic: "Pendapatan Nasional & Kesenjangan",
+        question: "Negara X memiliki pendapatan per kapita yang tinggi sebesar US$14.000, namun koefisien Gini negara tersebut mencapai 0,58 dan tingkat kemiskinan di pedesaan masih tinggi. Fenomena ini menunjukkan keterbatasan pendapatan per kapita sebagai indikator kesejahteraan, yaitu ....",
+        options: [
+          { key: "A", text: "Pendapatan per kapita tidak memperhitungkan jumlah penduduk suatu negara", isCorrect: false, reason: "Salah. Justru jumlah penduduk adalah pembagi utama dalam rumus pendapatan per kapita." },
+          { key: "B", text: "Pendapatan per kapita hanya menunjukkan nilai rata-rata sehingga tidak menggambarkan ketimpangan distribusi pendapatan", isCorrect: true, reason: "Benar. Karena hanya merupakan rata-rata aritmetika (PDB dibagi penduduk), angka yang tinggi bisa saja dikuasai oleh segelintir kelompok kaya sementara mayoritas penduduk tetap miskin." },
+          { key: "C", text: "Pendapatan per kapita hanya menghitung produksi dari sektor pertanian tradisional", isCorrect: false, reason: "Salah. PDB/PNB mencakup seluruh sektor ekonomi (primer, sekunder, dan tersier)." },
+          { key: "D", text: "Pendapatan per kapita mengabaikan seluruh transaksi ekspor dan impor barang", isCorrect: false, reason: "Salah. Ekspor neto (X - M) sudah tercakup di dalam penghitungan PDB." }
+        ],
+        hint: "Perhatikan koefisien Gini sebesar 0,58 (ketimpangan tinggi). Apa kelemahan konsep nilai 'rata-rata'?",
+        conceptExplanation: "Meskipun sering dipakai untuk membandingkan kemakmuran antarnegara, <strong>pendapatan per kapita memiliki kelemahan utama</strong>: ia hanya merupakan angka <strong>rata-rata</strong> dan tidak mencerminkan bagaimana pendapatan tersebut terdistribusi di masyarakat. Koefisien Gini sebesar $0,58$ (mendekati $1$) menandakan ketimpangan ekstrem di mana kekayaan terpusat pada segelintir penduduk."
+      },
+      {
+        id: 23,
+        topic: "Pendapatan Nasional & Kesenjangan",
+        question: "Untuk mengatasi kesenjangan ekonomi antara kelompok berpendapatan tinggi dan rendah tanpa mematikan insentif berinvestasi, kebijakan fiskal paling efektif yang dapat diterapkan pemerintah adalah ....",
+        options: [
+          { key: "A", text: "Menerapkan pajak regresif agar masyarakat berpenghasilan tinggi terdorong memperbesar konsumsi", isCorrect: false, reason: "Salah. Pajak regresif membebani masyarakat berpenghasilan rendah dengan persentase lebih besar sehingga justru memperlebar kesenjangan." },
+          { key: "B", text: "Menaikkan tarif Pajak Pertambahan Nilai (PPN) pada seluruh bahan pangan pokok secara drastis", isCorrect: false, reason: "Salah. Kenaikan pajak atas kebutuhan pokok bersifat regresif dan menekan daya beli rumah tangga miskin." },
+          { key: "C", text: "Menerapkan pajak penghasilan progresif yang dialokasikan untuk subsidi pendidikan, kesehatan, dan bantuan sosial tepat sasaran", isCorrect: true, reason: "Benar. Pajak progresif (tarif meningkat seiring kenaikan lapisan penghasilan) mendistribusikan kembali pendapatan dari kelompok mampu untuk membangun modal manusia dan jaring pengaman kelompok rentan." },
+          { key: "D", text: "Menghapus seluruh jenis pajak korporasi dan memangkas anggaran perlindungan sosial", isCorrect: false, reason: "Salah. Menghapus anggaran perlindungan sosial menghilangkan instrumen redistribusi pendapatan bagi masyarakat miskin." }
+        ],
+        hint: "Cari kombinasi instrumen penerimaan negara yang adil (tarif naik sesuai kemampuan) dan belanja negara yang berpihak pada kelompok rentan.",
+        conceptExplanation: "Dalam kebijakan fiskal, instrumen utama redistribusi pendapatan adalah <strong>pajak penghasilan progresif</strong> (semakin tinggi penghasilan kena pajak, semakin tinggi persentase tarifnya) yang dipadukan dengan <strong>belanja negara produktif dan tepat sasaran</strong> (seperti subsidi pendidikan, layanan kesehatan, serta bantuan sosial bersyarat) untuk meningkatkan mobilitas sosial kelompok berpendapatan rendah."
+      },
+      {
+        id: 24,
+        topic: "Pendapatan Nasional & Kesenjangan",
+        question: "Pada tahun 2025, PDB nominal Negara Y tumbuh sebesar 4%, sementara pada tahun yang sama laju pertumbuhan penduduk mencapai 5,2% dan tingkat inflasi 3%. Berdasarkan data tersebut, kondisi kesejahteraan riil rata-rata penduduk Negara Y mengalami ....",
+        options: [
+          { key: "A", text: "Kenaikan riil sebesar 4% sesuai dengan pertumbuhan PDB nominal", isCorrect: false, reason: "Salah. PDB nominal belum dikoreksi oleh faktor inflasi (kenaikan harga) maupun pertambahan jumlah penduduk." },
+          { key: "B", text: "Kenaikan riil sebesar 1% karena pertumbuhan PDB lebih tinggi dari inflasi", isCorrect: false, reason: "Salah. 1% (4% - 3%) adalah pertumbuhan PDB riil agregat, namun belum dibagi dengan laju pertumbuhan penduduk sebesar 5,2%." },
+          { key: "C", text: "Stagnan karena inflasi mengimbangi pertumbuhan jumlah penduduk", isCorrect: false, reason: "Salah. Inflasi dan pertumbuhan penduduk sama-sama menekan daya beli dan pendapatan riil per kapita." },
+          { key: "D", text: "Penurunan karena laju pertumbuhan penduduk dan inflasi lebih tinggi daripada pertumbuhan PDB nominal", isCorrect: true, reason: "Benar. Pertumbuhan PDB riil hanya 4% - 3% = 1%. Karena jumlah penduduk tumbuh 5,2% (lebih cepat dari output riil 1%), pendapatan per kapita riil rata-rata penduduk turun sekitar 4,2%." }
+        ],
+        hint: "Kurangkan dulu pertumbuhan PDB nominal dengan inflasi untuk mendapat pertumbuhan riil, lalu bandingkan dengan pertumbuhan penduduk.",
+        conceptExplanation: "<strong>Analisis Pertumbuhan Kesejahteraan Riil:</strong><br>1. <strong>Pertumbuhan PDB Riil:</strong> $\\text{Pertumbuhan PDB Nominal} - \\text{Inflasi} = 4\\% - 3\\% = 1\\%$.<br>2. <strong>Pertumbuhan Pendapatan Per Kapita Riil:</strong> $\\text{Pertumbuhan PDB Riil} - \\text{Pertumbuhan Penduduk} = 1\\% - 5,2\\% = -4,2\\%$.<br>Karena laju pertumbuhan penduduk ($5,2\\%$) jauh melampaui pertumbuhan output riil ($1\\%$), rata-rata barang dan jasa riil yang dinikmati per penduduk mengalami <strong>penurunan</strong>."
+      },
+      {
+        id: 25,
+        topic: "Pertumbuhan & Pembangunan Ekonomi",
+        question: "Proses kenaikan kapasitas produksi suatu perekonomian yang diwujudkan dalam bentuk kenaikan pendapatan nasional riil dari tahun ke tahun tanpa memandang perubahan struktur ekonomi disebut ....",
+        options: [
+          { key: "A", text: "Pembangunan ekonomi", isCorrect: false, reason: "Salah. Pembangunan ekonomi selalu disertai perubahan struktur ekonomi, pemerataan pendapatan, dan peningkatan kualitas hidup." },
+          { key: "B", text: "Pertumbuhan ekonomi", isCorrect: true, reason: "Benar. Pertumbuhan ekonomi berfokus pada aspek kuantitatif, yakni kenaikan output riil (PDB/PNB riil) dari waktu ke waktu tanpa memperhatikan perubahan struktur maupun pemerataannya." },
+          { key: "C", text: "Modernisasi industri", isCorrect: false, reason: "Salah. Modernisasi industri merujuk pada transformasi teknologi produksi di sektor manufaktur." },
+          { key: "D", text: "Pemerataan pendapatan", isCorrect: false, reason: "Salah. Pemerataan pendapatan berkaitan dengan keadilan distribusi hasil pembangunan antar-lapisan masyarakat." }
+        ],
+        hint: "Kata kuncinya adalah 'kenaikan pendapatan nasional riil' secara kuantitatif 'tanpa memandang perubahan struktur ekonomi'.",
+        conceptExplanation: "<strong>Pertumbuhan ekonomi</strong> (<em>economic growth</em>) adalah proses kenaikan kapasitas produksi suatu perekonomian yang diwujudkan dalam bentuk kenaikan pendapatan nasional riil (PDB riil) dari tahun ke tahun. Sifatnya kuantitatif dan belum memperhitungkan pemerataan pendapatan maupun perubahan struktur ekonomi."
+      },
+      {
+        id: 26,
+        topic: "Pertumbuhan & Pembangunan Ekonomi",
+        question: "Pernyataan berikut yang paling tepat menggambarkan konsep pembangunan ekonomi adalah ....",
+        options: [
+          { key: "A", text: "Kenaikan nilai Produk Domestik Bruto nominal semata akibat kenaikan harga umum", isCorrect: false, reason: "Salah. Kenaikan PDB akibat kenaikan harga umum hanyalah efek inflasi, bukan pembangunan ekonomi." },
+          { key: "B", text: "Proses multidimensional yang mencakup pertumbuhan ekonomi disertai perubahan struktur ekonomi, pengurangan kemiskinan, dan peningkatan kualitas hidup", isCorrect: true, reason: "Benar. Sesuai definisi Michael P. Todaro, pembangunan ekonomi adalah proses multidimensional yang meliputi pertumbuhan output, perubahan kelembagaan/struktur ekonomi, pengentasan kemiskinan, dan penurunan ketimpangan." },
+          { key: "C", text: "Peningkatan volume ekspor bahan mentah secara besar-besaran tanpa pengolahan nilai tambah", isCorrect: false, reason: "Salah. Ketergantungan pada ekspor komoditas mentah tanpa transformasi struktural tidak mencerminkan pembangunan ekonomi berkelanjutan." },
+          { key: "D", text: "Pertambahan jumlah penduduk yang cepat tanpa diimbangi perluasan lapangan pekerjaan", isCorrect: false, reason: "Salah. Pertambahan penduduk tanpa lapangan kerja justru menimbulkan pengangguran dan kemiskinan." }
+        ],
+        hint: "Pembangunan ekonomi bersifat kualitatif dan multidimensional (tidak hanya kenaikan angka PDB).",
+        conceptExplanation: "Menurut ekonom <strong>Michael P. Todaro</strong>, <strong>pembangunan ekonomi</strong> adalah suatu proses multidimensional yang melibatkan perubahan besar dalam struktur sosial, sikap masyarakat, dan kelembagaan nasional, sebagaimana halnya percepatan pertumbuhan ekonomi, pengurangan ketidakmerataan, dan penghapusan kemiskinan absolut."
+      },
+      {
+        id: 27,
+        topic: "Pertumbuhan & Pembangunan Ekonomi",
+        question: "Diketahui PDB riil suatu negara pada tahun 2024 adalah Rp12.000 triliun, tahun 2025 sebesar Rp12.600 triliun, dan tahun 2026 sebesar Rp13.356 triliun. Laju pertumbuhan ekonomi negara tersebut pada tahun 2026 adalah ....",
+        options: [
+          { key: "A", text: "5,0%", isCorrect: false, reason: "Salah. 5,0% adalah laju pertumbuhan ekonomi pada tahun 2025, yakni ((12.600 - 12.000) / 12.000) × 100%." },
+          { key: "B", text: "5,6%", isCorrect: false, reason: "Salah. Angka ini diperoleh jika pembaginya keliru menggunakan PDB tahun 2026 (756 / 13.356), bukan tahun dasar sebelumnya (2025)." },
+          { key: "C", text: "6,0%", isCorrect: true, reason: "Benar. Laju pertumbuhan tahun 2026 = ((13.356 - 12.600) / 12.600) × 100% = (756 / 12.600) × 100% = 6,0%." },
+          { key: "D", text: "11,3%", isCorrect: false, reason: "Salah. 11,3% adalah pertumbuhan kumulatif dari tahun 2024 langsung ke tahun 2026, bukan pertumbuhan tahunan 2026." }
+        ],
+        hint: "Gunakan data PDB riil tahun 2026 dan tahun sebelumnya (2025) sebagai pembanding.",
+        conceptExplanation: "<strong>Langkah Perhitungan Laju Pertumbuhan Ekonomi:</strong><br>Rumus laju pertumbuhan ekonomi tahun $t$:<br>$$g_{2026} = \\frac{\\text{PDB Riil}_{2026} - \\text{PDB Riil}_{2025}}{\\text{PDB Riil}_{2025}} \\times 100\\%$$<br>$$g_{2026} = \\frac{13.356 - 12.600}{12.600} \\times 100\\% = \\frac{756}{12.600} \\times 100\\% = 0,06 \\times 100\\% = \\mathbf{6,0\\%}$$"
+      },
+      {
+        id: 28,
+        topic: "Pertumbuhan & Pembangunan Ekonomi",
+        question: "Indeks Pembangunan Manusia (IPM) digunakan sebagai indikator nonmoneter pembangunan ekonomi yang disusun berdasarkan tiga dimensi dasar, yaitu ....",
+        options: [
+          { key: "A", text: "Tingkat inflasi, suku bunga acuan, dan stabilitas nilai tukar", isCorrect: false, reason: "Salah. Ketiganya merupakan indikator stabilitas moneter, bukan komponen penyusun IPM." },
+          { key: "B", text: "Umur panjang dan hidup sehat, pengetahuan (pendidikan), serta standar hidup layak", isCorrect: true, reason: "Benar. Sesuai standar UNDP dan BPS, IPM diukur melalui tiga dimensi: kesehatan (angka harapan hidup saat lahir), pendidikan (harapan lama sekolah & rata-rata lama sekolah), serta standar hidup layak (pengeluaran riil per kapita)." },
+          { key: "C", text: "Cadangan devisa, neraca perdagangan, dan investasi asing langsung", isCorrect: false, reason: "Salah. Ketiganya merupakan indikator sektor eksternal/neraca pembayaran." },
+          { key: "D", text: "Rasio Gini, tingkat pengangguran terbuka, dan jumlah kawasan industri", isCorrect: false, reason: "Salah. Indikator tersebut mengukur ketimpangan dan ketenagakerjaan, bukan tiga dimensi baku IPM." }
+        ],
+        hint: "Ingat tiga pilar kesejahteraan manusia menurut UNDP: Kesehatan, Pendidikan, dan Daya Beli/Standar Hidup.",
+        conceptExplanation: "<strong>Indeks Pembangunan Manusia (IPM)</strong> yang dikembangkan oleh UNDP dan digunakan oleh BPS di Indonesia mengukur capaian pembangunan manusia berbasis tiga dimensi dasar:<br>1. <strong>Umur panjang dan hidup sehat:</strong> diukur melalui Angka Harapan Hidup saat lahir (UHH).<br>2. <strong>Pengetahuan:</strong> diukur melalui Harapan Lama Sekolah (HLS) dan Rata-rata Lama Sekolah (RLS).<br>3. <strong>Standar hidup layak:</strong> diukur melalui pengeluaran riil per kapita yang disesuaikan."
+      },
+      {
+        id: 29,
+        topic: "Pertumbuhan & Pembangunan Ekonomi",
+        question: "Menurut teori pertumbuhan ekonomi neoklasik (Solow-Swan), faktor utama yang menentukan pertumbuhan ekonomi dalam jangka panjang adalah ....",
+        options: [
+          { key: "A", text: "Akumulasi modal, pertumbuhan tenaga kerja, dan kemajuan teknologi", isCorrect: true, reason: "Benar. Model pertumbuhan neoklasik Solow-Swan menekankan fungsi produksi agregat yang bergantung pada stok modal (capital), tenaga kerja (labor), dan kemajuan teknologi (technological progress/TFP)." },
+          { key: "B", text: "Pembagian kerja (spesialisasi) dan mekanisme pasar bebas tanpa campur tangan pemerintah", isCorrect: false, reason: "Salah. Gagasan spesialisasi pembagian kerja dan 'invisible hand' pasar bebas dikemukakan oleh tokoh klasik Adam Smith." },
+          { key: "C", text: "Peran wirausahawan (entrepreneur) inovator sebagai penggerak utama kreativitas destruktif", isCorrect: false, reason: "Salah. Peran sentral wirausahawan dan inovasi merupakan inti teori pertumbuhan Joseph Schumpeter." },
+          { key: "D", text: "Peralihan lima tahap masyarakat mulai dari masyarakat tradisional hingga konsumsi massa tinggi", isCorrect: false, reason: "Salah. Teori lima tahap pertumbuhan ekonomi dikemukakan oleh W.W. Rostow." }
+        ],
+        hint: "Ingat fungsi produksi neoklasik Y = F(K, L, A) yang dikembangkan oleh Robert Solow dan Trevor Swan.",
+        conceptExplanation: "<strong>Teori Pertumbuhan Neoklasik (Solow-Swan)</strong> menjelaskan bahwa pertumbuhan output jangka panjang ditentukan oleh tiga faktor utama:<br>1. <strong>Akumulasi modal (<em>Capital</em> / $K$)</strong> melalui investasi.<br>2. <strong>Pertumbuhan tenaga kerja (<em>Labor</em> / $L$)</strong>.<br>3. <strong>Kemajuan teknologi (<em>Technological Progress</em> / $A$)</strong> yang meningkatkan produktivitas total faktor produksi (<em>Total Factor Productivity</em>) secara berkelanjutan."
+      },
+      {
+        id: 30,
+        topic: "Pertumbuhan & Pembangunan Ekonomi",
+        question: "Manakah analisis yang paling tepat mengenai hubungan antara pertumbuhan ekonomi dan pembangunan ekonomi?",
+        options: [
+          { key: "A", text: "Pertumbuhan ekonomi dan pembangunan ekonomi merupakan dua istilah yang identik dan selalu berjalan beriringan", isCorrect: false, reason: "Salah. Keduanya berbeda; suatu negara dapat mengalami pertumbuhan PDB tinggi tanpa pembangunan ekonomi yang merata (growth without development)." },
+          { key: "B", text: "Pertumbuhan ekonomi merupakan syarat perlu (necessary condition) bagi pembangunan ekonomi, tetapi bukan syarat cukup (sufficient condition)", isCorrect: true, reason: "Benar. Pembangunan ekonomi membutuhkan kenaikan kapasitas output (pertumbuhan) untuk membiayai kesejahteraan, namun pertumbuhan saja belum cukup jika tidak disertai pemerataan dan perbaikan kualitas hidup." },
+          { key: "C", text: "Pembangunan ekonomi selalu mendahului pertumbuhan ekonomi tanpa memerlukan peningkatan output nasional", isCorrect: false, reason: "Salah. Tanpa peningkatan output/pendapatan nasional, negara akan kesulitan membiayai infrastruktur pendidikan, kesehatan, dan pengentasan kemiskinan." },
+          { key: "D", text: "Pertumbuhan ekonomi yang tinggi secara otomatis menjamin hilangnya kemiskinan dan ketimpangan", isCorrect: false, reason: "Salah. Efek menetes ke bawah (trickle-down effect) tidak selalu terjadi secara otomatis tanpa kebijakan redistribusi." }
+        ],
+        hint: "Pahami konsep 'necessary condition' (syarat perlu) vs 'sufficient condition' (syarat cukup).",
+        conceptExplanation: "Dalam ekonomi pembangunan, <strong>pertumbuhan ekonomi adalah syarat perlu (<em>necessary condition</em>)</strong> bagi terwujudnya pembangunan ekonomi karena peningkatan output menciptakan sumber daya untuk meningkatkan kesejahteraan. Namun, pertumbuhan ekonomi <strong>bukan syarat cukup (<em>sufficient condition</em>)</strong> karena jika hasil pertumbuhan hanya dinikmati segelintir elite, pembangunan ekonomi sejati tidak tercapai."
+      },
+      {
+        id: 31,
+        topic: "Pertumbuhan & Pembangunan Ekonomi",
+        question: "Pemerintah mengalokasikan porsi besar anggaran untuk memperluas akses pendidikan vokasi dan layanan kesehatan preventif. Dampak jangka panjang investasi pembangunan sumber daya manusia (SDM) ini terhadap perekonomian adalah ....",
+        options: [
+          { key: "A", text: "Menggeser kurva kapasitas produksi nasional ke kiri akibat pembengkakan belanja negara", isCorrect: false, reason: "Salah. Investasi modal manusia justru memperbesar kapasitas produksi nasional (menggeser kurva batas kemungkinan produksi ke kanan/luar)." },
+          { key: "B", text: "Meningkatkan produktivitas tenaga kerja sehingga menggeser kurva kapasitas produksi nasional ke kanan", isCorrect: true, reason: "Benar. Tenaga kerja yang lebih sehat dan terampil memiliki produktivitas lebih tinggi, sehingga perekonomian mampu menghasilkan lebih banyak barang dan jasa dalam jangka panjang (kurva PPF / LRAS bergeser ke kanan)." },
+          { key: "C", text: "Menurunkan daya saing upah riil pekerja di pasar tenaga kerja formal", isCorrect: false, reason: "Salah. Peningkatan keterampilan dan produktivitas justru meningkatkan nilai tambah pekerja dan menaikkan upah riil." },
+          { key: "D", text: "Meningkatkan angka pengangguran struktural karena lulusan sulit beradaptasi", isCorrect: false, reason: "Salah. Pendidikan vokasi yang relevan justru menekan pengangguran struktural." }
+        ],
+        hint: "Bagaimana kualitas kesehatan dan keterampilan pekerja memengaruhi kurva kemungkinan produksi (PPF) suatu negara?",
+        conceptExplanation: "Pengeluaran pada pendidikan vokasi dan kesehatan merupakan <strong>investasi modal manusia (<em>human capital investment</em>)</strong>. Dalam jangka panjang, pekerja yang sehat dan kompeten memiliki <strong>produktivitas</strong> lebih tinggi, mempercepat adopsi teknologi, serta memperluas kapasitas produksi potensial negara sehingga <strong>kurva batas kemungkinan produksi (PPF) bergeser ke kanan</strong>."
+      },
+      {
+        id: 32,
+        topic: "Pertumbuhan & Pembangunan Ekonomi",
+        question: "Perhatikan data dua wilayah berikut: Wilayah A mencatat pertumbuhan ekonomi 6,8% dengan indeks Gini naik dari 0,34 menjadi 0,43. Wilayah B mencatat pertumbuhan ekonomi 5,4% dengan indeks Gini turun dari 0,38 menjadi 0,31. Kesimpulan analitis yang tepat dari data tersebut adalah ....",
+        options: [
+          { key: "A", text: "Wilayah A lebih berhasil dalam pemerataan pendapatan dibandingkan Wilayah B", isCorrect: false, reason: "Salah. Kenaikan indeks Gini dari 0,34 ke 0,43 menunjukkan ketimpangan di Wilayah A justru meningkat (memburuk)." },
+          { key: "B", text: "Pertumbuhan ekonomi Wilayah A lebih tinggi, tetapi pertumbuhan Wilayah B lebih berkualitas karena disertai pemerataan", isCorrect: true, reason: "Benar. Secara kuantitatif Wilayah A unggul (6,8% > 5,4%), namun Wilayah B berhasil menurunkan indeks Gini dari 0,38 ke 0,31 (ketimpangan menurun), menandakan pertumbuhan inklusif yang lebih berkualitas." },
+          { key: "C", text: "Ketimpangan distribusi pendapatan di Wilayah B mengalami pemburukan yang tajam", isCorrect: false, reason: "Salah. Indeks Gini mendekati 0 berarti distribusi pendapatan semakin merata, sehingga penurunan dari 0,38 ke 0,31 adalah perbaikan." },
+          { key: "D", text: "Kedua wilayah mengalami kontraksi ekonomi dan penurunan kesejahteraan masyarakat", isCorrect: false, reason: "Salah. Keduanya mencatat pertumbuhan ekonomi positif (6,8% dan 5,4%), bukan kontraksi." }
+        ],
+        hint: "Ingat skala Indeks Gini: 0 = pemerataan sempurna, 1 = ketimpangan sempurna. Jadi angka Gini yang turun berarti semakin merata!",
+        conceptExplanation: "<strong>Analisis Pertumbuhan & Pemerataan:</strong><br>• <strong>Indeks Gini</strong> berkisar antara $0$ (pemerataan sempurna) hingga $1$ (ketimpangan sempurna).<br>• <strong>Wilayah A:</strong> Pertumbuhan tinggi ($6,8\\%$), tetapi indeks Gini naik ke $0,43$ (ketimpangan sedang-tinggi), artinya hasil pertumbuhan belum terdistribusi merata.<br>• <strong>Wilayah B:</strong> Pertumbuhan solid ($5,4\\%$) dan indeks Gini turun ke $0,31$ (ketimpangan rendah), mencerminkan <strong>pertumbuhan berkualitas dan inklusif</strong>."
+      },
+      {
+        id: 33,
+        topic: "Ketenagakerjaan",
+        question: "Berdasarkan UU No. 13 Tahun 2003 tentang Ketenagakerjaan, yang dimaksud dengan tenaga kerja adalah ....",
+        options: [
+          { key: "A", text: "Hanya penduduk yang telah bekerja dan menerima upah tetap di sektor formal", isCorrect: false, reason: "Salah. Definisi ini terlalu sempit dan hanya merujuk pada pekerja/buruh sektor formal." },
+          { key: "B", text: "Setiap orang yang mampu melakukan pekerjaan guna menghasilkan barang dan/atau jasa baik untuk memenuhi kebutuhan sendiri maupun untuk masyarakat", isCorrect: true, reason: "Benar. Rumusan ini sesuai persis dengan Pasal 1 ayat (2) UU No. 13 Tahun 2003 tentang Ketenagakerjaan." },
+          { key: "C", text: "Penduduk berusia 15 sampai 64 tahun yang sedang aktif melamar pekerjaan saja", isCorrect: false, reason: "Salah. Penduduk usia kerja yang sedang aktif mencari pekerjaan termasuk dalam kelompok pengangguran terbuka (bagian dari angkatan kerja)." },
+          { key: "D", text: "Kelompok penduduk yang bekerja pada instansi pemerintah dan BUMN", isCorrect: false, reason: "Salah. Tenaga kerja mencakup seluruh penduduk yang mampu bekerja di semua sektor, baik formal maupun informal." }
+        ],
+        hint: "Ingat bunyi Pasal 1 ayat (2) UU No. 13 Tahun 2003 tentang Ketenagakerjaan.",
+        conceptExplanation: "Menurut <strong>Pasal 1 angka 2 UU No. 13 Tahun 2003 tentang Ketenagakerjaan</strong>, <strong>tenaga kerja</strong> adalah <em>setiap orang yang mampu melakukan pekerjaan guna menghasilkan barang dan/atau jasa baik untuk memenuhi kebutuhan sendiri maupun untuk masyarakat</em>. Di Indonesia, batas usia kerja ditetapkan minimal 15 tahun ke atas."
+      },
+      {
+        id: 34,
+        topic: "Ketenagakerjaan",
+        question: "Dalam konsep ketenagakerjaan, kelompok penduduk yang termasuk kategori pengangguran terbuka adalah ....",
+        options: [
+          { key: "A", text: "Pelajar SMA dan mahasiswa penuh waktu yang tidak bekerja", isCorrect: false, reason: "Salah. Pelajar dan mahasiswa penuh waktu termasuk kelompok Bukan Angkatan Kerja (kategori bersekolah)." },
+          { key: "B", text: "Ibu rumah tangga yang fokus mengurus keluarga tanpa mencari pekerjaan", isCorrect: false, reason: "Salah. Ibu rumah tangga yang mengurus rumah tangga termasuk kelompok Bukan Angkatan Kerja." },
+          { key: "C", text: "Penduduk usia kerja yang tidak bekerja dan sedang aktif mencari pekerjaan atau mempersiapkan usaha", isCorrect: true, reason: "Benar. Sesuai definisi BPS dan ILO, pengangguran terbuka mencakup mereka yang tak punya pekerjaan dan mencari pekerjaan, mempersiapkan usaha, merasa tidak mungkin mendapat kerja (discouraged), atau sudah punya kerja tetapi belum mulai bekerja." },
+          { key: "D", text: "Pekerja penuh waktu yang bekerja minimal 40 jam per minggu di perusahaan swasta", isCorrect: false, reason: "Salah. Kelompok ini termasuk penduduk yang bekerja penuh (employed)." }
+        ],
+        hint: "Bedakan antara kelompok Angkatan Kerja (bekerja + menganggur) dengan Bukan Angkatan Kerja (sekolah, urus rumah tangga, penerima pendapatan).",
+        conceptExplanation: "Penduduk usia kerja (15 tahun ke atas) dibagi menjadi dua:<br>1. <strong>Angkatan Kerja:</strong> Penduduk yang bekerja dan <strong>pengangguran terbuka</strong> (tidak bekerja dan sedang mencari pekerjaan, mempersiapkan usaha baru, atau sudah diterima bekerja namun belum mulai).<br>2. <strong>Bukan Angkatan Kerja:</strong> Penduduk usia kerja yang kegiatannya bersekolah, mengurus rumah tangga, atau penerima pendapatan (pensiunan/disabilitas)."
+      },
+      {
+        id: 35,
+        topic: "Ketenagakerjaan",
+        question: "Setelah lulus kuliah pada bulan Agustus, Bagas memilih menolak beberapa tawaran kerja awal karena sedang menunggu panggilan seleksi di perusahaan multinasional yang sesuai dengan minatnya. Jenis pengangguran yang dialami Bagas adalah ....",
+        options: [
+          { key: "A", text: "Pengangguran siklikal", isCorrect: false, reason: "Salah. Pengangguran siklikal terjadi akibat kemerosotan aktivitas ekonomi atau resesi sehingga perusahaan melakukan PHK." },
+          { key: "B", text: "Pengangguran friksional", isCorrect: true, reason: "Benar. Pengangguran friksional bersifat sementara karena pekerja sedang dalam masa transisi mencari pekerjaan yang lebih sesuai dengan kualifikasi, lokasi, atau ekspektasi upahnya." },
+          { key: "C", text: "Pengangguran musiman", isCorrect: false, reason: "Salah. Pengangguran musiman terjadi karena perubahan musim atau siklus cuaca tertentu (misalnya petani saat musim kemarau)." },
+          { key: "D", text: "Pengangguran struktural", isCorrect: false, reason: "Salah. Pengangguran struktural disebabkan oleh perubahan struktur ekonomi atau ketidaksesuaian keterampilan secara mendasar." }
+        ],
+        hint: "Bagas menganggur sementara secara sukarela untuk mencari pekerjaan yang lebih cocok dengan minatnya.",
+        conceptExplanation: "<strong>Pengangguran friksional (<em>frictional unemployment</em>)</strong> adalah pengangguran sementara yang timbul akibat adanya waktu tunggu dalam proses pencarian kerja (<em>job search</em>), perpindahan antarpekerjaan, atau lulusan baru (<em>fresh graduate</em>) yang sedang menyeleksi tawaran kerja yang paling sesuai dengan minat dan keahliannya."
+      },
+      {
+        id: 36,
+        topic: "Ketenagakerjaan",
+        question: "Di Kota Mandiri tercatat jumlah penduduk usia kerja sebanyak 2.000.000 jiwa. Dari jumlah tersebut, yang termasuk bukan angkatan kerja adalah 500.000 jiwa, dan yang bekerja sebanyak 1.380.000 jiwa. Tingkat Pengangguran Terbuka (TPT) di Kota Mandiri adalah ....",
+        options: [
+          { key: "A", text: "6,0%", isCorrect: false, reason: "Salah. 6,0% muncul jika jumlah pengangguran (120.000) dibagi dengan penduduk usia kerja (2.000.000), padahal penyebut rumus TPT adalah Angkatan Kerja (1.500.000)." },
+          { key: "B", text: "8,0%", isCorrect: true, reason: "Benar. Angkatan Kerja = 2.000.000 - 500.000 = 1.500.000 jiwa. Pengangguran = 1.500.000 - 1.380.000 = 120.000 jiwa. TPT = (120.000 / 1.500.000) × 100% = 8,0%." },
+          { key: "C", text: "8,7%", isCorrect: false, reason: "Salah. 8,7% muncul jika jumlah pengangguran dibagi dengan jumlah penduduk yang bekerja (120.000 / 1.380.000)." },
+          { key: "D", text: "12,0%", isCorrect: false, reason: "Salah. Kekeliruan pembagian posisi desimal." }
+        ],
+        hint: "Cari dulu jumlah Angkatan Kerja (Penduduk Usia Kerja - Bukan Angkatan Kerja), lalu kurangi dengan yang bekerja.",
+        conceptExplanation: "<strong>Langkah Perhitungan TPT Kota Mandiri:</strong><br>1. <strong>Hitung Angkatan Kerja (AK):</strong><br>   $$\\text{AK} = \\text{Penduduk Usia Kerja} - \\text{Bukan Angkatan Kerja} = 2.000.000 - 500.000 = 1.500.000\\text{ jiwa}$$<br>2. <strong>Hitung Jumlah Pengangguran Terbuka:</strong><br>   $$\\text{Pengangguran} = \\text{AK} - \\text{Penduduk Bekerja} = 1.500.000 - 1.380.000 = 120.000\\text{ jiwa}$$<br>3. <strong>Hitung Tingkat Pengangguran Terbuka (TPT):</strong><br>   $$\\text{TPT} = \\frac{\\text{Jumlah Pengangguran}}{\\text{Angkatan Kerja}} \\times 100\\% = \\frac{120.000}{1.500.000} \\times 100\\% = \\mathbf{8,0\\%}$$"
+      },
+      {
+        id: 37,
+        topic: "Ketenagakerjaan",
+        question: "Upaya pemerintah meningkatkan kualitas tenaga kerja melalui jalur nonformal sebelum angkatan kerja memasuki dunia industri adalah ....",
+        options: [
+          { key: "A", text: "Memperpanjang masa wajib belajar pendidikan dasar dari 9 tahun menjadi 12 tahun", isCorrect: false, reason: "Salah. Sekolah dasar dan menengah termasuk jalur pendidikan formal." },
+          { key: "B", text: "Menyelenggarakan pelatihan berbasis kompetensi di Balai Latihan Kerja (BLK) dan sertifikasi profesi", isCorrect: true, reason: "Benar. Balai Latihan Kerja (BLK) dan lembaga kursus keterampilan merupakan jalur pendidikan/pelatihan nonformal yang membekali calon tenaga kerja dengan keahlian teknis siap pakai sebelum bekerja." },
+          { key: "C", text: "Menaikkan tarif pajak penghasilan bagi pekerja sektor manufaktur", isCorrect: false, reason: "Salah. Kenaikan pajak penghasilan tidak meningkatkan keterampilan maupun produktivitas tenaga kerja." },
+          { key: "D", text: "Menetapkan batas usia pensiun yang lebih dini bagi seluruh pekerja swasta", isCorrect: false, reason: "Salah. Kebijakan usia pensiun mengatur masa akhir kerja, bukan peningkatan kualitas kompetensi." }
+        ],
+        hint: "Pilih lembaga pelatihan keterampilan praktis di luar bangku sekolah/kuliah formal.",
+        conceptExplanation: "Peningkatan kualitas sumber daya manusia dilakukan melalui tiga jalur:<br>1. <strong>Jalur Formal:</strong> Pendidikan SD, SMP, SMA/SMK, dan Perguruan Tinggi.<br>2. <strong>Jalur Nonformal:</strong> Pelatihan kerja berbasis kompetensi di <strong>Balai Latihan Kerja (BLK)</strong>, kursus keterampilan, serta uji sertifikasi profesi sebelum memasuki dunia kerja.<br>3. <strong>Jalur Informal / On-the-Job Training:</strong> Program pemagangan dan pelatihan internal perusahaan saat sudah bekerja."
+      },
+      {
+        id: 38,
+        topic: "Ketenagakerjaan",
+        question: "Sebuah daerah yang sebelumnya mengandalkan industri pertambangan batu bara mengalami penutupan tambang secara permanen akibat transisi energi hijau. Ribuan mantan pekerja tambang menganggur dalam waktu lama karena tidak memiliki keahlian di sektor energi terbarukan maupun jasa digital yang mulai tumbuh di daerah tersebut. Kasus ini merupakan contoh pengangguran ....",
+        options: [
+          { key: "A", text: "Siklikal, karena terjadi fluktuasi cuaca dan musim hujan di area tambang", isCorrect: false, reason: "Salah. Pengangguran siklikal disebabkan oleh siklus resesi ekonomi umum, sedangkan perubahan cuaca adalah pengangguran musiman." },
+          { key: "B", text: "Friksional, karena para pekerja sedang memilih tawaran gaji tertinggi", isCorrect: false, reason: "Salah. Pekerja tidak sedang memilih-milih tawaran, melainkan tidak memiliki keterampilan yang dibutuhkan oleh sektor ekonomi baru." },
+          { key: "C", text: "Struktural, karena terjadi ketidaksesuaian keterampilan pekerja dengan perubahan struktur ekonomi daerah", isCorrect: true, reason: "Benar. Transisi permanen dari sektor pertambangan fosil ke sektor energi terbarukan dan jasa digital mengubah struktur ekonomi, sehingga pekerja lama mengalami ketidaksesuaian keterampilan (skill mismatch)." },
+          { key: "D", text: "Musiman, karena permintaan ekspor batu bara hanya turun pada kuartal tertentu", isCorrect: false, reason: "Salah. Soal menegaskan penutupan tambang bersifat permanen akibat transisi struktural energi hijau." }
+        ],
+        hint: "Perubahan permanen struktur ekonomi daerah (dari tambang ke energi terbarukan) menyebabkan keterampilan pekerja tidak lagi cocok.",
+        conceptExplanation: "<strong>Pengangguran struktural</strong> terjadi ketika terdapat perubahan mendasar pada struktur perekonomian (misalnya pergeseran dari agraris ke industri, transisi energi hijau, atau otomatisasi teknologi) sehingga keterampilan (<em>skill</em>) yang dimiliki tenaga kerja lama tidak lagi sesuai dengan kebutuhan lapangan kerja baru."
+      },
+      {
+        id: 39,
+        topic: "Ketenagakerjaan",
+        question: "Banyak lulusan sekolah menengah mengalami kesulitan terserap di pasar kerja karena kurikulum kejuruan yang dipelajari tertinggal dari kebutuhan teknologi industri modern (*skill mismatch*). Kebijakan terpadu paling efektif untuk mengatasi persoalan ini adalah ....",
+        options: [
+          { key: "A", text: "Memberikan bantuan tunai langsung setiap bulan kepada seluruh lulusan baru tanpa pelatihan", isCorrect: false, reason: "Salah. Bantuan tunai tanpa pelatihan tidak menyembuhkan akar masalah ketidaksesuaian keterampilan (skill mismatch)." },
+          { key: "B", text: "Melarang perusahaan menggunakan teknologi otomasi agar tenaga kerja manual tetap terserap", isCorrect: false, reason: "Salah. Melarang adopsi teknologi akan menurunkan daya saing dan produktivitas industri nasional." },
+          { key: "C", text: "Mengembangkan program link and match kurikulum vokasi bersama industri serta pemagangan terstruktur", isCorrect: true, reason: "Benar. Penyelarasan kurikulum sekolah/kampus vokasi dengan kebutuhan riil dunia usaha dan dunia industri (link and match) disertai pemagangan memastikan kompetensi lulusan relevan dengan teknologi terkini." },
+          { key: "D", text: "Menurunkan standar kelulusan sekolah menengah agar lebih banyak siswa lulus tepat waktu", isCorrect: false, reason: "Salah. Menurunkan standar kelulusan justru menurunkan kualitas SDM dan memperparah kesenjangan kompetensi." }
+        ],
+        hint: "Bagaimana cara menyelaraskan dunia pendidikan vokasi dengan kebutuhan teknologi dunia industri?",
+        conceptExplanation: "Masalah <strong>skill mismatch</strong> (ketidaksesuaian antara kompetensi lulusan pendidikan dengan kebutuhan industri) diatasi secara struktural melalui kebijakan <strong>link and match</strong>: menyusun kurikulum pendidikan vokasi bersama pelaku industri, menghadirkan praktisi mengajar, memperbarui peralatan praktik, serta memperluas program <strong>pemagangan bersertifikat</strong>."
+      },
+      {
+        id: 40,
+        topic: "Ketenagakerjaan",
+        question: "Data ketenagakerjaan Provinsi Nusantara tahun 2026 menunjukkan jumlah penduduk 12.000.000 jiwa, penduduk usia kerja 8.500.000 jiwa, Tingkat Partisipasi Angkatan Kerja (TPAK) sebesar 70%, dan penduduk yang bekerja 5.533.500 jiwa. Jumlah pengangguran terbuka dan Tingkat Pengangguran Terbuka (TPT) provinsi tersebut berturut-turut adalah ....",
+        options: [
+          { key: "A", text: "2.966.500 jiwa dan 34,9%", isCorrect: false, reason: "Salah. Angka ini muncul jika penduduk usia kerja (8.500.000) langsung dikurangi penduduk bekerja tanpa mengalikan TPAK 70% terlebih dahulu." },
+          { key: "B", text: "416.500 jiwa dan 4,9%", isCorrect: false, reason: "Salah. Jumlah pengangguran benar 416.500 jiwa, tetapi persentase 4,9% salah karena dibagi dengan penduduk usia kerja (8.500.000), bukan Angkatan Kerja (5.950.000)." },
+          { key: "C", text: "416.500 jiwa dan 7,0%", isCorrect: true, reason: "Benar. Angkatan Kerja = 70% × 8.500.000 = 5.950.000 jiwa. Pengangguran = 5.950.000 - 5.533.500 = 416.500 jiwa. TPT = (416.500 / 5.950.000) × 100% = 7,0%." },
+          { key: "D", text: "595.000 jiwa dan 10,0%", isCorrect: false, reason: "Salah. 595.000 adalah 10% dari Angkatan Kerja, bukan selisih antara Angkatan Kerja dan penduduk yang bekerja." }
+        ],
+        hint: "Langkah 1: Hitung Angkatan Kerja dari TPAK × Penduduk Usia Kerja. Langkah 2: Kurangi dengan penduduk bekerja. Langkah 3: Bagi dengan Angkatan Kerja.",
+        conceptExplanation: "<strong>Langkah Perhitungan Lengkap:</strong><br>1. <strong>Hitung Jumlah Angkatan Kerja (AK) menggunakan TPAK:</strong><br>   $$\\text{TPAK} = \\frac{\\text{Angkatan Kerja}}{\\text{Penduduk Usia Kerja}} \\times 100\\%$$<br>   $$\\text{Angkatan Kerja} = 70\\% \\times 8.500.000 = 5.950.000\\text{ jiwa}$$<br>2. <strong>Hitung Jumlah Pengangguran Terbuka:</strong><br>   $$\\text{Pengangguran} = \\text{Angkatan Kerja} - \\text{Penduduk Bekerja} = 5.950.000 - 5.533.500 = \\mathbf{416.500\\text{ jiwa}}$$<br>3. <strong>Hitung Tingkat Pengangguran Terbuka (TPT):</strong><br>   $$\\text{TPT} = \\frac{416.500}{5.950.000} \\times 100\\% = 0,07 \\times 100\\% = \\mathbf{7,0\\%}$$"
+      }
+    ];
+
+    // =========================================================================
+    // 2. STATE MANAGEMENT & LOCALSTORAGE KEYS
+    // =========================================================================
+    const STORAGE_KEYS = {
+      THEME: "ekonomi_xi_theme_v1",
+      ACTIVE_SESSION: "ekonomi_xi_active_session_v1",
+      HISTORY: "ekonomi_xi_history_v1"
+    };
+
+    let state = {
+      currentIndex: 0,
+      answers: {},        // { [questionId]: optionKey ("A"|"B"|"C"|"D") }
+      flagged: {},        // { [questionId]: true }
+      hintsShown: {},     // { [questionId]: true }
+      mode: "practice",   // "practice" | "exam"
+      elapsedSeconds: 0,
+      topicFilter: "ALL",
+      isFinished: false,
+      viewingHistoryItem: null
+    };
+
+    let timerInterval = null;
+    let pendingConfirmCallback = null;
+
+    // =========================================================================
+    // 3. INITIALIZATION & THEME HANDLING
+    // =========================================================================
+    function initTheme() {
+      const savedTheme = localStorage.getItem(STORAGE_KEYS.THEME);
+      if (savedTheme === "dark" || (!savedTheme && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+        document.documentElement.classList.add("dark");
+      } else {
+        document.documentElement.classList.remove("dark");
+      }
+    }
+
+    function toggleTheme() {
+      const htmlEl = document.documentElement;
+      const isDark = htmlEl.classList.toggle("dark");
+      localStorage.setItem(STORAGE_KEYS.THEME, isDark ? "dark" : "light");
+      showToast(isDark ? "Tema Gelap diaktifkan 🌙" : "Tema Terang diaktifkan ☀️");
+    }
+
+    function loadSavedSession() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.ACTIVE_SESSION);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === "object") {
+          state.currentIndex = Number.isInteger(parsed.currentIndex) && parsed.currentIndex >= 0 && parsed.currentIndex < QUIZ_DATA.length ? parsed.currentIndex : 0;
+          state.answers = parsed.answers || {};
+          state.flagged = parsed.flagged || {};
+          state.hintsShown = parsed.hintsShown || {};
+          state.mode = parsed.mode === "exam" ? "exam" : "practice";
+          state.elapsedSeconds = Number.isFinite(parsed.elapsedSeconds) ? parsed.elapsedSeconds : 0;
+          state.topicFilter = parsed.topicFilter || "ALL";
+        }
+      } catch (e) {
+        console.warn("Gagal memuat sesi tersimpan:", e);
+      }
+    }
+
+    function saveActiveSession() {
+      if (state.isFinished || state.viewingHistoryItem) return;
+      try {
+        const payload = {
+          currentIndex: state.currentIndex,
+          answers: state.answers,
+          flagged: state.flagged,
+          hintsShown: state.hintsShown,
+          mode: state.mode,
+          elapsedSeconds: state.elapsedSeconds,
+          topicFilter: state.topicFilter,
+          updatedAt: Date.now()
+        };
+        localStorage.setItem(STORAGE_KEYS.ACTIVE_SESSION, JSON.stringify(payload));
+        const indicator = document.getElementById("autoSaveIndicator");
+        if (indicator) {
+          indicator.classList.remove("opacity-50");
+        }
+      } catch (e) {
+        console.warn("Gagal menyimpan sesi:", e);
+      }
+    }
+
+    // =========================================================================
+    // 4. TIMER LOGIC
+    // =========================================================================
+    function formatDuration(totalSec) {
+      const hrs = Math.floor(totalSec / 3600);
+      const mins = Math.floor((totalSec % 3600) / 60);
+      const secs = totalSec % 60;
+      const pad = (n) => String(n).padStart(2, "0");
+      return hrs > 0 ? `${pad(hrs)}:${pad(mins)}:${pad(secs)}` : `${pad(mins)}:${pad(secs)}`;
+    }
+
+    function startTimer() {
+      stopTimer();
+      updateTimerDisplay();
+      timerInterval = setInterval(() => {
+        if (!state.isFinished && !state.viewingHistoryItem) {
+          state.elapsedSeconds += 1;
+          updateTimerDisplay();
+          if (state.elapsedSeconds % 5 === 0) {
+            saveActiveSession();
+          }
+        }
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    function updateTimerDisplay() {
+      const el = document.getElementById("timerDisplay");
+      if (el) el.textContent = formatDuration(state.elapsedSeconds);
+    }
+
+    // =========================================================================
+    // 5. MATH / KATEX RENDERING HELPER
+    // =========================================================================
+    function renderMathInElementSafe(element) {
+      if (!element) return;
+      if (typeof renderMathInElement === "function") {
+        renderMathInElement(element, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    function formatMarkdownItalics(text) {
+      // Mengubah *teks* menjadi <em>teks</em> dengan aman tanpa merusak LaTeX
+      return text.replace(/\*([^*]+)\*/g, "<em>$1</em>");
+    }
+
+    // =========================================================================
+    // 6. MODE & FILTER CONTROLS
+    // =========================================================================
+    function setQuizMode(newMode) {
+      if (state.mode === newMode) return;
+      state.mode = newMode;
+      saveActiveSession();
+      updateModeButtonsUI();
+      renderCurrentQuestion();
+      renderNavGrids();
+      showToast(
+        newMode === "practice"
+          ? "Mode Latihan aktif: Pembahasan langsung muncul saat memilih jawaban."
+          : "Mode Simulasi Ujian aktif: Pembahasan muncul setelah ujian selesai."
+      );
+    }
+
+    function updateModeButtonsUI() {
+      const activeClasses = ["bg-brand-600", "text-white", "shadow-xs"];
+      const inactiveClasses = ["text-slate-600", "dark:text-slate-300", "hover:text-slate-900", "dark:hover:text-white"];
+
+      const pairs = [
+        { btn: document.getElementById("btnModePractice"), active: state.mode === "practice" },
+        { btn: document.getElementById("btnModeExam"), active: state.mode === "exam" },
+        { btn: document.getElementById("btnModePracticeMobile"), active: state.mode === "practice" },
+        { btn: document.getElementById("btnModeExamMobile"), active: state.mode === "exam" }
+      ];
+
+      pairs.forEach(({ btn, active }) => {
+        if (!btn) return;
+        btn.classList.remove(...activeClasses, ...inactiveClasses);
+        if (active) {
+          btn.classList.add(...activeClasses);
+        } else {
+          btn.classList.add(...inactiveClasses);
+        }
+      });
+    }
+
+    function handleTopicFilterChange(val) {
+      state.topicFilter = val;
+      const deskSelect = document.getElementById("topicFilterSelect");
+      const mobSelect = document.getElementById("mobileTopicFilterSelect");
+      if (deskSelect) deskSelect.value = val;
+      if (mobSelect) mobSelect.value = val;
+
+      // Jika soal aktif saat ini tidak termasuk filter, lompat ke soal pertama yang cocok
+      if (val !== "ALL") {
+        const currentQ = QUIZ_DATA[state.currentIndex];
+        if (currentQ.topic !== val) {
+          const firstMatchIdx = QUIZ_DATA.findIndex((q) => q.topic === val);
+          if (firstMatchIdx !== -1) {
+            state.currentIndex = firstMatchIdx;
+            renderCurrentQuestion();
+          }
+        }
+      }
+      saveActiveSession();
+      renderNavGrids();
+    }
+
+    // =========================================================================
+    // 7. QUESTION RENDERING & INTERACTION
+    // =========================================================================
+    function renderCurrentQuestion() {
+      const q = QUIZ_DATA[state.currentIndex];
+      const userChoice = state.answers[q.id] || null;
+      const isFlagged = Boolean(state.flagged[q.id]);
+      const isHintVisible = Boolean(state.hintsShown[q.id]);
+      const showFeedbackNow = state.mode === "practice" && userChoice !== null;
+
+      // Update badges
+      document.getElementById("questionNumberBadge").textContent = `Soal ${q.id} / ${QUIZ_DATA.length}`;
+      document.getElementById("questionTopicBadge").textContent = q.topic;
+
+      // Flag button state
+      const btnFlag = document.getElementById("btnToggleFlag");
+      const flagText = document.getElementById("flagBtnText");
+      if (isFlagged) {
+        btnFlag.className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-amber-400 text-slate-950 border border-amber-500 shadow-xs transition-colors";
+        flagText.textContent = "Ditandai Ragu";
+      } else {
+        btnFlag.className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 transition-colors";
+        flagText.textContent = "Ragu-ragu";
+      }
+
+      // Hint box
+      const hintBox = document.getElementById("hintBox");
+      const hintText = document.getElementById("hintText");
+      if (isHintVisible) {
+        hintBox.classList.remove("hidden");
+        hintText.innerHTML = formatMarkdownItalics(q.hint);
+      } else {
+        hintBox.classList.add("hidden");
+      }
+
+      // Question text
+      const qTextEl = document.getElementById("questionText");
+      qTextEl.innerHTML = formatMarkdownItalics(q.question);
+
+      // Options
+      const optionsContainer = document.getElementById("optionsContainer");
+      optionsContainer.innerHTML = "";
+
+      q.options.forEach((opt) => {
+        const isSelected = userChoice === opt.key;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.onclick = () => selectOption(opt.key);
+
+        let wrapperClass = "w-full text-left p-4 rounded-2xl border-2 transition-all duration-150 flex items-start gap-3.5 group ";
+        let badgeClass = "w-8 h-8 rounded-xl flex items-center justify-center font-display font-bold text-sm shrink-0 transition-colors ";
+
+        if (showFeedbackNow) {
+          if (opt.isCorrect) {
+            wrapperClass += "bg-emerald-50/90 dark:bg-emerald-950/40 border-emerald-500 text-slate-900 dark:text-white";
+            badgeClass += "bg-emerald-600 text-white";
+          } else if (isSelected && !opt.isCorrect) {
+            wrapperClass += "bg-rose-50/90 dark:bg-rose-950/40 border-rose-500 text-slate-900 dark:text-white";
+            badgeClass += "bg-rose-600 text-white";
+          } else {
+            wrapperClass += "bg-white dark:bg-slate-900 border-slate-200/80 dark:border-slate-800 text-slate-600 dark:text-slate-400 opacity-75";
+            badgeClass += "bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400";
+          }
+        } else {
+          if (isSelected) {
+            wrapperClass += "bg-brand-50/80 dark:bg-brand-950/40 border-brand-600 dark:border-brand-500 text-slate-900 dark:text-white shadow-xs";
+            badgeClass += "bg-brand-600 text-white";
+          } else {
+            wrapperClass += "bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800/70 border-slate-200/90 dark:border-slate-800 hover:border-brand-300 dark:hover:border-brand-700 text-slate-800 dark:text-slate-200";
+            badgeClass += "bg-slate-100 dark:bg-slate-800 group-hover:bg-brand-100 dark:group-hover:bg-brand-900/50 text-slate-700 dark:text-slate-300";
+          }
+        }
+
+        btn.className = wrapperClass;
+
+        let statusIconHtml = "";
+        if (showFeedbackNow) {
+          if (opt.isCorrect) {
+            statusIconHtml = `<span class="ml-auto shrink-0 text-emerald-600 dark:text-emerald-400 font-bold text-xs px-2 py-0.5 rounded-md bg-emerald-100 dark:bg-emerald-900/60">✓ Kunci</span>`;
+          } else if (isSelected) {
+            statusIconHtml = `<span class="ml-auto shrink-0 text-rose-600 dark:text-rose-400 font-bold text-xs px-2 py-0.5 rounded-md bg-rose-100 dark:bg-rose-900/60">✕ Pilihanmu</span>`;
+          }
+        }
+
+        btn.innerHTML = `
+          <span class="${badgeClass}">${opt.key}</span>
+          <span class="flex-1 text-sm sm:text-[15px] leading-relaxed pt-1">${formatMarkdownItalics(opt.text)}</span>
+          ${statusIconHtml}
+        `;
+        optionsContainer.appendChild(btn);
+      });
+
+      // Comprehensive Explanation Section (Shown immediately in Practice Mode once answered)
+      const expBox = document.getElementById("explanationBox");
+      if (showFeedbackNow) {
+        expBox.classList.remove("hidden");
+        const chosenOpt = q.options.find((o) => o.key === userChoice);
+        const correctOpt = q.options.find((o) => o.isCorrect);
+        const isUserRight = chosenOpt && chosenOpt.isCorrect;
+
+        const banner = document.getElementById("explanationStatusBanner");
+        if (isUserRight) {
+          banner.className = "flex items-center justify-between gap-3 px-4 py-3 rounded-xl mb-4 font-semibold text-sm bg-emerald-100/80 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 border border-emerald-300/70 dark:border-emerald-800";
+          banner.innerHTML = `<span>🎉 Jawaban Kamu Tepat! (${correctOpt.key})</span><span class="text-xs font-mono">+2,5 Poin</span>`;
+        } else {
+          banner.className = "flex items-center justify-between gap-3 px-4 py-3 rounded-xl mb-4 font-semibold text-sm bg-rose-100/80 dark:bg-rose-950/70 text-rose-800 dark:text-rose-300 border border-rose-300/70 dark:border-rose-800";
+          banner.innerHTML = `<span>❌ Kurang Tepat. Kunci Jawaban: ${correctOpt.key}</span><span class="text-xs">Pelajari pembahasannya di bawah</span>`;
+        }
+
+        document.getElementById("explanationConcept").innerHTML = q.conceptExplanation;
+
+        const optListEl = document.getElementById("explanationOptionsList");
+        optListEl.innerHTML = q.options
+          .map((o) => {
+            const isCorrect = o.isCorrect;
+            const isPicked = o.key === userChoice;
+            const itemStyle = isCorrect
+              ? "bg-emerald-50/90 dark:bg-emerald-950/40 border-emerald-300 dark:border-emerald-800/80"
+              : isPicked
+              ? "bg-rose-50/90 dark:bg-rose-950/40 border-rose-300 dark:border-rose-800/80"
+              : "bg-white dark:bg-slate-900 border-slate-200/80 dark:border-slate-800";
+            const badgeColor = isCorrect
+              ? "bg-emerald-600 text-white"
+              : isPicked
+              ? "bg-rose-600 text-white"
+              : "bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200";
+
+            return `
+              <div class="p-3 rounded-xl border ${itemStyle} flex items-start gap-3">
+                <span class="w-6 h-6 rounded-lg ${badgeColor} font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">${o.key}</span>
+                <div class="flex-1 leading-relaxed text-slate-700 dark:text-slate-300">
+                  <div class="font-semibold text-slate-900 dark:text-white mb-0.5">${formatMarkdownItalics(o.text)}</div>
+                  <p class="text-xs sm:text-[13px] text-slate-600 dark:text-slate-400">${o.reason}</p>
+                </div>
+              </div>
+            `;
+          })
+          .join("");
+      } else {
+        expBox.classList.add("hidden");
+      }
+
+      // Update Prev/Next Buttons
+      document.getElementById("btnPrev").disabled = state.currentIndex === 0;
+      document.getElementById("btnNext").disabled = state.currentIndex === QUIZ_DATA.length - 1;
+
+      // Update Progress Bar
+      updateProgressStats();
+
+      // Render LaTeX formulas on active card
+      renderMathInElementSafe(document.getElementById("questionCard"));
+    }
+
+    function selectOption(optionKey) {
+      const q = QUIZ_DATA[state.currentIndex];
+      state.answers[q.id] = optionKey;
+      saveActiveSession();
+      renderCurrentQuestion();
+      renderNavGrids();
+    }
+
+    function toggleFlagCurrent() {
+      const q = QUIZ_DATA[state.currentIndex];
+      if (state.flagged[q.id]) {
+        delete state.flagged[q.id];
+      } else {
+        state.flagged[q.id] = true;
+      }
+      saveActiveSession();
+      renderCurrentQuestion();
+      renderNavGrids();
+    }
+
+    function toggleHint() {
+      const q = QUIZ_DATA[state.currentIndex];
+      state.hintsShown[q.id] = !state.hintsShown[q.id];
+      saveActiveSession();
+      renderCurrentQuestion();
+    }
+
+    function goToQuestion(index) {
+      if (index < 0 || index >= QUIZ_DATA.length) return;
+      state.currentIndex = index;
+      saveActiveSession();
+      renderCurrentQuestion();
+      renderNavGrids();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function prevQuestion() {
+      if (state.currentIndex > 0) {
+        goToQuestion(state.currentIndex - 1);
+      }
+    }
+
+    function nextQuestion() {
+      if (state.currentIndex < QUIZ_DATA.length - 1) {
+        goToQuestion(state.currentIndex + 1);
+      }
+    }
+
+    function updateProgressStats() {
+      const answeredCount = Object.keys(state.answers).length;
+      const total = QUIZ_DATA.length;
+      const pct = Math.round((answeredCount / total) * 100);
+      document.getElementById("progressText").textContent = `Terjawab: ${answeredCount} / ${total} Soal`;
+      document.getElementById("progressPercent").textContent = `${pct}%`;
+      document.getElementById("progressBarFill").style.width = `${pct}%`;
+    }
+
+    // =========================================================================
+    // 8. NAVIGATION GRIDS (DESKTOP & MOBILE)
+    // =========================================================================
+    function renderNavGrids() {
+      const grids = [
+        document.getElementById("desktopNavGrid"),
+        document.getElementById("mobileNavGrid")
+      ];
+
+      grids.forEach((grid) => {
+        if (!grid) return;
+        grid.innerHTML = "";
+
+        QUIZ_DATA.forEach((q, idx) => {
+          if (state.topicFilter !== "ALL" && q.topic !== state.topicFilter) {
+            return;
+          }
+
+          const isCurrent = idx === state.currentIndex;
+          const userChoice = state.answers[q.id];
+          const isFlagged = Boolean(state.flagged[q.id]);
+          const correctOpt = q.options.find((o) => o.isCorrect);
+
+          let btnStyle = "h-10 rounded-xl font-display font-bold text-xs flex items-center justify-center relative transition-all border ";
+
+          if (isCurrent) {
+            btnStyle += "bg-brand-600 text-white border-brand-600 ring-2 ring-brand-400/50 shadow-xs";
+          } else if (userChoice) {
+            if (state.mode === "practice") {
+              if (userChoice === correctOpt.key) {
+                btnStyle += "bg-emerald-500/15 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 border-emerald-400 dark:border-emerald-700";
+              } else {
+                btnStyle += "bg-rose-500/15 dark:bg-rose-500/20 text-rose-700 dark:text-rose-300 border-rose-400 dark:border-rose-700";
+              }
+            } else {
+              btnStyle += "bg-emerald-500/15 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 border-emerald-400 dark:border-emerald-700";
+            }
+          } else {
+            btnStyle += "bg-slate-50 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-brand-400";
+          }
+
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = btnStyle;
+          btn.onclick = () => {
+            goToQuestion(idx);
+            toggleMobileDrawer(false);
+          };
+          btn.innerHTML = `
+            <span>${q.id}</span>
+            ${isFlagged ? `<span class="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-amber-400 border border-white dark:border-slate-900"></span>` : ""}
+          `;
+          grid.appendChild(btn);
+        });
+      });
+    }
+
+    function toggleMobileDrawer(open) {
+      const drawer = document.getElementById("mobileNavDrawer");
+      if (!drawer) return;
+      if (open) {
+        drawer.classList.remove("hidden");
+      } else {
+        drawer.classList.add("hidden");
+      }
+    }
+
+    // =========================================================================
+    // 9. FINISHING QUIZ, SCORING & ATTEMPT HISTORY
+    // =========================================================================
+    function confirmFinishQuiz() {
+      const answeredCount = Object.keys(state.answers).length;
+      const unanswered = QUIZ_DATA.length - answeredCount;
+      const msg =
+        unanswered > 0
+          ? `Kamu baru menjawab ${answeredCount} dari ${QUIZ_DATA.length} soal (masih ada ${unanswered} soal kosong). Yakin ingin mengakhiri ujian dan melihat skor akhir?`
+          : `Semua ${QUIZ_DATA.length} soal telah dijawab! Klik lanjutkan untuk mengakhiri ujian, menyimpan riwayat, dan melihat pembahasan lengkap.`;
+
+      openConfirmModal("Selesaikan Ujian Sekarang?", msg, () => {
+        finalizeAndShowResult();
+      });
+    }
+
+    function calculateResults(answersMap) {
+      let correctCount = 0;
+      const topicStats = {};
+
+      QUIZ_DATA.forEach((q) => {
+        if (!topicStats[q.topic]) {
+          topicStats[q.topic] = { topic: q.topic, total: 0, correct: 0 };
+        }
+        topicStats[q.topic].total += 1;
+
+        const chosen = answersMap[q.id];
+        const correctOpt = q.options.find((o) => o.isCorrect);
+        if (chosen && chosen === correctOpt.key) {
+          correctCount += 1;
+          topicStats[q.topic].correct += 1;
+        }
+      });
+
+      const score = Math.round((correctCount / QUIZ_DATA.length) * 100 * 10) / 10;
+      return {
+        score,
+        correctCount,
+        wrongCount: QUIZ_DATA.length - correctCount,
+        topicStats: Object.values(topicStats)
+      };
+    }
+
+    function finalizeAndShowResult() {
+      stopTimer();
+      state.isFinished = true;
+
+      const evalData = calculateResults(state.answers);
+      const now = new Date();
+      const formattedDate = now.toLocaleDateString("id-ID", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+
+      const attemptRecord = {
+        id: "att_" + Date.now(),
+        date: formattedDate,
+        mode: state.mode === "practice" ? "Mode Latihan" : "Simulasi Ujian",
+        durationSeconds: state.elapsedSeconds,
+        score: evalData.score,
+        correctCount: evalData.correctCount,
+        wrongCount: evalData.wrongCount,
+        topicStats: evalData.topicStats,
+        answers: { ...state.answers }
+      };
+
+      saveAttemptToHistory(attemptRecord);
+      localStorage.removeItem(STORAGE_KEYS.ACTIVE_SESSION);
+      renderResultScreen(attemptRecord);
+    }
+
+    function renderResultScreen(record) {
+      state.viewingHistoryItem = record;
+      document.getElementById("quizWorkspace").classList.add("hidden");
+      document.getElementById("resultWorkspace").classList.remove("hidden");
+
+      document.getElementById("resultModeBadge").textContent = record.mode;
+      document.getElementById("resultDateBadge").textContent = record.date;
+      document.getElementById("resultScoreValue").textContent = record.score;
+      document.getElementById("resultCorrectCount").textContent = `${record.correctCount} / ${QUIZ_DATA.length}`;
+      document.getElementById("resultWrongCount").textContent = `${record.wrongCount}`;
+      document.getElementById("resultDurationText").textContent = formatDuration(record.durationSeconds);
+
+      let feedbackMsg = "";
+      if (record.score >= 85) {
+        feedbackMsg = "Luar biasa! Penguasaan konsep dan hitungan Ekonomi Kelas XI kamu sudah sangat matang dan siap menghadapi ujian.";
+      } else if (record.score >= 70) {
+        feedbackMsg = "Bagus! Sebagian besar materi sudah dikuasai. Tinjau kembali beberapa soal yang keliru di bawah untuk menyempurnakan persiapanmu.";
+      } else {
+        feedbackMsg = "Terus semangat berlatih! Pelajari langkah penyelesaian dan analisis tiap opsi di bawah ini untuk memperkuat pemahamanmu.";
+      }
+      document.getElementById("resultFeedbackMessage").textContent = feedbackMsg;
+
+      // Render Topic Mastery Breakdown
+      const breakdownGrid = document.getElementById("topicBreakdownGrid");
+      breakdownGrid.innerHTML = record.topicStats
+        .map((st) => {
+          const pct = Math.round((st.correct / st.total) * 100);
+          const barColor =
+            pct >= 80 ? "bg-emerald-500" : pct >= 60 ? "bg-amber-500" : "bg-rose-500";
+          const textColor =
+            pct >= 80
+              ? "text-emerald-600 dark:text-emerald-400"
+              : pct >= 60
+              ? "text-amber-600 dark:text-amber-400"
+              : "text-rose-600 dark:text-rose-400";
+
+          return `
+            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80">
+              <div class="flex items-start justify-between gap-2 mb-2">
+                <h4 class="font-semibold text-xs sm:text-sm text-slate-800 dark:text-slate-100 leading-snug">${st.topic}</h4>
+                <span class="font-display font-bold text-sm ${textColor} shrink-0">${pct}%</span>
+              </div>
+              <div class="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden mb-1.5">
+                <div class="h-full ${barColor} rounded-full" style="width: ${pct}%"></div>
+              </div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400">
+                Benar ${st.correct} dari ${st.total} soal
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+
+      document.getElementById("reviewFilterSelect").value = "ALL";
+      renderFullReviewList();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderFullReviewList() {
+      const record = state.viewingHistoryItem;
+      if (!record) return;
+
+      const filter = document.getElementById("reviewFilterSelect").value;
+      const container = document.getElementById("fullReviewContainer");
+      container.innerHTML = "";
+
+      QUIZ_DATA.forEach((q) => {
+        const chosenKey = record.answers[q.id] || null;
+        const correctOpt = q.options.find((o) => o.isCorrect);
+        const isCorrect = chosenKey === correctOpt.key;
+
+        if (filter === "WRONG" && isCorrect) return;
+        if (filter === "CORRECT" && !isCorrect) return;
+
+        const card = document.createElement("div");
+        card.className = "bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-6 border border-slate-200/80 dark:border-slate-800 shadow-xs";
+
+        const statusBadge = isCorrect
+          ? `<span class="px-2.5 py-1 rounded-lg bg-emerald-100 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 text-xs font-bold">✓ Benar</span>`
+          : chosenKey
+          ? `<span class="px-2.5 py-1 rounded-lg bg-rose-100 dark:bg-rose-950/70 text-rose-700 dark:text-rose-300 text-xs font-bold">✕ Salah (Pilihanmu: ${chosenKey})</span>`
+          : `<span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 text-xs font-bold">• Tidak Dijawab</span>`;
+
+        const optionsHtml = q.options
+          .map((o) => {
+            const isPicked = o.key === chosenKey;
+            const style = o.isCorrect
+              ? "bg-emerald-50/90 dark:bg-emerald-950/40 border-emerald-400 dark:border-emerald-700"
+              : isPicked
+              ? "bg-rose-50/90 dark:bg-rose-950/40 border-rose-400 dark:border-rose-700"
+              : "bg-slate-50/70 dark:bg-slate-800/40 border-slate-200/80 dark:border-slate-800";
+            const badge = o.isCorrect
+              ? "bg-emerald-600 text-white"
+              : isPicked
+              ? "bg-rose-600 text-white"
+              : "bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200";
+
+            return `
+              <div class="p-3 rounded-xl border ${style} flex items-start gap-3">
+                <span class="w-6 h-6 rounded-lg ${badge} font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">${o.key}</span>
+                <div class="flex-1 text-xs sm:text-sm">
+                  <div class="font-semibold text-slate-900 dark:text-white">${formatMarkdownItalics(o.text)}</div>
+                  <p class="text-xs text-slate-600 dark:text-slate-400 mt-0.5">${o.reason}</p>
+                </div>
+              </div>
+            `;
+          })
+          .join("");
+
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-100 dark:border-slate-800">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-brand-600 text-white font-display font-bold text-xs">Soal ${q.id}</span>
+              <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">${q.topic}</span>
+            </div>
+            ${statusBadge}
+          </div>
+
+          <p class="text-sm sm:text-base font-medium text-slate-900 dark:text-slate-100 leading-relaxed mb-4">
+            ${formatMarkdownItalics(q.question)}
+          </p>
+
+          <div class="space-y-2 mb-4">
+            ${optionsHtml}
+          </div>
+
+          <div class="p-4 rounded-xl bg-brand-50/60 dark:bg-brand-950/30 border border-brand-200/70 dark:border-brand-800/60 text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+            <div class="font-bold text-brand-700 dark:text-brand-400 mb-1">📘 Konsep &amp; Langkah Penyelesaian:</div>
+            <div>${q.conceptExplanation}</div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+
+      if (container.innerHTML === "") {
+        container.innerHTML = `
+          <div class="p-8 text-center bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 text-sm text-slate-500">
+            Tidak ada soal yang sesuai dengan filter pilihan ini.
+          </div>
+        `;
+      }
+
+      renderMathInElementSafe(container);
+    }
+
+    function startNewAttempt() {
+      state = {
+        currentIndex: 0,
+        answers: {},
+        flagged: {},
+        hintsShown: {},
+        mode: state.mode,
+        elapsedSeconds: 0,
+        topicFilter: "ALL",
+        isFinished: false,
+        viewingHistoryItem: null
+      };
+      localStorage.removeItem(STORAGE_KEYS.ACTIVE_SESSION);
+      document.getElementById("topicFilterSelect").value = "ALL";
+      document.getElementById("mobileTopicFilterSelect").value = "ALL";
+      document.getElementById("resultWorkspace").classList.add("hidden");
+      document.getElementById("quizWorkspace").classList.remove("hidden");
+
+      updateModeButtonsUI();
+      renderCurrentQuestion();
+      renderNavGrids();
+      startTimer();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      showToast("Sesi ujian baru dimulai! Selamat mengerjakan.");
+    }
+
+    function openResetConfirm() {
+      openConfirmModal(
+        "Reset Sesi Pengerjaan?",
+        "Semua jawaban sementara, tanda ragu-ragu, dan waktu pada sesi aktif ini akan dihapus dan diulang dari Soal 1. Riwayat ujian yang sudah selesai tidak akan terhapus.",
+        () => {
+          startNewAttempt();
+        }
+      );
+    }
+
+    // =========================================================================
+    // 10. HISTORY STORAGE & MODAL
+    // =========================================================================
+    function getHistoryList() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.HISTORY);
+        const list = raw ? JSON.parse(raw) : [];
+        return Array.isArray(list) ? list : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveAttemptToHistory(record) {
+      const list = getHistoryList();
+      list.unshift(record);
+      // Simpan maksimal 30 riwayat terbaru
+      const trimmed = list.slice(0, 30);
+      localStorage.setItem(STORAGE_KEYS.HISTORY, JSON.stringify(trimmed));
+      updateHistoryBadge();
+    }
+
+    function updateHistoryBadge() {
+      const count = getHistoryList().length;
+      const badge = document.getElementById("historyBadgeCount");
+      if (!badge) return;
+      if (count > 0) {
+        badge.textContent = count;
+        badge.classList.remove("hidden");
+      } else {
+        badge.classList.add("hidden");
+      }
+    }
+
+    function openHistoryModal() {
+      const modal = document.getElementById("historyModal");
+      const container = document.getElementById("historyListContainer");
+      const list = getHistoryList();
+
+      if (list.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-10">
+            <div class="w-12 h-12 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-400 flex items-center justify-center mx-auto mb-3">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2m6-2a10 10 0 11-20 0 10 10 0 0120 0z" />
+              </svg>
+            </div>
+            <p class="font-semibold text-sm text-slate-700 dark:text-slate-200">Belum ada riwayat ujian selesai</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Selesaikan latihanmu lalu klik tombol "Selesai &amp; Nilai" untuk menyimpan hasil ke riwayat.</p>
+          </div>
+        `;
+      } else {
+        container.innerHTML = list
+          .map((item, idx) => {
+            const scoreColor =
+              item.score >= 80
+                ? "text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 border-emerald-200 dark:border-emerald-800"
+                : item.score >= 60
+                ? "text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/60 border-amber-200 dark:border-amber-800"
+                : "text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/60 border-rose-200 dark:border-rose-800";
+
+            return `
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="flex items-center gap-3.5">
+                  <div class="w-14 h-14 rounded-2xl border ${scoreColor} flex flex-col items-center justify-center shrink-0">
+                    <span class="font-display font-extrabold text-lg leading-none">${item.score}</span>
+                    <span class="text-[10px] font-semibold uppercase mt-0.5">Nilai</span>
+                  </div>
+                  <div>
+                    <div class="flex items-center gap-2 flex-wrap">
+                      <span class="font-bold text-sm text-slate-900 dark:text-white">Percobaan #${list.length - idx}</span>
+                      <span class="px-2 py-0.5 rounded-md bg-brand-100 dark:bg-brand-900/60 text-brand-700 dark:text-brand-300 text-[11px] font-semibold">${item.mode}</span>
+                    </div>
+                    <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                      ${item.date} • Durasi ${formatDuration(item.durationSeconds)} • Benar ${item.correctCount}/40
+                    </div>
+                  </div>
+                </div>
+
+                <button onclick="inspectHistoryAttempt('${item.id}')" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-slate-900 hover:bg-brand-50 dark:hover:bg-brand-950/50 text-brand-600 dark:text-brand-400 border border-slate-200 dark:border-slate-700 transition-colors shrink-0">
+                  Lihat Pembahasan →
+                </button>
+              </div>
+            `;
+          })
+          .join("");
+      }
+
+      modal.classList.remove("hidden");
+    }
+
+    function closeHistoryModal() {
+      document.getElementById("historyModal").classList.add("hidden");
+    }
+
+    function inspectHistoryAttempt(attemptId) {
+      const list = getHistoryList();
+      const found = list.find((it) => it.id === attemptId);
+      if (!found) return;
+      closeHistoryModal();
+      stopTimer();
+      renderResultScreen(found);
+    }
+
+    function clearAllHistory() {
+      openConfirmModal(
+        "Hapus Semua Riwayat?",
+        "Seluruh catatan riwayat skor dan pembahasan percobaan sebelumnya akan dihapus permanen dari perangkat ini.",
+        () => {
+          localStorage.removeItem(STORAGE_KEYS.HISTORY);
+          updateHistoryBadge();
+          openHistoryModal();
+          showToast("Riwayat ujian berhasil dibersihkan.");
+        }
+      );
+    }
+
+    // =========================================================================
+    // 11. CUSTOM CONFIRM MODAL & TOAST NOTIFICATIONS
+    // =========================================================================
+    function openConfirmModal(title, message, onConfirm) {
+      document.getElementById("confirmModalTitle").textContent = title;
+      document.getElementById("confirmModalMessage").textContent = message;
+      pendingConfirmCallback = onConfirm;
+      document.getElementById("confirmModal").classList.remove("hidden");
+    }
+
+    function closeConfirmModal() {
+      document.getElementById("confirmModal").classList.add("hidden");
+      pendingConfirmCallback = null;
+    }
+
+    document.getElementById("confirmModalActionBtn").addEventListener("click", () => {
+      const cb = pendingConfirmCallback;
+      closeConfirmModal();
+      if (typeof cb === "function") cb();
+    });
+
+    function showToast(text) {
+      const container = document.getElementById("toastContainer");
+      const toast = document.createElement("div");
+      toast.className = "px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-slate-800 text-white text-xs font-medium shadow-lg border border-slate-700 animate-fade-slide";
+      toast.textContent = text;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.remove();
+      }, 2800);
+    }
+
+    // =========================================================================
+    // 12. KEYBOARD SHORTCUTS (A/B/C/D, 1-4, LEFT/RIGHT ARROWS)
+    // =========================================================================
+    document.addEventListener("keydown", (e) => {
+      if (state.isFinished || state.viewingHistoryItem) return;
+      if (!document.getElementById("historyModal").classList.contains("hidden")) return;
+      if (!document.getElementById("confirmModal").classList.contains("hidden")) return;
+      if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)) return;
+
+      const key = e.key.toUpperCase();
+      if (key === "A" || key === "1") selectOption("A");
+      else if (key === "B" || key === "2") selectOption("B");
+      else if (key === "C" || key === "3") selectOption("C");
+      else if (key === "D" || key === "4") selectOption("D");
+      else if (e.key === "ArrowLeft") prevQuestion();
+      else if (e.key === "ArrowRight") nextQuestion();
+    });
+
+    // =========================================================================
+    // 13. BOOTSTRAP ON LOAD
+    // =========================================================================
+    window.addEventListener("DOMContentLoaded", () => {
+      initTheme();
+      loadSavedSession();
+      updateHistoryBadge();
+      updateModeButtonsUI();
+
+      document.getElementById("topicFilterSelect").value = state.topicFilter;
+      document.getElementById("mobileTopicFilterSelect").value = state.topicFilter;
+
+      renderCurrentQuestion();
+      renderNavGrids();
+      startTimer();
+    });
+  </script>
+</body>
+</html>
