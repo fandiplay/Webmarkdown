@@ -129,6 +129,9 @@
           <span class="hidden sm:inline">Riwayat</span>
           <span id="historyBadgeCount" class="hidden px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-brand-600 text-white">0</span>
         </button>
+        <button id="btnExitSpectator" onclick="exitHistorySpectator()" class="hidden px-3 py-2 rounded-xl bg-brand-600 text-white text-xs sm:text-sm font-semibold">
+          Keluar Spectator
+        </button>
 
         <!-- Theme Toggle Button -->
         <button id="themeToggleBtn" onclick="toggleTheme()" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200/80 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors" aria-label="Ganti Tema Gelap atau Terang" title="Ganti Tema (Gelap/Terang)">
@@ -1086,6 +1089,7 @@
 
     let timerInterval = null;
     let pendingConfirmCallback = null;
+    let spectatorReturnState = null;
 
     // =========================================================================
     // 3. INITIALIZATION & THEME HANDLING
@@ -1210,6 +1214,7 @@
     // 6. MODE & FILTER CONTROLS
     // =========================================================================
     function setQuizMode(newMode) {
+      if (state.isFinished || state.viewingHistoryItem) return;
       if (state.mode === newMode) return;
       state.mode = newMode;
       saveActiveSession();
@@ -1283,7 +1288,12 @@
 
       // Flag button state
       const btnFlag = document.getElementById("btnToggleFlag");
+      const btnHint = document.getElementById("btnToggleHint");
       const flagText = document.getElementById("flagBtnText");
+      btnFlag.disabled = state.isFinished;
+      btnHint.disabled = state.isFinished;
+      btnFlag.classList.toggle("opacity-50", state.isFinished);
+      btnHint.classList.toggle("opacity-50", state.isFinished);
       if (isFlagged) {
         btnFlag.className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-amber-400 text-slate-950 border border-amber-500 shadow-xs transition-colors";
         flagText.textContent = "Ditandai Ragu";
@@ -1314,7 +1324,8 @@
         const isSelected = userChoice === opt.key;
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.onclick = () => selectOption(opt.key);
+        btn.disabled = state.isFinished;
+        btn.onclick = state.isFinished ? null : () => selectOption(opt.key);
 
         let wrapperClass = "w-full text-left p-4 rounded-2xl border-2 transition-all duration-150 flex items-start gap-3.5 group ";
         let badgeClass = "w-8 h-8 rounded-xl flex items-center justify-center font-display font-bold text-sm shrink-0 transition-colors ";
@@ -1421,6 +1432,7 @@
     }
 
     function selectOption(optionKey) {
+      if (state.isFinished || state.viewingHistoryItem) return;
       const q = QUIZ_DATA[state.currentIndex];
       state.answers[q.id] = optionKey;
       saveActiveSession();
@@ -1429,6 +1441,7 @@
     }
 
     function toggleFlagCurrent() {
+      if (state.isFinished || state.viewingHistoryItem) return;
       const q = QUIZ_DATA[state.currentIndex];
       if (state.flagged[q.id]) {
         delete state.flagged[q.id];
@@ -1441,6 +1454,7 @@
     }
 
     function toggleHint() {
+      if (state.isFinished || state.viewingHistoryItem) return;
       const q = QUIZ_DATA[state.currentIndex];
       state.hintsShown[q.id] = !state.hintsShown[q.id];
       saveActiveSession();
@@ -1450,7 +1464,7 @@
     function goToQuestion(index) {
       if (index < 0 || index >= QUIZ_DATA.length) return;
       state.currentIndex = index;
-      saveActiveSession();
+      if (!state.isFinished && !state.viewingHistoryItem) saveActiveSession();
       renderCurrentQuestion();
       renderNavGrids();
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -1502,7 +1516,18 @@
 
           let btnStyle = "h-10 rounded-xl font-display font-bold text-xs flex items-center justify-center relative transition-all border ";
 
-          if (isCurrent) {
+          if (state.isFinished || state.viewingHistoryItem) {
+            if (userChoice) {
+              if (userChoice === correctOpt.key) {
+                btnStyle += "bg-emerald-500/15 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 border-emerald-400 dark:border-emerald-700";
+              } else {
+                btnStyle += "bg-rose-500/15 dark:bg-rose-500/20 text-rose-700 dark:text-rose-300 border-rose-400 dark:border-rose-700";
+              }
+            } else {
+              btnStyle += "bg-slate-50 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700";
+            }
+            if (isCurrent) btnStyle += " ring-2 ring-brand-400/70 shadow-xs";
+          } else if (isCurrent) {
             btnStyle += "bg-brand-600 text-white border-brand-600 ring-2 ring-brand-400/50 shadow-xs";
           } else if (userChoice) {
             if (state.mode === "practice") {
@@ -1819,6 +1844,8 @@
       document.getElementById("quizWorkspace").classList.remove("hidden");
       document.getElementById("btnFinishTop").classList.remove("hidden");
       document.getElementById("btnFinishMobile").classList.remove("hidden");
+      document.getElementById("btnExitSpectator").classList.add("hidden");
+      spectatorReturnState = null;
 
       updateModeButtonsUI();
       renderCurrentQuestion();
@@ -1937,9 +1964,59 @@
       const list = getHistoryList();
       const found = list.find((it) => it.id === attemptId);
       if (!found) return;
+
       closeHistoryModal();
       stopTimer();
-      renderResultScreen(found);
+      spectatorReturnState = {
+        ...state,
+        answers: { ...state.answers },
+        flagged: { ...state.flagged },
+        hintsShown: { ...state.hintsShown }
+      };
+
+      state = {
+        currentIndex: 0,
+        answers: { ...found.answers },
+        flagged: {},
+        hintsShown: {},
+        mode: "exam",
+        elapsedSeconds: found.durationSeconds || 0,
+        topicFilter: "ALL",
+        isFinished: true,
+        viewingHistoryItem: found
+      };
+
+      document.getElementById("resultWorkspace").classList.add("hidden");
+      document.getElementById("quizWorkspace").classList.remove("hidden");
+      document.getElementById("btnFinishTop").classList.add("hidden");
+      document.getElementById("btnFinishMobile").classList.add("hidden");
+      document.getElementById("btnExitSpectator").classList.remove("hidden");
+      document.getElementById("topicFilterSelect").value = "ALL";
+      document.getElementById("mobileTopicFilterSelect").value = "ALL";
+      updateModeButtonsUI();
+      updateTimerDisplay();
+      renderCurrentQuestion();
+      renderNavGrids();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function exitHistorySpectator() {
+      if (!spectatorReturnState) return;
+      state = spectatorReturnState;
+      spectatorReturnState = null;
+
+      document.getElementById("btnExitSpectator").classList.add("hidden");
+      document.getElementById("resultWorkspace").classList.add("hidden");
+      document.getElementById("quizWorkspace").classList.remove("hidden");
+      document.getElementById("btnFinishTop").classList.toggle("hidden", state.isFinished);
+      document.getElementById("btnFinishMobile").classList.toggle("hidden", state.isFinished);
+      document.getElementById("topicFilterSelect").value = state.topicFilter || "ALL";
+      document.getElementById("mobileTopicFilterSelect").value = state.topicFilter || "ALL";
+      updateModeButtonsUI();
+      updateTimerDisplay();
+      renderCurrentQuestion();
+      renderNavGrids();
+      if (!state.isFinished) startTimer();
     }
 
     function clearAllHistory() {
