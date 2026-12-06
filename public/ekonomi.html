@@ -169,12 +169,12 @@
   <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
   <!-- MAIN WORKSPACE -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6">
+  <main class="flex-1 w-full max-w-7xl min-w-0 mx-auto px-4 sm:px-6 py-6">
     <!-- VIEW 1: ACTIVE QUIZ VIEW -->
-    <div id="quizWorkspace" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+    <div id="quizWorkspace" class="grid w-full min-w-0 grid-cols-1 lg:grid-cols-12 gap-6 items-start">
       
       <!-- LEFT / MAIN COLUMN: QUESTION CARD (8 cols) -->
-      <div class="lg:col-span-8 flex flex-col gap-5">
+      <div class="w-full min-w-0 lg:col-span-8 flex flex-col gap-5">
         
         <!-- Progress & Filter Strip -->
         <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 shadow-sm">
@@ -195,7 +195,7 @@
         </div>
 
         <!-- Question Card -->
-        <article id="questionCard" class="bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-7 border border-slate-200/80 dark:border-slate-800 shadow-sm animate-fade-slide">
+        <article id="questionCard" class="w-full min-w-0 bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-7 border border-slate-200/80 dark:border-slate-800 shadow-sm animate-fade-slide">
           <!-- Question Meta Header -->
           <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-slate-100 dark:border-slate-800">
             <div class="flex items-center gap-2.5 flex-wrap">
@@ -412,6 +412,9 @@
             <button onclick="openHistoryModal()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-200 transition-colors">
               Lihat Semua Riwayat
             </button>
+            <button id="toggleReviewBtn" onclick="toggleReviewSection()" aria-expanded="false" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-indigo-50 hover:bg-indigo-100 text-indigo-700 dark:bg-indigo-950/50 dark:hover:bg-indigo-900/60 dark:text-indigo-300 transition-colors">
+              Buka Pembahasan Soal
+            </button>
           </div>
 
           <!-- Filter Review -->
@@ -436,8 +439,8 @@
         </div>
       </div>
 
-      <!-- Detailed Full Review List -->
-      <div class="space-y-4">
+      <!-- Detailed Full Review List (opened only when requested) -->
+      <div id="reviewSection" class="hidden space-y-4">
         <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white px-1">
           Pembahasan Lengkap Seluruh Soal
         </h3>
@@ -1669,8 +1672,30 @@
         .join("");
 
       document.getElementById("reviewFilterSelect").value = "ALL";
-      renderFullReviewList();
+      document.getElementById("reviewSection").classList.add("hidden");
+      document.getElementById("fullReviewContainer").innerHTML = "";
+      const reviewButton = document.getElementById("toggleReviewBtn");
+      reviewButton.textContent = "Buka Pembahasan Soal";
+      reviewButton.setAttribute("aria-expanded", "false");
       window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function toggleReviewSection() {
+      const section = document.getElementById("reviewSection");
+      const button = document.getElementById("toggleReviewBtn");
+      const isOpening = section.classList.contains("hidden");
+
+      if (isOpening) {
+        section.classList.remove("hidden");
+        renderFullReviewList();
+        button.textContent = "Tutup Pembahasan Soal";
+        button.setAttribute("aria-expanded", "true");
+        section.scrollIntoView({ behavior: "smooth", block: "start" });
+      } else {
+        section.classList.add("hidden");
+        button.textContent = "Buka Pembahasan Soal";
+        button.setAttribute("aria-expanded", "false");
+      }
     }
 
     function renderFullReviewList() {
