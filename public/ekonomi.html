@@ -122,15 +122,12 @@
         </div>
 
         <!-- History Button -->
-        <button onclick="openHistoryModal()" class="relative flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200/80 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-medium transition-colors" title="Riwayat Hasil Ujian">
+        <button onclick="handleHistoryButton()" class="relative flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200/80 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-medium transition-colors" title="Riwayat Hasil Ujian">
           <svg class="w-4 h-4 text-brand-600 dark:text-brand-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2m6-2a10 10 0 11-20 0 10 10 0 0120 0z" />
           </svg>
           <span class="hidden sm:inline">Riwayat</span>
           <span id="historyBadgeCount" class="hidden px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-brand-600 text-white">0</span>
-        </button>
-        <button id="btnExitSpectator" onclick="exitHistorySpectator()" class="hidden px-3 py-2 rounded-xl bg-brand-600 text-white text-xs sm:text-sm font-semibold">
-          Keluar Spectator
         </button>
 
         <!-- Theme Toggle Button -->
@@ -1845,7 +1842,6 @@
       document.getElementById("quizWorkspace").classList.remove("hidden");
       document.getElementById("btnFinishTop").classList.remove("hidden");
       document.getElementById("btnFinishMobile").classList.remove("hidden");
-      document.getElementById("btnExitSpectator").classList.add("hidden");
       spectatorReturnState = null;
 
       updateModeButtonsUI();
@@ -1898,6 +1894,14 @@
       } else {
         badge.classList.add("hidden");
       }
+    }
+
+    function handleHistoryButton() {
+      if (state.viewingHistoryItem) {
+        exitHistorySpectator();
+        return;
+      }
+      openHistoryModal();
     }
 
     function openHistoryModal() {
@@ -1991,7 +1995,6 @@
       document.getElementById("quizWorkspace").classList.remove("hidden");
       document.getElementById("btnFinishTop").classList.add("hidden");
       document.getElementById("btnFinishMobile").classList.add("hidden");
-      document.getElementById("btnExitSpectator").classList.remove("hidden");
       document.getElementById("topicFilterSelect").value = "ALL";
       document.getElementById("mobileTopicFilterSelect").value = "ALL";
       updateModeButtonsUI();
