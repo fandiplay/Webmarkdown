@@ -1,0 +1,2316 @@
+<!DOCTYPE html>
+<html lang="id" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Latihan Ujian Bahasa Indonesia XI</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100vw;
+      overflow-x: hidden;
+      font-family: 'Inter', system-ui, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    /* Custom scrollbar yang rapi */
+    ::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.4);
+      border-radius: 9999px;
+    }
+    .option-card {
+      transition: transform 0.12s ease, border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .option-card:active {
+      transform: scale(0.99);
+    }
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-question {
+      animation: fadeSlideIn 0.2s ease-out;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col selection:bg-indigo-500 selection:text-white">
+
+  <!-- TOP STICKY HEADER -->
+  <header class="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800 w-full">
+    <div class="max-w-3xl mx-auto px-3 sm:px-5 h-14 flex items-center justify-between gap-2">
+      <!-- Judul & Badge Mode -->
+      <div class="flex items-center gap-2 min-w-0">
+        <div class="w-8 h-8 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold text-sm shrink-0 shadow-sm">
+          XI
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-sm sm:text-base font-bold truncate leading-tight">Latihan Ujian B. Indonesia</h1>
+          <p id="header-subtitle" class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Fase F • 40 Soal Kisi-Kisi</p>
+        </div>
+      </div>
+
+      <!-- Tombol Kontrol Header -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <!-- Toggle Pembahasan Langsung -->
+        <button id="btn-instant-feedback" type="button" title="Mode Pembahasan Langsung"
+          class="px-2.5 py-1.5 rounded-xl text-xs font-semibold border transition flex items-center gap-1.5 bg-indigo-50 border-indigo-200 text-indigo-700 dark:bg-indigo-950/60 dark:border-indigo-800 dark:text-indigo-300">
+          <span id="instant-dot" class="w-2 h-2 rounded-full bg-indigo-600 dark:bg-indigo-400"></span>
+          <span class="hidden xs:inline sm:inline">Pembahasan</span>
+        </button>
+
+        <!-- Grid Nomor Soal -->
+        <button id="btn-open-grid" type="button"
+          class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 flex items-center gap-1.5 transition">
+          <svg class="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h4v4H4V6zm6 0h4v4h-4V6zm6 0h4v4h-4V6zM4 12h4v4H4v-4zm6 0h4v4h-4v-4zm6 0h4v4h-4v-4zM4 18h4v2H4v-2zm6 0h4v2h-4v-2zm6 0h4v2h-4v-2z"/>
+          </svg>
+          <span id="grid-btn-label">1/40</span>
+        </button>
+
+        <!-- Toggle Tema Gelap / Terang -->
+        <button id="btn-theme" type="button" aria-label="Ganti Tema"
+          class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition">
+          <!-- Sun Icon (shown in dark mode) -->
+          <svg id="icon-sun" class="w-4 h-4 hidden text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4"/><path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/>
+          </svg>
+          <!-- Moon Icon (shown in light mode) -->
+          <svg id="icon-moon" class="w-4 h-4 text-slate-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Progress Bar -->
+    <div class="w-full h-1 bg-slate-200 dark:bg-slate-800 overflow-hidden">
+      <div id="progress-bar" class="h-full bg-indigo-600 dark:bg-indigo-500 transition-all duration-300" style="width: 2.5%;"></div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT AREA (Single-Question View / Single-Question Review) -->
+  <main class="flex-1 w-full max-w-3xl mx-auto px-3 sm:px-5 pt-4 pb-28">
+    
+    <!-- Banner Ringkasan Skor (Hanya muncul saat mode REVIEW / SELESAI) -->
+    <section id="result-summary-banner" class="hidden mb-4 p-4 sm:p-5 rounded-2xl bg-gradient-to-br from-indigo-600 to-violet-700 text-white shadow-lg">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-semibold uppercase tracking-wider bg-white/20 mb-1.5">
+            Mode Review Hasil Ujian
+          </span>
+          <h2 class="text-lg sm:text-xl font-extrabold">Evaluasi Latihan Selesai!</h2>
+          <p id="result-feedback-text" class="text-xs sm:text-sm text-indigo-100 mt-0.5">
+            Telusuri pembahasan tiap nomor menggunakan navigasi di bawah.
+          </p>
+        </div>
+        <div class="flex items-center gap-3 bg-black/20 backdrop-blur-sm px-4 py-3 rounded-2xl shrink-0">
+          <div class="text-center">
+            <div id="score-value" class="text-2xl sm:text-3xl font-extrabold leading-none">0</div>
+            <div class="text-[10px] uppercase tracking-wider text-indigo-200 mt-1">Nilai Akhir</div>
+          </div>
+          <div class="h-8 w-px bg-white/20"></div>
+          <div class="text-xs space-y-0.5">
+            <div class="text-emerald-300 font-semibold">Benar: <span id="stat-correct">0</span></div>
+            <div class="text-rose-300 font-semibold">Salah: <span id="stat-wrong">0</span></div>
+            <div class="text-slate-200">Kosong: <span id="stat-blank">0</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-4 pt-3 border-t border-white/15 flex flex-wrap items-center justify-between gap-2">
+        <span class="text-xs text-indigo-100">Menampilkan 1 soal per halaman agar fokus & ringan.</span>
+        <button id="btn-reset-from-banner" type="button"
+          class="px-3.5 py-2 rounded-xl text-xs font-bold bg-white text-indigo-700 hover:bg-indigo-50 transition shadow-sm">
+          Ulangi Ujian Baru
+        </button>
+      </div>
+    </section>
+
+    <!-- KARTU SOAL AKTIF (Hanya 1 Soal Dirender!) -->
+    <article id="question-card" class="animate-question bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-4 sm:p-6">
+      <!-- Baris Atas Kartu: Nomor, Kategori Materi, dan Tombol Ragu-Ragu -->
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-100 dark:border-slate-800">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span id="q-number-badge" class="px-3 py-1 rounded-xl text-xs font-bold bg-indigo-600 text-white">
+            Soal 1 / 40
+          </span>
+          <span id="q-topic-badge" class="px-2.5 py-1 rounded-xl text-[11px] font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+            Teks Argumentasi
+          </span>
+          <span id="q-doubt-badge" class="hidden px-2.5 py-1 rounded-xl text-[11px] font-bold bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-300 border border-amber-300 dark:border-amber-700">
+            Ragu-ragu
+          </span>
+        </div>
+
+        <!-- Tombol Toggle Ragu-ragu -->
+        <button id="btn-toggle-doubt" type="button"
+          class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition flex items-center gap-1.5 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-amber-50 dark:hover:bg-amber-950/30">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9"/>
+          </svg>
+          <span id="doubt-btn-text">Tandai Ragu-Ragu</span>
+        </button>
+      </div>
+
+      <!-- Teks Bacaan & Pertanyaan -->
+      <div id="q-text-container" class="space-y-3 text-sm sm:text-[15px] leading-relaxed text-slate-800 dark:text-slate-100 break-words">
+        <!-- Diisi dinamis oleh JS -->
+      </div>
+
+      <!-- Pilihan Jawaban (A, B, C, D) -->
+      <div id="options-container" class="mt-5 space-y-2.5">
+        <!-- Diisi dinamis oleh JS -->
+      </div>
+
+      <!-- Panel Pembahasan Lengkap -->
+      <div id="explanation-panel" class="hidden mt-6 rounded-2xl border border-indigo-200 dark:border-indigo-900/80 bg-indigo-50/70 dark:bg-slate-800/80 p-4 sm:p-5">
+        <div class="flex items-center justify-between gap-2 mb-2.5">
+          <div class="flex items-center gap-2">
+            <span class="w-6 h-6 rounded-lg bg-indigo-600 text-white flex items-center justify-center text-xs font-bold shrink-0">
+              !
+            </span>
+            <h3 class="text-sm font-bold text-indigo-950 dark:text-indigo-200">Pembahasan Lengkap</h3>
+          </div>
+          <span id="explanation-status-pill" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold"></span>
+        </div>
+
+        <p id="explanation-main" class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed mb-3">
+        </p>
+
+        <div class="space-y-2 pt-2.5 border-t border-indigo-200/70 dark:border-slate-700">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            Analisis Tiap Opsi:
+          </p>
+          <div id="explanation-options-list" class="space-y-2 text-xs leading-relaxed">
+            <!-- Analisis opsi A, B, C, D -->
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Footer Info Penyimpanan & Reset -->
+    <div class="mt-4 flex flex-wrap items-center justify-between gap-2 px-1 text-[11px] text-slate-500 dark:text-slate-400">
+      <div class="flex items-center gap-1.5">
+        <span class="w-2 h-2 rounded-full bg-emerald-500 inline-block"></span>
+        <span>History jawaban tersimpan otomatis di perangkat ini</span>
+      </div>
+      <button id="btn-open-reset-modal" type="button" class="text-rose-600 dark:text-rose-400 font-semibold hover:underline">
+        Reset Ujian
+      </button>
+    </div>
+  </main>
+
+  <!-- BOTTOM STICKY ERGONOMIC NAVIGATION BAR -->
+  <nav class="fixed bottom-0 inset-x-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-t border-slate-200 dark:border-slate-800 px-3 sm:px-5 py-2.5">
+    <div class="max-w-3xl mx-auto flex items-center justify-between gap-2">
+      <!-- Tombol Sebelumnya -->
+      <button id="btn-prev" type="button"
+        class="flex-1 sm:flex-none sm:w-36 py-3 px-3 rounded-xl font-semibold text-xs sm:text-sm border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 disabled:opacity-40 disabled:pointer-events-none flex items-center justify-center gap-1.5 transition">
+        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+        </svg>
+        <span>Sebelumnya</span>
+      </button>
+
+      <!-- Tombol Tengah: Selesai / Submit -->
+      <button id="btn-finish" type="button"
+        class="px-3.5 py-3 rounded-xl font-bold text-xs sm:text-sm bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition shrink-0">
+        Selesai
+      </button>
+
+      <!-- Tombol Selanjutnya -->
+      <button id="btn-next" type="button"
+        class="flex-1 sm:flex-none sm:w-36 py-3 px-3 rounded-xl font-semibold text-xs sm:text-sm bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm disabled:opacity-40 disabled:pointer-events-none flex items-center justify-center gap-1.5 transition">
+        <span>Selanjutnya</span>
+        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- MODAL / DRAWER DAFTAR NOMOR SOAL (GRID 1-40) -->
+  <div id="grid-modal" class="fixed inset-0 z-50 hidden">
+    <div id="grid-backdrop" class="absolute inset-0 bg-slate-950/60 backdrop-blur-xs"></div>
+    <div class="relative z-10 max-w-lg mx-auto mt-10 sm:mt-16 px-3">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden flex flex-col max-h-[82vh]">
+        <!-- Header Modal -->
+        <div class="px-4 py-3.5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+          <div>
+            <h3 class="text-sm sm:text-base font-bold">Navigasi Nomor Soal</h3>
+            <p id="grid-summary-counts" class="text-xs text-slate-500 dark:text-slate-400">Terjawab: 0 • Ragu: 0 • Kosong: 40</p>
+          </div>
+          <button id="btn-close-grid" type="button" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Legenda Warna -->
+        <div class="px-4 py-2.5 bg-slate-50 dark:bg-slate-950/60 border-b border-slate-200 dark:border-slate-800 flex flex-wrap gap-3 text-[11px]">
+          <div class="flex items-center gap-1.5">
+            <span class="w-3 h-3 rounded bg-indigo-600 inline-block"></span>
+            <span>Terjawab</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="w-3 h-3 rounded bg-amber-400 inline-block"></span>
+            <span>Ragu-ragu</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="w-3 h-3 rounded border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 inline-block"></span>
+            <span>Belum diisi</span>
+          </div>
+        </div>
+
+        <!-- Grid Tombol 1 - 40 -->
+        <div id="question-grid-container" class="p-4 overflow-y-auto grid grid-cols-5 sm:grid-cols-8 gap-2">
+          <!-- Diisi dinamis oleh JS -->
+        </div>
+
+        <!-- Footer Modal -->
+        <div class="p-3.5 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 flex justify-end gap-2">
+          <button id="btn-modal-finish" type="button" class="w-full py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-emerald-600 hover:bg-emerald-700 text-white transition">
+            Selesai & Lihat Skor Akhir
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL KONFIRMASI (SELESAI UJIAN / RESET UJIAN) -->
+  <div id="confirm-modal" class="fixed inset-0 z-50 hidden">
+    <div id="confirm-backdrop" class="absolute inset-0 bg-slate-950/60 backdrop-blur-xs"></div>
+    <div class="relative z-10 max-w-sm mx-auto mt-28 px-4">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl p-5">
+        <h3 id="confirm-title" class="text-base font-bold mb-1.5">Konfirmasi</h3>
+        <p id="confirm-message" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-5"></p>
+        <div class="flex items-center justify-end gap-2">
+          <button id="btn-confirm-cancel" type="button"
+            class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+            Batal
+          </button>
+          <button id="btn-confirm-ok" type="button"
+            class="px-4 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white">
+            Ya, Lanjutkan
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // BANK 40 SOAL BAHASA INDONESIA FASE F KELAS XI (SESUAI KISI-KISI)
+    // =========================================================================
+    const QUIZ_DATA = [
+      {
+        id: 1,
+        topic: "Teks Argumentasi • Ide Pokok",
+        question: "Bacalah paragraf berikut!\n\nKetergantungan masyarakat Indonesia terhadap beras sebagai sumber karbohidrat utama masih sangat tinggi. Padahal, setiap daerah memiliki pangan lokal unggulan seperti sagu di Maluku dan Papua, jagung di Madura, serta singkong di berbagai wilayah Jawa. Diversifikasi pangan berbasis kearifan lokal menjadi langkah strategis untuk memperkuat ketahanan pangan nasional sekaligus mengurangi tekanan impor beras.\n\nIde pokok paragraf argumentasi tersebut adalah...",
+        options: [
+          {
+            text: "Ketergantungan masyarakat Indonesia terhadap beras sebagai makanan pokok sulit diubah",
+            isCorrect: false,
+            reason: "Pernyataan ini hanya merupakan kalimat pengantar masalah pada awal paragraf, bukan gagasan inti yang disimpulkan penulis."
+          },
+          {
+            text: "Diversifikasi pangan lokal diperlukan untuk memperkuat ketahanan pangan nasional",
+            isCorrect: true,
+            reason: "Kalimat utama berada di akhir paragraf (deduktif-induktif/induktif) yang menegaskan inti argumen bahwa penganekaragaman pangan lokal strategis untuk ketahanan pangan nasional."
+          },
+          {
+            text: "Sagu, jagung, dan singkong merupakan satu-satunya pengganti beras di Indonesia",
+            isCorrect: false,
+            reason: "Ketiga komoditas tersebut hanya disebutkan sebagai contoh pangan lokal unggulan beberapa daerah, bukan klaim satu-satunya."
+          },
+          {
+            text: "Impor beras dapat dihentikan sepenuhnya apabila masyarakat berhenti mengonsumsi nasi",
+            isCorrect: false,
+            reason: "Teks menyatakan 'mengurangi tekanan impor beras', bukan menghentikan sepenuhnya dengan melarang makan nasi."
+          }
+        ],
+        explanation: "Paragraf argumentasi di atas berpola induktif dengan gagasan utama di kalimat terakhir: diversifikasi pangan berbasis kearifan lokal sangat strategis untuk memperkuat ketahanan pangan nasional dan menekan impor beras."
+      },
+      {
+        id: 2,
+        topic: "Teks Argumentasi • Ide Penjelas",
+        question: "Dalam sebuah teks argumentasi bertema ketahanan pangan, penulis menyertakan data produksi sorgum nasional dari Kementerian Pertanian selama lima tahun terakhir. Fungsi utama kalimat penjelas berisi data tersebut adalah...",
+        options: [
+          {
+            text: "Menghibur pembaca agar tidak bosan membaca paragraf yang terlalu panjang",
+            isCorrect: false,
+            reason: "Teks argumentasi bertujuan meyakinkan pembaca secara logis, bukan berfungsi rekreatif atau menghibur."
+          },
+          {
+            text: "Menggantikan posisi ide pokok sehingga paragraf tidak memerlukan simpulan",
+            isCorrect: false,
+            reason: "Kalimat penjelas selalu mendukung ide pokok, tidak pernah menggantikan kedudukan gagasan utama."
+          },
+          {
+            text: "Memperkuat validitas argumen penulis agar lebih meyakinkan pembaca",
+            isCorrect: true,
+            reason: "Data resmi dari instansi kredibel (Kementerian Pertanian) berfungsi sebagai bukti empiris agar pendapat penulis terbukti sahih dan meyakinkan."
+          },
+          {
+            text: "Menunjukkan bahwa penulis memiliki kemampuan menghitung statistik pertanian",
+            isCorrect: false,
+            reason: "Penyertaan data ditujukan untuk objektivitas argumen, bukan memamerkan kemampuan berhitung penulis."
+          }
+        ],
+        explanation: "Dalam teks argumentasi, kalimat penjelas yang memuat fakta, statistik, atau data lembaga resmi berfungsi membuktikan kebenaran klaim penulis sehingga pembaca teryakinkan secara rasional."
+      },
+      {
+        id: 3,
+        topic: "Teks Argumentasi • Kalimat Fakta",
+        question: "Cermati kutipan teks berikut!\n\n(1) Sorgum merupakan tanaman serealia yang mampu tumbuh optimal di lahan kering dengan curah hujan rendah. (2) Menurut data Badan Pusat Statistik, luas panen sorgum di Nusa Tenggara Timur meningkat sebesar 18 persen pada tahun lalu. (3) Pemerintah daerah seharusnya lebih gencar memberikan insentif bagi petani sorgum lokal. (4) Dengan pengelolaan yang tepat, sorgum pasti akan menjadi primadona pangan masa depan.\n\nKalimat fakta dalam kutipan tersebut ditunjukkan oleh nomor...",
+        options: [
+          {
+            text: "(1) dan (2)",
+            isCorrect: true,
+            reason: "Kalimat (1) merupakan fakta ilmiah agronomi tentang sifat tanaman sorgum, dan kalimat (2) memuat data kuantitatif terukur dari BPS."
+          },
+          {
+            text: "(1) dan (3)",
+            isCorrect: false,
+            reason: "Kalimat (3) menggunakan kata 'seharusnya' yang merupakan saran atau opini penulis."
+          },
+          {
+            text: "(2) dan (4)",
+            isCorrect: false,
+            reason: "Kalimat (4) merupakan prediksi atau harapan ('pasti akan menjadi') yang belum terjadi sehingga termasuk opini."
+          },
+          {
+            text: "(3) dan (4)",
+            isCorrect: false,
+            reason: "Keduanya merupakan kalimat opini berupa saran dan prediksi masa depan."
+          }
+        ],
+        explanation: "Fakta adalah hal atau keadaan yang benar-benar ada, terjadi, dan dapat dibuktikan kebenarannya secara objektif. Kalimat (1) adalah fakta botani/agronomi dan kalimat (2) adalah fakta statistik BPS."
+      },
+      {
+        id: 4,
+        topic: "Teks Argumentasi • Kalimat Opini",
+        question: "Manakah di antara kalimat berikut yang merupakan kalimat opini dalam teks argumentasi tentang pangan lokal?",
+        options: [
+          {
+            text: "Singkong mengandung karbohidrat kompleks serta serat pangan yang bermanfaat bagi pencernaan",
+            isCorrect: false,
+            reason: "Kandungan gizi singkong merupakan fakta ilmiah hasil uji laboratorium pangan."
+          },
+          {
+            text: "Olahan tepung mocaf dari singkong memiliki potensi pasar yang sangat menjanjikan jika dikemas secara modern",
+            isCorrect: true,
+            reason: "Frasa 'sangat menjanjikan jika dikemas secara modern' mengandung penilaian subjektif dan proyeksi yang belum pasti sehingga tergolong opini."
+          },
+          {
+            text: "Provinsi Papua dan Maluku menetapkan sagu sebagai salah satu pangan pokok masyarakat adat sejak ratusan tahun lalu",
+            isCorrect: false,
+            reason: "Pernyataan tersebut merupakan fakta historis dan sosial budaya yang dapat diverifikasi."
+          },
+          {
+            text: "Badan Pangan Nasional menyelenggarakan gerakan penganekaragaman konsumsi pangan di 34 provinsi pada tahun 2025",
+            isCorrect: false,
+            reason: "Kalimat ini menyatakan peristiwa nyata yang telah dilaksanakan oleh lembaga pemerintah (fakta)."
+          }
+        ],
+        explanation: "Ciri kalimat opini antara lain memuat penilaian subjektif ('sangat menjanjikan'), kata pengandaian ('jika'), serta belum tentu terjadi atau bersifat interpretatif."
+      },
+      {
+        id: 5,
+        topic: "Teks Argumentasi • Analisis Pernyataan",
+        question: "Bacalah teks berikut!\n\nPengembangan pangan lokal sering terhambat oleh persepsi masyarakat yang menganggap pangan nonberas sebagai makanan kelas dua. Stigma ini membuat generasi muda enggan mengonsumsi umbi-umbian atau sagu. Akibatnya, permintaan pasar terhadap komoditas lokal stagnan, sehingga petani enggan memperluas lahan tanam mereka.\n\nPernyataan yang sesuai dengan isi teks tersebut adalah...",
+        options: [
+          {
+            text: "Generasi muda lebih menyukai sagu dan umbi-umbian daripada olahan beras modern",
+            isCorrect: false,
+            reason: "Bertentangan dengan teks yang menyebutkan generasi muda justru enggan mengonsumsi umbi-umbian atau sagu."
+          },
+          {
+            text: "Petani memperluas lahan tanam pangan lokal meskipun permintaan pasar terus menurun",
+            isCorrect: false,
+            reason: "Dalam teks dijelaskan petani justru enggan memperluas lahan tanam karena permintaan stagnan."
+          },
+          {
+            text: "Stigma sosial terhadap pangan nonberas berdampak pada rendahnya minat petani menanam komoditas lokal",
+            isCorrect: true,
+            reason: "Sesuai alur sebab-akibat dalam teks: stigma kelas dua -> konsumsi rendah -> permintaan stagnan -> petani enggan memperluas lahan."
+          },
+          {
+            text: "Pemerintah telah berhasil menghapus anggapan bahwa pangan lokal adalah makanan kelas dua",
+            isCorrect: false,
+            reason: "Teks tidak menyebutkan keberhasilan pemerintah menghapus stigma tersebut."
+          }
+        ],
+        explanation: "Teks menjelaskan hubungan berantai antara persepsi sosial (stigma makanan kelas dua), rendahnya minat konsumsi generasi muda, stagnasi pasar, hingga keengganan petani memperluas lahan."
+      },
+      {
+        id: 6,
+        topic: "Teks Argumentasi • Pemecahan Masalah",
+        question: "Berdasarkan teks pada soal nomor 5, langkah strategis paling relevan untuk memutus mata rantai masalah tersebut adalah...",
+        options: [
+          {
+            text: "Melarang penjualan beras di seluruh pasar modern agar masyarakat terpaksa makan umbi",
+            isCorrect: false,
+            reason: "Langkah pemaksaan ekstrem tidak realistis dan tidak menyentuh akar masalah persepsi/stigma produk."
+          },
+          {
+            text: "Melakukan rebranding dan inovasi olahan pangan lokal agar menarik bagi generasi muda",
+            isCorrect: true,
+            reason: "Inovasi produk dan rebranding langsung menjawab akar masalah berupa stigma 'makanan kelas dua' di kalangan generasi muda."
+          },
+          {
+            text: "Mengimpor tepung terigu dalam jumlah besar untuk menggantikan peran sagu dan singkong",
+            isCorrect: false,
+            reason: "Mengimpor terigu justru semakin melemahkan eksistensi pangan lokal."
+          },
+          {
+            text: "Membiarkan mekanisme pasar berjalan tanpa edukasi kepada konsumen",
+            isCorrect: false,
+            reason: "Membiarkan kondisi tanpa intervensi tidak akan memutus mata rantai stagnasi permintaan."
+          }
+        ],
+        explanation: "Karena hulu persoalannya adalah citra/stigma negatif di mata anak muda, solusi paling tepat adalah inovasi olahan modern dan rebranding kemasan/pemasaran."
+      },
+      {
+        id: 7,
+        topic: "Teks Argumentasi • Simpulan Teks",
+        question: "Cermati paragraf berikut!\n\nIndonesia memiliki kekayaan hayati pangan yang luar biasa, mulai dari ratusan varietas padi lokal hingga aneka umbi. Namun, penyeragaman pola konsumsi sejak beberapa dekade lalu membuat banyak varietas lokal terancam punah karena tidak lagi dibudidayakan secara komersial.\n\nSimpulan yang tepat berdasarkan pernyataan dalam teks tersebut adalah...",
+        options: [
+          {
+            text: "Keberagaman hayati pangan Indonesia terancam menyusut akibat pola konsumsi yang seragam",
+            isCorrect: true,
+            reason: "Merangkum kontras antara kekayaan varietas pangan Indonesia dan dampak penyeragaman konsumsi yang mengancam kelestariannya."
+          },
+          {
+            text: "Seluruh varietas padi lokal di Indonesia sudah punah total sejak beberapa dekade lalu",
+            isCorrect: false,
+            reason: "Teks menyatakan 'banyak varietas lokal terancam punah', bukan 'seluruhnya sudah punah total'."
+          },
+          {
+            text: "Budidaya komersial tidak berpengaruh terhadap kelestarian tanaman pangan daerah",
+            isCorrect: false,
+            reason: "Justru karena tidak lagi dibudidayakan secara komersial, varietas lokal tersebut terancam punah."
+          },
+          {
+            text: "Penyeragaman konsumsi pangan terbukti meningkatkan jumlah varietas umbi di Indonesia",
+            isCorrect: false,
+            reason: "Pernyataan ini berkebalikan dengan fakta di dalam teks."
+          }
+        ],
+        explanation: "Simpulan harus mencakup keseluruhan gagasan inti secara proporsional tanpa melebih-lebihkan atau menyimpang dari teks."
+      },
+      {
+        id: 8,
+        topic: "Kohesi & Koherensi • Kata Rujukan",
+        question: "Perhatikan paragraf berikut!\n\n(1) Petani di Kabupaten Gunungkidul mulai mengembangkan budidaya porang sebagai komoditas unggulan. (2) Tanaman umbi-umbian ini memiliki nilai ekonomi tinggi di pasar ekspor. (3) Selain itu, perawatannya relatif mudah karena tahan terhadap kekeringan. (4) Oleh karena itu, banyak kelompok tani beralih menanamnya.\n\nAlat kohesi gramatikal berupa kata rujukan (referensi) pada kalimat (2) ditunjukkan oleh...",
+        options: [
+          {
+            text: "Frasa 'Tanaman umbi-umbian ini' yang merujuk pada 'porang'",
+            isCorrect: true,
+            reason: "Kata penunjuk 'ini' dalam frasa 'Tanaman umbi-umbian ini' mengacu kembali pada kata 'porang' di kalimat pertama (referensi anaforis)."
+          },
+          {
+            text: "Frasa 'nilai ekonomi tinggi' yang merujuk pada 'Kabupaten Gunungkidul'",
+            isCorrect: false,
+            reason: "'Nilai ekonomi tinggi' adalah predikat/keterangan keunggulan porang, bukan kata rujukan ke nama wilayah."
+          },
+          {
+            text: "Kata 'pasar ekspor' yang merujuk pada 'petani'",
+            isCorrect: false,
+            reason: "'Pasar ekspor' adalah keterangan tempat pemasaran, bukan alat kohesi referensi."
+          },
+          {
+            text: "Konjungsi 'Selain itu' pada awal kalimat ketiga",
+            isCorrect: false,
+            reason: "'Selain itu' merupakan konjungsi antarkalimat (penghubung), bukan kata rujukan pada kalimat (2)."
+          }
+        ],
+        explanation: "Referensi anaforis menggunakan pronomina penunjuk ('ini', 'tersebut') untuk mengacu pada unsur yang telah disebut pada kalimat sebelumnya."
+      },
+      {
+        id: 9,
+        topic: "Kohesi & Koherensi • Kepaduan Paragraf",
+        question: "Bacalah paragraf berikut dengan saksama!\n\n(1) Pemanfaatan pekarangan rumah untuk menanam sayuran organik dapat menekan pengeluaran rumah tangga. (2) Lahan sempit di perkotaan bisa disiasati dengan teknik hidroponik atau vertikultur. (3) Harga tiket pesawat domestik saat musim liburan biasanya mengalami kenaikan cukup tajam. (4) Dengan demikian, kemandirian pangan skala keluarga dapat terwujud secara bertahap.\n\nParagraf tersebut tidak koheren karena...",
+        options: [
+          {
+            text: "Kalimat (1) tidak memiliki subjek dan predikat yang jelas",
+            isCorrect: false,
+            reason: "Kalimat (1) sudah lengkap secara struktur sintaksis."
+          },
+          {
+            text: "Kalimat (2) bertentangan dengan gagasan pada kalimat pertama",
+            isCorrect: false,
+            reason: "Kalimat (2) justru menjelaskan solusi teknis pemanfaatan lahan sempit yang mendukung kalimat (1)."
+          },
+          {
+            text: "Kalimat (3) membahas topik yang menyimpang dari gagasan utama paragraf",
+            isCorrect: true,
+            reason: "Topik paragraf adalah pemanfaatan pekarangan untuk kemandirian pangan, sedangkan kalimat (3) membahas harga tiket pesawat (kalimat sumbang)."
+          },
+          {
+            text: "Konjungsi 'Dengan demikian' tidak boleh diletakkan pada kalimat terakhir",
+            isCorrect: false,
+            reason: "Konjungsi 'Dengan demikian' justru lazim digunakan untuk mengawali kalimat simpulan di akhir paragraf."
+          }
+        ],
+        explanation: "Koherensi adalah kepaduan makna antarbagian dalam paragraf. Kehadiran kalimat sumbang (kalimat 3) merusak kesatuan gagasan paragraf."
+      },
+      {
+        id: 10,
+        topic: "Kohesi & Koherensi • Kohesi Penambahan",
+        question: "Perhatikan kalimat-kalimat berikut!\n\n(1) Pemerintah memberikan bantuan bibit unggul kepada petani.\n(2) Petani juga mendapatkan pendampingan teknologi pascapanen.\n\nPenggabungan kedua kalimat tersebut agar memiliki hubungan kohesi penambahan yang padu adalah...",
+        options: [
+          {
+            text: "Pemerintah memberikan bantuan bibit unggul kepada petani, meskipun menyediakan pendampingan teknologi pascapanen",
+            isCorrect: false,
+            reason: "Konjungsi 'meskipun' menyatakan hubungan pertentangan/konsesif, bukan penambahan."
+          },
+          {
+            text: "Pemerintah memberikan bantuan bibit unggul kepada petani, serta menyediakan pendampingan teknologi pascapanen",
+            isCorrect: true,
+            reason: "Kata 'serta' merupakan konjungsi koordinatif yang menyatakan hubungan penambahan/penggabungan dua hal yang sejajar."
+          },
+          {
+            text: "Pemerintah memberikan bantuan bibit unggul kepada petani sehingga pendampingan teknologi tidak diperlukan",
+            isCorrect: false,
+            reason: "Mengubah makna asli kalimat (2) dan menggunakan konjungsi akibat ('sehingga')."
+          },
+          {
+            text: "Pemerintah memberikan bantuan bibit unggul kepada petani, melainkan pendampingan teknologi pascapanen",
+            isCorrect: false,
+            reason: "Konjungsi 'melainkan' digunakan untuk hubungan pertentangan korektif setelah kata ingkar 'bukan'."
+          }
+        ],
+        explanation: "Kohesi gramatikal berbentuk konjungsi aditif (penambahan) ditandai oleh kata penghubung seperti 'dan', 'serta', atau 'lagipula'."
+      },
+      {
+        id: 11,
+        topic: "Kohesi & Koherensi • Kohesi Leksikal",
+        question: "Manakah pasangan kalimat berikut yang menunjukkan hubungan kohesi leksikal berupa repetisi (pengulangan kata kunci)?",
+        options: [
+          {
+            text: "Beras analog mulai diminati masyarakat perkotaan. Beras analog ini diolah dari campuran tepung jagung dan sagu.",
+            isCorrect: true,
+            reason: "Terjadi pengulangan langsung frasa kunci 'Beras analog' pada kalimat kedua untuk menjaga fokus topik."
+          },
+          {
+            text: "Petani memanen ubi kayu sejak pagi hari. Hasil bumi tersebut langsung diangkut menuju pabrik pengolahan tepung.",
+            isCorrect: false,
+            reason: "Penggantian 'ubi kayu' menjadi 'hasil bumi' merupakan contoh hiponim-hiperonim, bukan repetisi."
+          },
+          {
+            text: "Harga cabai rawit melonjak tajam di pasar tradisional. Sebaliknya, harga bawang merah justru mengalami penurunan.",
+            isCorrect: false,
+            reason: "Hubungan antara 'melonjak' dan 'penurunan' merupakan antonimi (oposisi makna)."
+          },
+          {
+            text: "Kelompok tani membeli mesin pengering gabah. Alat itu sangat membantu saat musim hujan tiba.",
+            isCorrect: false,
+            reason: "Penggantian 'mesin pengering gabah' dengan 'alat itu' merupakan kohesi referensi/hiponimi."
+          }
+        ],
+        explanation: "Repetisi adalah perangkat kohesi leksikal yang mengulang satuan lingual (kata atau frasa penting) yang sama pada kalimat berikutnya sebagai penegasan topik."
+      },
+      {
+        id: 12,
+        topic: "Teks Argumentasi • Konjungsi Intrakalimat",
+        question: "Cermati kalimat rumpang berikut!\n\nProduksi jagung di wilayah tersebut melimpah saat musim panen tiba, ... harga jual di tingkat petani justru anjlok karena kurangnya fasilitas penyimpanan.\n\nKonjungsi intrakalimat yang paling tepat untuk melengkapi bagian rumpang tersebut adalah...",
+        options: [
+          {
+            text: "sedangkan",
+            isCorrect: false,
+            reason: "'Sedangkan' membandingkan dua subjek/keadaan berbeda tanpa penekanan pertentangan yang kontras pada satu subjek situasi."
+          },
+          {
+            text: "tetapi",
+            isCorrect: true,
+            reason: "Konjungsi intrakalimat 'tetapi' (didahului tanda koma) tepat menyatakan hubungan pertentangan antara produksi melimpah dan harga yang anjlok."
+          },
+          {
+            text: "namun",
+            isCorrect: false,
+            reason: "'Namun' merupakan konjungsi antarkalimat yang diletakkan di awal kalimat baru, bukan di tengah kalimat majemuk setara."
+          },
+          {
+            text: "sehingga",
+            isCorrect: false,
+            reason: "'Sehingga' menyatakan hubungan akibat langsung yang tidak sesuai dengan logika kontras kalimat tersebut."
+          }
+        ],
+        explanation: "Dalam tata bahasa baku Indonesia, 'tetapi' adalah konjungsi intrakalimat untuk menyatakan pertentangan, sedangkan 'namun' adalah konjungsi antarkalimat."
+      },
+      {
+        id: 13,
+        topic: "Teks Argumentasi • Konjungsi Antarkalimat",
+        question: "Bacalah paragraf berikut!\n\nBanyak generasi muda belum mengenal kekayaan kuliner berbahan dasar sagu. ..., diperlukan festival kuliner kreatif yang melibatkan pelaku UMKM lokal agar makanan tradisional tampil lebih modern.\n\nKonjungsi antarkalimat yang tepat untuk mengisi bagian rumpang tersebut adalah...",
+        options: [
+          {
+            text: "Akan tetapi",
+            isCorrect: false,
+            reason: "'Akan tetapi' menyatakan pertentangan, padahal kalimat kedua merupakan solusi/akibat logis dari masalah pada kalimat pertama."
+          },
+          {
+            text: "Meskipun demikian",
+            isCorrect: false,
+            reason: "'Meskipun demikian' menyatakan hubungan konsesif (perlawanan yang tidak menghalangi)."
+          },
+          {
+            text: "Oleh karena itu",
+            isCorrect: true,
+            reason: "'Oleh karena itu' adalah konjungsi antarkalimat yang menyatakan hubungan sebab-akibat/simpulan tindakan dari pernyataan sebelumnya."
+          },
+          {
+            text: "Sebaliknya",
+            isCorrect: false,
+            reason: "'Sebaliknya' digunakan untuk membalikkan keadaan atau membandingkan kondisi yang berlawanan."
+          }
+        ],
+        explanation: "Kalimat pertama memaparkan masalah (kurangnya pengenalan kuliner sagu) dan kalimat kedua memaparkan akibat/solusi yang diperlukan, sehingga konjungsi 'Oleh karena itu' paling tepat."
+      },
+      {
+        id: 14,
+        topic: "Teks Argumentasi • Makna Konjungsi",
+        question: "Perhatikan kalimat berikut!\n\n'Pemerintah memperketat aturan impor gandum agar industri tepung lokal berbahan singkong dapat berkembang pesat.'\n\nMakna hubungan yang dinyatakan oleh konjungsi 'agar' dalam kalimat tersebut adalah...",
+        options: [
+          {
+            text: "Syarat",
+            isCorrect: false,
+            reason: "Konjungsi syarat ditandai oleh kata seperti 'jika', 'apabila', atau 'asalkan'."
+          },
+          {
+            text: "Tujuan",
+            isCorrect: true,
+            reason: "Konjungsi 'agar' (bersinonim dengan 'supaya') menyatakan maksud atau tujuan dilakukannya tindakan pada klausa utama."
+          },
+          {
+            text: "Penyebaban",
+            isCorrect: false,
+            reason: "Konjungsi penyebaban menggunakan kata seperti 'karena', 'sebab', atau 'lantaran'."
+          },
+          {
+            text: "Perbandingan",
+            isCorrect: false,
+            reason: "Konjungsi perbandingan ditandai oleh kata 'seperti', 'bagaikan', atau 'daripada'."
+          }
+        ],
+        explanation: "Klausa 'agar industri tepung lokal berbahan singkong dapat berkembang pesat' menerangkan target/tujuan dari kebijakan pengetatan impor gandum."
+      },
+      {
+        id: 15,
+        topic: "Poster & Teks Persuasi • Tujuan Poster",
+        question: "Sebuah rancangan poster menampilkan ilustrasi semangkuk bubur sagu hangat dengan taburan ikan asap, disertai tulisan berukuran besar: 'Bangga Makan Sagu, Sehat Ragaku, Lestari Alamku! Ayo Beralih ke Pangan Lokal!' di bagian bawah tercantum logo Dinas Ketahanan Pangan.\n\nTujuan utama poster tersebut berdasarkan unsur-unsurnya adalah...",
+        options: [
+          {
+            text: "Menjelaskan langkah-langkah teknis memasak bubur sagu dan ikan asap secara rinci",
+            isCorrect: false,
+            reason: "Poster tidak memuat resep atau langkah-langkah prosedur memasak."
+          },
+          {
+            text: "Mengajak masyarakat mengonsumsi sagu sebagai bagian dari gerakan cinta pangan lokal",
+            isCorrect: true,
+            reason: "Kalimat ajakan 'Ayo Beralih ke Pangan Lokal!' dan slogan 'Bangga Makan Sagu' menunjukkan fungsi persuasif untuk mengajak masyarakat."
+          },
+          {
+            text: "Melaporkan data statistik penurunan konsumsi beras di wilayah Indonesia Timur",
+            isCorrect: false,
+            reason: "Tidak ada data angka atau laporan statistik di dalam rancangan poster tersebut."
+          },
+          {
+            text: "Mengkritik kebijakan impor bahan pangan yang dilakukan oleh pemerintah pusat",
+            isCorrect: false,
+            reason: "Poster tersebut diterbitkan oleh Dinas Ketahanan Pangan untuk kampanye positif, bukan kritik kebijakan."
+          }
+        ],
+        explanation: "Poster termasuk teks persuasi visual. Kata ajakan ('Ayo') berpadu dengan ilustrasi makanan menggugah selera bertujuan membujuk audiens mengubah perilaku konsumsi."
+      },
+      {
+        id: 16,
+        topic: "Poster & Teks Persuasi • Unsur Kebahasaan",
+        question: "Dalam merancang poster promosi produk pangan lokal untuk media sosial, unsur kebahasaan yang paling menentukan keberhasilan poster sebagai teks persuasi adalah...",
+        options: [
+          {
+            text: "Paragraf naratif panjang yang menceritakan sejarah berdirinya usaha tani sejak awal",
+            isCorrect: false,
+            reason: "Teks yang terlalu panjang membuat audiens media sosial cepat melewatkan poster tanpa membacanya."
+          },
+          {
+            text: "Kalimat singkat, padat, sugestif, dan mudah diingat oleh audiens dalam sekali baca",
+            isCorrect: true,
+            reason: "Poster dibaca sekilas sehingga membutuhkan diksi ringkas, kuat, sugestif, dan mudah melekat di benak audiens."
+          },
+          {
+            text: "Penggunaan istilah-istilah ilmiah agronomi yang rumit agar terkesan sangat akademis",
+            isCorrect: false,
+            reason: "Istilah teknis yang rumit menghambat pemahaman masyarakat umum sebagai target konsumen."
+          },
+          {
+            text: "Kalimat pasif yang berbelit-belit tanpa menyertakan ajakan atau manfaat produk",
+            isCorrect: false,
+            reason: "Kalimat pasif yang berbelit mengurangi daya dorong persuasi pada audiens."
+          }
+        ],
+        explanation: "Prinsip utama bahasa poster adalah keterbacaan instan: ringkas, komunikatif, persuasif/sugestif, serta menonjolkan nilai manfaat."
+      },
+      {
+        id: 17,
+        topic: "Poster & Teks Persuasi • Perbaikan Slogan",
+        question: "Seorang siswa membuat poster promosi keripik talas lokal. Ia sudah mencantumkan gambar produk yang tajam, harga, dan kontak pemesanan, tetapi poster tersebut kurang menarik minat pembaca karena kalimat utamanya hanya berbunyi 'Kami Menjual Keripik Talas'. Perbaikan kalimat persuasif yang paling tepat adalah...",
+        options: [
+          {
+            text: "Keripik talas ini dibuat dari umbi talas yang dipanen dari kebun warga desa",
+            isCorrect: false,
+            reason: "Kalimat ini masih bersifat informatif datar tanpa daya tarik emosional atau ajakan membeli."
+          },
+          {
+            text: "Renyahnya Talas Nusantara, Gurih Alami Tanpa Pengawet! Pesan Sekarang!",
+            isCorrect: true,
+            reason: "Menonjolkan keunggulan rasa ('Renyahnya', 'Gurih Alami Tanpa Pengawet') sekaligus ditutup kalimat imperatif ajakan ('Pesan Sekarang!')."
+          },
+          {
+            text: "Silakan hubungi nomor di bawah ini apabila Anda kebetulan ingin membeli keripik",
+            isCorrect: false,
+            reason: "Nadanya ragu-ragu ('apabila Anda kebetulan ingin') dan terlalu panjang untuk headline poster."
+          },
+          {
+            text: "Daftar harga keripik talas kemasan kecil, sedang, dan besar tersedia di toko kami",
+            isCorrect: false,
+            reason: "Hanya berupa pemberitahuan daftar harga, tidak mengandung daya persuasi."
+          }
+        ],
+        explanation: "Headline poster promosi yang efektif memadukan proposisi nilai produk (renyah, gurih, alami) dengan call-to-action (ajakan bertindak segera)."
+      },
+      {
+        id: 18,
+        topic: "Teks Eksplanasi • Topik Utama",
+        question: "Bacalah teks eksplanasi berikut!\n\nFenomena urban heat island atau pulau bahang perkotaan terjadi ketika suhu udara di kawasan kota jauh lebih panas dibandingkan daerah pedesaan di sekitarnya. Kondisi ini dipicu oleh dominasi permukaan beton dan aspal yang menyerap radiasi matahari secara masif pada siang hari dan melepaskannya secara perlahan pada malam hari. Selain itu, minimnya ruang terbuka hijau turut memperparah akumulasi panas di wilayah urban.\n\nTopik utama yang dibahas dalam teks eksplanasi tersebut adalah...",
+        options: [
+          {
+            text: "Perbandingan mata pencaharian penduduk desa dan penduduk kota besar",
+            isCorrect: false,
+            reason: "Teks sama sekali tidak membahas aspek ekonomi atau mata pencaharian penduduk."
+          },
+          {
+            text: "Penyebab terjadinya fenomena peningkatan suhu udara di kawasan perkotaan",
+            isCorrect: true,
+            reason: "Seluruh paragraf menjelaskan definisi serta faktor-faktor penyebab timbulnya fenomena urban heat island di perkotaan."
+          },
+          {
+            text: "Teknik pembuatan jalan beraspal agar tahan terhadap cuaca panas ekstrem",
+            isCorrect: false,
+            reason: "Aspal disebut sebagai penyerap radiasi matahari, bukan pembahasan teknik konstruksi jalan."
+          },
+          {
+            text: "Cara menanam pohon di pekarangan sempit untuk mengurangi polusi suara",
+            isCorrect: false,
+            reason: "Teks menyinggung minimnya ruang terbuka hijau sebagai pemicu panas, bukan panduan menanam pohon untuk polusi suara."
+          }
+        ],
+        explanation: "Teks eksplanasi tersebut memaparkan mengapa dan bagaimana fenomena pulau bahang perkotaan (urban heat island) terbentuk."
+      },
+      {
+        id: 19,
+        topic: "Teks Eksplanasi • Gagasan Utama",
+        question: "Cermati paragraf berikut!\n\n(1) Likuefaksi merupakan fenomena hilangnya kekuatan lapisan tanah jenuh air akibat guncangan gempa bumi yang kuat. (2) Getaran seismik meningkatkan tekanan air di dalam pori-pori tanah berpasir sehingga butiran tanah kehilangan ikatan satu sama lain. (3) Akibatnya, tanah yang semula padat berubah sifat menyerupai cairan kental yang tidak mampu menopang beban bangunan di atasnya.\n\nGagasan utama paragraf tersebut terletak pada kalimat...",
+        options: [
+          {
+            text: "(1), yaitu pengertian dan penyebab utama terjadinya fenomena likuefaksi",
+            isCorrect: true,
+            reason: "Kalimat (1) merupakan pernyataan umum (deduktif) yang kemudian dirinci proses mekanismenya oleh kalimat (2) dan dampaknya oleh kalimat (3)."
+          },
+          {
+            text: "(2), yaitu peningkatan tekanan air di dalam pori-pori tanah berpasir",
+            isCorrect: false,
+            reason: "Kalimat (2) adalah kalimat penjelas yang memerinci proses mekanis dari pernyataan di kalimat (1)."
+          },
+          {
+            text: "(3), yaitu ketidakmampuan tanah menopang beban bangunan di atasnya",
+            isCorrect: false,
+            reason: "Kalimat (3) menjelaskan akibat lanjutan dari proses pada kalimat (2)."
+          },
+          {
+            text: "(1) dan (3), karena keduanya membahas jenis-jenis gempa bumi tektonik",
+            isCorrect: false,
+            reason: "Paragraf ini berpola deduktif (satu gagasan utama di awal) dan tidak membahas klasifikasi gempa tektonik."
+          }
+        ],
+        explanation: "Pada paragraf eksplanasi berpola deduktif, kalimat pertama memuat identifikasi/definisi umum fenomena sebagai gagasan utama paragraf."
+      },
+      {
+        id: 20,
+        topic: "Teks Eksplanasi • Pernyataan Sesuai",
+        question: "Berdasarkan teks eksplanasi tentang likuefaksi pada soal nomor 19, pernyataan berikut yang sesuai dengan isi teks adalah...",
+        options: [
+          {
+            text: "Likuefaksi hanya dapat terjadi pada lapisan tanah liat kering di daerah pegunungan",
+            isCorrect: false,
+            reason: "Teks menyebutkan likuefaksi terjadi pada lapisan tanah berpasir yang jenuh air, bukan tanah liat kering."
+          },
+          {
+            text: "Guncangan gempa bumi memperkuat ikatan antarbutiran tanah berpasir",
+            isCorrect: false,
+            reason: "Justru sebaliknya, getaran gempa membuat butiran tanah kehilangan ikatan satu sama lain."
+          },
+          {
+            text: "Likuefaksi terjadi ketika tekanan air pori meningkat akibat getaran gempa pada tanah jenuh air",
+            isCorrect: true,
+            reason: "Pernyataan ini merangkum secara tepat mekanisme yang dijelaskan pada kalimat (1) dan (2)."
+          },
+          {
+            text: "Tanah yang mengalami likuefaksi menjadi lebih padat dan kokoh menahan fondasi gedung",
+            isCorrect: false,
+            reason: "Tanah justru berubah menyerupai cairan kental sehingga tidak mampu menopang beban bangunan."
+          }
+        ],
+        explanation: "Kesesuaian isi teks diuji dengan mencocokkan hubungan sebab-akibat antarkalimat: gempa mengguncang tanah jenuh air -> tekanan air pori naik -> ikatan butir tanah hilang -> tanah mencair."
+      },
+      {
+        id: 21,
+        topic: "Teks Eksplanasi • Hubungan Sebab-Akibat",
+        question: "Bacalah kutipan teks eksplanasi berikut!\n\nPenebangan hutan secara liar di wilayah hulu sungai mengurangi kemampuan tanah dalam menyerap air hujan. Ketika curah hujan tinggi, air mengalir langsung ke permukaan tanpa tertahan akar pepohonan. Volume air yang melimpah ini kemudian meluap dari badan sungai dan merendam permukiman warga di daerah hilir.\n\nHubungan sebab-akibat yang tergambar dalam teks tersebut adalah...",
+        options: [
+          {
+            text: "Permukiman warga di hilir menyebabkan penebangan hutan di wilayah hulu sungai",
+            isCorrect: false,
+            reason: "Hubungan sebab-akibatnya terbalik; penebangan di hulu yang menjadi penyebab banjir di hilir."
+          },
+          {
+            text: "Hilangnya tutupan hutan di hulu menyebabkan peningkatan aliran permukaan yang memicu banjir di hilir",
+            isCorrect: true,
+            reason: "Menggambarkan rantai kausalitas lengkap: penebangan hutan (sebab) -> air mengalir di permukaan -> sungai meluap dan merendam hilir (akibat)."
+          },
+          {
+            text: "Curah hujan yang rendah di hulu membuat akar pepohonan tidak mampu menahan aliran sungai",
+            isCorrect: false,
+            reason: "Dalam teks disebutkan kondisi ketika curah hujan tinggi dan hilangnya akar pepohonan akibat penebangan."
+          },
+          {
+            text: "Meluapnya badan sungai meningkatkan kemampuan tanah hulu dalam menyerap air hujan",
+            isCorrect: false,
+            reason: "Pernyataan ini tidak logis dan bertentangan dengan isi bacaan."
+          }
+        ],
+        explanation: "Teks eksplanasi ditandai dengan deretan penjelas kausal (sebab-akibat) yang runtut dari pemicu awal hingga dampak akhir."
+      },
+      {
+        id: 22,
+        topic: "Teks Eksplanasi • Contoh Perilaku",
+        question: "Dalam teks eksplanasi sosial mengenai fenomena konsumerisme digital (impulsive buying) di kalangan remaja, penulis menjelaskan bahwa kemudahan fitur pembayaran paylater dan promosi diskon kilat (flash sale) mendorong seseorang berbelanja tanpa perencanaan. Contoh perilaku yang mencerminkan fenomena dalam teks tersebut adalah...",
+        options: [
+          {
+            text: "Bima mencatat daftar kebutuhan sekolah setiap awal bulan dan membelinya sesuai anggaran tabungan",
+            isCorrect: false,
+            reason: "Perilaku Bima merupakan belanja terencana dan bijak secara finansial, bukan impulsive buying."
+          },
+          {
+            text: "Rani langsung membeli tiga pasang sepatu saat tengah malam karena tergiur potongan harga 70 persen meski sepatunya masih layak pakai",
+            isCorrect: true,
+            reason: "Membeli barang tanpa kebutuhan mendesak semata-mata karena tergiur flash sale/diskon besar merupakan ciri utama impulsive buying."
+          },
+          {
+            text: "Dina membandingkan spesifikasi dua buah laptop selama seminggu sebelum memutuskan membeli untuk keperluan kuliah",
+            isCorrect: false,
+            reason: "Mempertimbangkan kebutuhan dan membandingkan kualitas secara matang adalah perilaku konsumen rasional."
+          },
+          {
+            text: "Andi menabung sebagian uang jajannya selama enam bulan untuk membeli sepeda bekas",
+            isCorrect: false,
+            reason: "Menabung sebelum membeli menunjukkan pengendalian diri dan perencanaan matang."
+          }
+        ],
+        explanation: "Impulsive buying (pembelian impulsif) adalah tindakan membeli secara spontan dan emosional akibat stimulus promosi instan tanpa mempertimbangkan kebutuhan."
+      },
+      {
+        id: 23,
+        topic: "Teks Eksplanasi • Tujuan Teks",
+        question: "Tujuan utama penulisan teks eksplanasi kompleks bagi pembaca adalah...",
+        options: [
+          {
+            text: "Membujuk pembaca agar mengikuti pandangan subjektif penulis tentang suatu kebijakan",
+            isCorrect: false,
+            reason: "Itu merupakan tujuan teks argumentasi atau persuasi, bukan teks eksplanasi yang bersifat objektif/informatif."
+          },
+          {
+            text: "Menjelaskan proses terjadinya suatu fenomena alam, sosial, atau budaya secara logis dan kausal",
+            isCorrect: true,
+            reason: "Teks eksplanasi bertujuan memaparkan proses 'mengapa' dan 'bagaimana' suatu peristiwa/fenomena terjadi berdasarkan hubungan sebab-akibat."
+          },
+          {
+            text: "Menceritakan pengalaman pribadi tokoh secara kronologis untuk menghibur pembaca",
+            isCorrect: false,
+            reason: "Menceritakan kisah tokoh merupakan ciri teks narasi/cerpen/biografi."
+          },
+          {
+            text: "Menggambarkan bentuk fisik suatu objek secara detail seolah-olah pembaca melihatnya langsung",
+            isCorrect: false,
+            reason: "Penggambaran pancaindra secara rinci merupakan tujuan teks deskripsi."
+          }
+        ],
+        explanation: "Teks eksplanasi kompleks berfokus pada penjelasan proses pembentukan atau terjadinya fenomena alam, sosial, ilmu pengetahuan, maupun budaya secara objektif."
+      },
+      {
+        id: 24,
+        topic: "Teks Eksplanasi • Maksud Istilah/Isi",
+        question: "Bacalah kutipan teks eksplanasi berikut!\n\nProses eutrofikasi pada perairan danau bermula dari masuknya limbah pupuk pertanian yang kaya akan unsur fosfat dan nitrat. Nutrisi berlebih ini memicu ledakan populasi alga (algal bloom) di permukaan air. Lapisan alga yang tebal menghalangi penetrasi cahaya matahari ke dasar danau sehingga tumbuhan air mati dan proses pembusukannya menguras kadar oksigen terlarut.\n\nMaksud dari proses 'algal bloom' berdasarkan konteks penjelasan tersebut adalah...",
+        options: [
+          {
+            text: "Kematian massal seluruh jenis ganggang akibat kekurangan cahaya matahari",
+            isCorrect: false,
+            reason: "Yang mati akibat kekurangan cahaya adalah tumbuhan air di dasar danau, sedangkan alga justru tumbuh meledak di permukaan."
+          },
+          {
+            text: "Pertumbuhan dan perkembangbiakan alga secara masif di permukaan perairan akibat kelebihan nutrisi",
+            isCorrect: true,
+            reason: "Sesuai frasa 'ledakan populasi alga (algal bloom) di permukaan air' yang dipicu oleh limbah fosfat dan nitrat."
+          },
+          {
+            text: "Proses penyaringan alami limbah pupuk pertanian oleh akar tumbuhan dasar danau",
+            isCorrect: false,
+            reason: "Algal bloom adalah dampak pencemaran nutrisi berlebih, bukan proses penyaringan limbah."
+          },
+          {
+            text: "Peningkatan kadar oksigen terlarut di dasar perairan karena fotosintesis ganggang",
+            isCorrect: false,
+            reason: "Justru sebaliknya, proses ini berujung pada terkurasnya kadar oksigen terlarut di danau."
+          }
+        ],
+        explanation: "Dalam konteks teks, 'algal bloom' dijelaskan secara langsung sebagai ledakan populasi alga di permukaan air akibat melimpahnya unsur fosfat dan nitrat."
+      },
+      {
+        id: 25,
+        topic: "Teks Eksplanasi • Analisis Sebab-Akibat",
+        question: "Berdasarkan teks eutrofikasi pada soal nomor 24, mengapa kematian ikan sering terjadi pada danau yang mengalami eutrofikasi berat?",
+        options: [
+          {
+            text: "Karena ikan memakan pupuk fosfat secara langsung dalam jumlah yang terlalu banyak",
+            isCorrect: false,
+            reason: "Teks tidak menyebutkan ikan mati karena memakan pupuk secara langsung."
+          },
+          {
+            text: "Karena kadar oksigen terlarut dalam air habis terkuras oleh proses pembusukan tumbuhan air yang mati",
+            isCorrect: true,
+            reason: "Kalimat terakhir menjelaskan bahwa cahaya matahari terhalang -> tumbuhan dasar mati -> pembusukan tumbuhan menguras oksigen terlarut (yang dibutuhkan ikan bernapas)."
+          },
+          {
+            text: "Karena suhu air danau membeku akibat tertutup lapisan alga yang sangat tebal",
+            isCorrect: false,
+            reason: "Penutupan permukaan alga menghalangi sinar matahari untuk fotosintesis, bukan membekukan air."
+          },
+          {
+            text: "Karena seluruh volume air danau menguap dalam waktu singkat akibat reaksi nitrat",
+            isCorrect: false,
+            reason: "Tidak ada penjelasan mengenai penguapan air danau dalam bacaan tersebut."
+          }
+        ],
+        explanation: "Penalaran kausal lanjutan dalam eksplanasi: ketika oksigen terlarut (dissolved oxygen) terkuras oleh bakteri pengurai tumbuhan mati, biota air seperti ikan mengalami hipoksia dan mati."
+      },
+      {
+        id: 26,
+        topic: "Teks Eksplanasi • Menyimpulkan Informasi",
+        question: "Cermati teks berikut!\n\nHujan asam terbentuk ketika gas sulfur dioksida ($SO_2$) dan nitrogen oksida ($NO_x$) dari pembakaran bahan bakar fosil bereaksi dengan uap air di atmosfer. Reaksi kimia tersebut menghasilkan asam sulfat dan asam nitrat yang kemudian jatuh ke bumi bersama air hujan. Air hujan yang bersifat korosif ini dapat merusak struktur bangunan, menurunkan pH tanah, serta mengganggu ekosistem perairan.\n\nSimpulan yang paling tepat untuk teks eksplanasi tersebut adalah...",
+        options: [
+          {
+            text: "Uap air di atmosfer merupakan satu-satunya penyebab kerusakan bangunan dan penurunan pH tanah",
+            isCorrect: false,
+            reason: "Uap air baru membentuk hujan asam setelah bereaksi dengan gas emisi SO2 dan NOx dari pembakaran bahan bakar fosil."
+          },
+          {
+            text: "Emisi pembakaran bahan bakar fosil memicu terbentuknya hujan asam yang merusak lingkungan dan bangunan",
+            isCorrect: true,
+            reason: "Merangkum proses pembentukan hujan asam (dari emisi fosil) sekaligus dampak multisektornya (bangunan, tanah, perairan)."
+          },
+          {
+            text: "Asam sulfat dan asam nitrat sangat bermanfaat untuk menyuburkan ekosistem perairan danau",
+            isCorrect: false,
+            reason: "Bertentangan dengan teks yang menyatakan hujan asam mengganggu ekosistem perairan."
+          },
+          {
+            text: "Hujan asam hanya terjadi di kawasan hutan yang jauh dari aktivitas industri dan kendaraan",
+            isCorrect: false,
+            reason: "Sumber utamanya adalah pembakaran bahan bakar fosil yang identik dengan aktivitas industri dan transportasi."
+          }
+        ],
+        explanation: "Simpulan teks eksplanasi merangkum hulu penyebab (emisi pembakaran fosil), proses inti (hujan asam), dan hilir dampaknya (kerusakan lingkungan dan infrastruktur)."
+      },
+      {
+        id: 27,
+        topic: "Teks Eksplanasi • Makna Istilah",
+        question: "Dalam kalimat 'Air hujan yang bersifat korosif ini dapat merusak struktur bangunan', makna istilah 'korosif' adalah...",
+        options: [
+          {
+            text: "Bersifat menyuburkan permukaan benda yang terkena cairan",
+            isCorrect: false,
+            reason: "Makna ini bertolak belakang dengan konteks merusak struktur bangunan."
+          },
+          {
+            text: "Bersifat mengikis atau merusak benda lain secara kimiawi secara perlahan",
+            isCorrect: true,
+            reason: "Menurut KBBI, korosif berarti bersifat mengikis (menyebabkan karat atau pelapukan kimiawi pada logam, batu, dan bangunan)."
+          },
+          {
+            text: "Bersifat mudah menguap ketika terkena panas sinar matahari",
+            isCorrect: false,
+            reason: "Mudah menguap disebut volatil, bukan korosif."
+          },
+          {
+            text: "Bersifat membekukan lapisan luar logam maupun batuan",
+            isCorrect: false,
+            reason: "Korosif berkaitan dengan reaksi pengikisan/pelapukan kimia, bukan pembekuan suhu."
+          }
+        ],
+        explanation: "Istilah 'korosif' dalam sains dan KBBI merujuk pada sifat zat (seperti asam kuat) yang dapat mengikis dan merusak material padat melalui reaksi kimia."
+      },
+      {
+        id: 28,
+        topic: "Teks Eksplanasi • Struktur Kausalitas",
+        question: "Perhatikan penggalan kalimat eksplanasi berikut!\n\n'Peningkatan suhu permukaan laut di Samudra Pasifik bagian tengah dan timur menyebabkan perubahan pola angin pasat yang memicu fenomena El Nino.'\n\nDalam struktur kalimat tersebut, bagian yang berkedudukan sebagai sebab utama adalah...",
+        options: [
+          {
+            text: "Perubahan pola angin pasat",
+            isCorrect: false,
+            reason: "Perubahan pola angin pasat merupakan akibat pertama (sebab perantara) setelah suhu muka laut meningkat."
+          },
+          {
+            text: "Peningkatan suhu permukaan laut di Samudra Pasifik bagian tengah dan timur",
+            isCorrect: true,
+            reason: "Frasa ini menduduki fungsi subjek yang berada sebelum verba kausatif 'menyebabkan', sehingga menjadi pangkal penyebab."
+          },
+          {
+            text: "Fenomena El Nino di wilayah tropis",
+            isCorrect: false,
+            reason: "Fenomena El Nino merupakan akibat akhir dari rangkaian proses tersebut."
+          },
+          {
+            text: "Wilayah Samudra Pasifik bagian tengah dan timur",
+            isCorrect: false,
+            reason: "Ini hanya unsur keterangan tempat dari peristiwa peningkatan suhu permukaan laut."
+          }
+        ],
+        explanation: "Dalam pola kalimat kausatif 'A menyebabkan B yang memicu C', unsur A merupakan sebab utama (primer)."
+      },
+      {
+        id: 29,
+        topic: "Teks Eksplanasi • Penjelasan Isi",
+        question: "Bacalah paragraf berikut!\n\nGegar budaya (culture shock) kerap dialami oleh pelajar yang merantau ke daerah dengan adat dan bahasa yang sangat berbeda. Pada fase awal, individu mungkin merasa kagum terhadap hal-hal baru. Namun, seiring waktu, perbedaan nilai sosial dan hambatan komunikasi dapat memicu rasa cemas hingga terisolasi sebelum akhirnya ia mampu beradaptasi.\n\nPenjelasan yang tepat mengenai isi paragraf tersebut adalah...",
+        options: [
+          {
+            text: "Pelajar perantau selalu menolak mempelajari bahasa dan adat istiadat daerah tempat tinggal barunya",
+            isCorrect: false,
+            reason: "Teks menyatakan pelajar tersebut pada akhirnya mampu beradaptasi, bukan selalu menolak."
+          },
+          {
+            text: "Proses psikologis bertahap yang dialami perantau saat menghadapi perbedaan budaya baru hingga mencapai adaptasi",
+            isCorrect: true,
+            reason: "Teks menguraikan tahapan psikologis gegar budaya: rasa kagum awal -> kecemasan/keterisolasian akibat perbedaan nilai & bahasa -> tahap adaptasi."
+          },
+          {
+            text: "Gegar budaya hanya terjadi pada pelajar yang tidak memiliki teman dari daerah asalnya",
+            isCorrect: false,
+            reason: "Teks tidak membatasi penyebab gegar budaya hanya karena ketiadaan teman sedaerah."
+          },
+          {
+            text: "Rasa kagum terhadap budaya baru merupakan tanda bahwa seseorang telah gagal beradaptasi",
+            isCorrect: false,
+            reason: "Rasa kagum adalah fase awal (honeymoon phase) dalam dinamika gegar budaya, bukan tanda kegagalan."
+          }
+        ],
+        explanation: "Teks eksplanasi fenomena sosial ini menjelaskan urutan tahapan emosi dan penyesuaian diri individu ketika memasuki lingkungan budaya baru."
+      },
+      {
+        id: 30,
+        topic: "Teks Eksplanasi • Kesimpulan Informasi",
+        question: "Cermati teks berikut!\n\nAbrasi pantai terjadi akibat tenaga gelombang laut dan arus laut yang bersifat merusak terus-menerus menghantam garis pantai. Kerusakan hutan bakau (mangrove) di pesisir mempercepat proses pengikisan daratan karena tidak ada lagi sistem perakaran yang memecah energi gelombang.\n\nKesimpulan yang dapat ditarik dari informasi dalam teks tersebut adalah...",
+        options: [
+          {
+            text: "Gelombang laut hanya merusak garis pantai apabila tidak terdapat bangunan beton di pesisir",
+            isCorrect: false,
+            reason: "Teks menekankan peran ekosistem hutan bakau (mangrove), bukan bangunan beton."
+          },
+          {
+            text: "Keberadaan hutan mangrove berperan vital sebagai pelindung alami pesisir dari pengikisan gelombang laut",
+            isCorrect: true,
+            reason: "Karena rusaknya mangrove mempercepat pengikisan akibat hilangnya akar pemecah gelombang, dapat disimpulkan mangrove berperan vital menahan abrasi."
+          },
+          {
+            text: "Abrasi pantai merupakan proses pembentukan daratan baru di wilayah pesisir akibat arus laut",
+            isCorrect: false,
+            reason: "Abrasi adalah pengikisan daratan, bukan pembentukan daratan baru (sedimentasi/akresi)."
+          },
+          {
+            text: "Hutan bakau dapat tumbuh subur apabila sering dihantam arus laut yang merusak",
+            isCorrect: false,
+            reason: "Pernyataan ini menyimpang dari informasi yang disampaikan teks."
+          }
+        ],
+        explanation: "Dari fakta bahwa kerusakan mangrove mempercepat abrasi karena hilangnya pemecah energi gelombang, disimpulkan bahwa kelestarian mangrove sangat penting melindungi pantai."
+      },
+      {
+        id: 31,
+        topic: "Teks Eksplanasi • Struktur Teks",
+        question: "Dalam struktur teks eksplanasi kompleks, bagian yang berisi gambaran umum tentang apa dan mengapa suatu fenomena terjadi disebut...",
+        options: [
+          {
+            text: "Identifikasi fenomena (pernyataan umum)",
+            isCorrect: true,
+            reason: "Bagian pembuka teks eksplanasi adalah identifikasi fenomena/pernyataan umum yang memperkenalkan latar belakang dan definisi fenomena."
+          },
+          {
+            text: "Rangkaian kejadian (deretan penjelas)",
+            isCorrect: false,
+            reason: "Rangkaian kejadian merupakan bagian isi tengah yang merinci urutan proses sebab-akibat secara detail."
+          },
+          {
+            text: "Ulasan (interpretasi)",
+            isCorrect: false,
+            reason: "Ulasan adalah bagian penutup yang berisi komentar, simpulan, atau konsekuensi atas fenomena yang telah dijelaskan."
+          },
+          {
+            text: "Orientasi dan koda",
+            isCorrect: false,
+            reason: "Orientasi dan koda merupakan struktur teks narasi/cerpen atau biografi, bukan teks eksplanasi."
+          }
+        ],
+        explanation: "Struktur baku teks eksplanasi terdiri atas tiga bagian utama: (1) Identifikasi fenomena/pernyataan umum, (2) Penggambaran rangkaian kejadian, dan (3) Ulasan/interpretasi."
+      },
+      {
+        id: 32,
+        topic: "Teks Eksplanasi • Tindakan Tepat",
+        question: "Sebuah teks eksplanasi menjelaskan bahwa banjir bandang di kawasan lereng gunung terjadi akibat alih fungsi lahan hutan menjadi perkebunan sayur berakar serabut yang tidak kuat menahan struktur tanah saat hujan lebat berkepanjangan. Tindakan mitigasi paling tepat yang dapat dilakukan warga setempat berdasarkan penjelasan tersebut adalah...",
+        options: [
+          {
+            text: "Meninggikan atap rumah warga agar tidak terendam ketika banjir bandang datang",
+            isCorrect: false,
+            reason: "Tindakan ini tidak mengatasi akar penyebab longsor/banjir bandang pada struktur tanah lereng."
+          },
+          {
+            text: "Menerapkan sistem agroforestri dengan menanam pohon berakar tunggang di sela-sela tanaman perkebunan",
+            isCorrect: true,
+            reason: "Mengombinasikan tanaman berakar tunggang yang dalam dengan tanaman perkebunan mengembalikan daya ikat tanah sekaligus menjaga ekonomi warga."
+          },
+          {
+            text: "Memperluas perkebunan sayur hingga ke puncak gunung agar aliran air terserap daun sayuran",
+            isCorrect: false,
+            reason: "Memperluas tanaman berakar serabut di lereng curam justru memperparah risiko erosi dan banjir bandang."
+          },
+          {
+            text: "Menutup seluruh saluran air alami di lereng gunung menggunakan semen kedap air",
+            isCorrect: false,
+            reason: "Menutup saluran alami dengan beton menghambat resapan air dan mempercepat limpasan permukaan yang berbahaya."
+          }
+        ],
+        explanation: "Tindakan mitigasi berbasis teks eksplanasi harus menyasar faktor penyebab utamanya, yakni lemahnya daya ikat akar serabut pada tanah lereng."
+      },
+      {
+        id: 33,
+        topic: "Teks Berita • Informasi Aktual",
+        question: "Bacalah kutipan teks berita berikut!\n\nPADANG — Pemerintah Kota Padang resmi meluncurkan layanan bus Trans Padang koridor baru yang menghubungkan pusat kota dengan kawasan kampus di Limau Manis pada Senin (2/12/2026). Peluncuran ini bertujuan mengurangi kemacetan pada jam sibuk sekaligus menyediakan transportasi publik yang terjangkau bagi pelajar dan mahasiswa.\n\nInformasi aktual yang disampaikan dalam kutipan berita tersebut adalah...",
+        options: [
+          {
+            text: "Kemacetan pada jam sibuk di Kota Padang sudah berhasil diatasi sepenuhnya",
+            isCorrect: false,
+            reason: "Mengurangi kemacetan adalah tujuan program yang baru diluncurkan, bukan hasil yang sudah tercapai sepenuhnya."
+          },
+          {
+            text: "Peluncuran rute baru bus Trans Padang menuju kawasan kampus Limau Manis",
+            isCorrect: true,
+            reason: "Peristiwa inti yang baru saja terjadi (aktual) dalam lead berita tersebut adalah peresmian koridor baru bus Trans Padang."
+          },
+          {
+            text: "Tarif bus Trans Padang digratiskan bagi seluruh penumpang umum sepanjang tahun",
+            isCorrect: false,
+            reason: "Teks menyebut 'transportasi publik yang terjangkau', bukan digratiskan sepanjang tahun."
+          },
+          {
+            text: "Mahasiswa di Limau Manis dilarang menggunakan kendaraan pribadi menuju kampus",
+            isCorrect: false,
+            reason: "Tidak ada informasi mengenai pelarangan kendaraan pribadi dalam kutipan berita tersebut."
+          }
+        ],
+        explanation: "Informasi aktual adalah inti peristiwa terbaru yang menjadi pokok pemberitaan pada teras berita (lead)."
+      },
+      {
+        id: 34,
+        topic: "Teks Berita • Faktor Utama",
+        question: "Cermati kutipan berita berikut!\n\nKelangkaan gas elpiji bersubsidi ukuran 3 kilogram di sejumlah pangkalan dalam sepekan terakhir dipicu oleh terhambatnya distribusi akibat banjir yang memutus jalur lintas utama antarkabupaten.\n\nFaktor utama penyebab peristiwa dalam berita tersebut adalah...",
+        options: [
+          {
+            text: "Peningkatan konsumsi gas elpiji rumah tangga secara mendadak",
+            isCorrect: false,
+            reason: "Teks tidak menyebutkan adanya lonjakan konsumsi rumah tangga."
+          },
+          {
+            text: "Terputusnya jalur distribusi utama akibat bencana banjir",
+            isCorrect: true,
+            reason: "Frasa 'dipicu oleh terhambatnya distribusi akibat banjir yang memutus jalur lintas utama' secara eksplisit menunjuk faktor penyebab utamanya."
+          },
+          {
+            text: "Penutupan seluruh pangkalan gas elpiji bersubsidi oleh pemerintah daerah",
+            isCorrect: false,
+            reason: "Pangkalan mengalami kelangkaan pasokan, bukan ditutup oleh pemerintah."
+          },
+          {
+            text: "Pengurangan kuota produksi gas elpiji 3 kilogram dari pusat",
+            isCorrect: false,
+            reason: "Persoalan terletak pada hambatan jalur pengiriman (distribusi), bukan pemangkasan kuota produksi."
+          }
+        ],
+        explanation: "Kata kunci penanda kausalitas dalam berita tersebut adalah 'dipicu oleh' dan 'akibat' yang merujuk pada terputusnya jalur distribusi karena banjir."
+      },
+      {
+        id: 35,
+        topic: "Berita & Vlog • Karakteristik Vlog Berita",
+        question: "Dalam penyajian teks berita berbentuk vlog (video blog), perbedaan mendasar dibandingkan berita cetak di surat kabar terletak pada...",
+        options: [
+          {
+            text: "Berita vlog tidak perlu memperhatikan kebenaran fakta dan akurasi data",
+            isCorrect: false,
+            reason: "Semua produk jurnalistik/berita, baik cetak maupun vlog, wajib menjunjung akurasi dan fakta."
+          },
+          {
+            text: "Adanya unsur audiovisual, ekspresi pembawa berita, dan latar lokasi kejadian secara langsung",
+            isCorrect: true,
+            reason: "Vlog memadukan gambar bergerak, suara/intonasi, mimik presenter, dan visualisasi TKP secara langsung yang tidak dimiliki media cetak."
+          },
+          {
+            text: "Berita vlog hanya boleh memuat opini pribadi pembuat video tanpa narasumber",
+            isCorrect: false,
+            reason: "Berita vlog tetap harus berbasis fakta lapangan dan keterangan narasumber agar kredibel."
+          },
+          {
+            text: "Berita cetak menggunakan bahasa tidak baku sedangkan vlog wajib menggunakan bahasa kaku",
+            isCorrect: false,
+            reason: "Justru gaya penyampaian vlog cenderung lebih komunikatif dan luwes dibanding bahasa tulisan formal."
+          }
+        ],
+        explanation: "Kekuatan utama penyajian berita melalui vlog adalah multimodalitas (visual, audio, gestur, serta suasana nyata di lokasi liputan)."
+      },
+      {
+        id: 36,
+        topic: "Berita & Vlog • Teknik Penyajian Vlog",
+        question: "Seorang reporter muda menyajikan liputan berita banjir melalui vlog di lapangan. Agar vlog beritanya tetap kredibel dan informatif, teknik penyajian yang paling tepat adalah...",
+        options: [
+          {
+            text: "Menambahkan efek suara komedi dan musik latar yang keras agar penonton terhibur",
+            isCorrect: false,
+            reason: "Efek komedi tidak etis untuk berita bencana dan musik keras mengganggu kejelasan informasi."
+          },
+          {
+            text: "Menampilkan visual kondisi lokasi nyata disertai wawancara singkat narasumber setempat dan data akurat",
+            isCorrect: true,
+            reason: "Kombinasi bukti visual lapangan, kesaksian narasumber, dan data resmi menjaga prinsip jurnalistik (akurasi dan keberimbangan)."
+          },
+          {
+            text: "Merekam wajah sendiri sepanjang durasi video tanpa memperlihatkan kondisi banjir di sekitar",
+            isCorrect: false,
+            reason: "Penonton membutuhkan bukti visual peristiwa (B-roll/latar lokasi), bukan sekadar monolog wajah presenter."
+          },
+          {
+            text: "Membacakan tebakan pribadi mengenai penyebab banjir tanpa konfirmasi pihak berwenang",
+            isCorrect: false,
+            reason: "Spekulasi tanpa konfirmasi melanggar prinsip akurasi informasi berita."
+          }
+        ],
+        explanation: "Vlog berita yang berkualitas memadukan gaya bertutur personal yang menarik dengan standar verifikasi fakta jurnalistik."
+      },
+      {
+        id: 37,
+        topic: "Teks Berita • Analisis Data Numerik",
+        question: "Bacalah data dalam kutipan berita berikut!\n\nDinas Lingkungan Hidup mencatat total timbulan sampah di kota tersebut mencapai 400 ton per hari. Dari jumlah tersebut, sebanyak 240 ton merupakan sampah organik sisa makanan, 100 ton berupa sampah plastik dan kemasan, serta sisanya merupakan sampah residu lain.\n\nBerdasarkan data berita tersebut, persentase sampah plastik dan kemasan dari total timbulan sampah harian adalah...",
+        options: [
+          {
+            text: "15 persen",
+            isCorrect: false,
+            reason: "15 persen dari 400 ton adalah 60 ton (yang merupakan jumlah sampah residu lain: 400 - 240 - 100 = 60 ton)."
+          },
+          {
+            text: "25 persen",
+            isCorrect: true,
+            reason: "Perhitungan: (100 ton sampah plastik / 400 ton total sampah) × 100% = 25%."
+          },
+          {
+            text: "40 persen",
+            isCorrect: false,
+            reason: "40 persen dari 400 ton adalah 160 ton, tidak sesuai dengan data 100 ton sampah plastik."
+          },
+          {
+            text: "60 persen",
+            isCorrect: false,
+            reason: "60 persen dari 400 ton adalah 240 ton, yang merupakan persentase sampah organik sisa makanan."
+          }
+        ],
+        explanation: "Sampah plastik = 100 ton; Total sampah = 400 ton. Maka persentasenya adalah (100 / 400) × 100% = 25 persen."
+      },
+      {
+        id: 38,
+        topic: "Teks Berita • Kutipan Langsung",
+        question: "Manakah penulisan kutipan langsung dalam teks berita berikut yang sesuai dengan kaidah EYD dan jurnalistik?",
+        options: [
+          {
+            text: "\"Kami telah menyiagakan tiga posko kesehatan di lokasi pengungsian sejak semalam,\" ujar Kepala Dinas Kesehatan.",
+            isCorrect: true,
+            reason: "Petikan langsung diapit tanda petik ganda, tanda koma diletakkan sebelum tanda petik penutup, dan diikuti keterangan pengujar berhuruf kecil."
+          },
+          {
+            text: "\"Kami telah menyiagakan tiga posko kesehatan di lokasi pengungsian sejak semalam\". Ujar Kepala Dinas Kesehatan.",
+            isCorrect: false,
+            reason: "Tanda titik tidak boleh memisahkan petikan dengan verba pengiring 'ujar', serta tanda baca harus di dalam tanda petik."
+          },
+          {
+            text: "Kami telah menyiagakan tiga posko kesehatan di lokasi pengungsian sejak semalam, \"ujar Kepala Dinas Kesehatan.\"",
+            isCorrect: false,
+            reason: "Tanda petik justru diletakkan pada bagian keterangan pengujar, bukan pada ucapan narasumber."
+          },
+          {
+            text: "\"Kami telah menyiagakan tiga posko kesehatan di lokasi pengungsian sejak semalam,\" Ujar Kepala Dinas Kesehatan.",
+            isCorrect: false,
+            reason: "Kata 'ujar' setelah tanda koma tidak diawali huruf kapital karena masih satu kesatuan kalimat."
+          }
+        ],
+        explanation: "Sesuai EYD V, petikan langsung yang diikuti pengiring kutipan diakhiri tanda koma di dalam tanda petik penutup, lalu dilanjutkan kata kerja pengiring berhuruf awal kecil."
+      },
+      {
+        id: 39,
+        topic: "Teks Berita • Struktur Piramida Terbalik",
+        question: "Struktur teks berita disusun mengikuti pola piramida terbalik. Alasan utama penggunaan pola piramida terbalik dalam penulisan berita adalah...",
+        options: [
+          {
+            text: "Agar bagian akhir berita menjadi bagian yang paling mengejutkan seperti cerita misteri",
+            isCorrect: false,
+            reason: "Itu adalah pola alur klimaks pada fiksi, kebalikan dari prinsip piramida terbalik jurnalistik."
+          },
+          {
+            text: "Agar pembaca dapat segera menangkap informasi paling penting pada bagian awal berita meskipun hanya membaca sekilas",
+            isCorrect: true,
+            reason: "Piramida terbalik menempatkan inti informasi (ADIKSIMBA utama) di bagian kepala/teras berita sehingga efisien bagi pembaca."
+          },
+          {
+            text: "Karena wartawan tidak diperbolehkan menuliskan latar belakang peristiwa di bagian tubuh berita",
+            isCorrect: false,
+            reason: "Latar belakang dan detail tambahan tetap ditulis, tetapi ditempatkan di bagian ekor/bawah setelah inti berita."
+          },
+          {
+            text: "Supaya judul berita dapat diletakkan di bagian paling bawah halaman surat kabar",
+            isCorrect: false,
+            reason: "Judul berita selalu berada di paling atas, sedangkan piramida terbalik mengatur bobot isi paragraf."
+          }
+        ],
+        explanation: "Struktur piramida terbalik (Kepala/Lead -> Tubuh/Body -> Ekor/Tail) memudahkan pembaca sibuk mendapatkan inti berita secara cepat sekaligus memudahkan editor memotong bagian ekor jika ruang halaman terbatas."
+      },
+      {
+        id: 40,
+        topic: "Teks Berita • Ciri Kebahasaan",
+        question: "Cermati kutipan berita berikut!\n\nMenteri Pendidikan menegaskan bahwa program literasi digital akan diterapkan secara bertahap mulai awal tahun depan. Sebelumnya, tim kementerian telah melakukan uji coba di seratus sekolah.\n\nCiri kebahasaan teks berita yang ditunjukkan oleh kata bercetak miring (menegaskan) adalah...",
+        options: [
+          {
+            text: "Konjungsi temporal yang menyatakan urutan waktu kejadian",
+            isCorrect: false,
+            reason: "Konjungsi temporal pada kutipan tersebut adalah kata 'Sebelumnya', bukan 'menegaskan'."
+          },
+          {
+            text: "Verba pewarta yang digunakan untuk mengawali penyampaian pernyataan narasumber",
+            isCorrect: true,
+            reason: "Kata kerja seperti 'menegaskan', 'mengatakan', 'menjelaskan', dan 'mengungkapkan' disebut verba pewarta (reporting verbs)."
+          },
+          {
+            text: "Adjektiva emotif yang menunjukkan perasaan subjektif penulis berita",
+            isCorrect: false,
+            reason: "'Menegaskan' adalah kata kerja (verba), bukan kata sifat (adjektiva)."
+          },
+          {
+            text: "Pronomina persona pertama yang merujuk pada diri wartawan",
+            isCorrect: false,
+            reason: "Pronomina persona pertama adalah 'saya' atau 'kami', sedangkan 'menegaskan' adalah verba."
+          }
+        ],
+        explanation: "Verba pewarta (seperti mengatakan, memaparkan, menegaskan, menuturkan) merupakan ciri khas kebahasaan teks berita untuk mengutip pernyataan narasumber."
+      },
+      {
+        id: 41,
+        topic: "Teks Berita • Unsur ADIKSIMBA",
+        question: "Bacalah teras berita berikut!\n\nTim SAR gabungan berhasil mengevakuasi empat pendaki yang tersesat di jalur pendakian Gunung Marapi pada Minggu (6/12/2026) pukul 14.30 WIB setelah menerima laporan dari pengelola pos pendakian.\n\nUnsur berita (ADIKSIMBA) yang tidak terdapat dalam teras berita tersebut adalah...",
+        options: [
+          {
+            text: "Siapa (Who)",
+            isCorrect: false,
+            reason: "Unsur Siapa sudah ada: Tim SAR gabungan dan empat pendaki."
+          },
+          {
+            text: "Di mana (Where)",
+            isCorrect: false,
+            reason: "Unsur Di mana sudah tercantum: di jalur pendakian Gunung Marapi."
+          },
+          {
+            text: "Kapan (When)",
+            isCorrect: false,
+            reason: "Unsur Kapan sudah jelas: pada Minggu (6/12/2026) pukul 14.30 WIB."
+          },
+          {
+            text: "Mengapa (Why)",
+            isCorrect: true,
+            reason: "Teras berita tidak menjelaskan alasan/penyebab mengapa keempat pendaki tersebut bisa tersesat (misalnya kabut tebal atau keluar jalur)."
+          }
+        ],
+        explanation: "Apa: evakuasi pendaki tersesat; Siapa: Tim SAR & 4 pendaki; Di mana: Gunung Marapi; Kapan: Minggu 6/12/2026 pukul 14.30 WIB; Bagaimana: setelah menerima laporan pos. Unsur Mengapa (alasan pendaki tersesat) belum dijelaskan."
+      },
+      {
+        id: 42,
+        topic: "Teks Berita • Karakteristik Berita",
+        question: "Salah satu karakteristik utama teks berita yang membedakannya dari teks editorial atau tajuk rencana adalah...",
+        options: [
+          {
+            text: "Teks berita memuat sikap resmi redaksi media terhadap isu hangat yang berkembang",
+            isCorrect: false,
+            reason: "Memuat sikap resmi dan opini redaksi adalah ciri khas teks editorial/tajuk rencana."
+          },
+          {
+            text: "Bersifat objektif, berimbang (cover both sides), dan bebas dari keberpihakan penulis",
+            isCorrect: true,
+            reason: "Berita melaporkan fakta secara netral dan berimbang dari berbagai pihak tanpa opini pribadi wartawan."
+          },
+          {
+            text: "Teks berita disusun berdasarkan imajinasi penulis agar alur cerita lebih dramatis",
+            isCorrect: false,
+            reason: "Berita bersifat nonfiksi faktual, haram hukumnya menggunakan imajinasi."
+          },
+          {
+            text: "Teks berita bertujuan memengaruhi pembaca agar memilih salah satu pihak yang berkonflik",
+            isCorrect: false,
+            reason: "Berita tidak boleh memihak atau mengarahkan opini pembaca secara subjektif."
+          }
+        ],
+        explanation: "Objektivitas dan keberimbangan (cover both sides) adalah fondasi etika jurnalistik yang membedakan berita lurus (straight news) dari artikel opini maupun editorial."
+      },
+      {
+        id: 43,
+        topic: "Teks Berita • Pengertian Aktual",
+        question: "Dalam dunia jurnalistik, sebuah teks berita harus memenuhi syarat 'aktual'. Pengertian istilah 'aktual' dalam konteks teks berita adalah...",
+        options: [
+          {
+            text: "Peristiwa yang dilaporkan benar-benar baru terjadi, hangat diperbincangkan, dan relevan dengan kondisi saat ini",
+            isCorrect: true,
+            reason: "Aktual bermakna kebaruan waktu (timeliness) dan kedekatan dengan situasi terkini yang sedang menjadi perhatian publik."
+          },
+          {
+            text: "Peristiwa sejarah masa lampau yang diceritakan kembali tanpa kaitan dengan masa sekarang",
+            isCorrect: false,
+            reason: "Peristiwa masa lampau tanpa relevansi terkini tidak memiliki nilai aktualitas berita."
+          },
+          {
+            text: "Kabar burung yang belum terbukti kebenarannya tetapi ramai dibagikan di media sosial",
+            isCorrect: false,
+            reason: "Kabar yang belum terverifikasi adalah hoaks/rumor, bertentangan dengan syarat faktual berita."
+          },
+          {
+            text: "Peristiwa yang ditulis dengan gaya bahasa puitis dan penuh majas perbandingan",
+            isCorrect: false,
+            reason: "Gaya bahasa berita bersifat lugas dan denotatif, bukan puitis."
+          }
+        ],
+        explanation: "Berita yang baik memadukan dua syarat utama: 'faktual' (benar-benar terjadi sesuai kenyataan) dan 'aktual' (baru saja terjadi/hangat)."
+      },
+      {
+        id: 44,
+        topic: "Teks Berita • Unsur Bagaimana (How)",
+        question: "Perhatikan kalimat berita berikut!\n\n'Petugas pemadam kebakaran berjibaku memadamkan api dengan mengerahkan delapan unit mobil pemadam serta memanfaatkan sumber air sungai di dekat lokasi pabrik.'\n\nKalimat tersebut menjawab unsur berita bagian...",
+        options: [
+          {
+            text: "Siapa (Who)",
+            isCorrect: false,
+            reason: "Meskipun ada subjek petugas pemadam, fokus utama informasi kalimat ini menerangkan cara/proses pemadaman."
+          },
+          {
+            text: "Kapan (When)",
+            isCorrect: false,
+            reason: "Tidak ada keterangan waktu (jam, hari, atau tanggal) di dalam kalimat tersebut."
+          },
+          {
+            text: "Bagaimana (How)",
+            isCorrect: true,
+            reason: "Frasa 'dengan mengerahkan delapan unit mobil pemadam serta memanfaatkan sumber air sungai' menjelaskan proses dan cara peristiwa ditangani."
+          },
+          {
+            text: "Mengapa (Why)",
+            isCorrect: false,
+            reason: "Kalimat tidak menyebutkan penyebab terjadinya kebakaran pabrik."
+          }
+        ],
+        explanation: "Unsur 'Bagaimana' (How) menjawab pertanyaan mengenai proses jalannya peristiwa atau cara penanganan suatu kejadian."
+      },
+      {
+        id: 45,
+        topic: "Teks Berita • Pemanfaatan Informasi",
+        question: "Bacalah kutipan berita berikut!\n\nBadan Meteorologi, Klimatologi, dan Geofisika (BMKG) mengimbau warga pesisir selatan Jawa agar mewaspadai potensi gelombang tinggi hingga empat meter selama tiga hari ke depan akibat peningkatan kecepatan angin di Samudra Hindia.\n\nInformasi penting yang dapat dimanfaatkan langsung oleh nelayan setempat berdasarkan berita tersebut adalah...",
+        options: [
+          {
+            text: "Meningkatkan frekuensi pelayaran ke tengah Samudra Hindia karena angin bertiup kencang",
+            isCorrect: false,
+            reason: "Melaut ke tengah samudra saat gelombang 4 meter justru sangat membahayakan keselamatan nelayan."
+          },
+          {
+            text: "Menunda aktivitas melaut sementara waktu demi keselamatan hingga kondisi gelombang kembali normal",
+            isCorrect: true,
+            reason: "Peringatan dini gelombang setinggi 4 meter selama 3 hari menjadi dasar mitigasi bagi nelayan untuk menunda melaut."
+          },
+          {
+            text: "Mengabaikan imbauan BMKG karena gelombang empat meter merupakan hal biasa setiap hari",
+            isCorrect: false,
+            reason: "Gelombang 4 meter termasuk kategori tinggi/berbahaya bagi kapal nelayan."
+          },
+          {
+            text: "Memindahkan seluruh permukiman warga pesisir selatan Jawa ke wilayah pegunungan secara permanen",
+            isCorrect: false,
+            reason: "Peringatan berlaku untuk tiga hari ke depan, sehingga tindakan yang proporsional adalah kewaspadaan sementara, bukan relokasi permanen."
+          }
+        ],
+        explanation: "Literasi informasi berita melatih pembaca mengambil keputusan praktis dan aman berdasarkan data kredibel dari lembaga resmi seperti BMKG."
+      },
+      {
+        id: 46,
+        topic: "Teks Berita • Kelayakan Berita (News Values)",
+        question: "Seorang jurnalis sekolah menerima dua informasi: (A) Seekor kucing peliharaan siswa tertidur di kursi taman sekolah, dan (B) Tim robotik sekolah berhasil meraih medali emas pada kompetisi internasional di Jepang. Berdasarkan nilai kelayakan berita (news values), peristiwa (B) jauh lebih layak diterbitkan karena memenuhi unsur...",
+        options: [
+          {
+            text: "Kejadian rutin harian yang selalu berulang setiap jam istirahat",
+            isCorrect: false,
+            reason: "Kejadian rutin yang biasa saja tidak memiliki nilai berita (news value)."
+          },
+          {
+            text: "Luar biasa (magnitude/prominence) dan membanggakan kepentingan publik luas",
+            isCorrect: true,
+            reason: "Prestasi juara dunia merupakan peristiwa luar biasa (unusualness/magnitude) yang berdampak positif dan membanggakan nama sekolah/bangsa."
+          },
+          {
+            text: "Konflik pribadi antarindividu yang bersifat rahasia",
+            isCorrect: false,
+            reason: "Prestasi kompetisi bukan merupakan konflik pribadi."
+          },
+          {
+            text: "Kedekatan emosional dengan hewan peliharaan di lingkungan sekolah",
+            isCorrect: false,
+            reason: "Pilihan ini merujuk pada peristiwa (A) yang nilai beritanya sangat rendah."
+          }
+        ],
+        explanation: "Dalam jurnalistik, peristiwa yang langka, berprestasi tinggi, dan berdampak luas bagi publik memiliki nilai kelayakan berita (news value) yang tinggi."
+      },
+      {
+        id: 47,
+        topic: "Teks Berita • Nilai Dampak Berita",
+        question: "Sebuah berita mengenai perubahan jadwal ujian nasional atau tes masuk perguruan tinggi negeri selalu menjadi berita utama di berbagai media nasional. Nilai berita yang paling menonjol dari topik tersebut adalah...",
+        options: [
+          {
+            text: "Keanehan atau kelucuan peristiwa (unusualness)",
+            isCorrect: false,
+            reason: "Perubahan jadwal seleksi pendidikan bukan peristiwa aneh atau lucu."
+          },
+          {
+            text: "Penting dan berdampak luas (consequence/impact) bagi jutaan pelajar serta orang tua",
+            isCorrect: true,
+            reason: "Kebijakan seleksi pendidikan menyangkut hajat hidup dan masa depan jutaan siswa dan keluarga di seluruh Indonesia."
+          },
+          {
+            text: "Ketegangan kriminalitas di wilayah perkotaan",
+            isCorrect: false,
+            reason: "Topik berita ini berkaitan dengan kebijakan pendidikan, bukan kriminalitas."
+          },
+          {
+            text: "Kisah hiburan selebritas yang bersifat sementara",
+            isCorrect: false,
+            reason: "Kebijakan pendidikan merupakan berita serius (hard news), bukan berita hiburan ringan."
+          }
+        ],
+        explanation: "Nilai dampak (impact/consequence) mengukur seberapa banyak khalayak yang terkena pengaruh langsung dari suatu peristiwa atau kebijakan."
+      },
+      {
+        id: 48,
+        topic: "Teks Berita • Konflik dalam Berita",
+        question: "Bacalah kutipan berita berikut!\n\nRencana pembangunan pusat perbelanjaan modern di atas lahan bekas ruang terbuka hijau menuai penolakan dari puluhan warga dan aktivis lingkungan. Mereka menilai pembangunan tersebut akan menghilangkan daerah resapan air, sedangkan pihak pengembang berdalih proyek itu akan membuka ribuan lapangan kerja baru.\n\nKonflik yang menjadi inti pemberitaan dalam kutipan tersebut adalah...",
+        options: [
+          {
+            text: "Perselisihan antarpengembang mengenai pembagian keuntungan proyek pusat perbelanjaan",
+            isCorrect: false,
+            reason: "Teks tidak membahas konflik internal antarpengembang."
+          },
+          {
+            text: "Pertentangan kepentingan antara pelestarian ruang terbuka hijau oleh warga dan rencana pembangunan komersial oleh pengembang",
+            isCorrect: true,
+            reason: "Terlihat jelas dua kubu berseberangan: warga/aktivis mempertahankan fungsi ekologis RTH, sementara pengembang mendorong proyek komersial."
+          },
+          {
+            text: "Penolakan warga terhadap pembukaan lapangan kerja baru bagi masyarakat setempat",
+            isCorrect: false,
+            reason: "Warga menolak hilangnya daerah resapan air (RTH), bukan menolak lapangan kerja."
+          },
+          {
+            text: "Tuntutan aktivis lingkungan agar pemerintah menutup seluruh pusat perbelanjaan yang sudah beroperasi",
+            isCorrect: false,
+            reason: "Penolakan hanya ditujukan pada rencana pembangunan baru di atas lahan bekas RTH."
+          }
+        ],
+        explanation: "Unsur konflik dalam berita memperlihatkan dua sudut pandang atau kepentingan berbeda secara berimbang."
+      },
+      {
+        id: 49,
+        topic: "Teks Berita • Kelayakan Topik",
+        question: "Manakah di antara topik berikut yang memiliki nilai kelayakan berita paling rendah untuk dimuat di portal berita publik?",
+        options: [
+          {
+            text: "Penemuan teknologi penyaring air bersih murah karya siswa SMK yang berhasil diterapkan di desa kekeringan",
+            isCorrect: false,
+            reason: "Topik ini memiliki nilai kebaruan, inspirasi, dan manfaat luas bagi masyarakat."
+          },
+          {
+            text: "Penetapan status siaga darurat banjir bandang setelah debit air sungai utama melampaui batas aman",
+            isCorrect: false,
+            reason: "Topik ini sangat mendesak dan menyangkut keselamatan publik luas."
+          },
+          {
+            text: "Seorang warga sarapan nasi goreng buatan ibunya sebelum berangkat bekerja seperti hari-hari biasanya",
+            isCorrect: true,
+            reason: "Aktivitas pribadi rutin sehari-hari tanpa keistimewaan atau dampak publik tidak memiliki nilai berita (news value)."
+          },
+          {
+            text: "Peluncuran program beasiswa penuh bagi pelajar berprestasi dari keluarga prasejahtera di tingkat provinsi",
+            isCorrect: false,
+            reason: "Program beasiswa memiliki nilai kepentingan dan dampak positif yang tinggi bagi masyarakat."
+          }
+        ],
+        explanation: "Prinsip jurnalistik klasik menyatakan bahwa rutinitas biasa sehari-hari tidak bernilai berita kecuali mengandung unsur luar biasa, penting, atau berdampak luas."
+      },
+      {
+        id: 50,
+        topic: "Berita & Vlog • Tujuan Proyek Vlog",
+        question: "Dalam pembelajaran Bahasa Indonesia kelas XI, siswa ditugaskan membuat proyek vlog berita mengenai potensi wisata atau kuliner lokal di daerahnya. Tujuan utama pembuatan vlog berita tersebut adalah...",
+        options: [
+          {
+            text: "Menyembunyikan kekurangan fasilitas umum di daerah agar wisatawan tertipu datang berkunjung",
+            isCorrect: false,
+            reason: "Berita harus jujur dan faktual, tidak boleh memanipulasi atau menipu audiens."
+          },
+          {
+            text: "Menyampaikan informasi faktual yang menarik secara audiovisual untuk mempromosikan potensi daerah kepada khalayak luas",
+            isCorrect: true,
+            reason: "Proyek vlog berita melatih keterampilan jurnalistik faktual sekaligus pemanfaatan media digital kreatif untuk mengangkat potensi lokal."
+          },
+          {
+            text: "Menggantikan seluruh fungsi surat kabar cetak dan televisi nasional dengan video berdurasi satu menit",
+            isCorrect: false,
+            reason: "Tujuan proyek pembelajaran bukan menggantikan seluruh media massa nasional."
+          },
+          {
+            text: "Mengumpulkan keuntungan finansial semata tanpa memperhatikan struktur dan kaidah kebahasaan berita",
+            isCorrect: false,
+            reason: "Dalam konteks pembelajaran Bahasa Indonesia, struktur berita, akurasi fakta, dan kaidah kebahasaan tetap menjadi prioritas utama."
+          }
+        ],
+        explanation: "Proyek vlog berita mengintegrasikan kompetensi menulis teks informasi yang akurat/faktual dengan kemampuan komunikasi audiovisual modern untuk mengangkat potensi lokal."
+      }
+    ];
+
+    // =========================================================================
+    // STATE MANAGEMENT & LOCALSTORAGE
+    // =========================================================================
+    const STORAGE_KEY = "quiz_bindo_xi_2026_state_v1";
+    const THEME_KEY = "quiz_bindo_xi_theme_v1";
+
+    // Membuat urutan opsi yang diacak secara deterministik per soal agar adil & tetap konsisten saat direfresh
+    function seededShuffle(array, seed) {
+      const copy = array.map((item, idx) => ({ ...item, originalIdx: idx }));
+      let s = seed * 9301 + 49297;
+      for (let i = copy.length - 1; i > 0; i--) {
+        s = (s * 1664525 + 1013904223) % 4294967296;
+        const j = s % (i + 1);
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    const PREPARED_QUESTIONS = QUIZ_DATA.map((q, index) => ({
+      ...q,
+      displayNumber: index + 1,
+      shuffledOptions: seededShuffle(q.options, q.id * 17 + 5)
+    }));
+
+    const DEFAULT_STATE = {
+      currentIndex: 0,
+      answers: {},       // { [displayNumber]: selectedOptionIndex (0..3) }
+      doubts: {},        // { [displayNumber]: true/false }
+      instantFeedback: true,
+      isSubmitted: false,
+      lastUpdated: Date.now()
+    };
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return { ...DEFAULT_STATE };
+        const parsed = JSON.parse(raw);
+        return {
+          currentIndex: typeof parsed.currentIndex === "number" && parsed.currentIndex >= 0 && parsed.currentIndex < PREPARED_QUESTIONS.length
+            ? parsed.currentIndex
+            : 0,
+          answers: parsed.answers && typeof parsed.answers === "object" ? parsed.answers : {},
+          doubts: parsed.doubts && typeof parsed.doubts === "object" ? parsed.doubts : {},
+          instantFeedback: typeof parsed.instantFeedback === "boolean" ? parsed.instantFeedback : true,
+          isSubmitted: Boolean(parsed.isSubmitted),
+          lastUpdated: parsed.lastUpdated || Date.now()
+        };
+      } catch (e) {
+        return { ...DEFAULT_STATE };
+      }
+    }
+
+    function saveState() {
+      try {
+        state.lastUpdated = Date.now();
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn("Gagal menyimpan state ke localStorage:", e);
+      }
+    }
+
+    // =========================================================================
+    // THEME HANDLING (DARK / LIGHT)
+    // =========================================================================
+    function initTheme() {
+      const savedTheme = localStorage.getItem(THEME_KEY);
+      const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      const isDark = savedTheme ? savedTheme === "dark" : prefersDark;
+      applyTheme(isDark);
+    }
+
+    function applyTheme(isDark) {
+      const html = document.documentElement;
+      const iconSun = document.getElementById("icon-sun");
+      const iconMoon = document.getElementById("icon-moon");
+      if (isDark) {
+        html.classList.add("dark");
+        html.classList.remove("light");
+        iconSun.classList.remove("hidden");
+        iconMoon.classList.add("hidden");
+      } else {
+        html.classList.remove("dark");
+        html.classList.add("light");
+        iconSun.classList.add("hidden");
+        iconMoon.classList.remove("hidden");
+      }
+      localStorage.setItem(THEME_KEY, isDark ? "dark" : "light");
+    }
+
+    // =========================================================================
+    // DOM ELEMENTS
+    // =========================================================================
+    const elHeaderSubtitle = document.getElementById("header-subtitle");
+    const elGridBtnLabel = document.getElementById("grid-btn-label");
+    const elProgressBar = document.getElementById("progress-bar");
+    const elInstantBtn = document.getElementById("btn-instant-feedback");
+    const elInstantDot = document.getElementById("instant-dot");
+
+    const elResultBanner = document.getElementById("result-summary-banner");
+    const elScoreValue = document.getElementById("score-value");
+    const elStatCorrect = document.getElementById("stat-correct");
+    const elStatWrong = document.getElementById("stat-wrong");
+    const elStatBlank = document.getElementById("stat-blank");
+    const elResultFeedback = document.getElementById("result-feedback-text");
+
+    const elQuestionCard = document.getElementById("question-card");
+    const elQNumberBadge = document.getElementById("q-number-badge");
+    const elQTopicBadge = document.getElementById("q-topic-badge");
+    const elQDoubtBadge = document.getElementById("q-doubt-badge");
+    const elBtnToggleDoubt = document.getElementById("btn-toggle-doubt");
+    const elDoubtBtnText = document.getElementById("doubt-btn-text");
+    const elQTextContainer = document.getElementById("q-text-container");
+    const elOptionsContainer = document.getElementById("options-container");
+
+    const elExplanationPanel = document.getElementById("explanation-panel");
+    const elExplanationPill = document.getElementById("explanation-status-pill");
+    const elExplanationMain = document.getElementById("explanation-main");
+    const elExplanationOptionsList = document.getElementById("explanation-options-list");
+
+    const elBtnPrev = document.getElementById("btn-prev");
+    const elBtnNext = document.getElementById("btn-next");
+    const elBtnFinish = document.getElementById("btn-finish");
+
+    const elGridModal = document.getElementById("grid-modal");
+    const elGridContainer = document.getElementById("question-grid-container");
+    const elGridSummaryCounts = document.getElementById("grid-summary-counts");
+
+    const elConfirmModal = document.getElementById("confirm-modal");
+    const elConfirmTitle = document.getElementById("confirm-title");
+    const elConfirmMessage = document.getElementById("confirm-message");
+    const elBtnConfirmOk = document.getElementById("btn-confirm-ok");
+    let pendingConfirmAction = null;
+
+    // =========================================================================
+    // RENDER FUNCTIONS (STRICT SINGLE-QUESTION VIEW)
+    // =========================================================================
+    const OPTION_LETTERS = ["A", "B", "C", "D"];
+
+    function calculateStats() {
+      let answered = 0;
+      let correct = 0;
+      let wrong = 0;
+      let doubtCount = 0;
+
+      PREPARED_QUESTIONS.forEach((q) => {
+        const num = q.displayNumber;
+        if (state.doubts[num]) doubtCount++;
+        const chosenIdx = state.answers[num];
+        if (chosenIdx !== undefined && chosenIdx !== null) {
+          answered++;
+          if (q.shuffledOptions[chosenIdx]?.isCorrect) {
+            correct++;
+          } else {
+            wrong++;
+          }
+        }
+      });
+
+      const blank = PREPARED_QUESTIONS.length - answered;
+      const score = Math.round((correct / PREPARED_QUESTIONS.length) * 100);
+      return { answered, correct, wrong, blank, doubtCount, score };
+    }
+
+    function formatQuestionText(rawText) {
+      // Pisahkan paragraf berdasarkan baris kosong agar bacaan panjang nyaman dibaca di HP
+      const paragraphs = rawText.split("\n\n");
+      return paragraphs
+        .map((p, idx) => {
+          const escaped = p
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/\n/g, "<br>");
+          // Jika ini kutipan bacaan panjang (paragraf tengah sebelum pertanyaan akhir), beri box halus
+          if (paragraphs.length >= 3 && idx > 0 && idx < paragraphs.length - 1) {
+            return `<div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border-l-4 border-indigo-500 text-slate-700 dark:text-slate-200 text-[13.5px] sm:text-sm leading-relaxed">${escaped}</div>`;
+          }
+          if (idx === paragraphs.length - 1 && paragraphs.length > 1) {
+            return `<p class="font-semibold text-slate-900 dark:text-white pt-1">${escaped}</p>`;
+          }
+          return `<p>${escaped}</p>`;
+        })
+        .join("");
+    }
+
+    function renderCurrentQuestion() {
+      const q = PREPARED_QUESTIONS[state.currentIndex];
+      const qNum = q.displayNumber;
+      const selectedIdx = state.answers[qNum];
+      const hasAnswered = selectedIdx !== undefined && selectedIdx !== null;
+      const isDoubt = Boolean(state.doubts[qNum]);
+      const showExplanation = state.isSubmitted || (state.instantFeedback && hasAnswered);
+
+      // Re-trigger animasi halus saat pindah nomor
+      elQuestionCard.classList.remove("animate-question");
+      void elQuestionCard.offsetWidth;
+      elQuestionCard.classList.add("animate-question");
+
+      // Header & Progress
+      const stats = calculateStats();
+      elGridBtnLabel.textContent = `${qNum}/${PREPARED_QUESTIONS.length}`;
+      elProgressBar.style.width = `${(stats.answered / PREPARED_QUESTIONS.length) * 100}%`;
+
+      if (state.isSubmitted) {
+        elHeaderSubtitle.textContent = `Review Hasil • Skor ${stats.score}/100`;
+        elResultBanner.classList.remove("hidden");
+        elScoreValue.textContent = stats.score;
+        elStatCorrect.textContent = stats.correct;
+        elStatWrong.textContent = stats.wrong;
+        elStatBlank.textContent = stats.blank;
+
+        if (stats.score >= 85) {
+          elResultFeedback.textContent = "Luar biasa! Pemahaman materi Bahasa Indonesia kamu sangat matang untuk ujian besok.";
+        } else if (stats.score >= 70) {
+          elResultFeedback.textContent = "Bagus! Tinjau kembali beberapa soal yang keliru agar nilaimu makin maksimal.";
+        } else {
+          elResultFeedback.textContent = "Terus berlatih! Baca analisis tiap opsi di bawah untuk memahami konsep kisi-kisinya.";
+        }
+      } else {
+        elHeaderSubtitle.textContent = `Terjawab ${stats.answered}/40 • Ragu ${stats.doubtCount}`;
+        elResultBanner.classList.add("hidden");
+      }
+
+      // Toggle Pembahasan UI
+      if (state.instantFeedback) {
+        elInstantBtn.className = "px-2.5 py-1.5 rounded-xl text-xs font-semibold border transition flex items-center gap-1.5 bg-indigo-50 border-indigo-200 text-indigo-700 dark:bg-indigo-950/60 dark:border-indigo-800 dark:text-indigo-300";
+        elInstantDot.className = "w-2 h-2 rounded-full bg-indigo-600 dark:bg-indigo-400";
+      } else {
+        elInstantBtn.className = "px-2.5 py-1.5 rounded-xl text-xs font-semibold border transition flex items-center gap-1.5 bg-slate-100 border-slate-200 text-slate-500 dark:bg-slate-800 dark:border-slate-700 dark:text-slate-400";
+        elInstantDot.className = "w-2 h-2 rounded-full bg-slate-400";
+      }
+
+      // Badge Nomor, Topik, dan Ragu-ragu
+      elQNumberBadge.textContent = `Soal ${qNum} / ${PREPARED_QUESTIONS.length}`;
+      elQTopicBadge.textContent = q.topic;
+
+      if (isDoubt) {
+        elQDoubtBadge.classList.remove("hidden");
+        elBtnToggleDoubt.className = "px-3 py-1.5 rounded-xl text-xs font-bold border transition flex items-center gap-1.5 bg-amber-400/20 border-amber-400 text-amber-800 dark:bg-amber-500/20 dark:border-amber-500 dark:text-amber-300";
+        elDoubtBtnText.textContent = "Ditandai Ragu";
+      } else {
+        elQDoubtBadge.classList.add("hidden");
+        elBtnToggleDoubt.className = "px-3 py-1.5 rounded-xl text-xs font-semibold border transition flex items-center gap-1.5 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-amber-50 dark:hover:bg-amber-950/30";
+        elDoubtBtnText.textContent = "Tandai Ragu-Ragu";
+      }
+
+      // Teks Soal
+      elQTextContainer.innerHTML = formatQuestionText(q.question);
+
+      // Render 4 Pilihan Jawaban
+      elOptionsContainer.innerHTML = "";
+      q.shuffledOptions.forEach((opt, idx) => {
+        const letter = OPTION_LETTERS[idx];
+        const isSelected = selectedIdx === idx;
+        const isCorrectOption = opt.isCorrect;
+
+        let cardStyle = "border-slate-200 dark:border-slate-700/90 bg-white dark:bg-slate-800/40 hover:border-indigo-400 dark:hover:border-indigo-500";
+        let badgeStyle = "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700";
+        let statusTag = "";
+
+        if (showExplanation) {
+          if (isCorrectOption) {
+            cardStyle = "border-emerald-500 bg-emerald-50/80 dark:bg-emerald-950/40 dark:border-emerald-500/80";
+            badgeStyle = "bg-emerald-600 text-white border-emerald-600";
+            statusTag = `<span class="ml-auto shrink-0 px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-600 text-white">Kunci Benar</span>`;
+          } else if (isSelected && !isCorrectOption) {
+            cardStyle = "border-rose-500 bg-rose-50/80 dark:bg-rose-950/40 dark:border-rose-500/80";
+            badgeStyle = "bg-rose-600 text-white border-rose-600";
+            statusTag = `<span class="ml-auto shrink-0 px-2 py-0.5 rounded-md text-[10px] font-bold bg-rose-600 text-white">Jawabanmu</span>`;
+          } else {
+            cardStyle = "border-slate-200/70 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/30 opacity-75";
+          }
+        } else if (isSelected) {
+          cardStyle = "border-indigo-600 bg-indigo-50/80 dark:bg-indigo-950/50 dark:border-indigo-500 ring-1 ring-indigo-600/30";
+          badgeStyle = "bg-indigo-600 text-white border-indigo-600";
+        }
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `option-card w-full text-left p-3.5 sm:p-4 rounded-xl border ${cardStyle} flex items-start gap-3 transition`;
+        if (state.isSubmitted) {
+          btn.disabled = true;
+        }
+
+        btn.innerHTML = `
+          <span class="w-7 h-7 rounded-lg border ${badgeStyle} flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">
+            ${letter}
+          </span>
+          <span class="text-xs sm:text-sm leading-relaxed text-slate-800 dark:text-slate-100 break-words flex-1">
+            ${opt.text}
+          </span>
+          ${statusTag}
+        `;
+
+        btn.addEventListener("click", () => {
+          if (state.isSubmitted) return;
+          state.answers[qNum] = idx;
+          saveState();
+          renderCurrentQuestion();
+        });
+
+        elOptionsContainer.appendChild(btn);
+      });
+
+      // Render Panel Pembahasan Lengkap
+      if (showExplanation) {
+        elExplanationPanel.classList.remove("hidden");
+        elExplanationMain.textContent = q.explanation;
+
+        if (!hasAnswered) {
+          elExplanationPill.textContent = "Tidak Dijawab";
+          elExplanationPill.className = "px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-200";
+        } else if (q.shuffledOptions[selectedIdx]?.isCorrect) {
+          elExplanationPill.textContent = "Jawaban Tepat ✓";
+          elExplanationPill.className = "px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-300";
+        } else {
+          elExplanationPill.textContent = "Kurang Tepat ✕";
+          elExplanationPill.className = "px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-rose-800 dark:bg-rose-900/60 dark:text-rose-300";
+        }
+
+        elExplanationOptionsList.innerHTML = q.shuffledOptions
+          .map((opt, idx) => {
+            const letter = OPTION_LETTERS[idx];
+            const isRight = opt.isCorrect;
+            const badgeClass = isRight
+              ? "bg-emerald-600 text-white"
+              : "bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200";
+            const boxClass = isRight
+              ? "bg-emerald-50/90 dark:bg-emerald-950/30 border-emerald-200 dark:border-emerald-800/70"
+              : "bg-white/80 dark:bg-slate-900/50 border-slate-200/80 dark:border-slate-700/70";
+            return `
+              <div class="p-2.5 rounded-xl border ${boxClass} flex items-start gap-2.5">
+                <span class="w-5 h-5 rounded-md ${badgeClass} flex items-center justify-center text-[11px] font-bold shrink-0 mt-0.5">${letter}</span>
+                <div class="text-slate-700 dark:text-slate-200 break-words">
+                  <span class="font-semibold">${isRight ? "Benar:" : "Salah:"}</span> ${opt.reason}
+                </div>
+              </div>
+            `;
+          })
+          .join("");
+      } else {
+        elExplanationPanel.classList.add("hidden");
+      }
+
+      // Update Tombol Navigasi Bawah
+      elBtnPrev.disabled = state.currentIndex === 0;
+      elBtnNext.disabled = state.currentIndex === PREPARED_QUESTIONS.length - 1;
+
+      if (state.isSubmitted) {
+        elBtnFinish.textContent = "Ulangi";
+        elBtnFinish.className = "px-3.5 py-3 rounded-xl font-bold text-xs sm:text-sm bg-slate-700 hover:bg-slate-800 text-white shadow-sm transition shrink-0";
+      } else {
+        elBtnFinish.textContent = "Selesai";
+        elBtnFinish.className = "px-3.5 py-3 rounded-xl font-bold text-xs sm:text-sm bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition shrink-0";
+      }
+    }
+
+    function renderGridModal() {
+      const stats = calculateStats();
+      elGridSummaryCounts.textContent = `Terjawab: ${stats.answered} • Ragu: ${stats.doubtCount} • Kosong: ${stats.blank}`;
+      elGridContainer.innerHTML = "";
+
+      PREPARED_QUESTIONS.forEach((q, idx) => {
+        const num = q.displayNumber;
+        const isCurrent = idx === state.currentIndex;
+        const selectedIdx = state.answers[num];
+        const hasAnswered = selectedIdx !== undefined && selectedIdx !== null;
+        const isDoubt = Boolean(state.doubts[num]);
+
+        let btnClass = "border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200";
+
+        if (state.isSubmitted) {
+          if (!hasAnswered) {
+            btnClass = "border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800/60 text-slate-500";
+          } else if (q.shuffledOptions[selectedIdx]?.isCorrect) {
+            btnClass = "border-emerald-600 bg-emerald-600 text-white";
+          } else {
+            btnClass = "border-rose-600 bg-rose-600 text-white";
+          }
+        } else {
+          if (isDoubt) {
+            btnClass = "border-amber-500 bg-amber-400 text-slate-950 font-extrabold";
+          } else if (hasAnswered) {
+            btnClass = "border-indigo-600 bg-indigo-600 text-white";
+          }
+        }
+
+        if (isCurrent) {
+          btnClass += " ring-2 ring-offset-2 ring-indigo-500 dark:ring-offset-slate-900";
+        }
+
+        const cell = document.createElement("button");
+        cell.type = "button";
+        cell.className = `h-10 rounded-xl border text-xs font-bold flex items-center justify-center relative transition ${btnClass}`;
+        cell.textContent = num;
+
+        if (isDoubt && hasAnswered && !state.isSubmitted) {
+          const dot = document.createElement("span");
+          dot.className = "absolute top-1 right-1 w-1.5 h-1.5 rounded-full bg-indigo-700";
+          cell.appendChild(dot);
+        }
+
+        cell.addEventListener("click", () => {
+          state.currentIndex = idx;
+          saveState();
+          closeGridModal();
+          renderCurrentQuestion();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+
+        elGridContainer.appendChild(cell);
+      });
+    }
+
+    // =========================================================================
+    // MODAL & INTERACTION HANDLERS
+    // =========================================================================
+    function openGridModal() {
+      renderGridModal();
+      elGridModal.classList.remove("hidden");
+    }
+
+    function closeGridModal() {
+      elGridModal.classList.add("hidden");
+    }
+
+    function openConfirmModal(title, message, onConfirm) {
+      elConfirmTitle.textContent = title;
+      elConfirmMessage.textContent = message;
+      pendingConfirmAction = onConfirm;
+      elConfirmModal.classList.remove("hidden");
+    }
+
+    function closeConfirmModal() {
+      elConfirmModal.classList.add("hidden");
+      pendingConfirmAction = null;
+    }
+
+    function handleFinishRequest() {
+      if (state.isSubmitted) {
+        handleResetRequest();
+        return;
+      }
+      const stats = calculateStats();
+      let msg = `Kamu telah menjawab ${stats.answered} dari 40 soal.`;
+      if (stats.doubtCount > 0) {
+        msg += ` Masih ada ${stats.doubtCount} soal yang ditandai ragu-ragu.`;
+      }
+      if (stats.blank > 0) {
+        msg += ` (${stats.blank} soal masih kosong).`;
+      }
+      msg += " Yakin ingin menyelesaikan ujian dan melihat skor akhir?";
+
+      openConfirmModal("Selesaikan Latihan Ujian?", msg, () => {
+        state.isSubmitted = true;
+        state.currentIndex = 0;
+        saveState();
+        closeGridModal();
+        renderCurrentQuestion();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
+
+    function handleResetRequest() {
+      openConfirmModal(
+        "Reset Semua Jawaban?",
+        "Seluruh riwayat jawaban, penanda ragu-ragu, dan skor akan dihapus agar kamu bisa mengulang dari Soal 1.",
+        () => {
+          state = {
+            ...DEFAULT_STATE,
+            answers: {},
+            doubts: {},
+            instantFeedback: state.instantFeedback
+          };
+          saveState();
+          closeGridModal();
+          renderCurrentQuestion();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      );
+    }
+
+    // Event Listeners
+    document.getElementById("btn-theme").addEventListener("click", () => {
+      const isCurrentlyDark = document.documentElement.classList.contains("dark");
+      applyTheme(!isCurrentlyDark);
+    });
+
+    elInstantBtn.addEventListener("click", () => {
+      state.instantFeedback = !state.instantFeedback;
+      saveState();
+      renderCurrentQuestion();
+    });
+
+    elBtnToggleDoubt.addEventListener("click", () => {
+      const qNum = PREPARED_QUESTIONS[state.currentIndex].displayNumber;
+      state.doubts[qNum] = !state.doubts[qNum];
+      saveState();
+      renderCurrentQuestion();
+    });
+
+    elBtnPrev.addEventListener("click", () => {
+      if (state.currentIndex > 0) {
+        state.currentIndex--;
+        saveState();
+        renderCurrentQuestion();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    });
+
+    elBtnNext.addEventListener("click", () => {
+      if (state.currentIndex < PREPARED_QUESTIONS.length - 1) {
+        state.currentIndex++;
+        saveState();
+        renderCurrentQuestion();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    });
+
+    elBtnFinish.addEventListener("click", handleFinishRequest);
+    document.getElementById("btn-modal-finish").addEventListener("click", handleFinishRequest);
+    document.getElementById("btn-open-reset-modal").addEventListener("click", handleResetRequest);
+    document.getElementById("btn-reset-from-banner").addEventListener("click", handleResetRequest);
+
+    document.getElementById("btn-open-grid").addEventListener("click", openGridModal);
+    document.getElementById("btn-close-grid").addEventListener("click", closeGridModal);
+    document.getElementById("grid-backdrop").addEventListener("click", closeGridModal);
+
+    document.getElementById("btn-confirm-cancel").addEventListener("click", closeConfirmModal);
+    document.getElementById("confirm-backdrop").addEventListener("click", closeConfirmModal);
+    document.getElementById("btn-confirm-ok").addEventListener("click", () => {
+      if (typeof pendingConfirmAction === "function") {
+        pendingConfirmAction();
+      }
+      closeConfirmModal();
+    });
+
+    // Navigasi Keyboard (Panah Kiri / Kanan untuk pengguna desktop)
+    document.addEventListener("keydown", (e) => {
+      if (!elGridModal.classList.contains("hidden") || !elConfirmModal.classList.contains("hidden")) {
+        if (e.key === "Escape") {
+          closeGridModal();
+          closeConfirmModal();
+        }
+        return;
+      }
+      if (e.key === "ArrowLeft" && state.currentIndex > 0) {
+        state.currentIndex--;
+        saveState();
+        renderCurrentQuestion();
+      } else if (e.key === "ArrowRight" && state.currentIndex < PREPARED_QUESTIONS.length - 1) {
+        state.currentIndex++;
+        saveState();
+        renderCurrentQuestion();
+      }
+    });
+
+    // Inisialisasi Awal
+    initTheme();
+    renderCurrentQuestion();
+  </script>
+</body>
+</html>
