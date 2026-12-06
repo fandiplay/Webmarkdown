@@ -481,8 +481,8 @@
       </div>
 
       <div class="pt-4 mt-4 border-t border-slate-200 dark:border-slate-800 flex flex-col gap-2">
-        <button onclick="toggleMobileDrawer(false); confirmFinishQuiz();" class="w-full py-2.5 rounded-xl bg-emerald-600 text-white text-sm font-semibold">
-          Selesai &amp; Lihat Nilai
+        <button id="btnFinishMobile" onclick="toggleMobileDrawer(false); confirmFinishQuiz();" class="w-full py-2.5 rounded-xl bg-emerald-600 text-white text-sm font-semibold">
+          Selesai &amp; Simpan ke Riwayat
         </button>
         <button onclick="toggleMobileDrawer(false); openResetConfirm();" class="w-full py-2 rounded-xl bg-rose-50 dark:bg-rose-950/50 text-rose-600 dark:text-rose-400 text-xs font-semibold">
           Reset Progres Saat Ini
@@ -1275,7 +1275,7 @@
       const userChoice = state.answers[q.id] || null;
       const isFlagged = Boolean(state.flagged[q.id]);
       const isHintVisible = Boolean(state.hintsShown[q.id]);
-      const showFeedbackNow = state.mode === "practice" && userChoice !== null;
+      const showFeedbackNow = (state.mode === "practice" || state.isFinished) && userChoice !== null;
 
       // Update badges
       document.getElementById("questionNumberBadge").textContent = `Soal ${q.id} / ${QUIZ_DATA.length}`;
@@ -1550,12 +1550,16 @@
     function confirmFinishQuiz() {
       const answeredCount = Object.keys(state.answers).length;
       const unanswered = QUIZ_DATA.length - answeredCount;
+      if (state.isFinished) {
+        showToast("Sesi ini sudah selesai dan tersimpan di riwayat.");
+        return;
+      }
       const msg =
         unanswered > 0
-          ? `Kamu baru menjawab ${answeredCount} dari ${QUIZ_DATA.length} soal (masih ada ${unanswered} soal kosong). Yakin ingin mengakhiri ujian dan melihat skor akhir?`
-          : `Semua ${QUIZ_DATA.length} soal telah dijawab! Klik lanjutkan untuk mengakhiri ujian, menyimpan riwayat, dan melihat pembahasan lengkap.`;
+          ? `Kamu baru menjawab ${answeredCount} dari ${QUIZ_DATA.length} soal (masih ada ${unanswered} soal kosong). Selesaikan dan simpan sesi ini ke riwayat?`
+          : `Semua ${QUIZ_DATA.length} soal telah dijawab! Selesaikan dan simpan sesi ini ke riwayat. Kamu tetap bisa meninjau semua soal di tampilan latihan.`;
 
-      openConfirmModal("Selesaikan Ujian Sekarang?", msg, () => {
+      openConfirmModal("Selesaikan Sesi?", msg, () => {
         finalizeAndShowResult();
       });
     }
@@ -1588,6 +1592,7 @@
     }
 
     function finalizeAndShowResult() {
+      if (state.isFinished) return;
       stopTimer();
       state.isFinished = true;
 
@@ -1615,7 +1620,17 @@
 
       saveAttemptToHistory(attemptRecord);
       localStorage.removeItem(STORAGE_KEYS.ACTIVE_SESSION);
-      renderResultScreen(attemptRecord);
+
+      // Selesaikan sesi tanpa meninggalkan tampilan latihan.
+      // Hasil penilaian lengkap hanya ditampilkan saat pengguna membuka item Riwayat.
+      state.viewingHistoryItem = null;
+      document.getElementById("resultWorkspace").classList.add("hidden");
+      document.getElementById("quizWorkspace").classList.remove("hidden");
+      document.getElementById("btnFinishTop").classList.add("hidden");
+      document.getElementById("btnFinishMobile").classList.add("hidden");
+      renderCurrentQuestion();
+      renderNavGrids();
+      showToast("Sesi selesai dan tersimpan di Riwayat. Semua soal tetap bisa ditinjau di sini.");
     }
 
     function renderResultScreen(record) {
