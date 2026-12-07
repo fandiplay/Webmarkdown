@@ -1,0 +1,2131 @@
+<!DOCTYPE html>
+<html lang="id" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Latihan Sumatif Sejarah Kelas XI - 50 Soal</title>
+  
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              200: '#c7d2fe',
+              300: '#a5b4fc',
+              400: '#818cf8',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              800: '#3730a3',
+              900: '#312e81',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Custom scrollbar & utility refinements */
+    html, body {
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.2s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans min-h-screen flex flex-col transition-colors duration-200 selection:bg-brand-500 selection:text-white">
+
+  <!-- TOP NAVBAR -->
+  <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-4xl mx-auto px-3 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2">
+      <!-- Brand / Home Trigger -->
+      <button onclick="handleHeaderHomeClick()" class="flex items-center gap-2.5 text-left group focus:outline-none min-w-0">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-brand-600 text-white flex items-center justify-center shadow-sm shrink-0 group-hover:bg-brand-700 transition">
+          <i class="fas fa-landmark text-sm sm:text-base"></i>
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white truncate">Sejarah Kelas XI</h1>
+          <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 truncate">Penilaian Sumatif &bull; 50 Butir</p>
+        </div>
+      </button>
+
+      <!-- Right Controls: Timer Badge (Active in Exam Mode) + History + Theme Toggle -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <!-- Timer Display -->
+        <div id="header-timer-badge" class="hidden items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-800 text-amber-700 dark:text-amber-300 font-mono text-xs sm:text-sm font-bold">
+          <i class="fas fa-clock text-xs"></i>
+          <span id="header-timer-text">60:00</span>
+        </div>
+
+        <!-- History Button -->
+        <button id="btn-header-history" onclick="openHistoryScreen()" title="Riwayat Ujian" class="px-2.5 sm:px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 flex items-center gap-1.5 transition">
+          <i class="fas fa-history text-brand-600 dark:text-brand-400"></i>
+          <span class="hidden sm:inline">Riwayat</span>
+          <span id="history-count-badge" class="px-1.5 py-0.2 bg-brand-600 text-white text-[10px] rounded-full font-bold">0</span>
+        </button>
+
+        <!-- Theme Toggle -->
+        <button onclick="toggleTheme()" aria-label="Ganti Tema Gelap/Terang" title="Ganti Tema" class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-amber-300 flex items-center justify-center transition">
+          <i id="theme-icon" class="fas fa-moon text-sm sm:text-base"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="flex-1 w-full max-w-4xl mx-auto px-3 sm:px-6 py-4 sm:py-6">
+
+    <!-- ========================================== -->
+    <!-- 1. HOME / MENU SCREEN                      -->
+    <!-- ========================================== -->
+    <section id="screen-home" class="animate-fade-in space-y-5">
+      <!-- Hero Card -->
+      <div class="bg-gradient-to-br from-brand-600 via-brand-700 to-indigo-900 rounded-2xl p-5 sm:p-7 text-white shadow-lg relative overflow-hidden">
+        <div class="relative z-10 max-w-2xl">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-white text-xs font-semibold mb-3 backdrop-blur-sm">
+            <i class="fas fa-fire text-amber-300"></i> Siap Ujian Sumatif Semester I
+          </span>
+          <h2 class="text-xl sm:text-3xl font-extrabold tracking-tight leading-snug mb-2">
+            Latihan Sumatif Sejarah Kelas XI
+          </h2>
+          <p class="text-xs sm:text-sm text-indigo-100 leading-relaxed mb-4">
+            50 soal pilihan ganda lengkap sesuai kisi-kisi: Kolonialisme Barat, Kebijakan Kolonial, Perlawanan Daerah, Pengaruh Kolonialisme, hingga Pergerakan Nasional.
+          </p>
+          <div class="flex flex-wrap gap-2 text-xs font-medium text-indigo-100">
+            <span class="bg-white/10 px-2.5 py-1 rounded-lg"><i class="fas fa-list-ol mr-1"></i> 50 Soal</span>
+            <span class="bg-white/10 px-2.5 py-1 rounded-lg"><i class="fas fa-flag mr-1 text-amber-300"></i> Penanda Ragu-ragu</span>
+            <span class="bg-white/10 px-2.5 py-1 rounded-lg"><i class="fas fa-book-open mr-1 text-emerald-300"></i> Pembahasan Lengkap</span>
+          </div>
+        </div>
+        <i class="fas fa-scroll text-white/10 text-8xl sm:text-9xl absolute -right-4 -bottom-4 rotate-12 pointer-events-none"></i>
+      </div>
+
+      <!-- Resume Active Session Banner (Hidden by default) -->
+      <div id="resume-banner" class="hidden bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/80 rounded-2xl p-4 sm:p-5 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="space-y-1">
+            <div class="flex items-center gap-2 text-amber-800 dark:text-amber-300 font-bold text-sm sm:text-base">
+              <i class="fas fa-play-circle"></i>
+              <span>Sesi Pengerjaan Belum Selesai</span>
+            </div>
+            <p id="resume-details" class="text-xs sm:text-sm text-amber-700 dark:text-amber-400">
+              Mode Latihan &bull; Terjawab 0/50 soal
+            </p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button onclick="discardActiveSession()" class="px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-amber-800 dark:text-amber-300 hover:bg-amber-200/50 dark:hover:bg-amber-900/50 transition">
+              Hapus Sesi
+            </button>
+            <button onclick="resumeQuizSession()" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-amber-600 hover:bg-amber-700 text-white shadow-sm flex items-center gap-2 transition">
+              <span>Lanjutkan</span>
+              <i class="fas fa-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mode Selection Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Mode 1: Mode Latihan -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 flex flex-col justify-between shadow-sm hover:border-brand-400 dark:hover:border-brand-600 transition">
+          <div>
+            <div class="w-11 h-11 rounded-xl bg-emerald-100 dark:bg-emerald-950/70 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-lg mb-4">
+              <i class="fas fa-graduation-cap"></i>
+            </div>
+            <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-1.5">Mode Latihan (Belajar)</h3>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
+              Cocok untuk memahami materi. Begitu kamu memilih jawaban, koreksi benar/salah dan <strong>pembahasan lengkap</strong> langsung muncul seketika tanpa batas waktu.
+            </p>
+            <ul class="space-y-2 text-xs text-slate-600 dark:text-slate-300 mb-5">
+              <li class="flex items-center gap-2"><i class="fas fa-check-circle text-emerald-500"></i> Koreksi instan (Hijau / Merah)</li>
+              <li class="flex items-center gap-2"><i class="fas fa-check-circle text-emerald-500"></i> Pembahasan langsung terbuka</li>
+              <li class="flex items-center gap-2"><i class="fas fa-check-circle text-emerald-500"></i> Bisa tandai soal Ragu-ragu</li>
+            </ul>
+          </div>
+          <button onclick="startNewQuiz('practice', false)" class="w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-bold text-sm shadow-sm flex items-center justify-center gap-2 transition">
+            <i class="fas fa-bolt"></i>
+            <span>Mulai Mode Latihan</span>
+          </button>
+        </div>
+
+        <!-- Mode 2: Mode Simulasi Ujian -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 flex flex-col justify-between shadow-sm hover:border-brand-400 dark:hover:border-brand-600 transition">
+          <div>
+            <div class="w-11 h-11 rounded-xl bg-brand-100 dark:bg-brand-950/70 text-brand-600 dark:text-brand-400 flex items-center justify-center text-lg mb-4">
+              <i class="fas fa-stopwatch"></i>
+            </div>
+            <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-1.5">Mode Simulasi Ujian</h3>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
+              Suasana ujian sungguhan! Jawaban dapat diubah-ubah sebelum dikumpulkan, tanpa bocoran hasil hingga seluruh ujian selesai.
+            </p>
+
+            <!-- Timer Option Toggle -->
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 flex items-center justify-between gap-3 mb-5">
+              <div class="flex items-center gap-2.5">
+                <i class="fas fa-hourglass-half text-amber-500"></i>
+                <div>
+                  <div class="text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-200">Timer 60 Menit</div>
+                  <div class="text-[11px] text-slate-500 dark:text-slate-400">Otomatis kumpul jika habis</div>
+                </div>
+              </div>
+              <label class="relative inline-flex items-center cursor-pointer">
+                <input type="checkbox" id="toggle-exam-timer" class="sr-only peer" checked />
+                <div class="w-11 h-6 bg-slate-300 peer-focus:outline-none rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-slate-600 peer-checked:bg-brand-600"></div>
+              </label>
+            </div>
+          </div>
+          <button onclick="startNewQuiz('exam', document.getElementById('toggle-exam-timer').checked)" class="w-full py-3 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 active:scale-[0.99] text-white font-bold text-sm shadow-sm flex items-center justify-center gap-2 transition">
+            <i class="fas fa-file-signature"></i>
+            <span>Mulai Simulasi Ujian</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Topic Coverage Summary -->
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5">
+        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-3">Cakupan Kisi-Kisi Materi (50 Nomor)</h4>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs">
+          <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800 flex items-center justify-between">
+            <span class="font-medium text-slate-700 dark:text-slate-300">1. Kolonialisme Barat</span>
+            <span class="px-2 py-0.5 rounded-md bg-brand-100 dark:bg-brand-950 text-brand-700 dark:text-brand-300 font-bold">No. 1–5</span>
+          </div>
+          <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800 flex items-center justify-between">
+            <span class="font-medium text-slate-700 dark:text-slate-300">2. Kebijakan Kolonial</span>
+            <span class="px-2 py-0.5 rounded-md bg-brand-100 dark:bg-brand-950 text-brand-700 dark:text-brand-300 font-bold">No. 6–18</span>
+          </div>
+          <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800 flex items-center justify-between">
+            <span class="font-medium text-slate-700 dark:text-slate-300">3. Perlawanan Daerah</span>
+            <span class="px-2 py-0.5 rounded-md bg-brand-100 dark:bg-brand-950 text-brand-700 dark:text-brand-300 font-bold">No. 19–27</span>
+          </div>
+          <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800 flex items-center justify-between">
+            <span class="font-medium text-slate-700 dark:text-slate-300">4. Pengaruh Kolonialisme</span>
+            <span class="px-2 py-0.5 rounded-md bg-brand-100 dark:bg-brand-950 text-brand-700 dark:text-brand-300 font-bold">No. 28–32</span>
+          </div>
+          <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800 flex items-center justify-between sm:col-span-2 lg:col-span-2">
+            <span class="font-medium text-slate-700 dark:text-slate-300">5. Pergerakan Nasional & Sumpah Pemuda</span>
+            <span class="px-2 py-0.5 rounded-md bg-brand-100 dark:bg-brand-950 text-brand-700 dark:text-brand-300 font-bold">No. 33–50</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 2. ACTIVE QUIZ SCREEN                      -->
+    <!-- ========================================== -->
+    <section id="screen-quiz" class="hidden animate-fade-in pb-24">
+      <!-- Top Progress & Mode Info Bar -->
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-3.5 sm:p-4 mb-4 shadow-sm">
+        <div class="flex items-center justify-between gap-2 mb-2.5">
+          <div class="flex items-center gap-2 min-w-0">
+            <span id="quiz-mode-badge" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-brand-100 text-brand-700 dark:bg-brand-950 dark:text-brand-300 shrink-0">
+              Mode Latihan
+            </span>
+            <span id="quiz-topic-label" class="text-xs text-slate-500 dark:text-slate-400 truncate">
+              Kolonialisme Barat
+            </span>
+          </div>
+          <div class="text-xs font-semibold text-slate-600 dark:text-slate-300 shrink-0">
+            Terjawab: <span id="quiz-answered-count" class="text-brand-600 dark:text-brand-400 font-bold">0</span>/50
+          </div>
+        </div>
+        <!-- Progress Bar -->
+        <div class="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+          <div id="quiz-progress-bar" class="h-full bg-brand-600 transition-all duration-300 rounded-full" style="width: 2%"></div>
+        </div>
+      </div>
+
+      <!-- Question Card -->
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-6 shadow-sm mb-4">
+        <!-- Question Header Row -->
+        <div class="flex items-center justify-between gap-2 pb-3.5 mb-4 border-b border-slate-100 dark:border-slate-800">
+          <div class="flex items-center gap-2">
+            <span class="px-3 py-1 rounded-xl bg-slate-900 dark:bg-slate-800 text-white text-xs sm:text-sm font-extrabold">
+              Soal <span id="quiz-q-number">1</span> <span class="font-normal text-slate-400">/ 50</span>
+            </span>
+            <span id="quiz-flag-indicator" class="hidden items-center gap-1 px-2.5 py-1 rounded-xl bg-amber-100 dark:bg-amber-950/80 text-amber-700 dark:text-amber-300 text-xs font-bold">
+              <i class="fas fa-flag"></i> Ragu-ragu
+            </span>
+          </div>
+
+          <!-- Top Finish Button -->
+          <button onclick="openSubmitConfirmModal()" class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/50 dark:hover:bg-rose-900/60 text-rose-600 dark:text-rose-400 text-xs sm:text-sm font-bold flex items-center gap-1.5 transition">
+            <i class="fas fa-paper-plane"></i>
+            <span>Selesai</span>
+          </button>
+        </div>
+
+        <!-- Question Text -->
+        <div id="quiz-q-text" class="text-sm sm:text-base md:text-[17px] font-medium text-slate-800 dark:text-slate-100 leading-relaxed mb-5 break-words">
+          Memuat soal...
+        </div>
+
+        <!-- Options Container -->
+        <div id="quiz-options-container" class="space-y-2.5 sm:space-y-3">
+          <!-- Rendered dynamically -->
+        </div>
+
+        <!-- Practice Mode Instant Explanation Box -->
+        <div id="quiz-explanation-box" class="hidden mt-5 p-4 rounded-2xl bg-indigo-50/80 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800/70 animate-fade-in">
+          <div class="flex items-center gap-2 text-brand-700 dark:text-brand-300 font-bold text-xs sm:text-sm mb-1.5">
+            <i class="fas fa-lightbulb text-amber-500"></i>
+            <span>Pembahasan Lengkap</span>
+          </div>
+          <p id="quiz-explanation-text" class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed break-words">
+          </p>
+        </div>
+      </div>
+
+      <!-- Sticky Bottom Ergonomic Navigation Bar -->
+      <div class="fixed bottom-0 left-0 right-0 z-20 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 px-3 py-2.5 sm:py-3 shadow-[0_-4px_12px_rgba(0,0,0,0.04)]">
+        <div class="max-w-4xl mx-auto grid grid-cols-4 gap-2 sm:gap-3">
+          <!-- Prev -->
+          <button id="btn-quiz-prev" onclick="navigateQuestion(-1)" class="py-2.5 px-2 sm:px-4 rounded-xl bg-slate-100 hover:bg-slate-200 disabled:opacity-40 disabled:pointer-events-none dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition">
+            <i class="fas fa-chevron-left"></i>
+            <span>Prev</span>
+          </button>
+
+          <!-- Flag (Ragu-ragu) -->
+          <button id="btn-quiz-flag" onclick="toggleFlagCurrentQuestion()" class="py-2.5 px-2 sm:px-4 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition">
+            <i class="fas fa-flag"></i>
+            <span class="truncate">Ragu</span>
+          </button>
+
+          <!-- Map (Peta Nomor) -->
+          <button onclick="openQuestionMapModal('quiz')" class="py-2.5 px-2 sm:px-4 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition">
+            <i class="fas fa-th"></i>
+            <span>Peta</span>
+          </button>
+
+          <!-- Next / Finish -->
+          <button id="btn-quiz-next" onclick="handleNextOrFinish()" class="py-2.5 px-2 sm:px-4 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 shadow-sm transition">
+            <span id="btn-quiz-next-label">Next</span>
+            <i id="btn-quiz-next-icon" class="fas fa-chevron-right"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 3. HISTORY LIST SCREEN                     -->
+    <!-- ========================================== -->
+    <section id="screen-history" class="hidden animate-fade-in space-y-4">
+      <div class="flex items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">Riwayat Hasil Ujian</h2>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Pilih salah satu riwayat untuk meninjau pembahasan soal per layar.</p>
+        </div>
+        <button onclick="showScreen('home')" class="px-3.5 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 text-xs sm:text-sm font-bold flex items-center gap-1.5 transition shrink-0">
+          <i class="fas fa-home"></i>
+          <span>Beranda</span>
+        </button>
+      </div>
+
+      <!-- Empty State -->
+      <div id="history-empty-state" class="hidden bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-8 text-center space-y-3">
+        <div class="w-14 h-14 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-400 mx-auto flex items-center justify-center text-2xl">
+          <i class="fas fa-folder-open"></i>
+        </div>
+        <h3 class="text-base font-bold text-slate-800 dark:text-slate-200">Belum Ada Riwayat Ujian</h3>
+        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 max-w-md mx-auto">
+          Kamu belum menyelesaikan sesi latihan atau simulasi ujian. Mulai kerjakan sekarang untuk melihat analisis skormu!
+        </p>
+        <button onclick="showScreen('home')" class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-bold transition">
+          Mulai Latihan Sekarang
+        </button>
+      </div>
+
+      <!-- History Cards Container -->
+      <div id="history-list-container" class="space-y-3">
+        <!-- Rendered dynamically -->
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 4. REVIEW / TINJAU BERTAHAP (1 SOAL/LAYAR) -->
+    <!-- ========================================== -->
+    <section id="screen-review" class="hidden animate-fade-in pb-24 space-y-4">
+      <!-- Top Summary Header -->
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-slate-100 dark:border-slate-800">
+          <button onclick="openHistoryScreen()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold flex items-center gap-1.5 transition">
+            <i class="fas fa-arrow-left"></i>
+            <span>Daftar Riwayat</span>
+          </button>
+          <div class="flex items-center gap-2 text-xs">
+            <span id="review-mode-badge" class="px-2.5 py-1 rounded-lg bg-brand-100 dark:bg-brand-950 text-brand-700 dark:text-brand-300 font-bold">Mode Latihan</span>
+            <span id="review-score-badge" class="px-2.5 py-1 rounded-lg bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 font-extrabold">Skor: 100</span>
+          </div>
+        </div>
+
+        <!-- Quick Filter Pills (Semua, Salah, Ragu-ragu, Benar, Dilewati) -->
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1" id="review-filter-bar">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+
+      <!-- Empty Filter Notice -->
+      <div id="review-empty-filter" class="hidden bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-8 text-center space-y-2">
+        <i class="fas fa-filter text-2xl text-slate-400"></i>
+        <h3 class="text-sm sm:text-base font-bold text-slate-800 dark:text-slate-200">Tidak ada soal pada kategori filter ini</h3>
+        <p class="text-xs text-slate-500 dark:text-slate-400">Pilih filter "Semua" atau kategori lainnya di atas.</p>
+      </div>
+
+      <!-- Single Question Review Card -->
+      <div id="review-question-card" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-6 shadow-sm">
+        <!-- Header Badges -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3.5 mb-4 border-b border-slate-100 dark:border-slate-800">
+          <div class="flex items-center gap-2">
+            <span class="px-3 py-1 rounded-xl bg-slate-900 dark:bg-slate-800 text-white text-xs sm:text-sm font-extrabold">
+              Soal #<span id="review-q-number">1</span>
+            </span>
+            <span id="review-filter-position" class="text-xs text-slate-500 dark:text-slate-400 font-medium">
+              (1 dari 50)
+            </span>
+          </div>
+
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <!-- Status Badge (Benar/Salah/Dilewati) -->
+            <span id="review-status-badge" class="px-2.5 py-1 rounded-xl text-xs font-bold flex items-center gap-1">
+              <i class="fas fa-check-circle"></i> Benar
+            </span>
+            <!-- Flag Badge -->
+            <span id="review-flag-badge" class="hidden items-center gap-1 px-2.5 py-1 rounded-xl bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300 text-xs font-bold">
+              <i class="fas fa-flag"></i> Ragu-ragu
+            </span>
+          </div>
+        </div>
+
+        <!-- Question Text -->
+        <div id="review-q-text" class="text-sm sm:text-base md:text-[17px] font-medium text-slate-800 dark:text-slate-100 leading-relaxed mb-5 break-words">
+        </div>
+
+        <!-- Options List (Read-only with highlights) -->
+        <div id="review-options-container" class="space-y-2.5 mb-5">
+        </div>
+
+        <!-- Comprehensive Explanation Box -->
+        <div class="p-4 rounded-2xl bg-indigo-50/80 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800/70">
+          <div class="flex items-center gap-2 text-brand-700 dark:text-brand-300 font-bold text-xs sm:text-sm mb-1.5">
+            <i class="fas fa-book-open text-brand-600 dark:text-brand-400"></i>
+            <span>Pembahasan Menyeluruh</span>
+          </div>
+          <p id="review-explanation-text" class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed break-words">
+          </p>
+        </div>
+      </div>
+
+      <!-- Sticky Bottom Navigation for Review Screen -->
+      <div class="fixed bottom-0 left-0 right-0 z-20 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 px-3 py-2.5 sm:py-3">
+        <div class="max-w-4xl mx-auto grid grid-cols-3 gap-2 sm:gap-3">
+          <button id="btn-review-prev" onclick="navigateReview(-1)" class="py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 disabled:opacity-40 disabled:pointer-events-none dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition">
+            <i class="fas fa-chevron-left"></i>
+            <span>Sebelumnya</span>
+          </button>
+
+          <button onclick="openQuestionMapModal('review')" class="py-2.5 px-3 rounded-xl bg-brand-50 hover:bg-brand-100 dark:bg-brand-950/60 dark:hover:bg-brand-900/60 text-brand-700 dark:text-brand-300 font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 border border-brand-200 dark:border-brand-800 transition">
+            <i class="fas fa-th"></i>
+            <span>Peta 50 Nomor</span>
+          </button>
+
+          <button id="btn-review-next" onclick="navigateReview(1)" class="py-2.5 px-3 rounded-xl bg-brand-600 hover:bg-brand-700 disabled:opacity-40 disabled:pointer-events-none text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition">
+            <span>Selanjutnya</span>
+            <i class="fas fa-chevron-right"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================== -->
+  <!-- MODAL 1: PETA 50 NOMOR SOAL                -->
+  <!-- ========================================== -->
+  <div id="modal-question-map" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white dark:bg-slate-900 border-t sm:border border-slate-200 dark:border-slate-800 w-full max-w-lg rounded-t-3xl sm:rounded-2xl p-4 sm:p-6 shadow-2xl max-h-[85vh] flex flex-col animate-fade-in">
+      <div class="flex items-center justify-between pb-3 mb-3 border-b border-slate-100 dark:border-slate-800">
+        <div>
+          <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">Peta Navigasi Soal</h3>
+          <p id="map-subtitle" class="text-xs text-slate-500 dark:text-slate-400">Ketuk nomor untuk melompat langsung</p>
+        </div>
+        <button onclick="closeQuestionMapModal()" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 flex items-center justify-center transition">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+
+      <!-- Legend -->
+      <div id="map-legend" class="flex flex-wrap gap-x-3 gap-y-1.5 text-[11px] text-slate-600 dark:text-slate-300 mb-3 pb-3 border-b border-slate-100 dark:border-slate-800">
+        <!-- Populated dynamically based on mode -->
+      </div>
+
+      <!-- Grid 50 Numbers -->
+      <div id="map-grid-container" class="grid grid-cols-5 sm:grid-cols-10 gap-2 overflow-y-auto p-1">
+        <!-- Buttons 1..50 -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODAL 2: KONFIRMASI KUMPULKAN / KELUAR     -->
+  <!-- ========================================== -->
+  <div id="modal-confirm" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 w-full max-w-md rounded-2xl p-5 sm:p-6 shadow-2xl animate-fade-in space-y-4">
+      <div class="flex items-start gap-3">
+        <div id="confirm-icon-wrapper" class="w-11 h-11 rounded-xl bg-brand-100 dark:bg-brand-950 text-brand-600 dark:text-brand-400 flex items-center justify-center text-lg shrink-0">
+          <i id="confirm-icon" class="fas fa-paper-plane"></i>
+        </div>
+        <div>
+          <h3 id="confirm-title" class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">Kumpulkan Jawaban?</h3>
+          <p id="confirm-message" class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1 leading-relaxed">
+            Pastikan semua soal sudah diperiksa.
+          </p>
+        </div>
+      </div>
+
+      <div id="confirm-stats-box" class="grid grid-cols-3 gap-2 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 text-center text-xs">
+        <div>
+          <div class="text-slate-500 dark:text-slate-400">Terjawab</div>
+          <div id="confirm-stat-answered" class="font-extrabold text-sm text-emerald-600 dark:text-emerald-400 mt-0.5">0</div>
+        </div>
+        <div>
+          <div class="text-slate-500 dark:text-slate-400">Kosong</div>
+          <div id="confirm-stat-unanswered" class="font-extrabold text-sm text-slate-700 dark:text-slate-200 mt-0.5">50</div>
+        </div>
+        <div>
+          <div class="text-slate-500 dark:text-slate-400">Ragu-ragu</div>
+          <div id="confirm-stat-flagged" class="font-extrabold text-sm text-amber-600 dark:text-amber-400 mt-0.5">0</div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-end gap-2 pt-2">
+        <button onclick="closeConfirmModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-bold transition">
+          Batal
+        </button>
+        <button id="confirm-action-btn" class="px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+          Ya, Kumpulkan
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- TOAST NOTIFICATION                         -->
+  <!-- ========================================== -->
+  <div id="toast-notification" class="hidden fixed top-18 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-slate-800 text-white text-xs sm:text-sm font-semibold shadow-lg flex items-center gap-2 border border-slate-700">
+    <i id="toast-icon" class="fas fa-info-circle text-brand-400"></i>
+    <span id="toast-text">Pesan notifikasi</span>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- JAVASCRIPT DATA & APPLICATION LOGIC        -->
+  <!-- ========================================== -->
+  <script>
+    /**
+     * BANK SOAL SEJARAH KELAS XI (50 BUTIR LENGKAP)
+     * Setiap objek berisi: id, topic, question, options (array of 4), correctIndex, explanation
+     */
+    const QUESTIONS_DATA = [
+      {
+        id: 1,
+        topic: "Kolonialisme & Imperialisme Barat",
+        question: "Sebuah kerajaan di Eropa pada abad ke-16 menerapkan bea masuk yang sangat tinggi untuk barang impor sekaligus memberikan subsidi besar bagi industri ekspor demi menumpuk cadangan emas negara. Kebijakan ekonomi tersebut mencerminkan karakteristik utama paham...",
+        options: [
+          "Merkantilisme",
+          "Kapitalisme",
+          "Liberalisme",
+          "Sosialisme"
+        ],
+        correctIndex: 0,
+        explanation: "Merkantilisme adalah paham ekonomi yang berkembang di Eropa pada abad ke-16 hingga ke-18 yang mengukur kekayaan dan kejayaan suatu negara dari banyaknya logam mulia (emas dan perak) yang dimiliki, sehingga negara mendorong ekspor sebesar-besarnya dan membatasi impor melalui tarif tinggi."
+      },
+      {
+        id: 2,
+        topic: "Kolonialisme & Imperialisme Barat",
+        question: "Jatuhnya Konstantinopel ke tangan Kesultanan Turki Utsmani pada tahun 1453 mendorong bangsa Eropa melakukan penjelajahan samudra karena...",
+        options: [
+          "Terputusnya akses jalur perdagangan rempah-rempah Eropa di Laut Tengah",
+          "Turki Utsmani mewajibkan seluruh pedagang Eropa memeluk agama Islam",
+          "Menipisnya persediaan emas di benua Eropa akibat perang salib berkepanjangan",
+          "Adanya larangan dari Paus di Roma untuk berdagang dengan bangsa-bangsa Asia"
+        ],
+        correctIndex: 0,
+        explanation: "Konstantinopel merupakan pelabuhan transit utama perdagangan rempah-rempah dari Asia ke Eropa. Ketika Sultan Mehmed II (Turki Utsmani) menaklukkannya pada 1453, akses pedagang Eropa ke Laut Tengah ditutup/dipersulit sehingga harga rempah melambung tinggi dan memaksa bangsa Eropa mencari jalur laut langsung ke Asia."
+      },
+      {
+        id: 3,
+        topic: "Kolonialisme & Imperialisme Barat",
+        question: "Semboyan Glory dalam motivasi penjelajahan samudra bangsa Barat merujuk pada keinginan untuk...",
+        options: [
+          "Mencapai kejayaan dan perluasan wilayah kekuasaan kerajaan",
+          "Mengumpulkan kekayaan berupa emas, perak, dan rempah-rempah",
+          "Menyebarkan ajaran agama Nasrani ke seluruh penjuru dunia",
+          "Membuktikan teori bahwa bumi berbentuk bulat melalui pelayaran"
+        ],
+        correctIndex: 0,
+        explanation: "Motivasi penjelajahan samudra bangsa Barat dikenal dengan semboyan 3G: Gold (mencari kekayaan/emas), Glory (mencapai kejayaan, kehormatan, dan daerah kekuasaan), serta Gospel (tugas suci menyebarkan agama Nasrani)."
+      },
+      {
+        id: 4,
+        topic: "Kolonialisme & Imperialisme Barat",
+        question: "Salah satu faktor pendukung dari dalam Eropa sendiri yang secara teknis memungkinkan keberhasilan pelayaran samudra pada abad ke-15 adalah...",
+        options: [
+          "Penemuan kompas, peta portolan, dan kapal jenis caravel",
+          "Dukungan armada laut Kesultanan Utsmani di Samudra Hindia",
+          "Terbukanya Terusan Suez yang memperpendek jarak pelayaran ke Asia",
+          "Penemuan mesin uap yang mempercepat laju kapal melintasi samudra"
+        ],
+        correctIndex: 0,
+        explanation: "Kemajuan ilmu pengetahuan dan teknologi (IPTEK) maritim di Eropa pada abad ke-15, seperti kompas penunjuk arah, astrolabe, peta laut (portolan), serta pembuatan kapal caravel yang lincah dan tangguh mengarungi samudra, menjadi faktor teknis penting keberhasilan penjelajahan."
+      },
+      {
+        id: 5,
+        topic: "Kolonialisme & Imperialisme Barat",
+        question: "Pada awal kedatangannya di Maluku tahun 1512, bangsa Portugis diterima dengan baik oleh Kesultanan Ternate karena...",
+        options: [
+          "Ternate membutuhkan sekutu militer untuk menghadapi Tidore dan Spanyol",
+          "Portugis bersedia membayar harga cengkih sepuluh kali lipat harga pasaran",
+          "Sultan Ternate telah menjalin hubungan kekerabatan dengan Raja Portugal",
+          "Portugis berjanji tidak akan mendirikan benteng maupun memonopoli dagang"
+        ],
+        correctIndex: 0,
+        explanation: "Saat Portugis tiba di Ternate pada 1512, Kesultanan Ternate sedang bersaing ketat dengan Kesultanan Tidore. Ternate memanfaatkan kekuatan militer dan persenjataan api Portugis sebagai sekutu untuk menghadapi Tidore (yang kemudian bersekutu dengan Spanyol)."
+      },
+      {
+        id: 6,
+        topic: "Kebijakan Pemerintahan Kolonial",
+        question: "Armada ekspedisi pertama Belanda di bawah pimpinan Cornelis de Houtman berhasil mendarat di Nusantara untuk pertama kalinya pada tahun 1596 di wilayah...",
+        options: [
+          "Banten",
+          "Jayakarta",
+          "Maluku",
+          "Aceh"
+        ],
+        correctIndex: 0,
+        explanation: "Ekspedisi pertama Belanda yang dipimpin Cornelis de Houtman mendarat di Pelabuhan Banten pada Juni 1596. Namun karena sikapnya yang arogan dan kasar, armada Belanda akhirnya diusir oleh masyarakat dan penguasa Banten."
+      },
+      {
+        id: 7,
+        topic: "Kebijakan Pemerintahan Kolonial",
+        question: "Pembentukan kongsi dagang VOC pada tahun 1602 oleh pemerintah Belanda memiliki tujuan utama untuk...",
+        options: [
+          "Menghindari persaingan tidak sehat antarpedagang Belanda dan menyaingi kongsi dagang Eropa lain",
+          "Membantu kerajaan-kerajaan di Nusantara dalam mengembangkan sistem pelayaran modern",
+          "Menghapuskan sistem monopoli perdagangan di seluruh kawasan Asia Tenggara",
+          "Menyebarkan kebudayaan dan sistem pendidikan Belanda kepada masyarakat pribumi"
+        ],
+        correctIndex: 0,
+        explanation: "Sebelum 1602, banyak perusahaan dagang Belanda bersaing satu sama lain sehingga harga rempah di Belanda jatuh dan keuntungan menurun. Atas prakarsa Johan van Oldenbarnevelt, dibentuklah VOC untuk mempersatukan pedagang Belanda serta menghadapi persaingan dari EIC (Inggris), Portugis, dan Spanyol."
+      },
+      {
+        id: 8,
+        topic: "Kebijakan Pemerintahan Kolonial",
+        question: "Pelayaran Hongi yang diterapkan VOC di wilayah Maluku berkaitan erat dengan kepentingan monopoli karena bertujuan untuk...",
+        options: [
+          "Mengawasi dan memusnahkan kelebihan tanaman cengkih demi menjaga stabilitas harga monopoli",
+          "Melatih pelaut-pelaut Maluku agar mampu berlayar langsung menjual rempah ke Eropa",
+          "Mengamankan jalur pelayaran pedagang asing yang ingin membeli rempah di Ambon",
+          "Membagikan bibit tanaman cengkih unggul secara gratis kepada seluruh rakyat Maluku"
+        ],
+        correctIndex: 0,
+        explanation: "Pelayaran Hongi adalah patroli bersenjata perahu kora-kora milik VOC untuk mengawasi pelaksanaan monopoli rempah di Maluku. Jika ditemukan tanaman cengkih/pala melebihi kuota (yang bisa menurunkan harga di pasar Eropa), VOC melakukan hak ekstirpasi (penebangan paksa)."
+      },
+      {
+        id: 9,
+        topic: "Kebijakan Pemerintahan Kolonial",
+        question: "Faktor internal utama yang menyebabkan kongsi dagang VOC mengalami kebangkrutan hingga akhirnya dibubarkan pada 31 Desember 1799 adalah...",
+        options: [
+          "Praktik korupsi yang merajalela di kalangan pegawai VOC serta membengkaknya biaya perang",
+          "Serangan besar-besaran dari armada Kerajaan Majapahit yang menghancurkan Batavia",
+          "Menurunnya minat masyarakat Eropa terhadap komoditas rempah-rempah dari Nusantara",
+          "Seluruh wilayah kekuasaan VOC di Nusantara berhasil direbut oleh pasukan Jepang"
+        ],
+        correctIndex: 0,
+        explanation: "VOC mengalami defisit keuangan parah akibat korupsi di hampir semua tingkatan birokrasi (sehingga dipelesetkan menjadi Vergaan Onder Corruptie), tingginya biaya perang menumpas perlawanan rakyat, dan pembayaran dividen kepada pemegang saham meski perusahaan merugi."
+      },
+      {
+        id: 10,
+        topic: "Kebijakan Pemerintahan Kolonial",
+        question: "Penempatan Herman Willem Daendels sebagai Gubernur Jenderal di Hindia Belanda pada tahun 1808 memiliki tujuan strategis utama untuk...",
+        options: [
+          "Mempertahankan Pulau Jawa dari ancaman serangan armada Inggris",
+          "Menghapuskan sistem kerja rodi dan tanam paksa di seluruh Pulau Jawa",
+          "Menyerahkan kekuasaan Pulau Jawa secara damai kepada pihak Inggris",
+          "Membangun pabrik-pabrik tekstil modern untuk kemakmuran rakyat Jawa"
+        ],
+        correctIndex: 0,
+        explanation: "Pada 1808, Belanda dikuasai Prancis di bawah Napoleon Bonaparte (Republik Bataaf / Kerajaan Holland di bawah Louis Napoleon). Daendels yang berhaluan Prancis dikirim ke Jawa dengan tugas utama mempertahankan Pulau Jawa agar tidak jatuh ke tangan musuh utama Prancis, yaitu Inggris."
+      },
+      {
+        id: 11,
+        topic: "Kebijakan Pemerintahan Kolonial",
+        question: "Pembangunan Jalan Raya Pos (De Grote Postweg) dari Anyer hingga Panarukan oleh Daendels pada hakikatnya bertujuan untuk...",
+        options: [
+          "Memperlancar mobilitas pasukan dan logistik militer di sepanjang pesisir utara Jawa",
+          "Memudahkan masyarakat pribumi melakukan perjalanan wisata antarprovinsi",
+          "Menghubungkan pusat-pusat kerajaan Islam di pedalaman Jawa Tengah",
+          "Menggantikan jalur transportasi laut yang sudah tidak digunakan oleh Belanda"
+        ],
+        correctIndex: 0,
+        explanation: "Jalan Raya Pos sepanjang ±1.000 km dari Anyer (Banten) sampai Panarukan (Jawa Timur) dibangun dengan kerja rodi demi kepentingan pertahanan militer, yakni mempercepat pergerakan pasukan, persenjataan, dan komunikasi surat-menyurat jika Inggris mendarat di pantai utara Jawa."
+      },
+      {
+        id: 12,
+        topic: "Kebijakan Pemerintahan Kolonial",
+        question: "Keberadaan Kebun Raya Bogor yang dirintis pada awal abad ke-19 merupakan salah satu bukti warisan pengaruh kolonial yang awalnya berfungsi sebagai...",
+        options: [
+          "Pusat penelitian botani dan uji coba aklimatisasi tanaman komoditas ekonomi",
+          "Benteng pertahanan militer rahasia milik tentara kerajaan Belanda",
+          "Tempat pengasingan bagi para pemimpin perlawanan daerah di Jawa",
+          "Pasar tradisional tempat menjual hasil bumi rakyat kepada pedagang Cina"
+        ],
+        correctIndex: 0,
+        explanation: "Kebun Raya Bogor (Lands Plantentuin te Buitenzorg) didirikan secara resmi pada tahun 1817 oleh Prof. Caspar Georg Karl Reinwardt sebagai pusat penelitian ilmu botani serta tempat pengujian dan pengembangan bibit tanaman perkebunan bernilai ekonomi tinggi."
+      },
+      {
+        id: 13,
+        topic: "Kebijakan Pemerintahan Kolonial",
+        question: "Tujuan utama Thomas Stamford Raffles menerapkan sistem sewa tanah (landrent) selama masa kekuasaan Inggris di Jawa adalah...",
+        options: [
+          "Menciptakan kebebasan berusaha dan mengganti sistem penyerahan wajib dengan pajak uang",
+          "Mengembalikan seluruh kepemilikan tanah pertanian secara mutlak kepada para bupati",
+          "Mewajibkan petani menanam tanaman cengkih dan pala untuk dijual kepada VOC",
+          "Menghapuskan penggunaan mata uang logam dalam transaksi perdagangan di desa"
+        ],
+        correctIndex: 0,
+        explanation: "Raffles yang berpandangan liberal ingin menghapus unsur feodal seperti kerja rodi dan penyerahan wajib (contingenten). Ia beranggapan seluruh tanah adalah milik negara (pemerintah), sehingga petani bebas menanam tanaman yang menguntungkan lalu membayar sewa tanah (landrent) berupa uang."
+      },
+      {
+        id: 14,
+        topic: "Kebijakan Pemerintahan Kolonial",
+        question: "Kebijakan ekonomi pemerintah kolonial Belanda mulai tahun 1830 yang mewajibkan rakyat pribumi menanam komoditas ekspor laku di pasar Eropa dikenal dengan nama...",
+        options: [
+          "Cultuurstelsel",
+          "Batig Slot",
+          "Poenale Sanctie",
+          "Agrarische Wet"
+        ],
+        correctIndex: 0,
+        explanation: "Cultuurstelsel (Sistem Tanam Paksa) dicetuskan oleh Gubernur Jenderal Johannes van den Bosch pada tahun 1830 untuk mengisi kas negara Belanda yang kosong akibat Perang Diponegoro dan Perang Kemerdekaan Belgia."
+      },
+      {
+        id: 15,
+        topic: "Kebijakan Pemerintahan Kolonial",
+        question: "Berdasarkan ketentuan tertulis awal Sistem Tanam Paksa, luas tanah pertanian desa yang wajib digunakan untuk menanam tanaman ekspor adalah maksimal...",
+        options: [
+          "Seperlima dari seluruh luas tanah pertanian desa",
+          "Setengah dari seluruh luas tanah pertanian desa",
+          "Tiga perempat dari luas tanah milik bupati",
+          "Seluruh tanah sawah irigasi milik petani desa"
+        ],
+        correctIndex: 0,
+        explanation: "Menurut aturan resmi Cultuurstelsel, penduduk desa diwajibkan menyediakan maksimal 1/5 (20%) dari tanah pertaniannya untuk ditanami komoditas ekspor (seperti kopi, tebu, nila). Namun dalam praktiknya di lapangan, aturan ini banyak dilanggar hingga mencapai 1/2 bahkan seluruh tanah subur."
+      },
+      {
+        id: 16,
+        topic: "Kebijakan Pemerintahan Kolonial",
+        question: "Meskipun menimbulkan penderitaan berat bagi rakyat, pelaksanaan Sistem Tanam Paksa membawa dampak tidak langsung yang positif bagi masyarakat pribumi, yaitu...",
+        options: [
+          "Mengenal berbagai jenis tanaman komoditas baru bernilai ekspor dan teknik budidayanya",
+          "Meningkatnya kesejahteraan dan kemakmuran seluruh petani di pedesaan Jawa",
+          "Terhapusnya kesenjangan sosial antara kaum bangsawan dan rakyat jelata",
+          "Memperoleh pembagian keuntungan ekspor secara adil dari pemerintah Belanda"
+        ],
+        correctIndex: 0,
+        explanation: "Dampak positif tidak langsung dari Tanam Paksa bagi rakyat pribumi adalah mereka menjadi mengenal jenis-jenis tanaman perdagangan baru yang laku di pasar internasional (seperti teh, kopi, tembakau, tebu) serta mempelajari teknik pengolahan lahan dan irigasi."
+      },
+      {
+        id: 17,
+        topic: "Kebijakan Pemerintahan Kolonial",
+        question: "Penerapan Politik Pintu Terbuka (Liberal) sejak tahun 1870 dilatarbelakangi oleh perubahan politik di negeri Belanda, yaitu...",
+        options: [
+          "Kemenangan kaum liberal di parlemen Belanda yang menentang monopoli pemerintah dalam ekonomi",
+          "Desakan dari kerajaan-kerajaan di Nusantara agar diizinkan berdagang dengan Amerika",
+          "Kebangkrutan total seluruh perusahaan perkebunan swasta milik pengusaha Eropa",
+          "Keinginan pemerintah Belanda untuk segera memberikan kemerdekaan kepada Hindia Belanda"
+        ],
+        correctIndex: 0,
+        explanation: "Pada pertengahan abad ke-19, kaum liberal memenangkan mayoritas kursi di parlemen Belanda. Mereka menentang sistem Tanam Paksa yang dianggap tidak manusiawi dan menghambat kebebasan ekonomi, lalu mendorong lahirnya UU Agraria 1870 yang membuka Hindia Belanda bagi modal swasta."
+      },
+      {
+        id: 18,
+        topic: "Kebijakan Pemerintahan Kolonial",
+        question: "Dampak utama penerapan Politik Pintu Terbuka terhadap kondisi perekonomian di Hindia Belanda adalah...",
+        options: [
+          "Masuknya modal swasta asing secara besar-besaran yang mendorong pertumbuhan perkebunan dan pertambangan",
+          "Kembalinya sistem barter dalam kegiatan perdagangan di pelabuhan-pelabuhan utama",
+          "Menurunnya jumlah produksi komoditas perkebunan di Pulau Jawa dan Sumatra",
+          "Seluruh perkebunan milik pengusaha asing dinasionalisasi menjadi milik petani pribumi"
+        ],
+        correctIndex: 0,
+        explanation: "Sejak diberlakukannya UU Agraria dan UU Gula tahun 1870, investor swasta dari Belanda, Inggris, Belgia, hingga Amerika menanamkan modal besar-besaran di sektor perkebunan (karet, teh, tembakau Deli, tebu) dan pertambangan (timah, minyak bumi)."
+      },
+      {
+        id: 19,
+        topic: "Perlawanan Bangsa Indonesia",
+        question: "Salah satu karakteristik umum perlawanan bangsa Indonesia terhadap penjajahan Barat sebelum tahun 1908 adalah...",
+        options: [
+          "Bersifat kedaerahan dan sangat bergantung pada kharisma pemimpin lokal",
+          "Terorganisasi secara modern melalui partai politik berlingkup nasional",
+          "Mengutamakan jalur diplomasi di forum internasional daripada angkat senjata",
+          "Dipimpin oleh golongan cendekiawan terpelajar lulusan universitas Eropa"
+        ],
+        correctIndex: 0,
+        explanation: "Perlawanan sebelum era Pergerakan Nasional (pra-1908) memiliki ciri khas: bersifat lokal/kedaerahan (tidak serentak), mengandalkan kekuatan fisik/senjata tradisional, dan sangat bergantung pada figur pemimpin kharismatik sehingga mudah meredup ketika pemimpinnya tertangkap."
+      },
+      {
+        id: 20,
+        topic: "Perlawanan Bangsa Indonesia",
+        question: "Ketentuan penting yang termuat dalam Perjanjian Bongaya tahun 1667 antara Kesultanan Gowa-Tallo dan VOC adalah...",
+        options: [
+          "VOC memperoleh hak monopoli perdagangan di Makassar dan Aru Palakka diakui sebagai Raja Bone",
+          "Sultan Hasanuddin diangkat menjadi Gubernur Jenderal VOC untuk wilayah Indonesia Timur",
+          "VOC wajib membongkar seluruh benteng pertahanannya di wilayah Sulawesi Selatan",
+          "Kesultanan Gowa-Tallo diberikan kebebasan berdagang rempah dengan Inggris dan Portugis"
+        ],
+        correctIndex: 0,
+        explanation: "Perjanjian Bongaya (18 November 1667) mengakhiri perlawanan Sultan Hasanuddin. Isinya sangat merugikan Gowa-Tallo, antara lain: VOC memperoleh monopoli dagang di Makassar, pedagang asing selain Belanda diusir, benteng-benteng Gowa dihancurkan (kecuali Fort Rotterdam untuk VOC), dan Aru Palakka diakui sebagai Raja Bone."
+      },
+      {
+        id: 21,
+        topic: "Perlawanan Bangsa Indonesia",
+        question: "Penyebab khusus (pemicu langsung) pecahnya Perang Diponegoro pada tahun 1825 adalah...",
+        options: [
+          "Pemasangan patok-patok pembangunan jalan oleh Belanda yang melintasi makam leluhur Pangeran Diponegoro di Tegalrejo",
+          "Penangkapan Sultan Hamengkubuwono IV oleh pasukan Gubernur Jenderal Daendels",
+          "Kewajiban bagi seluruh bangsawan Keraton Yogyakarta untuk memeluk agama Kristen",
+          "Penutupan seluruh pelabuhan dagang di pesisir selatan Pulau Jawa oleh VOC"
+        ],
+        correctIndex: 0,
+        explanation: "Sebab khusus Perang Diponegoro (1825–1830) adalah tindakan Residen Belanda Smissaert dan Patih Danureja IV yang memasang patok-patok pembuatan jalan baru melewati pekarangan dan makam leluhur Pangeran Diponegoro di Tegalrejo tanpa izin, yang kemudian dicabut dan diganti tombak oleh pengikut Diponegoro."
+      },
+      {
+        id: 22,
+        topic: "Perlawanan Bangsa Indonesia",
+        question: "Perang Padri di Sumatra Barat pada tahap awal (1803–1821) dilatarbelakangi oleh...",
+        options: [
+          "Konflik internal antara kaum Padri yang ingin memurnikan ajaran Islam dengan kaum Adat",
+          "Serangan mendadak tentara VOC yang ingin merebut tambang emas di Minangkabau",
+          "Penolakan rakyat Minangkabau terhadap kebijakan Politik Etis pemerintah Belanda",
+          "Persaingan perebutan takhta kesultanan antara Tuanku Imam Bonjol dan Sultan Aceh"
+        ],
+        correctIndex: 0,
+        explanation: "Pada fase pertama (1803–1821), Perang Padri merupakan perang saudara antara kaum Padri (ulama yang pulang dari Mekah dan ingin memberantas kebiasaan buruk seperti judi, sabung ayam, dan mabuk) melawan kaum Adat. Belanda kemudian ikut campur setelah kaum Adat meminta bantuan pada tahun 1821."
+      },
+      {
+        id: 23,
+        topic: "Perlawanan Bangsa Indonesia",
+        question: "Latar belakang utama perlawanan rakyat dalam Perang Belasting di Minangkabau pada tahun 1908 adalah...",
+        options: [
+          "Penolakan masyarakat terhadap pemberlakuan pajak uang langsung yang bertentangan dengan hukum adat tanah ulayat",
+          "Kebijakan Belanda yang melarang rakyat Minangkabau menanam padi di sawah milik sendiri",
+          "Pemaksaan warga Minangkabau untuk pindah ke Pulau Jawa sebagai buruh perkebunan",
+          "Pembubaran seluruh sekolah agama dan surau di wilayah Sumatra Barat oleh Inggris"
+        ],
+        correctIndex: 0,
+        explanation: "Perang Belasting (Perang Pajak) tahun 1908 di Sumatra Barat (seperti di Kamang dan Manggopoh) dipicu oleh kebijakan Belanda menghapus sistem tanam paksa kopi dan menggantinya dengan pajak uang langsung (belasting), yang ditentang keras karena menurut adat Minangkabau tanah adalah milik ulayat bersama, bukan milik pemerintah kolonial."
+      },
+      {
+        id: 24,
+        topic: "Perlawanan Bangsa Indonesia",
+        question: "Strategi yang diusulkan oleh Christiaan Snouck Hurgronje kepada pemerintah kolonial Belanda untuk mematahkan perlawanan rakyat Aceh adalah...",
+        options: [
+          "Memecah belah persatuan antara kaum ulama dan kaum bangsawan (uleebalang) serta menindak tegas ulama yang melawan",
+          "Menyerahkan seluruh wilayah pesisir Aceh kepada Kesultanan Turki Utsmani secara damai",
+          "Menghentikan seluruh operasi militer dan menarik semua pasukan Belanda kembali ke Batavia",
+          "Memberikan otonomi penuh kepada para ulama untuk mengatur pemerintahan dan pajak di Aceh"
+        ],
+        correctIndex: 0,
+        explanation: "Melalui bukunya De Atjehers, orientalis Dr. Snouck Hurgronje menyarankan agar Belanda tidak menghadapi Aceh secara frontal semata, melainkan memecah belah kaum bangsawan (uleebalang) dengan kaum ulama. Kaum uleebalang dirangkul melalui jabatan pemerintahan, sementara kaum ulama yang militan ditumpas dengan kekuatan militer (Marsose)."
+      },
+      {
+        id: 25,
+        topic: "Perlawanan Bangsa Indonesia",
+        question: "Perang Aceh menjadi salah satu perang terlama dan tersulit bagi pemerintah kolonial Belanda karena...",
+        options: [
+          "Perlawanan rakyat Aceh menyatu dengan semangat jihad keagamaan serta didukung kondisi alam bergunung-gunung",
+          "Aceh memiliki ribuan kapal perang modern yang dibeli langsung dari kerajaan Inggris",
+          "Pemerintah kolonial Belanda tidak memiliki pasukan militer yang berpengalaman di Asia",
+          "Seluruh wilayah Aceh berada di pulau terpencil yang tidak dapat dijangkau kapal laut"
+        ],
+        correctIndex: 0,
+        explanation: "Perang Aceh berlangsung sangat lama (1873–1904/1912) karena rakyat Aceh memiliki militansi tinggi yang digerakkan oleh semangat jihad fi sabilillah (seperti yang dikobarkan dalam Hikayat Prang Sabi), taktik perang gerilya yang dinamis, serta medan hutan dan pegunungan yang sulit ditembus Belanda."
+      },
+      {
+        id: 26,
+        topic: "Perlawanan Bangsa Indonesia",
+        question: "Faktor utama yang mendorong Sisingamangaraja XII melancarkan perlawanan bersenjata melawan Belanda di tanah Batak sejak tahun 1878 adalah...",
+        options: [
+          "Kekhawatiran terhadap ekspansi kekuasaan Belanda yang mengancam kedaulatan dan tatanan adat Batak",
+          "Perselisihan batas wilayah dagang antara Kerajaan Bakkara dengan Kesultanan Siak",
+          "Keinginan Sisingamangaraja XII untuk menguasai seluruh pelabuhan dagang di Pulau Jawa",
+          "Penolakan terhadap kedatangan pedagang rempah dari Maluku di kawasan Danau Toba"
+        ],
+        correctIndex: 0,
+        explanation: "Perlawanan Sisingamangaraja XII (1878–1907) dipicu oleh upaya Belanda memperluas wilayah kekuasaan (Pax Nederlandica) ke Tapanuli dan tanah Batak yang mengancam kedaulatan Kerajaan Bakkara serta tatanan sosial-budaya masyarakat Batak."
+      },
+      {
+        id: 27,
+        topic: "Perlawanan Bangsa Indonesia",
+        question: "Dalam tradisi hukum adat kerajaan-kerajaan di Bali pada abad ke-19, konsep hak tawan karang berarti...",
+        options: [
+          "Hak raja-raja Bali untuk menyita kapal beserta seluruh muatannya yang terdampar di perairan Bali",
+          "Kewajiban nelayan Bali menyerahkan seluruh hasil tangkapan ikan kepada kapal dagang Belanda",
+          "Hak pemerintah kolonial Belanda untuk memungut bea cukai di seluruh pelabuhan Pulau Bali",
+          "Perjanjian damai antara kerajaan Buleleng dan VOC untuk menjaga keamanan Selat Bali"
+        ],
+        correctIndex: 0,
+        explanation: "Hak Tawan Karang adalah hukum adat tradisional kerajaan-kerajaan di Bali yang memberikan hak kepada raja dan rakyat setempat untuk merampas/menyita kapal beserta seluruh isi dan awaknya yang karam atau terdampar di pesisir wilayah kerajaan tersebut. Penolakan raja Buleleng menghapus hak ini memicu Perang Puputan Jagaraga."
+      },
+      {
+        id: 28,
+        topic: "Pengaruh Kolonialisme",
+        question: "Kelompok kosakata dalam bahasa Indonesia berikut ini yang seluruhnya merupakan serapan dari bahasa Portugis akibat interaksi masa kolonial adalah...",
+        options: [
+          "Meja, bendera, sepatu, dan gereja",
+          "Kantor, polisi, kulkas, dan wortel",
+          "Buku, komputer, televisi, dan internet",
+          "Masjid, kursi, kertas, dan musyawarah"
+        ],
+        correctIndex: 0,
+        explanation: "Interaksi bangsa Indonesia dengan Portugis sejak abad ke-16 meninggalkan banyak kata serapan dalam bahasa Indonesia, di antaranya: meja (mesa), bendera (bandeira), sepatu (sapato), gereja (igreja), mentega (manteiga), dan jendela (janela). Sementara kantor dan polisi berasal dari bahasa Belanda."
+      },
+      {
+        id: 29,
+        topic: "Pengaruh Kolonialisme",
+        question: "Manifestasi gaya hidup kebarat-baratan (westernisasi) di kalangan bangsawan dan golongan terpelajar pribumi pada masa kolonial tampak pada kebiasaan...",
+        options: [
+          "Mengenakan setelan jas dan sepatu kulit dalam acara resmi serta menggunakan bahasa Belanda dalam pergaulan",
+          "Memakai pakaian adat daerah secara lengkap dalam setiap pertemuan dengan pejabat Eropa",
+          "Menolak seluruh bentuk pendidikan modern dan kembali ke sistem padepokan tradisional",
+          "Menggunakan aksara Jawa kuno dalam surat-menyurat administrasi pemerintahan kolonial"
+        ],
+        correctIndex: 0,
+        explanation: "Masuknya budaya Eropa memengaruhi gaya hidup kaum elite dan terpelajar pribumi, seperti berpakaian ala Eropa (jas, dasi, sepatu pantofel), mengadakan pesta dansa/jamuan makan ala Barat, serta berkomunikasi menggunakan bahasa Belanda sebagai simbol status sosial modern."
+      },
+      {
+        id: 30,
+        topic: "Pengaruh Kolonialisme",
+        question: "Warisan sistem hukum kolonial Belanda yang hingga kini masih menjadi bagian fundamental dalam sistem hukum modern di Indonesia adalah...",
+        options: [
+          "Kitab Undang-Undang Hukum Pidana (KUHP) dan Kitab Undang-Undang Hukum Perdata (KUHPerdata)",
+          "Hukum adat tawan karang dan sistem peradilan feodal berbasis kasta kerajaan",
+          "Undang-undang agraria yang memberikan hak penuh kepemilikan tanah kepada pengusaha asing",
+          "Sistem hukum militer darurat perang yang diberlakukan oleh Gubernur Jenderal Daendels"
+        ],
+        correctIndex: 0,
+        explanation: "Berdasarkan asas konkordansi pada masa kolonial, Belanda memberlakukan Wetboek van Strafrecht (yang menjadi KUHP) dan Burgerlijk Wetboek (yang menjadi KUHPerdata/BW) di Hindia Belanda. Keduanya diadopsi setelah kemerdekaan dan menjadi fondasi hukum modern di Indonesia."
+      },
+      {
+        id: 31,
+        topic: "Pengaruh Kolonialisme",
+        question: "Perubahan mendasar dalam kedudukan para bupati pada masa pemerintahan kolonial Belanda dibandingkan masa kerajaan tradisional adalah...",
+        options: [
+          "Bupati berubah status dari penguasa feodal otonom menjadi pegawai birokrasi kolonial yang digaji pemerintah",
+          "Bupati memperoleh kekuasaan militer penuh untuk menyatakan perang terhadap negara asing",
+          "Bupati dipilih secara langsung melalui pemilihan umum oleh seluruh rakyat di kabupaten",
+          "Bupati dibebaskan dari segala kewajiban melaporkan hasil pajak kepada pemerintah pusat"
+        ],
+        correctIndex: 0,
+        explanation: "Pada masa kerajaan tradisional, bupati adalah penguasa daerah yang otonom dan dihormati secara feodal. Sejak era Daendels dan pemerintah Hindia Belanda, bupati dimasukkan ke dalam struktur birokrasi modern (Pangreh Praja) sebagai pegawai negeri yang menerima gaji dan tunduk pada kontrol Residen Belanda."
+      },
+      {
+        id: 32,
+        topic: "Pengaruh Kolonialisme",
+        question: "Bentuk warisan sistem hubungan kerja modern yang mulai dikenal luas sejak masuknya perusahaan-perusahaan swasta besar pada masa kolonial adalah...",
+        options: [
+          "Hubungan kerja buruh upahan dengan sistem gaji rutin dan kontrak kerja tertulis",
+          "Sistem kerja rodi tanpa upah untuk membangun benteng pertahanan kerajaan",
+          "Sistem perbudakan turun-temurun yang berlaku di seluruh wilayah perkotaan",
+          "Sistem gotong royong komunal desa tanpa adanya pembagian tugas yang jelas"
+        ],
+        correctIndex: 0,
+        explanation: "Berkembangnya perkebunan swasta, pabrik gula, dan pertambangan sejak akhir abad ke-19 memperkenalkan sistem ekonomi uang dan hubungan industrial modern, yakni tenaga kerja buruh yang terikat kontrak kerja (seperti kuli kontrak) dan menerima upah/gaji secara periodik."
+      },
+      {
+        id: 33,
+        topic: "Pergerakan Nasional Indonesia",
+        question: "Istilah Eereschuld yang dikemukakan oleh C. Th. van Deventer dalam majalah De Gids tahun 1899 memiliki arti...",
+        options: [
+          "Utang kehormatan yang harus dibayar Belanda kepada rakyat Hindia Belanda atas kekayaan yang telah dikeruk",
+          "Kewajiban rakyat Hindia Belanda untuk melunasi seluruh biaya perang kemerdekaan Belanda",
+          "Pajak khusus yang dikenakan kepada pengusaha swasta asing yang membuka perkebunan di Sumatra",
+          "Perjanjian kerja sama militer antara Kerajaan Belanda dan kesultanan-kesultanan di Nusantara"
+        ],
+        correctIndex: 0,
+        explanation: "Dalam artikelnya berjudul 'Een Eereschuld' (Suatu Utang Kehormatan) tahun 1899, Van Deventer menyatakan bahwa kekayaan negeri Belanda berasal dari pengerukan sumber daya Hindia Belanda. Oleh karena itu, Belanda memiliki utang kehormatan yang harus dibayar melalui Trilogi Van Deventer: Irigasi, Imigrasi, dan Edukasi."
+      },
+      {
+        id: 34,
+        topic: "Pergerakan Nasional Indonesia",
+        question: "Dampak positif terpenting dari pelaksanaan Politik Etis di bidang edukasi terhadap lahirnya kesadaran nasional Indonesia adalah...",
+        options: [
+          "Lahirnya golongan terpelajar pribumi yang sadar akan nasib bangsanya dan memelopori pergerakan modern",
+          "Seluruh rakyat pribumi di pelosok desa dapat mengenyam pendidikan tinggi secara gratis",
+          "Hilangnya praktik diskriminasi rasial antara warga Eropa dan penduduk pribumi",
+          "Terbukanya jabatan Gubernur Jenderal Hindia Belanda untuk diisi oleh tokoh pribumi"
+        ],
+        correctIndex: 0,
+        explanation: "Meskipun penyelenggaraan pendidikan kolonial awalnya bertujuan mencetak tenaga administrasi murah, program edukasi Politik Etis justru melahirkan golongan cendekiawan/terpelajar pribumi (seperti pelajar STOVIA) yang melek politik, kritis terhadap penjajahan, dan menjadi motor penggerak Pergerakan Nasional."
+      },
+      {
+        id: 35,
+        topic: "Pergerakan Nasional Indonesia",
+        question: "Organisasi pergerakan nasional yang berhaluan nonkooperatif memiliki ciri perjuangan berupa...",
+        options: [
+          "Menolak bekerja sama dengan pemerintah kolonial dan tidak bersedia duduk dalam lembaga buatan Belanda",
+          "Mengirimkan wakil-wakilnya untuk aktif berunding dalam Dewan Rakyat (Volksraad)",
+          "Menerima subsidi dana operasional dari Gubernur Jenderal untuk memajukan pendidikan",
+          "Meminta bantuan militer kepada pemerintah kolonial guna menumpas organisasi pesaing"
+        ],
+        correctIndex: 0,
+        explanation: "Strategi nonkooperatif berarti menolak segala bentuk kerja sama dengan pemerintah kolonial Belanda, termasuk menolak menjadi anggota Volksraad (Dewan Rakyat), karena meyakini kemerdekaan hanya dapat dicapai melalui kekuatan bangsa sendiri (zelfhelp)."
+      },
+      {
+        id: 36,
+        topic: "Pergerakan Nasional Indonesia",
+        question: "Jika dibandingkan dengan pergerakan nasional abad ke-20, perlawanan bangsa Indonesia sepanjang abad ke-19 memiliki ciri khas yaitu...",
+        options: [
+          "Mengandalkan perlawanan fisik bersenjata yang terfokus pada wilayah tertentu",
+          "Menggunakan media surat kabar dan rapat akbar untuk menyebarkan ide nasionalisme",
+          "Dipimpin oleh organisasi modern dengan struktur kepengurusan yang teratur",
+          "Menuntut kemerdekaan penuh Indonesia melalui jalur diplomasi internasional"
+        ],
+        correctIndex: 0,
+        explanation: "Perlawanan abad ke-19 (seperti Perang Diponegoro, Padri, Aceh) bertumpu pada perlawanan fisik bersenjata di daerah masing-masing. Memasuki abad ke-20 (sejak 1908), pola perjuangan berubah menggunakan organisasi modern, pendidikan, pers, dan persatuan nasional."
+      },
+      {
+        id: 37,
+        topic: "Pergerakan Nasional Indonesia",
+        question: "Berikut ini yang termasuk kelompok faktor pendorong lahirnya nasionalisme Indonesia yang berasal dari dalam negeri (internal) adalah...",
+        options: [
+          "Penderitaan rakyat akibat penjajahan, kenangan kejayaan masa lampau, dan munculnya golongan terpelajar",
+          "Kemenangan Jepang atas Rusia tahun 1905, Revolusi Cina 1911, dan gerakan Pan-Islamisme",
+          "Berkembangnya paham liberalisme di Eropa, Revolusi Prancis, dan gerakan Mahatma Gandhi di India",
+          "Kebangkitan nasionalisme Filipina di bawah Jose Rizal dan masuknya paham Marxisme dari Eropa"
+        ],
+        correctIndex: 0,
+        explanation: "Faktor internal lahirnya nasionalisme Indonesia meliputi: (1) penderitaan akibat penindasan kolonial yang menimbulkan rasa senasib sepenanggungan, (2) kenangan kejayaan masa lampau (Sriwijaya & Majapahit), dan (3) lahirnya kaum terpelajar. Pilihan lain adalah faktor eksternal."
+      },
+      {
+        id: 38,
+        topic: "Pergerakan Nasional Indonesia",
+        question: "Faktor internal spesifik yang berperan sebagai katalisator langsung dalam menyatukan kesadaran bahwa masyarakat dari berbagai daerah memiliki nasib yang sama adalah...",
+        options: [
+          "Perasaan senasib sepenanggungan akibat diskriminasi dan eksploitasi kolonial yang dirasakan secara luas",
+          "Keberhasilan tentara Kekaisaran Jepang mengalahkan armada Rusia di Selat Tsushima",
+          "Diterbitkannya buku Max Havelaar oleh Douwes Dekker di negeri Belanda",
+          "Pembukaan Terusan Suez yang memudahkan arus pelayaran dari Eropa ke Asia"
+        ],
+        correctIndex: 0,
+        explanation: "Penjajahan, eksploitasi ekonomi, dan diskriminasi rasial yang dilakukan pemerintah kolonial Belanda di berbagai penjuru Nusantara melahirkan kesadaran kolektif bahwa penduduk dari Sabang sampai Merauke mengalami penderitaan yang sama (perasaan senasib sepenanggungan), yang menjadi ikatan batin utama nasionalisme."
+      },
+      {
+        id: 39,
+        topic: "Pergerakan Nasional Indonesia",
+        question: "Organisasi pergerakan yang didirikan pada tanggal 20 Mei 1908 oleh para pelajar STOVIA dan dipandang sebagai tonggak awal Kebangkitan Nasional adalah...",
+        options: [
+          "Budi Utomo",
+          "Sarekat Islam",
+          "Indische Partij",
+          "Perhimpunan Indonesia"
+        ],
+        correctIndex: 0,
+        explanation: "Budi Utomo didirikan pada 20 Mei 1908 oleh Dr. Sutomo bersama para mahasiswa STOVIA (Sekolah Dokter Bumiputra) atas gagasan dr. Wahidin Sudirohusodo. Karena merupakan organisasi modern pertama di Indonesia, tanggal berdirinya diperingati sebagai Hari Kebangkitan Nasional."
+      },
+      {
+        id: 40,
+        topic: "Pergerakan Nasional Indonesia",
+        question: "Peran strategis golongan terpelajar dalam pergerakan nasional Indonesia pada awal abad ke-20 adalah...",
+        options: [
+          "Mengubah pola perjuangan dari perlawanan fisik kedaerahan menjadi perjuangan melalui organisasi modern dan media pers",
+          "Memimpin langsung pasukan bersenjata untuk menyerang markas militer Belanda di Batavia",
+          "Mengumpulkan dana dari para pengusaha Eropa untuk membeli kapal perang modern",
+          "Menggantikan peran para raja tradisional dalam memungut pajak tanah dari rakyat desa"
+        ],
+        correctIndex: 0,
+        explanation: "Golongan terpelajar menyadari bahwa perlawanan fisik yang terpecah-pecah selalu gagal menghadapi teknologi militer Belanda. Mereka memelopori strategi baru yang lebih terorganisasi melalui pendirian perkumpulan/partai politik, sekolah kebangsaan, kongres, dan penerbitan surat kabar."
+      },
+      {
+        id: 41,
+        topic: "Pergerakan Nasional Indonesia",
+        question: "Karakter inklusif dari Indische Partij yang didirikan oleh Douwes Dekker, Tjipto Mangoenkoesoemo, dan Suwardi Suryaningrat tercermin dalam gagasan...",
+        options: [
+          "Nasionalisme Hindia yang merangkul semua golongan penduduk tanpa membedakan suku, agama, maupun keturunan",
+          "Perjuangan khusus untuk memajukan kebudayaan dan pendidikan kalangan bangsawan Jawa saja",
+          "Pembentukan negara Islam yang berlandaskan pada solidaritas pedagang pribumi Muslim",
+          "Pelestarian adat istiadat kerajaan tradisional di wilayah Sumatra dan Kalimantan"
+        ],
+        correctIndex: 0,
+        explanation: "Indische Partij (didirikan 25 Desember 1912 oleh Tiga Serangkai) merupakan partai politik pertama yang secara tegas bertujuan mencapai kemerdekaan Hindia (Indonesia) dengan mengusung paham Indisch Nationalisme—menyatukan semua orang yang mencintai tanah air Hindia tanpa memandang ras, suku, keturunan (termasuk Indo-Eropa), maupun agama."
+      },
+      {
+        id: 42,
+        topic: "Pergerakan Nasional Indonesia",
+        question: "Pasangan organisasi pergerakan nasional berikut ini yang sama-sama mencerminkan corak perjuangan radikal dan nonkooperatif adalah...",
+        options: [
+          "Partai Nasional Indonesia (PNI) dan Perhimpunan Indonesia (PI)",
+          "Budi Utomo dan Partai Indonesia Raya (Parindra)",
+          "Gerakan Rakyat Indonesia (Gerindo) dan Gabungan Politik Indonesia (GAPI)",
+          "Sarekat Dagang Islam (SDI) dan Muhammadiyah"
+        ],
+        correctIndex: 0,
+        explanation: "Perhimpunan Indonesia (PI) di Belanda dan Partai Nasional Indonesia (PNI) yang dipimpin Ir. Soekarno sama-sama berhaluan radikal dan nonkooperatif: menuntut kemerdekaan penuh Indonesia secara tegas dan menolak bekerja sama atau duduk dalam lembaga kolonial."
+      },
+      {
+        id: 43,
+        topic: "Pergerakan Nasional Indonesia",
+        question: "Strategi utama Partai Nasional Indonesia (PNI) di bawah pimpinan Ir. Soekarno dalam menghadapi kekuasaan kolonial Belanda adalah...",
+        options: [
+          "Berdiri di atas kaki sendiri (zelfhelp), nonkooperatif, dan menggalang kekuatan massa rakyat",
+          "Mengirim petisi permohonan otonomi terbatas kepada Ratu Wilhelmina di Belanda",
+          "Bekerja sama dengan pemerintah kolonial melalui keanggotaan aktif di Volksraad",
+          "Membatasi keanggotaan partai hanya untuk kalangan sarjana lulusan perguruan tinggi"
+        ],
+        correctIndex: 0,
+        explanation: "PNI (berdiri 4 Juli 1927) menjalankan asas marhaenisme dengan tiga pokok strategi: zelfhelp (berdiri di atas kaki sendiri), nonkooperatif (tidak bekerja sama dengan penjajah), dan machtsvorming (pembentukan kekuatan massa rakyat melalui rapat-rapat akbar)."
+      },
+      {
+        id: 44,
+        topic: "Pergerakan Nasional Indonesia",
+        question: "Perubahan nama organisasi mahasiswa di Belanda dari Indische Vereeniging menjadi Perhimpunan Indonesia (PI) pada tahun 1925 memiliki makna penting karena...",
+        options: [
+          "Menegaskan identitas kebangsaan Indonesia sebagai tujuan politik serta melepaskan istilah kolonial 'Hindia'",
+          "Menunjukkan kesetiaan para mahasiswa pribumi terhadap Kerajaan Belanda di Eropa",
+          "Mengubah fokus organisasi dari kegiatan politik menjadi perkumpulan olahraga mahasiswa",
+          "Menyesuaikan nama organisasi dengan peraturan baru yang dikeluarkan oleh parlemen Inggris"
+        ],
+        correctIndex: 0,
+        explanation: "Pada awal 1925 (setelah sempat bernama Indonesische Vereeniging pada 1922), organisasi mahasiswa Indonesia di Belanda resmi memakai nama Indonesia: Perhimpunan Indonesia (PI) dengan majalah Indonesia Merdeka. Penggunaan nama 'Indonesia' merupakan pernyataan sikap politik tegas untuk memerdekakan bangsa Indonesia."
+      },
+      {
+        id: 45,
+        topic: "Pergerakan Nasional Indonesia",
+        question: "Faktor utama yang menyebabkan sebagian organisasi pergerakan nasional beralih ke jalur radikal dan nonkooperatif pada dekade 1920-an adalah...",
+        options: [
+          "Kekecewaan terhadap janji November (November Belofte) Belanda yang diingkari serta sikap represif kolonial",
+          "Dukungan penuh dari Gubernur Jenderal Hindia Belanda agar partai politik menuntut kemerdekaan",
+          "Berakhirnya kekuasaan Belanda di Nusantara setelah dikalahkan oleh pasukan Sekutu",
+          "Melimpahnya bantuan dana dari pemerintah kolonial bagi partai-partai yang bersikap keras"
+        ],
+        correctIndex: 0,
+        explanation: "Pada November 1918, Gubernur Jenderal van Limburg Stirum menjanjikan pembaruan ketatanegaraan dan perluasan wewenang Volksraad (November Belofte). Namun setelah situasi di Eropa aman, janji itu diingkari dan pemerintah kolonial justru semakin reaksioner dan represif, memicu kaum pergerakan beralih ke jalur radikal nonkooperatif."
+      },
+      {
+        id: 46,
+        topic: "Pergerakan Nasional Indonesia",
+        question: "Karakteristik utama organisasi pergerakan nasional pada fase radikal (sekitar 1920–1930) ditunjukkan oleh sikap...",
+        options: [
+          "Tegas menuntut kemerdekaan penuh Indonesia dan menolak duduk dalam lembaga perwakilan bentukan Belanda",
+          "Fokus pada kegiatan pelestarian seni budaya daerah dan pengajaran bahasa Belanda",
+          "Meminta pemerintah kolonial menambah jumlah kursi perwakilan pribumi di Volksraad",
+          "Menghindari pembicaraan politik dan hanya bergerak di bidang koperasi simpan pinjam"
+        ],
+        correctIndex: 0,
+        explanation: "Pada periode radikal (1920-an), organisasi seperti PKI, PI, dan PNI tidak lagi sekadar menuntut perbaikan nasib atau otonomi, melainkan secara terbuka menuntut kemerdekaan Indonesia penuh (Indonesia Merdeka Sekarang!) dan menolak berpartisipasi di Volksraad."
+      },
+      {
+        id: 47,
+        topic: "Pergerakan Nasional Indonesia",
+        question: "Menghadapi pengawasan ketat dan penangkapan tokoh-tokoh pergerakan oleh pemerintah kolonial pada dekade 1930-an, organisasi pergerakan pada fase bertahan (survival) menyesuaikan strateginya dengan cara...",
+        options: [
+          "Mengubah taktik menjadi kooperatif dan memanfaatkan Volksraad sebagai mimbar perjuangan konstitusional",
+          "Membubarkan seluruh organisasi pergerakan dan menghentikan segala aktivitas kebangsaan",
+          "Melancarkan pemberontakan bersenjata serentak di seluruh kota besar di Pulau Jawa",
+          "Memindahkan seluruh markas besar partai politik dari Indonesia ke negeri Belanda"
+        ],
+        correctIndex: 0,
+        explanation: "Pada masa Gubernur Jenderal de Jonge (1930-an), pemerintah kolonial bertindak sangat keras (menangkap Soekarno, Hatta, Sjahrir, serta memberlakukan larangan berkumpul/vergaderverbod). Agar organisasi tidak dibubarkan dan perjuangan tetap hidup, kaum pergerakan beralih ke taktik kooperatif-moderat dengan memanfaatkan Volksraad."
+      },
+      {
+        id: 48,
+        topic: "Pergerakan Nasional Indonesia",
+        question: "Contoh organisasi pergerakan nasional yang menempuh jalur kooperatif dan memanfaatkan lembaga Volksraad untuk menyuarakan aspirasi rakyat adalah...",
+        options: [
+          "Partai Indonesia Raya (Parindra) dan Gerakan Rakyat Indonesia (Gerindo)",
+          "Partai Nasional Indonesia (PNI) dan Partai Komunis Indonesia (PKI)",
+          "Indische Partij (IP) dan Perhimpunan Indonesia (PI)",
+          "Partai Indonesia (Partindo) dan Pendidikan Nasional Indonesia (PNI Baru)"
+        ],
+        correctIndex: 0,
+        explanation: "Parindra (dipimpin Dr. Sutomo, Thamrin) dan Gerindo (dipimpin Amir Sjarifuddin, Sartono, A.K. Gani) adalah dua partai utama pada dekade 1930-an yang menempuh taktik kooperatif dengan duduk di Volksraad (misalnya melalui Petisi Sutarjo dan pembentukan GAPI menuntut 'Indonesia Berparlemen')."
+      },
+      {
+        id: 49,
+        topic: "Pergerakan Nasional Indonesia",
+        question: "Kontribusi penting penyelenggaraan Kongres Pemuda I tahun 1926 terhadap keberhasilan Kongres Pemuda II tahun 1928 adalah...",
+        options: [
+          "Meletakkan dasar gagasan persatuan organisasi pemuda kedaerahan dan mempopulerkan bahasa persatuan",
+          "Menetapkan teks proklamasi kemerdekaan Indonesia yang dibacakan di Batavia",
+          "Membubarkan seluruh organisasi pemuda daerah dan menggantinya dengan partai politik",
+          "Menyusun rancangan undang-undang dasar negara kesatuan Republik Indonesia"
+        ],
+        correctIndex: 0,
+        explanation: "Kongres Pemuda I (30 April–2 Mei 1926) yang diketuai M. Tabrani memang belum berhasil meleburkan organisasi pemuda kedaerahan (Jong Java, Jong Sumatranen Bond, dll.), namun berhasil menanamkan kesadaran pentingnya fusi/persatuan nasional serta menyepakati pentingnya bahasa persatuan (bahasa Melayu/Indonesia) yang kemudian diikrarkan pada Kongres Pemuda II tahun 1928."
+      },
+      {
+        id: 50,
+        topic: "Pergerakan Nasional Indonesia",
+        question: "Penerapan nilai-nilai Sumpah Pemuda dalam konteks kehidupan berbangsa di era digital saat ini paling tepat diwujudkan melalui sikap...",
+        options: [
+          "Menggunakan bahasa Indonesia yang baik di ruang digital serta menolak penyebaran hoaks dan ujaran kebencian berbau SARA",
+          "Mengutamakan penggunaan bahasa asing dalam setiap komunikasi agar terlihat lebih modern dan terpelajar",
+          "Membentuk kelompok media sosial eksklusif yang hanya menerima anggota dari suku dan daerah yang sama",
+          "Menyebarkan informasi viral secara cepat tanpa perlu memeriksa kebenaran sumber beritanya terlebih dahulu"
+        ],
+        correctIndex: 0,
+        explanation: "Nilai inti Sumpah Pemuda adalah persatuan bangsa, cinta tanah air, dan menjunjung tinggi bahasa persatuan (bahasa Indonesia). Di era digital, hal ini diwujudkan dengan menjaga persatuan di dunia maya (anti-hoaks dan anti-SARA) serta bangga menggunakan bahasa Indonesia yang baik dan santun."
+      }
+    ];
+
+    /**
+     * STORAGE KEYS
+     */
+    const STORAGE_KEYS = {
+      THEME: 'sejarah_xi_theme',
+      ACTIVE_SESSION: 'sejarah_xi_active_session_v1',
+      HISTORY: 'sejarah_xi_history_v1'
+    };
+
+    /**
+     * APPLICATION STATE
+     */
+    let activeSession = null; // { mode, hasTimer, remainingSeconds, currentIndex, answers: { [qIndex]: optionIndex }, flags: { [qIndex]: boolean }, startedAt }
+    let timerInterval = null;
+    let currentMapContext = 'quiz'; // 'quiz' or 'review'
+
+    // Review State
+    let currentReviewRecord = null;
+    let currentReviewFilter = 'all'; // 'all', 'wrong', 'flagged', 'correct', 'skipped'
+    let currentReviewFilteredIndices = []; // array of question indices (0..49)
+    let currentReviewStep = 0; // index within currentReviewFilteredIndices
+
+    /**
+     * INITIALIZATION ON PAGE LOAD
+     */
+    document.addEventListener('DOMContentLoaded', () => {
+      initTheme();
+      updateHistoryBadge();
+      checkExistingActiveSession();
+      showScreen('home');
+    });
+
+    /**
+     * THEME MANAGEMENT (DARK / LIGHT)
+     */
+    function initTheme() {
+      const savedTheme = localStorage.getItem(STORAGE_KEYS.THEME);
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const isDark = savedTheme ? savedTheme === 'dark' : prefersDark;
+      applyTheme(isDark);
+    }
+
+    function toggleTheme() {
+      const isCurrentlyDark = document.documentElement.classList.contains('dark');
+      applyTheme(!isCurrentlyDark);
+    }
+
+    function applyTheme(isDark) {
+      const htmlEl = document.documentElement;
+      const iconEl = document.getElementById('theme-icon');
+      if (isDark) {
+        htmlEl.classList.add('dark');
+        htmlEl.classList.remove('light');
+        iconEl.className = 'fas fa-sun text-sm sm:text-base';
+        localStorage.setItem(STORAGE_KEYS.THEME, 'dark');
+      } else {
+        htmlEl.classList.remove('dark');
+        htmlEl.classList.add('light');
+        iconEl.className = 'fas fa-moon text-sm sm:text-base';
+        localStorage.setItem(STORAGE_KEYS.THEME, 'light');
+      }
+    }
+
+    /**
+     * SCREEN NAVIGATION
+     */
+    function showScreen(screenName) {
+      const screens = ['home', 'quiz', 'history', 'review'];
+      screens.forEach(s => {
+        const el = document.getElementById(`screen-${s}`);
+        if (el) el.classList.toggle('hidden', s !== screenName);
+      });
+
+      // Manage Timer Badge Visibility
+      const timerBadge = document.getElementById('header-timer-badge');
+      if (screenName === 'quiz' && activeSession && activeSession.hasTimer) {
+        timerBadge.classList.remove('hidden');
+        timerBadge.classList.add('flex');
+      } else {
+        timerBadge.classList.add('hidden');
+        timerBadge.classList.remove('flex');
+      }
+
+      if (screenName === 'home') {
+        stopTimer();
+        checkExistingActiveSession();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function handleHeaderHomeClick() {
+      if (!document.getElementById('screen-quiz').classList.contains('hidden') && activeSession) {
+        // Save session and go home smoothly
+        saveActiveSession();
+        stopTimer();
+        showToast('Sesi otomatis tersimpan. Kamu bisa melanjutkannya kapan saja.');
+      }
+      showScreen('home');
+    }
+
+    /**
+     * ACTIVE SESSION MANAGEMENT (START, RESUME, AUTO-SAVE)
+     */
+    function checkExistingActiveSession() {
+      const raw = localStorage.getItem(STORAGE_KEYS.ACTIVE_SESSION);
+      const banner = document.getElementById('resume-banner');
+      if (!raw) {
+        banner.classList.add('hidden');
+        return;
+      }
+
+      try {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed.currentIndex === 'number') {
+          const answeredCount = Object.keys(parsed.answers || {}).length;
+          const flaggedCount = Object.values(parsed.flags || {}).filter(Boolean).length;
+          const modeLabel = parsed.mode === 'practice' ? 'Mode Latihan' : 'Simulasi Ujian';
+          const timeInfo = parsed.hasTimer ? ` &bull; Sisa waktu ${formatTime(parsed.remainingSeconds)}` : '';
+          document.getElementById('resume-details').innerHTML =
+            `${modeLabel} &bull; Terjawab <strong>${answeredCount}/50</strong> &bull; Ragu-ragu: <strong>${flaggedCount}</strong>${timeInfo}`;
+          banner.classList.remove('hidden');
+        } else {
+          banner.classList.add('hidden');
+        }
+      } catch (e) {
+        banner.classList.add('hidden');
+      }
+    }
+
+    function discardActiveSession() {
+      localStorage.removeItem(STORAGE_KEYS.ACTIVE_SESSION);
+      activeSession = null;
+      document.getElementById('resume-banner').classList.add('hidden');
+      showToast('Sesi sebelumnya telah dihapus.');
+    }
+
+    function startNewQuiz(mode, hasTimer) {
+      stopTimer();
+      activeSession = {
+        mode: mode, // 'practice' | 'exam'
+        hasTimer: Boolean(hasTimer),
+        remainingSeconds: 60 * 60, // 60 minutes = 3600 seconds
+        currentIndex: 0,
+        answers: {},
+        flags: {},
+        startedAt: new Date().toISOString()
+      };
+      saveActiveSession();
+      enterQuizScreen();
+    }
+
+    function resumeQuizSession() {
+      const raw = localStorage.getItem(STORAGE_KEYS.ACTIVE_SESSION);
+      if (!raw) return;
+      try {
+        activeSession = JSON.parse(raw);
+        enterQuizScreen();
+      } catch (e) {
+        showToast('Gagal memuat sesi tersimpan.');
+      }
+    }
+
+    function saveActiveSession() {
+      if (!activeSession) return;
+      try {
+        localStorage.setItem(STORAGE_KEYS.ACTIVE_SESSION, JSON.stringify(activeSession));
+      } catch (e) {
+        console.error('LocalStorage save error:', e);
+      }
+    }
+
+    function enterQuizScreen() {
+      showScreen('quiz');
+      const modeBadge = document.getElementById('quiz-mode-badge');
+      if (activeSession.mode === 'practice') {
+        modeBadge.textContent = 'Mode Latihan';
+        modeBadge.className = 'px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300 shrink-0';
+      } else {
+        modeBadge.textContent = 'Simulasi Ujian';
+        modeBadge.className = 'px-2.5 py-1 rounded-lg text-xs font-bold bg-brand-100 text-brand-700 dark:bg-brand-950 dark:text-brand-300 shrink-0';
+      }
+
+      if (activeSession.hasTimer) {
+        startTimer();
+      }
+      renderCurrentQuestion();
+    }
+
+    /**
+     * TIMER LOGIC (60 MINUTES COUNTDOWN)
+     */
+    function startTimer() {
+      stopTimer();
+      updateTimerDisplay();
+      timerInterval = setInterval(() => {
+        if (!activeSession || !activeSession.hasTimer) {
+          stopTimer();
+          return;
+        }
+        activeSession.remainingSeconds -= 1;
+        if (activeSession.remainingSeconds <= 0) {
+          activeSession.remainingSeconds = 0;
+          updateTimerDisplay();
+          stopTimer();
+          showToast('Waktu ujian 60 menit telah habis! Jawaban dikumpulkan otomatis.');
+          finalizeAndSubmitQuiz();
+          return;
+        }
+        updateTimerDisplay();
+        // Auto-save every 5 seconds to reduce storage writes while keeping accurate time
+        if (activeSession.remainingSeconds % 5 === 0) {
+          saveActiveSession();
+        }
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    function updateTimerDisplay() {
+      if (!activeSession) return;
+      const timerText = document.getElementById('header-timer-text');
+      const timerBadge = document.getElementById('header-timer-badge');
+      timerText.textContent = formatTime(activeSession.remainingSeconds);
+
+      // Urgent red styling when under 5 minutes
+      if (activeSession.remainingSeconds <= 300) {
+        timerBadge.className = 'flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-rose-100 dark:bg-rose-950/80 border border-rose-300 dark:border-rose-800 text-rose-700 dark:text-rose-300 font-mono text-xs sm:text-sm font-bold animate-pulse';
+      } else {
+        timerBadge.className = 'flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-800 text-amber-700 dark:text-amber-300 font-mono text-xs sm:text-sm font-bold';
+      }
+    }
+
+    function formatTime(totalSeconds) {
+      const mins = Math.floor(totalSeconds / 60);
+      const secs = totalSeconds % 60;
+      return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    }
+
+    /**
+     * RENDER CURRENT QUESTION IN ACTIVE QUIZ
+     */
+    function renderCurrentQuestion() {
+      if (!activeSession) return;
+      const idx = activeSession.currentIndex;
+      const q = QUESTIONS_DATA[idx];
+      const userAnswer = activeSession.answers[idx];
+      const isFlagged = Boolean(activeSession.flags[idx]);
+      const isPractice = activeSession.mode === 'practice';
+      const hasAnswered = userAnswer !== undefined;
+
+      // Update Progress & Header Info
+      const answeredTotal = Object.keys(activeSession.answers).length;
+      document.getElementById('quiz-answered-count').textContent = answeredTotal;
+      document.getElementById('quiz-progress-bar').style.width = `${((idx + 1) / QUESTIONS_DATA.length) * 100}%`;
+      document.getElementById('quiz-q-number').textContent = q.id;
+      document.getElementById('quiz-topic-label').textContent = q.topic;
+      document.getElementById('quiz-q-text').textContent = q.question;
+
+      // Flag Indicator & Bottom Flag Button State
+      const flagBadge = document.getElementById('quiz-flag-indicator');
+      const flagBtn = document.getElementById('btn-quiz-flag');
+      if (isFlagged) {
+        flagBadge.classList.remove('hidden');
+        flagBadge.classList.add('inline-flex');
+        flagBtn.className = 'py-2.5 px-2 sm:px-4 rounded-xl border border-amber-400 bg-amber-400 text-slate-950 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-1.5 shadow-xs transition';
+      } else {
+        flagBadge.classList.add('hidden');
+        flagBadge.classList.remove('inline-flex');
+        flagBtn.className = 'py-2.5 px-2 sm:px-4 rounded-xl border border-slate-300 dark:border-slate-700 bg-white hover:bg-amber-50 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition';
+      }
+
+      // Render Options A, B, C, D
+      const optionsContainer = document.getElementById('quiz-options-container');
+      optionsContainer.innerHTML = '';
+      const letters = ['A', 'B', 'C', 'D'];
+
+      q.options.forEach((optText, optIdx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.onclick = () => selectOption(optIdx);
+
+        let cardClass = 'w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 transition flex items-start gap-3 group ';
+        let badgeClass = 'w-7 h-7 sm:w-8 sm:h-8 rounded-xl flex items-center justify-center text-xs sm:text-sm font-extrabold shrink-0 transition ';
+        let statusIcon = '';
+
+        if (isPractice && hasAnswered) {
+          // Practice mode immediate feedback
+          if (optIdx === q.correctIndex) {
+            cardClass += 'border-emerald-500 bg-emerald-50/80 dark:bg-emerald-950/40 text-emerald-950 dark:text-emerald-100';
+            badgeClass += 'bg-emerald-600 text-white';
+            statusIcon = '<i class="fas fa-check-circle text-emerald-600 dark:text-emerald-400 text-base sm:text-lg ml-auto shrink-0 self-center"></i>';
+          } else if (optIdx === userAnswer) {
+            cardClass += 'border-rose-500 bg-rose-50/80 dark:bg-rose-950/40 text-rose-950 dark:text-rose-100';
+            badgeClass += 'bg-rose-600 text-white';
+            statusIcon = '<i class="fas fa-times-circle text-rose-600 dark:text-rose-400 text-base sm:text-lg ml-auto shrink-0 self-center"></i>';
+          } else {
+            cardClass += 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 opacity-65';
+            badgeClass += 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400';
+          }
+        } else {
+          // Exam mode OR unanswered practice mode
+          if (optIdx === userAnswer) {
+            cardClass += 'border-brand-600 bg-brand-50/80 dark:bg-brand-950/40 text-brand-950 dark:text-white shadow-xs';
+            badgeClass += 'bg-brand-600 text-white';
+          } else {
+            cardClass += 'border-slate-200 dark:border-slate-800 bg-white hover:border-brand-300 dark:bg-slate-900 dark:hover:border-brand-700 text-slate-700 dark:text-slate-200';
+            badgeClass += 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 group-hover:bg-brand-100 dark:group-hover:bg-brand-950 group-hover:text-brand-700 dark:group-hover:text-brand-300';
+          }
+        }
+
+        btn.className = cardClass;
+        btn.innerHTML = `
+          <span class="${badgeClass}">${letters[optIdx]}</span>
+          <span class="text-xs sm:text-sm md:text-[15px] font-medium leading-relaxed pt-0.5 break-words flex-1">${escapeHtml(optText)}</span>
+          ${statusIcon}
+        `;
+        optionsContainer.appendChild(btn);
+      });
+
+      // Explanation Box in Practice Mode
+      const expBox = document.getElementById('quiz-explanation-box');
+      if (isPractice && hasAnswered) {
+        document.getElementById('quiz-explanation-text').textContent = q.explanation;
+        expBox.classList.remove('hidden');
+      } else {
+        expBox.classList.add('hidden');
+      }
+
+      // Bottom Prev / Next Buttons
+      document.getElementById('btn-quiz-prev').disabled = idx === 0;
+      const nextLabel = document.getElementById('btn-quiz-next-label');
+      const nextIcon = document.getElementById('btn-quiz-next-icon');
+      const nextBtn = document.getElementById('btn-quiz-next');
+
+      if (idx === QUESTIONS_DATA.length - 1) {
+        nextLabel.textContent = 'Selesai';
+        nextIcon.className = 'fas fa-check';
+        nextBtn.className = 'py-2.5 px-2 sm:px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 shadow-sm transition';
+      } else {
+        nextLabel.textContent = 'Next';
+        nextIcon.className = 'fas fa-chevron-right';
+        nextBtn.className = 'py-2.5 px-2 sm:px-4 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 shadow-sm transition';
+      }
+    }
+
+    function selectOption(optIdx) {
+      if (!activeSession) return;
+      const idx = activeSession.currentIndex;
+
+      // In Practice mode, lock answer once chosen so user reads feedback cleanly (or allow re-click if desired? Locking prevents cheating instant feedback)
+      if (activeSession.mode === 'practice' && activeSession.answers[idx] !== undefined) {
+        return;
+      }
+
+      activeSession.answers[idx] = optIdx;
+      saveActiveSession();
+      renderCurrentQuestion();
+    }
+
+    function toggleFlagCurrentQuestion() {
+      if (!activeSession) return;
+      const idx = activeSession.currentIndex;
+      activeSession.flags[idx] = !activeSession.flags[idx];
+      saveActiveSession();
+      renderCurrentQuestion();
+      showToast(activeSession.flags[idx] ? `Soal #${idx + 1} ditandai Ragu-ragu` : `Tanda Ragu-ragu pada Soal #${idx + 1} dihapus`);
+    }
+
+    function navigateQuestion(delta) {
+      if (!activeSession) return;
+      const nextIdx = activeSession.currentIndex + delta;
+      if (nextIdx >= 0 && nextIdx < QUESTIONS_DATA.length) {
+        activeSession.currentIndex = nextIdx;
+        saveActiveSession();
+        renderCurrentQuestion();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function handleNextOrFinish() {
+      if (!activeSession) return;
+      if (activeSession.currentIndex === QUESTIONS_DATA.length - 1) {
+        openSubmitConfirmModal();
+      } else {
+        navigateQuestion(1);
+      }
+    }
+
+    /**
+     * SUBMIT & HISTORY SAVING
+     */
+    function openSubmitConfirmModal() {
+      if (!activeSession) return;
+      const answeredCount = Object.keys(activeSession.answers).length;
+      const unansweredCount = QUESTIONS_DATA.length - answeredCount;
+      const flaggedCount = Object.values(activeSession.flags).filter(Boolean).length;
+
+      document.getElementById('confirm-stat-answered').textContent = answeredCount;
+      document.getElementById('confirm-stat-unanswered').textContent = unansweredCount;
+      document.getElementById('confirm-stat-flagged').textContent = flaggedCount;
+
+      const msgEl = document.getElementById('confirm-message');
+      if (unansweredCount > 0 || flaggedCount > 0) {
+        msgEl.textContent = `Masih ada ${unansweredCount} soal belum dijawab dan ${flaggedCount} soal ditandai ragu-ragu. Yakin ingin mengakhiri dan melihat hasil?`;
+      } else {
+        msgEl.textContent = 'Semua 50 soal sudah terjawab! Kumpulkan sekarang untuk melihat skor dan pembahasan lengkap.';
+      }
+
+      const actionBtn = document.getElementById('confirm-action-btn');
+      actionBtn.onclick = () => {
+        closeConfirmModal();
+        finalizeAndSubmitQuiz();
+      };
+
+      document.getElementById('modal-confirm').classList.remove('hidden');
+    }
+
+    function closeConfirmModal() {
+      document.getElementById('modal-confirm').classList.add('hidden');
+    }
+
+    function finalizeAndSubmitQuiz() {
+      if (!activeSession) return;
+      stopTimer();
+
+      let correctCount = 0;
+      let wrongCount = 0;
+      let skippedCount = 0;
+      let flaggedCount = 0;
+
+      const details = QUESTIONS_DATA.map((q, idx) => {
+        const userAns = activeSession.answers[idx];
+        const isFlagged = Boolean(activeSession.flags[idx]);
+        if (isFlagged) flaggedCount++;
+
+        let status = 'skipped';
+        if (userAns === undefined || userAns === null) {
+          skippedCount++;
+          status = 'skipped';
+        } else if (userAns === q.correctIndex) {
+          correctCount++;
+          status = 'correct';
+        } else {
+          wrongCount++;
+          status = 'wrong';
+        }
+
+        return {
+          questionIndex: idx,
+          userAnswer: userAns !== undefined ? userAns : null,
+          isFlagged: isFlagged,
+          status: status
+        };
+      });
+
+      const score = Math.round((correctCount / QUESTIONS_DATA.length) * 100);
+      const record = {
+        id: 'hist_' + Date.now(),
+        completedAt: new Date().toISOString(),
+        mode: activeSession.mode,
+        hasTimer: activeSession.hasTimer,
+        score: score,
+        correctCount: correctCount,
+        wrongCount: wrongCount,
+        skippedCount: skippedCount,
+        flaggedCount: flaggedCount,
+        details: details
+      };
+
+      // Save to History array in localStorage
+      const historyList = getHistoryList();
+      historyList.unshift(record);
+      localStorage.setItem(STORAGE_KEYS.HISTORY, JSON.stringify(historyList));
+
+      // Clear active session
+      localStorage.removeItem(STORAGE_KEYS.ACTIVE_SESSION);
+      activeSession = null;
+
+      updateHistoryBadge();
+      showToast(`Ujian selesai! Skor kamu: ${score}`);
+
+      // Automatically open Review Screen (1 Soal Per Layar) for this newly finished exam
+      openReviewScreen(record.id);
+    }
+
+    /**
+     * HISTORY SCREEN LOGIC
+     */
+    function getHistoryList() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.HISTORY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function updateHistoryBadge() {
+      const list = getHistoryList();
+      document.getElementById('history-count-badge').textContent = list.length;
+    }
+
+    function openHistoryScreen() {
+      if (!document.getElementById('screen-quiz').classList.contains('hidden') && activeSession) {
+        saveActiveSession();
+        stopTimer();
+      }
+      showScreen('history');
+      renderHistoryList();
+    }
+
+    function renderHistoryList() {
+      const list = getHistoryList();
+      const emptyEl = document.getElementById('history-empty-state');
+      const containerEl = document.getElementById('history-list-container');
+
+      if (list.length === 0) {
+        emptyEl.classList.remove('hidden');
+        containerEl.innerHTML = '';
+        return;
+      }
+
+      emptyEl.classList.add('hidden');
+      containerEl.innerHTML = list.map((item) => {
+        const dateStr = formatDateIndo(item.completedAt);
+        const modeLabel = item.mode === 'practice' ? 'Mode Latihan' : 'Simulasi Ujian';
+        const scoreColor = item.score >= 75
+          ? 'text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 border-emerald-200 dark:border-emerald-800'
+          : item.score >= 50
+            ? 'text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/60 border-amber-200 dark:border-amber-800'
+            : 'text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/60 border-rose-200 dark:border-rose-800';
+
+        return `
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-sm hover:border-brand-400 dark:hover:border-brand-600 transition">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="space-y-1.5">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="px-2.5 py-0.5 rounded-lg text-xs font-bold ${item.mode === 'practice' ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300' : 'bg-brand-100 text-brand-700 dark:bg-brand-950 dark:text-brand-300'}">
+                    ${modeLabel}
+                  </span>
+                  <span class="text-xs text-slate-500 dark:text-slate-400">
+                    <i class="far fa-calendar-alt mr-1"></i>${dateStr}
+                  </span>
+                </div>
+
+                <!-- Summary Stats Row -->
+                <div class="flex flex-wrap items-center gap-2 pt-1 text-xs font-semibold">
+                  <span class="px-2 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300">
+                    <i class="fas fa-check mr-1"></i>Benar: ${item.correctCount}
+                  </span>
+                  <span class="px-2 py-1 rounded-lg bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300">
+                    <i class="fas fa-times mr-1"></i>Salah: ${item.wrongCount}
+                  </span>
+                  <span class="px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                    <i class="fas fa-minus-circle mr-1"></i>Dilewati: ${item.skippedCount}
+                  </span>
+                  <span class="px-2 py-1 rounded-lg bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300">
+                    <i class="fas fa-flag mr-1"></i>Ragu-ragu: ${item.flaggedCount}
+                  </span>
+                </div>
+              </div>
+
+              <!-- Score & Review Button -->
+              <div class="flex items-center justify-between sm:justify-end gap-3 pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-100 dark:border-slate-800">
+                <div class="px-3.5 py-1.5 rounded-xl border text-center ${scoreColor}">
+                  <div class="text-[10px] uppercase font-bold tracking-wider opacity-80">Nilai</div>
+                  <div class="text-lg sm:text-xl font-extrabold leading-none">${item.score}</div>
+                </div>
+
+                <div class="flex items-center gap-1.5">
+                  <button onclick="deleteHistoryItem('${item.id}')" title="Hapus Riwayat" class="w-10 h-10 rounded-xl bg-slate-100 hover:bg-rose-100 dark:bg-slate-800 dark:hover:bg-rose-950 text-slate-500 hover:text-rose-600 dark:text-slate-400 dark:hover:text-rose-400 flex items-center justify-center transition">
+                    <i class="fas fa-trash-alt text-xs"></i>
+                  </button>
+                  <button onclick="openReviewScreen('${item.id}')" class="px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-xs transition">
+                    <span>Tinjau Soal</span>
+                    <i class="fas fa-arrow-right"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function deleteHistoryItem(id) {
+      const list = getHistoryList().filter(item => item.id !== id);
+      localStorage.setItem(STORAGE_KEYS.HISTORY, JSON.stringify(list));
+      updateHistoryBadge();
+      renderHistoryList();
+      showToast('Riwayat ujian dihapus.');
+    }
+
+    /**
+     * STEP-BY-STEP REVIEW SCREEN (1 SOAL PER LAYAR + QUICK FILTERS)
+     */
+    function openReviewScreen(recordId) {
+      const list = getHistoryList();
+      const record = list.find(item => item.id === recordId);
+      if (!record) return;
+
+      currentReviewRecord = record;
+      currentReviewFilter = 'all';
+      showScreen('review');
+
+      document.getElementById('review-mode-badge').textContent =
+        record.mode === 'practice' ? 'Mode Latihan' : 'Simulasi Ujian';
+      document.getElementById('review-score-badge').textContent =
+        `Skor: ${record.score} (${record.correctCount}/50)`;
+
+      applyReviewFilter('all');
+    }
+
+    function applyReviewFilter(filterType) {
+      if (!currentReviewRecord) return;
+      currentReviewFilter = filterType;
+
+      // Compute counts for all filter pills
+      const counts = {
+        all: currentReviewRecord.details.length,
+        wrong: currentReviewRecord.wrongCount,
+        flagged: currentReviewRecord.flaggedCount,
+        correct: currentReviewRecord.correctCount,
+        skipped: currentReviewRecord.skippedCount
+      };
+
+      const filterDefs = [
+        { key: 'all', label: 'Semua', icon: 'fa-list', count: counts.all },
+        { key: 'wrong', label: 'Salah', icon: 'fa-times-circle', count: counts.wrong },
+        { key: 'flagged', label: 'Ragu-ragu', icon: 'fa-flag', count: counts.flagged },
+        { key: 'correct', label: 'Benar', icon: 'fa-check-circle', count: counts.correct },
+        { key: 'skipped', label: 'Dilewati', icon: 'fa-minus-circle', count: counts.skipped }
+      ];
+
+      const filterBar = document.getElementById('review-filter-bar');
+      filterBar.innerHTML = filterDefs.map(f => {
+        const isActive = f.key === filterType;
+        const activeClass = isActive
+          ? 'bg-brand-600 text-white border-brand-600 shadow-xs'
+          : 'bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 border-transparent';
+        return `
+          <button onclick="applyReviewFilter('${f.key}')" class="px-3 py-1.5 rounded-xl border text-xs font-bold whitespace-nowrap flex items-center gap-1.5 transition shrink-0 ${activeClass}">
+            <i class="fas ${f.icon}"></i>
+            <span>${f.label}</span>
+            <span class="px-1.5 py-0.2 rounded-full text-[10px] ${isActive ? 'bg-white/20 text-white' : 'bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200'}">${f.count}</span>
+          </button>
+        `;
+      }).join('');
+
+      // Filter question indices
+      currentReviewFilteredIndices = currentReviewRecord.details
+        .filter(d => {
+          if (filterType === 'all') return true;
+          if (filterType === 'flagged') return d.isFlagged;
+          return d.status === filterType;
+        })
+        .map(d => d.questionIndex);
+
+      currentReviewStep = 0;
+      renderReviewQuestionStep();
+    }
+
+    function renderReviewQuestionStep() {
+      const emptyCard = document.getElementById('review-empty-filter');
+      const questionCard = document.getElementById('review-question-card');
+      const prevBtn = document.getElementById('btn-review-prev');
+      const nextBtn = document.getElementById('btn-review-next');
+
+      if (currentReviewFilteredIndices.length === 0) {
+        emptyCard.classList.remove('hidden');
+        questionCard.classList.add('hidden');
+        prevBtn.disabled = true;
+        nextBtn.disabled = true;
+        return;
+      }
+
+      emptyCard.classList.add('hidden');
+      questionCard.classList.remove('hidden');
+
+      const qIndex = currentReviewFilteredIndices[currentReviewStep];
+      const q = QUESTIONS_DATA[qIndex];
+      const detail = currentReviewRecord.details[qIndex];
+
+      document.getElementById('review-q-number').textContent = q.id;
+      document.getElementById('review-filter-position').textContent =
+        `(${currentReviewStep + 1} dari ${currentReviewFilteredIndices.length})`;
+      document.getElementById('review-q-text').textContent = q.question;
+      document.getElementById('review-explanation-text').textContent = q.explanation;
+
+      // Status Badge
+      const statusBadge = document.getElementById('review-status-badge');
+      if (detail.status === 'correct') {
+        statusBadge.className = 'px-2.5 py-1 rounded-xl text-xs font-bold flex items-center gap-1 bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300';
+        statusBadge.innerHTML = '<i class="fas fa-check-circle"></i> Benar';
+      } else if (detail.status === 'wrong') {
+        statusBadge.className = 'px-2.5 py-1 rounded-xl text-xs font-bold flex items-center gap-1 bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300';
+        statusBadge.innerHTML = '<i class="fas fa-times-circle"></i> Salah';
+      } else {
+        statusBadge.className = 'px-2.5 py-1 rounded-xl text-xs font-bold flex items-center gap-1 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300';
+        statusBadge.innerHTML = '<i class="fas fa-minus-circle"></i> Dilewati';
+      }
+
+      // Flag Badge
+      const flagBadge = document.getElementById('review-flag-badge');
+      if (detail.isFlagged) {
+        flagBadge.classList.remove('hidden');
+        flagBadge.classList.add('inline-flex');
+      } else {
+        flagBadge.classList.add('hidden');
+        flagBadge.classList.remove('inline-flex');
+      }
+
+      // Options Rendering
+      const optionsContainer = document.getElementById('review-options-container');
+      optionsContainer.innerHTML = '';
+      const letters = ['A', 'B', 'C', 'D'];
+
+      q.options.forEach((optText, optIdx) => {
+        const isCorrectOpt = optIdx === q.correctIndex;
+        const isUserChoice = optIdx === detail.userAnswer;
+
+        let cardClass = 'w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 flex items-start gap-3 ';
+        let badgeClass = 'w-7 h-7 sm:w-8 sm:h-8 rounded-xl flex items-center justify-center text-xs sm:text-sm font-extrabold shrink-0 ';
+        let rightBadge = '';
+
+        if (isCorrectOpt) {
+          cardClass += 'border-emerald-500 bg-emerald-50/80 dark:bg-emerald-950/40 text-emerald-950 dark:text-emerald-100';
+          badgeClass += 'bg-emerald-600 text-white';
+          rightBadge = `<span class="ml-auto shrink-0 self-center px-2 py-0.5 rounded-lg bg-emerald-600 text-white text-[10px] font-bold">Kunci Jawaban</span>`;
+        } else if (isUserChoice) {
+          cardClass += 'border-rose-500 bg-rose-50/80 dark:bg-rose-950/40 text-rose-950 dark:text-rose-100';
+          badgeClass += 'bg-rose-600 text-white';
+          rightBadge = `<span class="ml-auto shrink-0 self-center px-2 py-0.5 rounded-lg bg-rose-600 text-white text-[10px] font-bold">Jawabanmu</span>`;
+        } else {
+          cardClass += 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/50 text-slate-600 dark:text-slate-400 opacity-75';
+          badgeClass += 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400';
+        }
+
+        const div = document.createElement('div');
+        div.className = cardClass;
+        div.innerHTML = `
+          <span class="${badgeClass}">${letters[optIdx]}</span>
+          <span class="text-xs sm:text-sm md:text-[15px] font-medium leading-relaxed pt-0.5 break-words flex-1">${escapeHtml(optText)}</span>
+          ${rightBadge}
+        `;
+        optionsContainer.appendChild(div);
+      });
+
+      prevBtn.disabled = currentReviewStep === 0;
+      nextBtn.disabled = currentReviewStep === currentReviewFilteredIndices.length - 1;
+    }
+
+    function navigateReview(delta) {
+      const nextStep = currentReviewStep + delta;
+      if (nextStep >= 0 && nextStep < currentReviewFilteredIndices.length) {
+        currentReviewStep = nextStep;
+        renderReviewQuestionStep();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    /**
+     * QUESTION MAP MODAL (50 NUMBERS) FOR BOTH QUIZ & REVIEW
+     */
+    function openQuestionMapModal(context) {
+      currentMapContext = context;
+      const modal = document.getElementById('modal-question-map');
+      const grid = document.getElementById('map-grid-container');
+      const legend = document.getElementById('map-legend');
+      const subtitle = document.getElementById('map-subtitle');
+
+      grid.innerHTML = '';
+
+      if (context === 'quiz' && activeSession) {
+        subtitle.textContent = 'Ketuk nomor soal untuk berpindah langsung';
+        legend.innerHTML = `
+          <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-brand-600 inline-block"></span> Aktif</span>
+          <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-amber-400 inline-block"></span> Ragu-ragu</span>
+          <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span> Dijawab</span>
+          <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-slate-200 dark:bg-slate-700 inline-block"></span> Kosong</span>
+        `;
+
+        QUESTIONS_DATA.forEach((q, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.textContent = q.id;
+          btn.onclick = () => {
+            activeSession.currentIndex = idx;
+            saveActiveSession();
+            renderCurrentQuestion();
+            closeQuestionMapModal();
+          };
+
+          const isCurrent = idx === activeSession.currentIndex;
+          const isFlagged = Boolean(activeSession.flags[idx]);
+          const userAns = activeSession.answers[idx];
+          const isAnswered = userAns !== undefined;
+
+          let btnClass = 'h-10 rounded-xl text-xs font-extrabold flex items-center justify-center relative transition ';
+          if (isCurrent) {
+            btnClass += 'ring-2 ring-offset-2 ring-brand-600 dark:ring-offset-slate-900 ';
+          }
+
+          if (isFlagged) {
+            btnClass += 'bg-amber-400 text-slate-950';
+          } else if (isAnswered) {
+            if (activeSession.mode === 'practice') {
+              btnClass += userAns === q.correctIndex
+                ? 'bg-emerald-600 text-white'
+                : 'bg-rose-600 text-white';
+            } else {
+              btnClass += 'bg-emerald-600 text-white';
+            }
+          } else {
+            btnClass += 'bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300';
+          }
+
+          btn.className = btnClass;
+          grid.appendChild(btn);
+        });
+      } else if (context === 'review' && currentReviewRecord) {
+        subtitle.textContent = 'Peta 50 Nomor Hasil Ujian (ketuk untuk meninjau)';
+        legend.innerHTML = `
+          <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-emerald-600 inline-block"></span> Benar</span>
+          <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-rose-600 inline-block"></span> Salah</span>
+          <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-slate-200 dark:bg-slate-700 inline-block"></span> Dilewati</span>
+          <span class="flex items-center gap-1"><i class="fas fa-flag text-amber-500"></i> Ragu-ragu</span>
+        `;
+
+        const activeQIndex = currentReviewFilteredIndices[currentReviewStep];
+
+        QUESTIONS_DATA.forEach((q, idx) => {
+          const detail = currentReviewRecord.details[idx];
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.onclick = () => {
+            // Reset filter to 'all' if selected number isn't in current filtered list
+            if (!currentReviewFilteredIndices.includes(idx)) {
+              applyReviewFilter('all');
+            }
+            const stepPos = currentReviewFilteredIndices.indexOf(idx);
+            if (stepPos !== -1) {
+              currentReviewStep = stepPos;
+              renderReviewQuestionStep();
+            }
+            closeQuestionMapModal();
+          };
+
+          let btnClass = 'h-10 rounded-xl text-xs font-extrabold flex items-center justify-center relative transition ';
+          if (idx === activeQIndex) {
+            btnClass += 'ring-2 ring-offset-2 ring-brand-600 dark:ring-offset-slate-900 ';
+          }
+
+          if (detail.status === 'correct') {
+            btnClass += 'bg-emerald-600 text-white';
+          } else if (detail.status === 'wrong') {
+            btnClass += 'bg-rose-600 text-white';
+          } else {
+            btnClass += 'bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300';
+          }
+
+          btn.className = btnClass;
+          btn.innerHTML = `
+            <span>${q.id}</span>
+            ${detail.isFlagged ? '<span class="absolute -top-1 -right-1 w-3.5 h-3.5 rounded-full bg-amber-400 text-slate-950 text-[8px] flex items-center justify-center shadow-xs"><i class="fas fa-flag"></i></span>' : ''}
+          `;
+          grid.appendChild(btn);
+        });
+      }
+
+      modal.classList.remove('hidden');
+    }
+
+    function closeQuestionMapModal() {
+      document.getElementById('modal-question-map').classList.add('hidden');
+    }
+
+    /**
+     * UTILITY HELPERS
+     */
+    let toastTimeout = null;
+    function showToast(message) {
+      const toast = document.getElementById('toast-notification');
+      document.getElementById('toast-text').textContent = message;
+      toast.classList.remove('hidden');
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2800);
+    }
+
+    function formatDateIndo(isoString) {
+      try {
+        const d = new Date(isoString);
+        return d.toLocaleDateString('id-ID', {
+          day: 'numeric',
+          month: 'short',
+          year: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit'
+        });
+      } catch (e) {
+        return isoString;
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+  </script>
+</body>
+</html>
