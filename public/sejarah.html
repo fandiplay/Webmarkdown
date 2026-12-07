@@ -1208,12 +1208,30 @@
     ];
 
     /**
+     * ACAK POSISI OPSI JAWABAN
+     * Deterministik (seed = id soal) supaya jawaban tersimpan tetap cocok setelah reload.
+     */
+    QUESTIONS_DATA.forEach(q => {
+      const correctText = q.options[q.correctIndex];
+      let seed = q.id * 9973;
+      const rand = () => (seed = (seed * 1664525 + 1013904223) % 4294967296) / 4294967296;
+      const order = q.options.map((_, i) => i);
+      for (let i = order.length - 1; i > 0; i--) {
+        const j = Math.floor(rand() * (i + 1));
+        [order[i], order[j]] = [order[j], order[i]];
+      }
+      q.options = order.map(i => q.options[i]);
+      q.correctIndex = order.indexOf(q.correctIndex);
+      console.assert(q.options[q.correctIndex] === correctText, 'Opsi acak salah untuk soal', q.id);
+    });
+
+    /**
      * STORAGE KEYS
      */
     const STORAGE_KEYS = {
       THEME: 'sejarah_xi_theme',
-      ACTIVE_SESSION: 'sejarah_xi_active_session_v1',
-      HISTORY: 'sejarah_xi_history_v1'
+      ACTIVE_SESSION: 'sejarah_xi_active_session_v2',
+      HISTORY: 'sejarah_xi_history_v2'
     };
 
     /**
