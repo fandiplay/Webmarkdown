@@ -1,0 +1,2422 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Simulasi Ujian PJOK Kelas XI</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome 6 CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              900: '#312e81',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Pengaturan dasar mencegah overflow horizontal & meningkatkan kenyamanan sentuh */
+    html, body {
+      overflow-x: hidden;
+      max-width: 100vw;
+      -webkit-tap-highlight-color: transparent;
+    }
+    /* Custom scrollbar tipis dan rapi */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.4);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(100, 116, 139, 0.6);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased min-h-screen flex flex-col transition-colors duration-200 selection:bg-indigo-500 selection:text-white">
+
+  <!-- TOP HEADER -->
+  <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-3xl mx-auto px-3 sm:px-5 h-14 sm:h-16 flex items-center justify-between gap-2">
+      <!-- Brand / Judul -->
+      <button onclick="navigateHome()" class="flex items-center gap-2.5 text-left min-w-0 focus:outline-none group">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center shrink-0 shadow-sm group-hover:bg-indigo-700 transition">
+          <i class="fas fa-medal text-base sm:text-lg"></i>
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-sm sm:text-base font-bold tracking-tight truncate text-slate-900 dark:text-white">
+            Simulasi Ujian PJOK XI
+          </h1>
+          <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 truncate">
+            50 Soal &bull; Pembahasan Lengkap
+          </p>
+        </div>
+      </button>
+
+      <!-- Kontrol Kanan Header -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <!-- Timer Badge (Muncul saat Simulasi Timer aktif) -->
+        <div id="headerTimerBadge" class="hidden items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-amber-100 text-amber-800 dark:bg-amber-950/80 dark:text-amber-300 border border-amber-200 dark:border-amber-800/60 text-xs sm:text-sm font-mono font-bold">
+          <i class="fas fa-stopwatch text-amber-600 dark:text-amber-400"></i>
+          <span id="timerDisplay">60:00</span>
+        </div>
+
+        <!-- Tombol Peta Soal (Muncul saat Quiz / Review aktif) -->
+        <button id="btnMapToggle" onclick="openMapModal()" class="hidden items-center justify-center gap-1.5 px-2.5 sm:px-3 h-10 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-semibold transition">
+          <i class="fas fa-th"></i>
+          <span class="hidden sm:inline">Peta Soal</span>
+        </button>
+
+        <!-- Toggle Tema Gelap / Terang -->
+        <button id="themeToggleBtn" onclick="toggleTheme()" aria-label="Ganti Tema Gelap atau Terang" class="w-10 h-10 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-amber-400 flex items-center justify-center transition">
+          <i id="themeIcon" class="fas fa-moon text-base"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <main id="appContainer" class="flex-1 w-full max-w-3xl mx-auto px-3 sm:px-5 py-4 sm:py-6">
+    <!-- Konten dirender secara dinamis oleh JavaScript -->
+  </main>
+
+  <!-- STICKY BOTTOM NAV (Khusus Mode Pengerjaan Kuis & Mode Review) -->
+  <div id="stickyBottomBar" class="hidden sticky bottom-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 px-3 sm:px-5 py-2.5 shadow-[0_-4px_20px_-6px_rgba(0,0,0,0.08)]">
+    <div id="stickyBottomContent" class="max-w-3xl mx-auto flex items-center justify-between gap-2">
+      <!-- Tombol navigasi dirender secara dinamis -->
+    </div>
+  </div>
+
+  <!-- MODAL PETA 50 NOMOR -->
+  <div id="mapModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white dark:bg-slate-900 w-full sm:max-w-lg rounded-t-3xl sm:rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl max-h-[88vh] flex flex-col overflow-hidden animate-fade-in">
+      <!-- Header Modal -->
+      <div class="px-4 sm:px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <div>
+          <h3 class="font-bold text-base text-slate-900 dark:text-white">Peta Navigasi 50 Soal</h3>
+          <p id="mapSubtitle" class="text-xs text-slate-500 dark:text-slate-400">Ketuk nomor untuk melompat langsung</p>
+        </div>
+        <button onclick="closeMapModal()" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 flex items-center justify-center hover:bg-slate-200 dark:hover:bg-slate-700">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+
+      <!-- Legenda Warna -->
+      <div id="mapLegend" class="px-4 sm:px-5 py-2.5 bg-slate-50 dark:bg-slate-800/50 border-b border-slate-200 dark:border-slate-800 flex flex-wrap gap-x-4 gap-y-1.5 text-[11px] font-medium text-slate-600 dark:text-slate-300">
+        <!-- Legenda dirender sesuai mode quiz/review -->
+      </div>
+
+      <!-- Grid 50 Nomor -->
+      <div class="p-4 sm:p-5 overflow-y-auto flex-1">
+        <div id="mapGrid" class="grid grid-cols-5 sm:grid-cols-10 gap-2">
+          <!-- Tombol 1-50 -->
+        </div>
+      </div>
+
+      <!-- Footer Modal -->
+      <div id="mapFooter" class="px-4 sm:px-5 py-3 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 flex items-center justify-between gap-2">
+        <!-- Tombol aksi di modal -->
+      </div>
+    </div>
+  </div>
+
+  <!-- CUSTOM CONFIRMATION / ALERT DIALOG (Pengganti alert() & confirm()) -->
+  <div id="dialogModal" class="hidden fixed inset-0 z-50 bg-slate-900/65 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-sm rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl p-5 space-y-4">
+      <div class="flex items-start gap-3">
+        <div id="dialogIconWrap" class="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-600 dark:bg-indigo-950 dark:text-indigo-400 flex items-center justify-center shrink-0">
+          <i id="dialogIcon" class="fas fa-circle-question text-lg"></i>
+        </div>
+        <div class="min-w-0 flex-1">
+          <h3 id="dialogTitle" class="font-bold text-base text-slate-900 dark:text-white">Konfirmasi</h3>
+          <p id="dialogMessage" class="text-sm text-slate-600 dark:text-slate-300 mt-1 leading-relaxed break-words"></p>
+        </div>
+      </div>
+      <div id="dialogButtons" class="flex items-center justify-end gap-2 pt-1">
+        <!-- Tombol aksi -->
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toastContainer" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 pointer-events-none flex flex-col items-center gap-2 w-full max-w-sm px-4"></div>
+
+  <script>
+    /**
+     * ============================================================================
+     * BANK DATA 50 SOAL PJOK KELAS XI LENGKAP DENGAN PEMBAHASAN MENYELURUH
+     * Variasi posisi kunci jawaban tersebar seimbang di indeks 0 (A), 1 (B), 2 (C), 3 (D)
+     * ============================================================================
+     */
+    const QUESTIONS_DATA = [
+      // --- MATERI 1: SEPAK BOLA (1 - 7) ---
+      {
+        id: 1,
+        category: "Sepak Bola",
+        question: "Dalam formasi 4-3-3, tugas utama seorang pemain sayap (Winger) saat tim sedang membangun serangan di sepertiga akhir lapangan adalah...",
+        options: [
+          "Melebarkan area permainan lawan dan menciptakan ruang tusukan maupun umpan silang",
+          "Bertahan sejajar dengan dua bek tengah di dalam kotak penalti sendiri",
+          "Mengatur tempo permainan dari depan garis pertahanan sendiri seperti deep-lying playmaker",
+          "Menjaga pergerakan kiper lawan saat situasi tendangan gawang"
+        ],
+        correctIndex: 0,
+        explanation: {
+          summary: "Winger dalam formasi 4-3-3 berfungsi menjaga lebar lapangan (width) untuk menarik bek sayap lawan keluar dari posisinya sehingga tercipta ruang penetrasi maupun peluang umpan silang.",
+          distractors: [
+            "Opsi B keliru karena berdiri sejajar dua bek tengah adalah tugas full-back saat bertahan dalam, bukan tugas winger saat menyerang.",
+            "Opsi C keliru karena mengatur tempo di depan garis pertahanan sendiri adalah peran gelandang bertahan (holding midfielder / deep-lying playmaker).",
+            "Opsi D keliru karena kiper tidak dijaga secara man-to-man dalam permainan terbuka; winger hanya melakukan pressing saat build-up."
+          ]
+        }
+      },
+      {
+        id: 2,
+        category: "Sepak Bola",
+        question: "Prinsip dasar keberhasilan operan kombinasi Give and Go (Wall Pass) untuk melewati hadangan bek lawan terletak pada...",
+        options: [
+          "Kemampuan menggiring bola melewati dua pemain sekaligus sebelum melepaskan umpan lambung jauh",
+          "Kecepatan umpan satu sentuhan dan akselerasi langsung pemberi umpan ke ruang kosong di belakang bek",
+          "Menahan bola selama mungkin di kaki agar seluruh pemain bertahan lawan berkumpul di satu sisi",
+          "Melakukan umpan lambung tinggi ke arah tiang jauh tanpa pergerakan tanpa bola"
+        ],
+        correctIndex: 1,
+        explanation: {
+          summary: "Give and Go (umpan satu-dua) mengandalkan kecepatan umpan satu sentuhan (one-touch pass) kepada rekan pemantul diikuti lari eksplosif pemberi umpan ke belakang garis pertahanan lawan sebelum bek sempat berbalik.",
+          distractors: [
+            "Opsi A keliru karena teknik ini justru menghindari duel dribel berisiko melawan dua bek melalui kerja sama operan cepat.",
+            "Opsi C keliru karena menahan bola terlalu lama memberi waktu bagi bek lawan menutup ruang dan mematikan momentum serangan.",
+            "Opsi D keliru karena wall pass merupakan kombinasi umpan pendek mendatar cepat dengan pergerakan tanpa bola aktif."
+          ]
+        }
+      },
+      {
+        id: 3,
+        category: "Sepak Bola",
+        question: "Seorang bek sayap kiri melihat sisi pertahanan kanan lawan sangat padat sementara sayap kanan timnya berdiri bebas. Teknik umpan yang paling efektif untuk memindahkan arah serangan secara cepat adalah...",
+        options: [
+          "Umpan pendek mendatar (short push pass) menggunakan kaki bagian luar ke gelandang bertahan",
+          "Umpan pantul satu-dua di area sudut lapangan sendiri",
+          "Umpan lambung diagonal (long diagonal pass) menggunakan punggung kaki bagian dalam",
+          "Tendangan cungkil pelan (chip pass) tepat ke arah kerumunan pemain tengah"
+        ],
+        correctIndex: 2,
+        explanation: {
+          summary: "Switching play dari satu sisi ke sisi berlawanan yang kosong membutuhkan umpan lambung diagonal jarak jauh (long diagonal pass) dengan punggung kaki bagian dalam agar bola melambung akurat melewati blok tengah lawan.",
+          distractors: [
+            "Opsi A keliru karena umpan pendek mendatar memakan waktu lebih banyak sentuhan sehingga lawan sempat bergeser menutup sisi kanan.",
+            "Opsi B keliru karena umpan satu-dua di sudut sendiri tidak memindahkan titik serangan ke ruang kosong di sisi seberang.",
+            "Opsi D keliru karena umpan cungkil pelan ke kerumunan tengah berisiko tinggi direbut gelandang lawan."
+          ]
+        }
+      },
+      {
+        id: 4,
+        category: "Sepak Bola",
+        question: "Keunggulan utama penerapan pertahanan Zone Marking dibandingkan Man-to-Man Marking saat menghadapi tim dengan pergerakan tanpa bola yang sangat cair adalah...",
+        options: [
+          "Setiap pemain bertahan bebas mengejar lawan hingga ke setengah lapangan lawan",
+          "Tidak memerlukan komunikasi antarpemain bertahan saat terjadi transisi negatif",
+          "Selalu menjamin satu pemain bertahan menempel ketat satu penyerang di mana pun berada",
+          "Struktur bentuk pertahanan tetap rapat karena setiap pemain menjaga area spesifiknya"
+        ],
+        correctIndex: 3,
+        explanation: {
+          summary: "Zone Marking menjaga kekompakan jarak antarlini dan antarpemain karena bek bertanggung jawab atas zona ruang tertentu, sehingga tidak mudah terpancing keluar posisi oleh pertukaran posisi penyerang lawan.",
+          distractors: [
+            "Opsi A keliru karena mengejar lawan jauh keluar zona justru merupakan kelemahan man-to-man yang merusak bentuk pertahanan.",
+            "Opsi B keliru karena zone marking justru sangat menuntut komunikasi intensif saat menyerahkan penjagaan pemain yang berpindah zona.",
+            "Opsi C keliru karena menempel ketat satu pemain ke mana pun ia pergi adalah definisi dari Man-to-Man Marking."
+          ]
+        }
+      },
+      {
+        id: 5,
+        category: "Sepak Bola",
+        question: "Tim Anda menerapkan garis pertahanan tinggi dengan taktik Offside Trap melawan penyerang lawan yang memiliki kecepatan lari di atas rata-rata. Faktor penentu utama agar taktik ini tidak menjadi bumerang adalah...",
+        options: [
+          "Tekanan agresif pada pengumpan lawan dan kekompakan seluruh bek melangkah maju secara serentak",
+          "Membiarkan pengumpan lawan memiliki ruang bebas asalkan kiper berdiri di garis gawang",
+          "Satu bek tengah bertahan jauh di belakang untuk mengantisipasi umpan terobosan",
+          "Mengandalkan kecepatan lari mundur bek tengah setelah bola terobosan dilepaskan"
+        ],
+        correctIndex: 0,
+        explanation: {
+          summary: "Offside trap hanya aman dijalankan bila pengumpan lawan ditekan (tidak punya waktu mengangkat kepala mengirim umpan akurat) dan seluruh lini belakang bergerak maju secara serentak berdasarkan satu komando.",
+          distractors: [
+            "Opsi B keliru karena memberi ruang bebas pada pengumpan membuat penyerang cepat mudah menerima umpan terobosan tepat waktu (onside).",
+            "Opsi C keliru karena satu bek yang tertinggal di belakang otomatis menggagalkan jebakan offside dan membuat penyerang lawan onside.",
+            "Opsi D keliru karena mengandalkan adu lari mundur melawan penyerang cepat justru sangat merugikan bek."
+          ]
+        }
+      },
+      {
+        id: 6,
+        category: "Sepak Bola",
+        question: "Dalam skema serangan sisi lapangan, winger menggiring bola masuk ke area half-space untuk menarik bek sayap lawan ke tengah. Gerakan lanjutan yang tepat untuk membentuk kombinasi Overlapping Run adalah...",
+        options: [
+          "Bek sayap tim sendiri berhenti di garis tengah lapangan untuk menjaga keseimbangan pertahanan",
+          "Bek sayap tim sendiri berlari cepat menyusuri sisi luar (touchline) melewati punggung winger untuk menerima umpan terobosan",
+          "Penyerang tengah turun ke posisi bek sayap untuk meminta umpan mendatar ke belakang",
+          "Gelandang bertahan menggiring bola ke arah sudut lapangan yang sama dengan winger"
+        ],
+        correctIndex: 1,
+        explanation: {
+          summary: "Overlapping run terjadi ketika bek sayap (full-back) berlari menyusuri sisi luar melewati punggung pembawa bola (winger) yang bergerak masuk ke dalam, menciptakan keunggulan jumlah (2v1) di sisi sayap.",
+          distractors: [
+            "Opsi A keliru karena berhenti di garis tengah membuat sisi luar lapangan kosong dan gagal memanfaatkan ruang yang dibuka winger.",
+            "Opsi C keliru karena penyerang tengah harus berada di kotak penalti untuk menyambut umpan silang, bukan pindah ke posisi bek sayap.",
+            "Opsi D keliru karena bola sedang dibawa oleh winger, bukan gelandang bertahan."
+          ]
+        }
+      },
+      {
+        id: 7,
+        category: "Sepak Bola",
+        question: "Untuk menghasilkan tembakan keras dan mendatar dari luar kotak penalti menggunakan teknik instep drive (punggung kaki penuh), posisi kaki tumpu dan kecondongan badan yang tepat saat perkenaan bola adalah...",
+        options: [
+          "Kaki tumpu berada jauh di belakang bola dengan badan condong ke belakang",
+          "Kaki tumpu berada di depan bola dengan lutut kaki tumpu terkunci kaku",
+          "Kaki tumpu berada tepat di samping bola dengan badan sedikit condong ke depan",
+          "Kaki tumpu di samping bola dengan pandangan mengarah lurus ke gawang tanpa melihat bola"
+        ],
+        correctIndex: 2,
+        explanation: {
+          summary: "Menempatkan kaki tumpu sejajar di samping bola dengan lutut sedikit ditekuk serta tubuh sedikit condong ke depan menjaga titik pusat gravitasi sehingga ayunan punggung kaki menghasilkan laju bola keras dan tidak melambung tinggi.",
+          distractors: [
+            "Opsi A keliru karena kaki tumpu di belakang bola dan badan condong ke belakang akan membuat bola melambung jauh di atas mistar.",
+            "Opsi B keliru karena kaki tumpu di depan bola menghalangi ayunan kaki tendang dan membuat tembakan tidak bertenaga.",
+            "Opsi D keliru karena saat perkenaan bola mata harus fokus melihat titik tengah bola agar tendangan akurat."
+          ]
+        }
+      },
+
+      // --- MATERI 2: BOLA BASKET (8 - 14) ---
+      {
+        id: 8,
+        category: "Bola Basket",
+        question: "Dalam permainan bola basket, operan pantul (Bounce Pass) paling tepat digunakan pada situasi...",
+        options: [
+          "Memulai serangan balik cepat (fast break) dari garis baseline ke area lawan",
+          "Mengoper bola jarak jauh melintasi lebar lapangan kepada penembak tiga angka",
+          "Melakukan umpan lob tinggi ke arah pemain center di bawah ring",
+          "Mengoper bola melewati penjagaan pemain bertahan yang tinggi dengan lengan terentang ke atas"
+        ],
+        correctIndex: 3,
+        explanation: {
+          summary: "Bounce pass memantulkan bola sekitar dua pertiga jarak menuju penerima sehingga bola meluncur rendah di bawah jangkauan lengan pemain bertahan yang tinggi.",
+          distractors: [
+            "Opsi A keliru karena serangan balik cepat jarak jauh lebih efektif memakai overhead pass atau baseball pass yang lajunya lebih cepat.",
+            "Opsi B keliru karena operan pantul jarak jauh melintasi lapangan sangat lambat dan mudah dipotong lawan.",
+            "Opsi C keliru karena umpan lob tinggi melambung di atas kepala lawan, bukan dipantulkan ke lantai."
+          ]
+        }
+      },
+      {
+        id: 9,
+        category: "Bola Basket",
+        question: "Ketika seorang pemain basket telah menghentikan dribelnya dan dikepung oleh pemain bertahan yang mencoba merebut bola, fungsi teknis utama gerakan Pivot adalah...",
+        options: [
+          "Melindungi bola dengan menjadikan tubuh sebagai penghalang sambil mencari sudut operan atau tembakan",
+          "Melakukan langkah lari cepat menuju ring tanpa harus mendribel bola kembali",
+          "Memantulkan bola berulang kali di tempat dengan satu tangan sebelum mengoper",
+          "Melompat ke atas sambil memegang bola lalu mendarat kembali dengan kedua kaki"
+        ],
+        correctIndex: 0,
+        explanation: {
+          summary: "Pivot memutar tubuh ke segala arah dengan satu kaki tetap menjadi poros di lantai untuk menjauhkan bola dari jangkauan lawan sekaligus membuka ruang pandang operan atau tembakan.",
+          distractors: [
+            "Opsi B keliru karena berlari tanpa mendribel bola merupakan pelanggaran travelling.",
+            "Opsi C keliru karena memantulkan bola kembali setelah menghentikan dribel merupakan pelanggaran double dribble.",
+            "Opsi D keliru karena melompat memegang bola lalu mendarat kembali tanpa melepas bola adalah pelanggaran travelling (up and down)."
+          ]
+        }
+      },
+      {
+        id: 10,
+        category: "Bola Basket",
+        question: "Dalam mekanika gerakan Jump Shot di area perimeter, momen pelepasan bola (release) yang ideal untuk memaksimalkan akurasi dan lintasan parabola adalah...",
+        options: [
+          "Sesaat sebelum kedua kaki meninggalkan lantai agar tenaga dorongan kaki tersalur penuh",
+          "Tepat saat tubuh mencapai titik tertinggi lompatan dengan lecutan pergelangan tangan (follow through)",
+          "Ketika tubuh sudah mulai turun mendekati lantai untuk menghindari blok lawan",
+          "Saat lutut masih dalam posisi menekuk dalam sebelum melakukan tolakan ke atas"
+        ],
+        correctIndex: 1,
+        explanation: {
+          summary: "Melepas bola tepat di puncak lompatan (apex) memberikan stabilitas tubuh maksimal (titik diam sesaat di udara) serta sudut tembak tertinggi untuk melewati blok lawan.",
+          distractors: [
+            "Opsi A keliru karena melepas bola sebelum melompat membuat tembakan mudah diblok dan bukan merupakan mekanika jump shot.",
+            "Opsi C keliru karena melepas bola saat tubuh turun menghilangkan momentum dorongan ke atas sehingga tembakan sering pendek.",
+            "Opsi D keliru karena posisi lutut menekuk adalah fase persiapan tenaga sebelum melompat, bukan fase pelepasan."
+          ]
+        }
+      },
+      {
+        id: 11,
+        category: "Bola Basket",
+        question: "Seorang pemain menerima bola saat sedang berlari kencang tanpa mendribel, lalu menangkap bola ketika kaki kanan menyentuh lantai. Berdasarkan aturan langkah bola basket (FIBA), ia dinyatakan melakukan pelanggaran Travelling Violation apabila...",
+        options: [
+          "Ia melangkah kaki kiri lalu melompat melakukan lay-up sebelum kaki kanan menyentuh lantai",
+          "Ia berhenti dengan mendaratkan kaki kiri dan menjadikannya kaki poros (pivot)",
+          "Ia melangkah kaki kiri lalu melangkahkan kaki kanan kembali ke lantai sebelum melepas bola",
+          "Ia langsung memantulkan bola ke lantai (mendribel) sebelum mengangkat kaki kanannya"
+        ],
+        correctIndex: 2,
+        explanation: {
+          summary: "Dalam aturan FIBA (gather step), kaki kanan saat menangkap bola dihitung sebagai langkah 0, kaki kiri sebagai langkah 1 (kaki pivot). Jika ia melangkahkan kaki kanan kembali (langkah 2) tanpa melepas bola untuk menembak/mengoper, terjadi pelanggaran travelling.",
+          distractors: [
+            "Opsi A sah karena melompat dari langkah 1 (kaki kiri) untuk melakukan lay-up sebelum kaki berikutnya menyentuh lantai diperbolehkan.",
+            "Opsi B sah karena berhenti pada langkah 1 dan menjadikan kaki kiri sebagai poros tidak melanggar aturan langkah.",
+            "Opsi D sah karena mulai mendribel sebelum mengangkat kaki pivot adalah gerakan awal dribel yang legal."
+          ]
+        }
+      },
+      {
+        id: 12,
+        category: "Bola Basket",
+        question: "Tim Anda tertinggal 4 poin dengan sisa waktu 45 detik di kuarter keempat. Pelatih menginstruksikan Man-to-Man Full-Court Pressing. Keuntungan strategis sekaligus risiko utama dari penerapan taktik ini adalah...",
+        options: [
+          "Menghemat stamina seluruh pemain inti, namun memperlambat tempo permainan lawan",
+          "Menutup total area tembakan tiga angka lawan tanpa risiko pelanggaran (foul)",
+          "Menjamin bola selalu direbut dalam 5 detik tanpa perlu rotasi bantuan pertahanan",
+          "Memaksa turnover lawan di backcourt secara cepat, namun berisiko membuka ruang lay-up mudah jika pressing berhasil ditembus"
+        ],
+        correctIndex: 3,
+        explanation: {
+          summary: "Full-court pressing menciptakan tekanan tinggi sejak inbound untuk mencuri bola atau memaksa pelanggaran 8 detik, tetapi karena seluruh pemain naik menekan, satu celah umpan panjang lawan bisa menghasilkan lay-up tanpa penjagaan.",
+          distractors: [
+            "Opsi A keliru karena full-court press justru sangat menguras stamina dan mempercepat tempo permainan.",
+            "Opsi B keliru karena tekanan ketat seluruh lapangan justru meningkatkan risiko melakukan personal foul.",
+            "Opsi C keliru karena tidak ada taktik bertahan yang menjamin perebutan bola otomatis tanpa rotasi pertahanan."
+          ]
+        }
+      },
+      {
+        id: 13,
+        category: "Bola Basket",
+        question: "Dalam skema penyerangan bola basket Pass and Cut (Give and Go), setelah pemain sayap mengoper bola ke pemain post di area high post, tindakan lanjutan yang benar untuk menciptakan peluang mencetak angka adalah...",
+        options: [
+          "Melakukan gerakan tipuan (jab step) lalu memotong cepat (backdoor/front cut) melewati penjaganya menuju ring",
+          "Berdiri diam di garis tiga angka menunggu bola dikembalikan ke posisi semula",
+          "Mundur ke area pertahanan sendiri untuk bersiap mengantisipasi serangan balik",
+          "Mendekati pemain post untuk meminta bola secara langsung dari tangan ke tangan di tempat yang sama"
+        ],
+        correctIndex: 0,
+        explanation: {
+          summary: "Esensi Pass and Cut adalah tidak berhenti setelah mengoper; pemain melakukan tipuan arah lalu memotong eksplosif menuju ring untuk menerima umpan terobosan dari pemain post.",
+          distractors: [
+            "Opsi B keliru karena berdiri diam memudahkan pemain bertahan menjaga pembawa bola maupun pengumpan.",
+            "Opsi C keliru karena tim sedang dalam fase menyerang sehingga mundur ke pertahanan menghilangkan satu opsi penyerang.",
+            "Opsi D keliru karena mendekat ke tempat yang sama membuat jarak antarpenyerang menyempit (clogging) dan mudah dijaga dua bek sekaligus."
+          ]
+        }
+      },
+      {
+        id: 14,
+        category: "Bola Basket",
+        question: "Saat tembakan lawan meleset dan memantul dari ring, fungsi utama teknik Box Out yang dilakukan pemain bertahan adalah...",
+        options: [
+          "Melompat setinggi mungkin sambil mendorong punggung lawan agar tidak bisa melompat",
+          "Menempatkan tubuh di antara lawan dan ring dengan kuda-kuda rendah untuk mengamankan ruang jatuh bola rebound",
+          "Langsung berlari menuju lapangan lawan tanpa melihat arah pantulan bola dari papan",
+          "Memukul bola keluar garis lapangan agar terjadi lemparan ke dalam untuk tim sendiri"
+        ],
+        correctIndex: 1,
+        explanation: {
+          summary: "Box out memblokir jalur masuk penyerang lawan menuju bawah ring menggunakan posisi tubuh rendah dan seimbang sehingga pemain bertahan menguasai ruang jatuh bola pantul (rebound).",
+          distractors: [
+            "Opsi A keliru karena mendorong punggung lawan secara aktif merupakan pelanggaran (pushing foul).",
+            "Opsi C keliru karena berlari sebelum bola rebound diamankan membuat lawan leluasa meraih offensive rebound dan mencetak angka kedua.",
+            "Opsi D keliru karena memukul bola keluar lapangan justru memberikan penguasaan bola kembali kepada tim lawan."
+          ]
+        }
+      },
+
+      // --- MATERI 3: BOLA VOLI (15 - 21) ---
+      {
+        id: 15,
+        category: "Bola Voli",
+        question: "Dalam permainan bola voli, urutan tiga sentuhan bola yang paling ideal untuk membangun serangan terstruktur dari penerimaan servis lawan adalah...",
+        options: [
+          "Passing langsung diseberangkan ke lapangan lawan → blok → umpan bawah",
+          "Umpan atas langsung dari penerimaan servis → passing bawah → dorongan pelan ke net",
+          "Passing (receive) ke area setter → umpan (set-up) terukur → serangan (spike/smash)",
+          "Smash langsung pada sentuhan pertama → passing atas → servis bawah"
+        ],
+        correctIndex: 2,
+        explanation: {
+          summary: "Pola serangan standar bola voli terdiri atas sentuhan pertama (receive/dig) diarahkan akurat ke pengumpan (setter), sentuhan kedua berupa umpan matang (set-up), dan sentuhan ketiga eksekusi serangan (spike).",
+          distractors: [
+            "Opsi A keliru karena langsung menyeberangkan bola (free ball) tanpa serangan memudahkan lawan menyusun serangan balik.",
+            "Opsi B keliru karena bola servis umumnya cepat dan menukik sehingga diterima dengan passing bawah terlebih dahulu sebelum diumpan setter.",
+            "Opsi D keliru karena servis hanya dilakukan untuk memulai reli, bukan di dalam urutan tiga sentuhan permainan."
+          ]
+        }
+      },
+      {
+        id: 16,
+        category: "Bola Voli",
+        question: "Area perkenaan bola yang paling tepat pada kedua lengan saat melakukan teknik Passing Bawah dalam bola voli adalah...",
+        options: [
+          "Tepat pada kepalan kedua tangan dan ruas jari-jari agar pantulan bola lebih tinggi",
+          "Bagian lengan atas di atas siku dengan posisi kedua siku ditekuk ke dalam",
+          "Pergelangan tangan bagian luar dengan ayunan lengan melebihi tinggi bahu",
+          "Bagian proksimal lengan bawah (di atas pergelangan tangan hingga pertengahan lengan bawah) dengan siku terkunci lurus"
+        ],
+        correctIndex: 3,
+        explanation: {
+          summary: "Bidang permukaan lengan bawah di atas pergelangan tangan membentuk bidang datar yang stabil saat kedua siku dikunci lurus, sehingga pantulan bola akurat dan mudah dikendalikan.",
+          distractors: [
+            "Opsi A keliru karena permukaan kepalan tangan dan buku jari tidak rata sehingga bola memantul liar ke segala arah.",
+            "Opsi B keliru karena menekuk siku memendekkan bidang pantul dan memicu pelanggaran double contact.",
+            "Opsi C keliru karena mengayun lengan melebihi bahu membuat bola memantul vertikal ke belakang melewati kepala sendiri."
+          ]
+        }
+      },
+      {
+        id: 17,
+        category: "Bola Voli",
+        question: "Keunggulan taktis utama dari teknik servis mengapung (Float Serve) sehingga menyulitkan penerima servis lawan adalah...",
+        options: [
+          "Bola melaju tanpa putaran (no-spin) sehingga arah geraknya bergoyang tidak menentu akibat hambatan udara",
+          "Bola berputar sangat cepat ke depan (topspin) sehingga menukik tajam ke garis serang",
+          "Bola melambung sangat tinggi mendekati atap gedung sehingga penerima silau",
+          "Bola meluncur menyusuri lantai tanpa melewati bagian atas net"
+        ],
+        correctIndex: 0,
+        explanation: {
+          summary: "Float serve dipukul tepat di titik tengah bola tanpa lecutan pergelangan tangan sehingga bola melayang tanpa rotasi (knuckleball effect) dan berbelok tiba-tiba akibat turbulensi udara.",
+          distractors: [
+            "Opsi B keliru karena bola dengan putaran depan cepat adalah karakteristik Topspin / Jump Spin Serve.",
+            "Opsi C keliru karena bola yang melambung terlalu tinggi memberi waktu banyak bagi penerima untuk membaca arah jatuh bola.",
+            "Opsi D keliru karena bola yang tidak melewati atas net dinyatakan gagal servis (poin untuk lawan)."
+          ]
+        }
+      },
+      {
+        id: 18,
+        category: "Bola Voli",
+        question: "Seorang spiker sering mengalami kegagalan berupa bola hasil smash menabrak bagian tengah net sendiri. Analisis penyebab mekanis yang paling utama dari kesalahan tersebut adalah...",
+        options: [
+          "Awalan langkah terlalu pendek sehingga tolakan vertikal melampaui ketinggian bibir net",
+          "Titik lompatan terlalu jauh di belakang bola sehingga kontak pukulan terjadi saat bola sudah berada di bawah ketinggian net",
+          "Lecutan pergelangan tangan (wrist snap) terlalu kuat saat bola berada jauh di atas net",
+          "Pandangan mata terlalu fokus memperhatikan celah blok pemain bertahan lawan"
+        ],
+        correctIndex: 1,
+        explanation: {
+          summary: "Jika timing lompatan terlambat atau posisi tolakan tidak tepat di bawah bola, spiker memukul bola ketika bola sudah turun di bawah bibir net sehingga bola menghantam badan net.",
+          distractors: [
+            "Opsi A keliru karena jika tolakan melampaui bibir net, bola justru mudah diarahkan melewati net.",
+            "Opsi C keliru karena lecutan pergelangan tangan saat bola di atas net justru mengarahkan bola menukik tajam masuk ke lapangan lawan.",
+            "Opsi D keliru karena membaca celah blok lawan adalah keterampilan penting bagi spiker yang baik."
+          ]
+        }
+      },
+      {
+        id: 19,
+        category: "Bola Voli",
+        question: "Dalam pertahanan net bola voli, keunggulan sistem Read Block dibanding Commit Block saat menghadapi setter lawan yang memiliki distribusi umpan bervariasi adalah...",
+        options: [
+          "Blocker melompat lebih awal sebelum setter menyentuh bola untuk menutup satu penyerang spesifik",
+          "Blocker tidak perlu melakukan pergeseran langkah kaki (shuffle/crossover) di sepanjang net",
+          "Blocker membaca arah umpan setter terlebih dahulu sebelum melompat sehingga tidak mudah tertipu serangan tipuan",
+          "Blocker selalu melakukan blok tunggal (single block) tanpa bantuan pemain sayap"
+        ],
+        correctIndex: 2,
+        explanation: {
+          summary: "Read block mengutamakan pengamatan bola passing dan gerak tubuh setter sebelum melakukan pergeseran dan lompatan, sehingga blocker tidak terjebak melompat mengejar penyerang umpan (decoy).",
+          distractors: [
+            "Opsi A keliru karena melompat sebelum setter melepas bola adalah karakteristik Commit Block yang rentan tertipu.",
+            "Opsi B keliru karena read block justru sangat mengandalkan gerak kaki cepat (shuffle/crossover) setelah arah bola terbaca.",
+            "Opsi D keliru karena read block bertujuan membentuk blok ganda (double/triple block) yang solid pada penyerang utama."
+          ]
+        }
+      },
+      {
+        id: 20,
+        category: "Bola Voli",
+        question: "Untuk merancang kombinasi serangan tipuan Decoy Quick Attack yang efektif menipu middle blocker lawan, urutan kerja sama yang harus dilakukan oleh middle blocker dan outside hitter tim penyerang adalah...",
+        options: [
+          "Outside hitter melompat lebih dulu di posisi tengah, lalu middle blocker melakukan passing bawah ke belakang",
+          "Kedua penyerang melompat bersamaan di posisi yang sama untuk memukul bola secara bergantian",
+          "Setter langsung memukul bola ke area lawan sementara kedua penyerang berdiri diam di garis serang",
+          "Middle blocker melompat cepat di depan setter berpura-pura melakukan quick spike, sementara setter mengumpan ke outside hitter yang datang menyusul"
+        ],
+        correctIndex: 3,
+        explanation: {
+          summary: "Middle blocker melakukan ancang-ancang dan lompatan bola cepat (quick) untuk mengikat perhatian middle blocker lawan, sementara setter melepas umpan ke outside hitter yang menyerang tanpa blok ganda.",
+          distractors: [
+            "Opsi A keliru karena melakukan passing bawah pada sentuhan ketiga membuang peluang serangan mematikan.",
+            "Opsi B keliru karena melompat di titik yang sama menyebabkan tabrakan antarpemain dan tidak membuka ruang.",
+            "Opsi C keliru karena jika kedua penyerang diam, blocker lawan tidak akan terpancing dan mudah memblok setter."
+          ]
+        }
+      },
+      {
+        id: 21,
+        category: "Bola Voli",
+        question: "Ketika spiker tim Anda melompat melakukan smash dan bola berpotensi membentur blok rapat lawan, tindakan Cover Attack yang tepat dari pemain di sekitarnya adalah...",
+        options: [
+          "Membentuk formasi melingkar dekat di belakang spiker dengan posisi kuda-kuda rendah siap mengantisipasi pantulan blok",
+          "Mundur seluruhnya ke garis belakang lapangan untuk bersiap melakukan passing atas",
+          "Berdiri tegak di sekitar garis serang sambil mengamati arah jatuhnya bola di lapangan lawan",
+          "Melompat bersamaan di belakang spiker untuk menghalangi pandangan blocker lawan"
+        ],
+        correctIndex: 0,
+        explanation: {
+          summary: "Cover attack menempatkan 2–3 pemain membentuk busur rapat (jarak 2–3 meter) di belakang spiker dalam posisi rendah agar mampu menyelamatkan bola yang memantul keras ke bawah dari blok lawan.",
+          distractors: [
+            "Opsi B keliru karena bola pantulan blok umumnya jatuh tajam di area depan/tengah dekat net, bukan di garis belakang.",
+            "Opsi C keliru karena posisi berdiri tegak membuat reaksi penyelamatan bola rendah menjadi sangat lambat.",
+            "Opsi D keliru karena melompat di belakang spiker tidak membantu menyelamatkan bola pantulan blok yang mengarah ke lantai."
+          ]
+        }
+      },
+
+      // --- MATERI 4: SOFTBALL (22 - 28) ---
+      {
+        id: 22,
+        category: "Softball",
+        question: "Dalam permainan softball, posisi Catcher memiliki risiko cedera paling tinggi akibat lemparan cepat pitcher dan ayunan bat pemukul. Perlengkapan keselamatan wajib yang khusus dikenakan oleh Catcher adalah...",
+        options: [
+          "Batting helmet, elbow guard, sliding shorts, dan batting gloves",
+          "Face mask dengan throat guard, chest protector, shin guards, dan catcher's mitt",
+          "Pelindung bahu, sarung tangan lapangan standar (fielder's glove), dan kacamata hitam",
+          "Pelindung lutut lunak, pelindung gigi, dan sepatu pul logam khusus pitcher"
+        ],
+        correctIndex: 1,
+        explanation: {
+          summary: "Catcher wajib mengenakan pelindung wajah beserta pelindung tenggorokan (throat guard), pelindung dada (chest protector), pelindung tulang kering (shin guards), serta sarung tangan tebal khusus (catcher's mitt).",
+          distractors: [
+            "Opsi A keliru karena batting helmet, elbow guard, dan batting gloves adalah perlengkapan untuk pemukul (batter).",
+            "Opsi C keliru karena fielder's glove standar terlalu tipis untuk menahan kecepatan lemparan pitcher softball.",
+            "Opsi D keliru karena perlengkapan tersebut tidak memberikan perlindungan memadai terhadap benturan bola keras di area wajah dan dada."
+          ]
+        }
+      },
+      {
+        id: 23,
+        category: "Softball",
+        question: "Dalam formasi pertahanan infield softball, posisi Shortstop (SS) memiliki peran krusial untuk...",
+        options: [
+          "Menjaga garis batas foul sisi kanan lapangan dan menangkap bola yang memantul di sekitar base pertama",
+          "Melakukan lemparan pembuka permainan dari pitcher's plate menuju home plate",
+          "Menjaga area di antara base kedua dan base ketiga serta melapisi (backup) base kedua saat terjadi percobaan curi base",
+          "Mengawal pelari yang berusaha mencetak poin tepat di depan home plate"
+        ],
+        correctIndex: 2,
+        explanation: {
+          summary: "Shortstop menempati area strategis antara base 2 dan base 3 (jalur pukulan terbanyak dari pemukul tangan kanan) sekaligus bertanggung jawab menutup base 2 atau menjadi relay man lemparan dari outfield.",
+          distractors: [
+            "Opsi A keliru karena menjaga garis foul sisi kanan dan sekitar base 1 adalah tugas First Baseman (1B).",
+            "Opsi B keliru karena melempar bola dari pitcher's plate menuju home plate adalah tugas utama Pitcher.",
+            "Opsi D keliru karena menjaga area home plate adalah tugas utama Catcher."
+          ]
+        }
+      },
+      {
+        id: 24,
+        category: "Softball",
+        question: "Tim pemukul sedang berada dalam situasi ada pelari di base 1 dengan 0 out. Pelatih memberikan sinyal taktik Hit and Run. Pelaksanaan yang benar dari pemukul dan pelari adalah...",
+        options: [
+          "Pelari menunggu hingga bola benar-benar dipukul ke udara (fly ball) sebelum meninggalkan base 1",
+          "Pemukul membiarkan bola lewat tanpa mengayunkan bat sementara pelari berhenti di tengah lintasan",
+          "Pemukul berusaha memukul bola melambung tinggi ke arah outfield kiri sementara pelari diam di base 1",
+          "Pelari langsung berlari menuju base 2 saat bola dilepas pitcher, sementara pemukul wajib berusaha memukul bola ke arah tanah (ground ball) terutama ke sisi kanan"
+        ],
+        correctIndex: 3,
+        explanation: {
+          summary: "Pada taktik Hit and Run, pelari langsung berlari begitu bola dilepas pitcher dan pemukul wajib memukul bola menyusur tanah (idealnya ke lubang yang ditinggalkan second baseman saat menutup base 2) guna menghindari double play.",
+          distractors: [
+            "Opsi A keliru karena jika bola dipukul melambung (fly ball) dan tertangkap, pelari yang sudah berlari akan mudah dimatikan (double play).",
+            "Opsi B keliru karena tidak mengayunkan bat membuat pelari terancam mudah di-out oleh lemparan catcher ke base 2.",
+            "Opsi C keliru karena memukul bola melambung tinggi bertentangan dengan prinsip ground ball pada hit and run."
+          ]
+        }
+      },
+      {
+        id: 25,
+        category: "Softball",
+        question: "Dalam penilaian Umpire pada pertandingan softball, sebuah lemparan pitcher dinyatakan sebagai Strike meskipun pemukul tidak mengayunkan bat apabila...",
+        options: [
+          "Bola melewati area di atas home plate pada ketinggian antara ketiak hingga bagian atas lutut pemukul dalam sikap siap memukul",
+          "Bola memantul di tanah terlebih dahulu sebelum melewati bagian atas home plate",
+          "Bola melintas di luar sisi kiri atau kanan home plate pada ketinggian bahu pemukul",
+          "Bola mengenai tubuh pemukul saat pemukul berdiri di dalam batter's box"
+        ],
+        correctIndex: 0,
+        explanation: {
+          summary: "Strike zone dalam softball adalah ruang imajiner tepat di atas lebar home plate dengan batas atas setinggi ketiak pemukul dan batas bawah setinggi bagian atas lutut saat sikap siap memukul.",
+          distractors: [
+            "Opsi B keliru karena bola yang memantul tanah sebelum melewati plate dinilai sebagai Ball (kecuali diayunkan pemukul).",
+            "Opsi C keliru karena bola yang melintas di luar sisi kiri/kanan home plate adalah Ball.",
+            "Opsi D keliru karena bola yang mengenai tubuh pemukul saat menghindar di batter's box menghasilkan Hit by Pitch (pemukul maju gratis ke base 1)."
+          ]
+        }
+      },
+      {
+        id: 26,
+        category: "Softball",
+        question: "Pada situasi skor imbang di inning terakhir dengan pelari di base 3 dan 1 out, pelatih menerapkan taktik Suicide Squeeze Play. Keunggulan sekaligus risiko terbesar dari taktik ini adalah...",
+        options: [
+          "Menjamin seluruh pelari maju dua base sekaligus tanpa risiko dimatikan oleh catcher",
+          "Memberikan peluang mencetak poin kemenangan secara mengejutkan, namun pelari hampir pasti mati di home plate jika pemukul gagal menyentuh bola (missed bunt)",
+          "Memaksa pitcher melakukan lemparan melambung tinggi sehingga terjadi home run otomatis",
+          "Mengamankan pelari di base 3 agar tetap bertahan di base jika pukulan bunt melambung"
+        ],
+        correctIndex: 1,
+        explanation: {
+          summary: "Dalam Suicide Squeeze, pelari dari base 3 berlari kencang menuju home plate saat bola dilepas pitcher. Jika bunt berhasil menyentuh tanah, poin kemenangan hampir pasti tercipta; namun jika pemukul meleset, catcher tinggal menyentuh pelari yang berlari masuk.",
+          distractors: [
+            "Opsi A keliru karena bunt hanya memajukan pelari satu base dengan risiko tinggi jika gagal.",
+            "Opsi C keliru karena pitcher tetap melempar normal dan bunt tidak menghasilkan home run.",
+            "Opsi D keliru karena pelari sudah terlanjur berlari penuh meninggalkan base 3 sebelum bola dipukul (berbeda dengan safety squeeze)."
+          ]
+        }
+      },
+      {
+        id: 27,
+        category: "Softball",
+        question: "Tim Anda menghadapi pemukul kidal (left-handed pull-hitter) yang secara konsisten memukul bola keras ke arah sisi kanan lapangan. Pergeseran pertahanan Infield Shift yang paling rasional untuk meredam pemukul tersebut adalah...",
+        options: [
+          "Menggeser seluruh pemain infield ke sisi kiri lapangan mendekati garis foul base ketiga",
+          "Menarik first baseman dan second baseman berdiri tepat di belakang pitcher's plate",
+          "Menggeser posisi shortstop ke sisi kanan dekat base kedua dan menggeser third baseman mendekati posisi asli shortstop",
+          "Memindahkan catcher ke sisi kanan lapangan dan mengosongkan area home plate"
+        ],
+        correctIndex: 2,
+        explanation: {
+          summary: "Pemukul kidal bertipe pull-hitter cenderung menarik bola keras ke sisi kanan lapangan (antara base 1 dan base 2), sehingga shortstop digeser ke kanan base 2 untuk menambah kepadatan penjaga di sisi tersebut.",
+          distractors: [
+            "Opsi A keliru karena menggeser pemain ke sisi kiri justru mengosongkan sisi kanan yang menjadi sasaran utama pemukul kidal.",
+            "Opsi B keliru karena memusatkan penjaga di belakang pitcher membuka lebar celah di sepanjang garis sisi kanan lapangan.",
+            "Opsi D keliru karena catcher wajib selalu berada di belakang home plate dalam posisi catcher's box."
+          ]
+        }
+      },
+      {
+        id: 28,
+        category: "Softball",
+        question: "Saat pelari melakukan teknik Straight Leg Sliding (meluncur lurus) menuju base untuk menghindari tag penjaga lapangan, bagian tubuh yang harus pertama kali menyentuh permukaan tanah dan menyentuh base adalah...",
+        options: [
+          "Kedua lutut mendarat lebih dulu di tanah lalu kedua tangan meraih bagian atas base",
+          "Bagian dada dan perut meluncur di tanah dengan kepala mengarah lurus ke depan base",
+          "Tumit kaki depan menghantam keras sisi base dalam posisi tubuh masih berdiri tegak",
+          "Bagian samping paha dan pinggul menyentuh tanah terlebih dahulu, sementara satu kaki dijulurkan lurus menyentuh base dan kaki lainnya ditekuk di bawah"
+        ],
+        correctIndex: 3,
+        explanation: {
+          summary: "Pada straight leg sliding, pelari merebahkan tubuh ke belakang sehingga sisi paha dan pinggul mendarat halus di tanah membentuk angka 4 (satu kaki lurus menyentuh base, kaki lain ditekuk di bawah lutut kaki depan) guna mencegah cedera engkel maupun lutut.",
+          distractors: [
+            "Opsi A keliru karena mendaratkan lutut lebih dulu dapat menyebabkan cedera lutut serius serta memperlambat laju luncuran.",
+            "Opsi B keliru karena meluncur dengan dada dan kepala ke depan adalah teknik head-first sliding, bukan straight leg sliding.",
+            "Opsi C keliru karena menghantam base dalam posisi berdiri tegak tidak mengurangi target sentuhan (tag) dan berisiko tinggi patah engkel."
+          ]
+        }
+      },
+
+      // --- MATERI 5: ATLETIK ESTAFET (29 - 35) ---
+      {
+        id: 29,
+        category: "Atletik (Estafet)",
+        question: "Berdasarkan regulasi resmi World Athletics (IAAF) dan PASI, nomor perlombaan lari estafet (relay) standar yang dipertandingkan dalam kejuaraan atletik lintasan luar ruangan adalah...",
+        options: [
+          "4 × 100 meter dan 4 × 400 meter",
+          "4 × 50 meter dan 4 × 200 meter",
+          "4 × 100 meter dan 4 × 800 meter",
+          "4 × 200 meter dan 4 × 1.500 meter"
+        ],
+        correctIndex: 0,
+        explanation: {
+          summary: "Nomor estafet standar resmi dalam kejuaraan atletik internasional (Olimpiade/Kejuaraan Dunia World Athletics) dan PASI adalah estafet jarak pendek 4 × 100 meter dan 4 × 400 meter.",
+          distractors: [
+            "Opsi B keliru karena 4 × 50 m merupakan nomor lomba pemula/sekolah dan 4 × 200 m bukan nomor standar Olimpiade.",
+            "Opsi C keliru karena 4 × 800 m hanya dipertandingkan pada kejuaraan khusus estafet (World Relays), bukan nomor standar umum.",
+            "Opsi D keliru karena 4 × 200 m dan 4 × 1.500 m bukan merupakan pasangan nomor estafet standar kejuaraan atletik."
+          ]
+        }
+      },
+      {
+        id: 30,
+        category: "Atletik (Estafet)",
+        question: "Dalam perlombaan lari estafet 4 × 100 meter sesuai peraturan terbaru World Athletics, panjang zona pergantian tongkat (Wissel Zone / Takeover Zone) di mana tongkat wajib berpindah tangan adalah...",
+        options: [
+          "10 meter tepat di belakang garis start masing-masing pelari penerima",
+          "30 meter (menggabungkan zona akselerasi 10 meter dan zona pergantian 20 meter menjadi satu zona utuh)",
+          "50 meter yang terbagi atas 25 meter sebelum dan 25 meter sesudah garis batas",
+          "15 meter khusus untuk pelari pertama ke pelari kedua saja"
+        ],
+        correctIndex: 1,
+        explanation: {
+          summary: "Sejak revisi aturan World Athletics (2018), zona akselerasi 10 meter digabungkan ke dalam zona pergantian 20 meter sehingga menjadi satu Wissel Zone utuh sepanjang 30 meter.",
+          distractors: [
+            "Opsi A keliru karena 10 meter hanyalah panjang zona pra-lari (akselerasi) pada aturan lama.",
+            "Opsi C keliru karena panjang 50 meter melebihi standar regulasi zona pergantian tongkat atletik.",
+            "Opsi D keliru karena seluruh pergantian pelari (1 ke 2, 2 ke 3, dan 3 ke 4) memiliki panjang zona yang sama yaitu 30 meter."
+          ]
+        }
+      },
+      {
+        id: 31,
+        category: "Atletik (Estafet)",
+        question: "Pada nomor lari estafet 4 × 100 meter, teknik penyerahan dan penerimaan tongkat dilakukan dengan cara Non-Visual (tanpa menoleh). Alasan teknis utama penerapan cara ini adalah...",
+        options: [
+          "Memudahkan pelari penerima menghentikan langkahnya apabila tongkat hampir terjatuh",
+          "Mengurangi jarak tempuh pelari pemberi sehingga tidak perlu memasuki zona pergantian",
+          "Mempertahankan kecepatan lari maksimal pelari penerima tanpa terganggu perlambatan akibat menoleh ke belakang",
+          "Menghindari pelanggaran keluar lintasan karena pandangan fokus ke garis finish"
+        ],
+        correctIndex: 2,
+        explanation: {
+          summary: "Dalam sprint 4 × 100 meter, menoleh ke belakang merusak mekanika ayunan lengan dan postur lari sehingga menurunkan kecepatan puncak. Teknik non-visual mengandalkan tanda batas (check mark) dan aba-aba suara.",
+          distractors: [
+            "Opsi A keliru karena pelari penerima justru harus memacu kecepatan penuh, bukan berhenti saat menerima tongkat.",
+            "Opsi B keliru karena pelari pemberi tetap harus berlari masuk ke dalam zona pergantian untuk menyerahkan tongkat.",
+            "Opsi D keliru karena tujuan utama non-visual adalah efisiensi kecepatan sprint, bukan sekadar mencegah keluar lintasan."
+          ]
+        }
+      },
+      {
+        id: 32,
+        category: "Atletik (Estafet)",
+        question: "Sebuah tim estafet 4 × 100 meter berhasil menyentuh garis finish di posisi pertama, namun dinyatakan diskualifikasi oleh wasit lintasan karena pelanggaran pergantian tongkat. Indikator penentu yang menjadi dasar sah atau tidaknya pergantian tongkat di Wissel Zone adalah...",
+        options: [
+          "Posisi ujung sepatu pelari pemberi tidak boleh melewati garis awal Wissel Zone",
+          "Posisi kepala pelari penerima harus sudah melewati garis akhir Wissel Zone",
+          "Waktu kontak tangan kedua pelari pada tongkat minimal selama 2 detik penuh",
+          "Posisi tongkat estafet itu sendiri harus sepenuhnya berada di dalam batas garis Wissel Zone saat perpindahan terjadi"
+        ],
+        correctIndex: 3,
+        explanation: {
+          summary: "Berdasarkan aturan World Athletics, keabsahan pergantian tongkat ditentukan semata-mata oleh posisi tongkat estafet (bukan posisi tubuh atau kaki pelari) yang harus berada di dalam zona 30 meter saat berpindah tangan.",
+          distractors: [
+            "Opsi A keliru karena kaki pelari pemberi boleh melintasi garis awal zona selama tongkat baru berpindah di dalam batas zona.",
+            "Opsi B keliru karena jika tongkat sudah melewati garis akhir zona sebelum berpindah ke tangan penerima, tim dinyatakan diskualifikasi.",
+            "Opsi C keliru karena pergantian tongkat harus berlangsung secepat mungkin dalam hitungan sepersekian detik."
+          ]
+        }
+      },
+      {
+        id: 33,
+        category: "Atletik (Estafet)",
+        question: "Dalam menyusun komposisi tim estafet 4 × 100 meter terbaik, penempatan karakteristik pelari ke-1 hingga pelari ke-4 yang paling efektif secara taktis adalah...",
+        options: [
+          "Pelari 1 memiliki start blok eksplosif dan kuat di tikungan; pelari 2 dan 3 memiliki daya tahan kecepatan lintasan lurus/tikungan; pelari 4 memiliki top speed dan mental finisher terbaik",
+          "Pelari 1 adalah pelari paling lambat; pelari 2 dan 3 adalah spesialis lompat jauh; pelari 4 spesialis start jongkok",
+          "Pelari 1 spesialis lintasan lurus; pelari 2 dan 3 spesialis jarak menengah 1.500 m; pelari 4 spesialis tikungan",
+          "Keempat pelari ditempatkan secara acak karena seluruh lintasan berbentuk lurus tanpa tikungan"
+        ],
+        correctIndex: 0,
+        explanation: {
+          summary: "Pelari 1 memakai start jongkok di tikungan pertama; pelari 2 menempuh lintasan lurus pertama; pelari 3 berlari di tikungan kedua yang tajam; dan pelari 4 (anchor) menuntaskan lintasan lurus terakhir dengan kecepatan puncak tertinggi.",
+          distractors: [
+            "Opsi B keliru karena menempatkan pelari lambat di awal akan membuat tim langsung tertinggal jauh sejak tikungan pertama.",
+            "Opsi C keliru karena lintasan 4 × 100 m berbentuk oval (tikungan-lurus-tikungan-lurus) dan membutuhkan pelari sprint murni, bukan pelari 1.500 m.",
+            "Opsi D keliru karena lintasan atletik standar 400 m terdiri dari dua tikungan dan dua lintasan lurus."
+          ]
+        }
+      },
+      {
+        id: 34,
+        category: "Atletik (Estafet)",
+        question: "Pada mekanisme penerimaan tongkat metode Down-sweep dalam lari estafet, posisi telapak tangan pelari penerima dan arah ayunan tangan pelari pemberi yang benar adalah...",
+        options: [
+          "Telapak tangan penerima menghadap ke bawah membentuk huruf V terbalik, lalu pemberi mendorong tongkat dari bawah ke atas",
+          "Telapak tangan penerima menghadap ke atas dengan ibu jari mengarah ke dalam, lalu pemberi mengayunkan tongkat dari atas ke bawah ke telapak tangan penerima",
+          "Telapak tangan penerima menghadap ke samping luar, lalu pemberi menusukkan tongkat secara horizontal dari depan",
+          "Kedua tangan penerima ditangkupkan di depan dada sambil menghadap ke arah pelari pemberi"
+        ],
+        correctIndex: 1,
+        explanation: {
+          summary: "Pada teknik Down-sweep, pelari penerima menjulurkan tangan lurus ke belakang dengan telapak tangan terbuka menghadap ke atas (ibu jari ke dalam membentuk huruf V), sehingga pemberi meletakkan tongkat dengan gerakan mengayun dari atas ke bawah.",
+          distractors: [
+            "Opsi A keliru karena telapak tangan menghadap ke bawah dan ayunan dari bawah ke atas merupakan mekanisme teknik Up-sweep.",
+            "Opsi C keliru karena menusukkan tongkat secara horizontal adalah variasi teknik push-pass.",
+            "Opsi D keliru karena pelari penerima harus menghadap ke depan searah lintasan lari, bukan berbalik badan."
+          ]
+        }
+      },
+      {
+        id: 35,
+        category: "Atletik (Estafet)",
+        question: "Saat proses pergantian tongkat di dalam zona pergantian berlangsung, tongkat estafet tiba-tiba terlepas dan terjatuh di lintasan tim Anda. Tindakan yang sesuai dengan regulasi resmi World Athletics agar tim tidak didiskualifikasi adalah...",
+        options: [
+          "Pelari penerima langsung berlari menuju garis finish tanpa tongkat asalkan sudah melewati zona pergantian",
+          "Pelari tim lain di lintasan sebelah diperbolehkan membantu melemparkan tongkat kembali",
+          "Pelari yang menjatuhkan tongkat wajib mengambilnya kembali sendiri tanpa mengganggu pelari di lintasan lain, lalu melanjutkan perlombaan",
+          "Pelari yang menjatuhkan tongkat langsung digantikan oleh pelari cadangan di tepi lintasan"
+        ],
+        correctIndex: 2,
+        explanation: {
+          summary: "Regulasi World Athletics mewajibkan atlet yang menjatuhkan tongkat untuk mengambilnya kembali sendiri (boleh meninggalkan lintasan sementara untuk memungut tongkat asalkan tidak menghalangi pelari lawan).",
+          distractors: [
+            "Opsi A keliru karena tim harus menyelesaikan perlombaan dengan membawa tongkat yang sama melintasi garis finish.",
+            "Opsi B keliru karena bantuan dari pihak luar atau pelari lain berujung pada diskualifikasi langsung.",
+            "Opsi D keliru karena pergantian personel tidak boleh dilakukan saat perlombaan sudah dimulai."
+          ]
+        }
+      },
+
+      // --- MATERI 6: PENCAK SILAT (36 - 42) ---
+      {
+        id: 36,
+        category: "Pencak Silat",
+        question: "Dalam pertandingan Pencak Silat kategori tanding sesuai peraturan IPSI/PERSILAT, bagian tubuh lawan yang merupakan sasaran sah (legal target area) untuk mendapatkan poin adalah...",
+        options: [
+          "Seluruh bagian tubuh mulai dari ujung kepala hingga ujung telapak kaki tanpa pengecualian",
+          "Bagian paha luar, betis, dan lengan bawah untuk menjatuhkan pertahanan lawan",
+          "Bagian wajah, dagu, dada, dan tengkuk belakang dengan teknik pukulan lurus",
+          "Dada, perut, pinggang kiri dan kanan, serta punggung (kecuali bagian leher ke atas dan kemaluan)"
+        ],
+        correctIndex: 3,
+        explanation: {
+          summary: "Sasaran sah dalam pencak silat tanding adalah bagian togok (badan) yaitu dada, perut, rusuk/pinggang kiri dan kanan, serta punggung, sedangkan leher ke atas (kepala) dan kemaluan dilarang keras diserang.",
+          distractors: [
+            "Opsi A keliru karena kepala dan kemaluan merupakan area terlarang yang berakibat pelanggaran berat.",
+            "Opsi B keliru karena serangan ke paha dan lengan tidak menghasilkan poin (sapuan hanya sah pada betis bawah untuk menjatuhkan).",
+            "Opsi C keliru karena memukul wajah, dagu, dan tengkuk adalah pelanggaran berbahaya."
+          ]
+        }
+      },
+      {
+        id: 37,
+        category: "Pencak Silat",
+        question: "Perbedaan mendasar antara teknik pembelaan Elakan dan Hindaran dalam pencak silat terletak pada...",
+        options: [
+          "Elakan membela diri tanpa memindahkan posisi telapak kaki dari tempat semula, sedangkan Hindaran disertai perpindahan posisi kaki",
+          "Elakan dilakukan dengan menangkis serangan memakai lengan bawah, sedangkan Hindaran memakai tendangan balik",
+          "Elakan selalu disertai lompatan ke belakang, sedangkan Hindaran dilakukan dengan sikap pasang diam",
+          "Elakan hanya digunakan untuk serangan tendangan bawah, sedangkan Hindaran khusus untuk pukulan atas"
+        ],
+        correctIndex: 0,
+        explanation: {
+          summary: "Elakan adalah upaya membela diri dengan memindahkan bagian tubuh yang menjadi sasaran serangan (menunduk, memiringkan badan, atau memutar pinggang) tanpa memindahkan tumpuan kedua telapak kaki, sedangkan Hindaran disertai langkah perpindahan kaki.",
+          distractors: [
+            "Opsi B keliru karena membendung serangan memakai lengan adalah teknik Tangkisan, bukan elakan.",
+            "Opsi C keliru karena melompat ke belakang memindahkan posisi kaki sehingga termasuk Hindaran.",
+            "Opsi D keliru karena baik elakan maupun hindaran dapat digunakan menghadapi serangan pukulan maupun tendangan."
+          ]
+        }
+      },
+      {
+        id: 38,
+        category: "Pencak Silat",
+        question: "Saat pesilat melakukan teknik Tendangan Lurus (Tendangan Depan) ke arah sasaran dada lawan, bagian kaki yang tepat dijadikan titik perkenaan agar serangan maksimal dan meminimalkan cedera jari kaki adalah...",
+        options: [
+          "Ujung jari-jari kaki yang diluruskan ke depan secara rileks",
+          "Pangkal telapak kaki bagian dalam (ball of the foot) dengan jari-jari kaki ditarik ke atas",
+          "Sisi luar telapak kaki dengan posisi pinggul diputar menyamping penuh",
+          "Bagian punggung kaki (kura-kura kaki) dengan gerakan mengayun dari bawah ke atas"
+        ],
+        correctIndex: 1,
+        explanation: {
+          summary: "Tendangan lurus ke depan menggunakan pangkal telapak kaki (ujung telapak kaki) dengan pergelangan kaki ditekuk ke atas sehingga jari-jari kaki terlindungi dari benturan siku atau tulang rusuk lawan.",
+          distractors: [
+            "Opsi A keliru karena membenturkan ujung jari-jari kaki lurus sangat berisiko mematahkan atau mencederai jari kaki.",
+            "Opsi C keliru karena sisi luar telapak kaki dan putaran pinggul menyamping adalah perkenaan untuk Tendangan Samping (Tendangan T).",
+            "Opsi D keliru karena punggung kaki dengan lintasan melengkung merupakan perkenaan Tendangan Sabit."
+          ]
+        }
+      },
+      {
+        id: 39,
+        category: "Pencak Silat",
+        question: "Dalam pertandingan pencak silat, pesilat A berhasil menangkap tendangan pesilat B, kemudian melanjutkan tangkapan tersebut dengan sapuan bersih hingga pesilat B terjatuh di atas gelanggang. Berdasarkan sistem penilaian pencak silat modern (IPSI/PERSILAT), perolehan nilai yang didapatkan pesilat A adalah...",
+        options: [
+          "Nilai 1 (karena setiap serangan menggunakan tangan hanya bernilai satu poin)",
+          "Nilai 2 (karena tangkapan membatalkan poin sapuan yang dilakukan setelahnya)",
+          "Nilai 3 (untuk teknik jatuhan yang sah setelah proses tangkapan yang terkendali)",
+          "Nilai 0 (karena menangkap tendangan lawan termasuk pelanggaran sedang)"
+        ],
+        correctIndex: 2,
+        explanation: {
+          summary: "Dalam sistem penilaian pencak silat (IPSI/PERSILAT), pukulan sah bernilai 1, tendangan sah bernilai 2, dan teknik jatuhan yang sah (baik jatuhan langsung maupun jatuhan hasil tangkapan) bernilai 3 poin.",
+          distractors: [
+            "Opsi A keliru karena nilai 1 hanya diberikan untuk serangan tangan (pukulan) yang masuk ke sasaran sah.",
+            "Opsi B keliru karena nilai 2 diberikan untuk tendangan sah yang masuk ke sasaran tanpa menjatuhkan.",
+            "Opsi D keliru karena menangkap tendangan lawan lalu menjatuhkannya dalam batas waktu yang ditentukan adalah teknik sah bernilai tinggi."
+          ]
+        }
+      },
+      {
+        id: 40,
+        category: "Pencak Silat",
+        question: "Seorang pesilat melancarkan pukulan keras yang mengenai wajah lawan hingga menyebabkan pendarahan. Analisis sanksi hukuman yang tepat diberikan oleh wasit berdasarkan tingkat pelanggaran tersebut adalah...",
+        options: [
+          "Binaan ringan tanpa pengurangan poin karena terjadi dalam situasi pertandingan aktif",
+          "Teguran pertama dengan tambahan 1 poin untuk pesilat yang melakukan pukulan",
+          "Pertandingan dihentikan sementara lalu dilanjutkan tanpa sanksi apa pun kepada pelaku",
+          "Pelanggaran berat yang langsung dikenai hukuman Peringatan (pengurangan poin) atau bahkan Diskualifikasi apabila dinilai disengaja dan membahayakan"
+        ],
+        correctIndex: 3,
+        explanation: {
+          summary: "Menyerang bagian terlarang (kepala/wajah) hingga menyebabkan cedera/pendarahan merupakan pelanggaran berat yang dikenai hukuman Peringatan (-5 poin) atau Diskualifikasi langsung jika dinyatakan cedera berat akibat pelanggaran.",
+          distractors: [
+            "Opsi A keliru karena binaan hanya diberikan untuk pelanggaran sangat ringan yang tidak membahayakan.",
+            "Opsi B keliru karena pelanggaran justru mengurangi poin pelaku, bukan menambah poin.",
+            "Opsi C keliru karena wasit wajib menegakkan aturan keselamatan atlet secara tegas atas serangan ke area terlarang."
+          ]
+        }
+      },
+      {
+        id: 41,
+        category: "Pencak Silat",
+        question: "Untuk membongkar pertahanan pesilat lawan yang memiliki kuda-kuda sangat kokoh dan pasif menunggu serangan balik, variasi pola langkah dan pancingan yang paling strategis adalah...",
+        options: [
+          "Menggunakan pola langkah segitiga/zig-zag disertai serangan pancingan (feint) pukulan atas untuk membuka ruang sapuan atau tendangan bawah",
+          "Berdiri diam berhadapan dalam garis lurus lalu melancarkan pukulan berulang-ulang ke arah yang sama",
+          "Melompat mundur terus-menerus menjauhi lawan hingga waktu babak pertandingan berakhir",
+          "Menurunkan kedua tangan di samping badan sambil mendekati jangkauan tendangan lawan"
+        ],
+        correctIndex: 0,
+        explanation: {
+          summary: "Perubahan sudut melalui langkah segitiga/zig-zag menggeser titik pusat keseimbangan kuda-kuda lawan, sementara pancingan serangan atas memaksa lawan mengangkat pertahanan sehingga area bawah terbuka untuk sapuan atau tendangan.",
+          distractors: [
+            "Opsi B keliru karena menyerang lurus berulang kali sangat mudah dibaca dan dibalas oleh lawan bertipe counter-attack.",
+            "Opsi C keliru karena melompat mundur terus-menerus dianggap pasif/menghindari pertarungan dan dapat dikenai teguran wasit.",
+            "Opsi D keliru karena menurunkan kedua tangan menghilangkan perlindungan area dada dan kepala."
+          ]
+        }
+      },
+      {
+        id: 42,
+        category: "Pencak Silat",
+        question: "Dalam pertandingan pencak silat, seorang pesilat secara sengaja terus-menerus melangkah keluar dari garis batas bidang gelanggang untuk menghindari tekanan serangan lawan. Aturan sanksi yang berlaku pada kondisi ini adalah...",
+        options: [
+          "Langsung didiskualifikasi pada kejadian pertama meskipun baru menyentuh garis batas",
+          "Dinyatakan melakukan pelanggaran ringan (keluar gelanggang dengan sengaja) yang dikenai sanksi Teguran dan berlanjut Peringatan jika diulang",
+          "Mendapatkan poin tambahan karena berhasil menghindari serangan lawan secara efektif",
+          "Tidak dikenai pelanggaran selama kedua tangan pesilat masih berada di dalam area gelanggang"
+        ],
+        correctIndex: 1,
+        explanation: {
+          summary: "Keluar gelanggang dengan sengaja untuk menghindari serangan merupakan pelanggaran ringan; wasit memberikan Binaan/Teguran (pengurangan 1–2 poin) dan meningkat menjadi Peringatan (-5 poin) bila terus diulangi.",
+          distractors: [
+            "Opsi A keliru karena diskualifikasi hanya dijatuhkan setelah akumulasi peringatan (Peringatan III) atau pelanggaran berat yang mencederai lawan.",
+            "Opsi C keliru karena keluar gelanggang justru merugikan pesilat pelaku, bukan memberi poin.",
+            "Opsi D keliru karena batas penilaian keluar gelanggang dilihat dari kedua telapak kaki atau anggota badan yang keluar menyentuh lantai luar batas."
+          ]
+        }
+      },
+
+      // --- MATERI 7: KEBUGARAN JASMANI (43 - 50) ---
+      {
+        id: 43,
+        category: "Kebugaran Jasmani",
+        question: "Komponen kebugaran jasmani terbagi menjadi Health-Related Fitness dan Skill-Related Fitness. Kelompok unsur yang seluruhnya termasuk dalam Skill-Related Fitness adalah...",
+        options: [
+          "Daya tahan kardiorespirasi, kekuatan otot, kelentukan (flexibility), dan komposisi tubuh",
+          "Kekuatan otot perut, daya tahan jantung paru, kelincahan, dan indeks massa tubuh",
+          "Kelincahan (agility), keseimbangan (balance), koordinasi (coordination), dan kecepatan reaksi (reaction time)",
+          "Kelentukan persendian, komposisi lemak tubuh, kecepatan lari, dan daya ledak otot"
+        ],
+        correctIndex: 2,
+        explanation: {
+          summary: "Skill-Related Fitness (kebugaran terkait keterampilan gerak) terdiri atas 6 komponen: kelincahan (agility), keseimbangan (balance), koordinasi (coordination), kecepatan (speed), daya ledak (power), dan waktu reaksi (reaction time).",
+          distractors: [
+            "Opsi A keliru karena keempat unsur tersebut merupakan kelompok Health-Related Fitness (kebugaran terkait kesehatan).",
+            "Opsi B keliru karena kekuatan otot, daya tahan jantung paru, dan indeks massa tubuh termasuk Health-Related Fitness.",
+            "Opsi D keliru karena kelentukan persendian dan komposisi lemak tubuh termasuk kategori Health-Related Fitness."
+          ]
+        }
+      },
+      {
+        id: 44,
+        category: "Kebugaran Jasmani",
+        question: "Konsep dasar yang membedakan metode latihan Interval Training dari latihan lari kontinyu (Continuous Training) adalah...",
+        options: [
+          "Pelaksanaan lari dengan kecepatan konstan tanpa jeda istirahat sama sekali selama minimal 45 menit",
+          "Latihan yang hanya boleh dilakukan pada lintasan menanjak tanpa memperhitungkan denyut nadi",
+          "Penggunaan beban eksternal berat pada setiap langkah lari dengan durasi istirahat pasif 30 menit",
+          "Adanya pergantian sistematis antara fase kerja intensitas tinggi dan fase pemulihan (recovery) yang terukur dalam satu sesi latihan"
+        ],
+        correctIndex: 3,
+        explanation: {
+          summary: "Interval training bercirikan siklus kerja berat (work interval) yang diselingi masa istirahat aktif/pasif terkontrol (rest/recovery interval) berdasarkan waktu, jarak, dan zona denyut nadi latihan.",
+          distractors: [
+            "Opsi A keliru karena lari dengan intensitas konstan tanpa jeda istirahat adalah definisi Continuous Training.",
+            "Opsi B keliru karena interval training dapat dilakukan di lintasan datar, kolam renang, maupun sepeda statis dengan pemantauan denyut nadi.",
+            "Opsi C keliru karena masa pemulihan pada interval training berkisar antara puluhan detik hingga beberapa menit (bukan 30 menit penuh)."
+          ]
+        }
+      },
+      {
+        id: 45,
+        category: "Kebugaran Jasmani",
+        question: "Seorang siswa kelas XI memiliki berat badan 68 kg dan tinggi badan 1,60 m. Berdasarkan rumus Indeks Massa Tubuh (IMT = BB (kg) / TB (m)²) dan klasifikasi Kemenkes RI, nilai IMT serta kategori status gizinya adalah...",
+        options: [
+          "26,56 kg/m² — kategori Gemuk tingkat ringan / Kelebihan berat badan tingkat ringan",
+          "21,25 kg/m² — kategori Normal / Ideal",
+          "29,80 kg/m² — kategori Gemuk tingkat berat / Obesitas",
+          "18,10 kg/m² — kategori Kurus tingkat ringan / Kekurangan berat badan"
+        ],
+        correctIndex: 0,
+        explanation: {
+          summary: "Perhitungan: IMT = 68 / (1,60 × 1,60) = 68 / 2,56 = 26,56 kg/m². Menurut ambang batas IMT Kemenkes RI (Normal: 18,5–25,0; Gemuk ringan: 25,1–27,0; Gemuk berat: >27,0), nilai 26,56 berada pada kategori Gemuk tingkat ringan.",
+          distractors: [
+            "Opsi B keliru karena hasil pembagian 68 dengan 2,56 adalah 26,56, bukan 21,25.",
+            "Opsi C keliru karena kategori Gemuk tingkat berat baru dimulai pada angka IMT di atas 27,0 kg/m².",
+            "Opsi D keliru karena kategori Kurus tingkat ringan berada pada rentang IMT 17,0–18,4 kg/m²."
+          ]
+        }
+      },
+      {
+        id: 46,
+        category: "Kebugaran Jasmani",
+        question: "Latihan Plyometrics seperti depth jump dan box jump sangat efektif meningkatkan daya ledak (explosive power) otot tungkai. Mekanisme fisiologis utama yang dimanfaatkan dalam latihan ini adalah...",
+        options: [
+          "Kontraksi isometrik statis dalam waktu lama untuk menghambat aliran darah ke serabut otot cepat",
+          "Siklus regang-pendek (Stretch-Shortening Cycle) yang memicu refleks regang otot untuk menyimpan dan melepaskan energi elastis secara cepat",
+          "Penurunan frekuensi impuls saraf motorik agar otot bekerja lebih lambat dan hemat oksigen",
+          "Pemanjangan pasif tendon secara permanen tanpa melibatkan kontraksi konsentrik otot"
+        ],
+        correctIndex: 1,
+        explanation: {
+          summary: "Plyometrics memanfaatkan Stretch-Shortening Cycle (SSC): fase eksentrik cepat saat mendarat menyimpan energi elastis pada otot/tendon dan memicu stretch reflex (muscle spindle), lalu langsung dilepaskan pada fase konsentrik tolakan.",
+          distractors: [
+            "Opsi A keliru karena plyometrics bersifat dinamis dan eksplosif dalam waktu kontak tanah sesingkat mungkin, bukan kontraksi statis.",
+            "Opsi C keliru karena plyometrics justru meningkatkan kecepatan rekrutmen unit motorik serabut otot cepat (fast-twitch).",
+            "Opsi D keliru karena gerakan plyometrics selalu menggabungkan fase eksentrik, amortisasi singkat, dan kontraksi konsentrik eksplosif."
+          ]
+        }
+      },
+      {
+        id: 47,
+        category: "Kebugaran Jasmani",
+        question: "Seorang pelajar melakukan latihan push-up sebanyak 3 set × 15 repetisi setiap hari selama 3 bulan berturut-turut tanpa pernah menambah repetisi, beban, maupun variasi kesulitan. Hasil latihannya mengalami stagnasi (plateau) karena melanggar prinsip latihan...",
+        options: [
+          "Prinsip Reversibility (kembali asal), karena frekuensi latihan terlalu jarang dilakukan dalam seminggu",
+          "Prinsip Individualitas, karena gerakan push-up hanya boleh dilakukan oleh atlet profesional",
+          "Prinsip Overload (beban berlebih progresif), karena tubuh sudah beradaptasi penuh terhadap rangsangan beban yang statis",
+          "Prinsip Spesifisitas, karena push-up melatih otot tungkai bawah secara berlebihan"
+        ],
+        correctIndex: 2,
+        explanation: {
+          summary: "Agar kebugaran terus meningkat, beban latihan harus ditingkatkan secara bertahap (Progressive Overload) setelah tubuh beradaptasi dengan beban sebelumnya; beban yang tetap selama berbulan-bulan menyebabkan stagnasi.",
+          distractors: [
+            "Opsi A keliru karena reversibility terjadi akibat berhenti berlatih dalam waktu lama sehingga kebugaran menurun kembali.",
+            "Opsi B keliru karena push-up dapat dilakukan oleh berbagai tingkat kebugaran dengan penyesuaian variasi.",
+            "Opsi D keliru karena push-up terutama melatih otot dada (pectoralis), bahu depan (deltoid anterior), dan lengan belakang (triceps)."
+          ]
+        }
+      },
+      {
+        id: 48,
+        category: "Kebugaran Jasmani",
+        question: "Dalam merancang rotasi 6 pos Circuit Training untuk kebugaran jasmani menyeluruh yang efisien, prinsip penyusunan urutan pos yang paling tepat adalah...",
+        options: [
+          "Mengelompokkan seluruh latihan otot lengan pada pos 1 hingga pos 4 secara berurutan hingga otot gagal berkontraksi",
+          "Menempatkan latihan intensitas tertinggi di akhir sesi tanpa ada waktu transisi antarpos",
+          "Melakukan seluruh pos dengan beban maksimal satu repetisi (1 RM) tanpa memperhitungkan sirkulasi napas",
+          "Menyusun kelompok otot yang bekerja secara bergantian antarpos (misalnya tubuh atas → tungkai → inti/core → kardio) agar kelelahan lokal tidak menghambat performa"
+        ],
+        correctIndex: 3,
+        explanation: {
+          summary: "Circuit training yang baik merotasi kelompok otot berbeda di setiap pos berurutan sehingga saat satu kelompok otot bekerja, kelompok otot lainnya mendapat pemulihan parsial tanpa menghentikan sirkulasi latihan.",
+          distractors: [
+            "Opsi A keliru karena melatih otot yang sama berurutan memicu kelelahan otot lokal dini sehingga kualitas gerakan menurun.",
+            "Opsi B keliru karena latihan kardiovaskular/intensitas puncak di akhir sesi tetap membutuhkan transisi terukur serta pendinginan.",
+            "Opsi C keliru karena beban maksimal 1 RM tidak cocok untuk circuit training yang menekankan daya tahan otot dan kardiorespirasi."
+          ]
+        }
+      },
+      {
+        id: 49,
+        category: "Kebugaran Jasmani",
+        question: "Pada metode peregangan kelentukan PNF (Proprioceptive Neuromuscular Facilitation) tipe Contract-Relax untuk otot hamstring dengan bantuan pasangan, urutan tahapan yang benar adalah...",
+        options: [
+          "Peregangan pasif ringan → kontraksi isometrik otot hamstring melawan tahanan pasangan (6–10 detik) → relaksasi → peregangan pasif lebih dalam",
+          "Kontraksi maksimal langsung tanpa pemanasan → gerakan memantul-mantulkan badan (ballistic) → istirahat total",
+          "Peregangan statis selama 5 menit penuh → lari sprint 100 meter → kontraksi isotonik beban berat",
+          "Ayunan tungkai secara eksplosif ke atas sebanyak 30 kali → kontraksi isometrik selama 2 menit → pendinginan"
+        ],
+        correctIndex: 0,
+        explanation: {
+          summary: "PNF Contract-Relax memanfaatkan mekanisme autogenic inhibition (Golgi Tendon Organ): otot diregangkan ringan, lalu dikontraksikan isometrik melawan tahanan pasangan selama 6–10 detik, dilemaskan sesaat, dan diregangkan lebih jauh saat otot relaks.",
+          distractors: [
+            "Opsi B keliru karena gerakan memantul-mantul (ballistic) memicu refleks regang yang justru membuat otot menegang dan rawan cedera.",
+            "Opsi C keliru karena PNF adalah teknik peregangan terukur bersama pasangan, bukan kombinasi sprint dan angkat beban.",
+            "Opsi D keliru karena ayunan tungkai eksplosif termasuk dynamic stretching, bukan PNF."
+          ]
+        }
+      },
+      {
+        id: 50,
+        category: "Kebugaran Jasmani",
+        question: "Seorang atlet daya tahan memiliki Denyut Nadi Istirahat (Resting Heart Rate) sebesar 46 denyut per menit, jauh lebih rendah dibandingkan rata-rata orang tidak terlatih (70–80 denyut/menit). Analisis fisiologis yang menjelaskan efisiensi kerja jantung atlet tersebut adalah...",
+        options: [
+          "Ukuran ruang jantung atlet mengecil sehingga kebutuhan oksigen jaringan tubuh berkurang drastis",
+          "Terjadi peningkatan volume sekuncup (stroke volume) akibat hipertrofi bilik kiri jantung sehingga jantung memompa darah lebih banyak dalam satu kali denyutan",
+          "Terjadi penyempitan pembuluh darah arteri perifer yang memperlambat aliran darah balik ke jantung",
+          "Katup jantung atlet berdenyut lebih lambat akibat penurunan kapasitas difusi oksigen di paru-paru"
+        ],
+        correctIndex: 1,
+        explanation: {
+          summary: "Latihan aerobik jangka panjang memperbesar volume rongga dan kekuatan dinding bilik kiri jantung (athletic heart adaptation). Karena Stroke Volume (SV) meningkat besar, jantung tidak perlu berdenyut terlalu sering saat istirahat untuk memenuhi kebutuhan Cardiac Output tubuh.",
+          distractors: [
+            "Opsi A keliru karena ruang bilik jantung atlet daya tahan justru membesar (eksentrik hipertrofi), bukan mengecil.",
+            "Opsi C keliru karena pembuluh darah kapiler atlet terlatih justru lebih elastis dan memiliki kepadatan kapiler lebih tinggi.",
+            "Opsi D keliru karena kapasitas difusi oksigen paru-paru atlet terlatih jauh lebih tinggi dibandingkan orang tidak terlatih."
+          ]
+        }
+      }
+    ];
+
+    /**
+     * ============================================================================
+     * STATE MANAGEMENT & STORAGE KEYS
+     * ============================================================================
+     */
+    const STORAGE_KEYS = {
+      THEME: 'pjok_xi_theme_v1',
+      ACTIVE_SESSION: 'pjok_xi_active_session_v1',
+      HISTORY: 'pjok_xi_history_v1'
+    };
+
+    let appState = {
+      view: 'home', // 'home' | 'quiz' | 'review'
+      selectedMode: 'practice', // 'practice' | 'exam'
+      useTimer: true,
+      activeSession: null, // { mode, useTimer, timeRemaining, currentIndex, answers: { [idx]: optIdx }, flagged: { [idx]: bool }, startedAt }
+      reviewData: null, // objek riwayat yang sedang ditinjau
+      reviewIndex: 0,
+      reviewFilter: 'all', // 'all' | 'wrong' | 'flagged' | 'correct' | 'skipped'
+      timerInterval: null
+    };
+
+    const OPTION_LETTERS = ['A', 'B', 'C', 'D'];
+
+    /**
+     * ============================================================================
+     * INISIALISASI TEMA & APLIKASI
+     * ============================================================================
+     */
+    function initTheme() {
+      const savedTheme = localStorage.getItem(STORAGE_KEYS.THEME);
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const isDark = savedTheme ? savedTheme === 'dark' : prefersDark;
+      applyTheme(isDark);
+    }
+
+    function applyTheme(isDark) {
+      const htmlEl = document.documentElement;
+      const iconEl = document.getElementById('themeIcon');
+      if (isDark) {
+        htmlEl.classList.add('dark');
+        if (iconEl) iconEl.className = 'fas fa-sun text-base';
+      } else {
+        htmlEl.classList.remove('dark');
+        if (iconEl) iconEl.className = 'fas fa-moon text-base';
+      }
+      localStorage.setItem(STORAGE_KEYS.THEME, isDark ? 'dark' : 'light');
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.contains('dark');
+      applyTheme(!isDark);
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      const colors = {
+        info: 'bg-slate-900 text-white dark:bg-slate-800 border-slate-700',
+        success: 'bg-emerald-600 text-white border-emerald-500',
+        warning: 'bg-amber-600 text-white border-amber-500',
+        danger: 'bg-rose-600 text-white border-rose-500'
+      };
+      toast.className = `pointer-events-auto px-4 py-2.5 rounded-xl border shadow-lg text-xs sm:text-sm font-medium flex items-center gap-2 transition-all duration-300 ${colors[type] || colors.info}`;
+      toast.innerHTML = `<i class="fas fa-info-circle"></i><span>${message}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(-8px)';
+        setTimeout(() => toast.remove(), 300);
+      }, 2400);
+    }
+
+    /**
+     * ============================================================================
+     * CUSTOM MODAL DIALOG (PENGGANTI ALERT & CONFIRM)
+     * ============================================================================
+     */
+    function openDialog({ title, message, icon = 'fa-circle-question', iconStyle = 'bg-indigo-100 text-indigo-600 dark:bg-indigo-950 dark:text-indigo-400', buttons = [] }) {
+      const modal = document.getElementById('dialogModal');
+      document.getElementById('dialogTitle').textContent = title;
+      document.getElementById('dialogMessage').textContent = message;
+      const iconWrap = document.getElementById('dialogIconWrap');
+      iconWrap.className = `w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${iconStyle}`;
+      document.getElementById('dialogIcon').className = `fas ${icon} text-lg`;
+
+      const btnWrap = document.getElementById('dialogButtons');
+      btnWrap.innerHTML = '';
+      buttons.forEach(btn => {
+        const b = document.createElement('button');
+        b.className = btn.className || 'px-4 py-2.5 rounded-xl text-sm font-semibold transition';
+        b.textContent = btn.label;
+        b.onclick = () => {
+          closeDialog();
+          if (btn.onClick) btn.onClick();
+        };
+        btnWrap.appendChild(b);
+      });
+
+      modal.classList.remove('hidden');
+    }
+
+    function closeDialog() {
+      document.getElementById('dialogModal').classList.add('hidden');
+    }
+
+    /**
+     * ============================================================================
+     * PERSISTENCE: ACTIVE SESSION & HISTORY
+     * ============================================================================
+     */
+    function loadActiveSession() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.ACTIVE_SESSION);
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function saveActiveSession() {
+      if (!appState.activeSession) return;
+      try {
+        localStorage.setItem(STORAGE_KEYS.ACTIVE_SESSION, JSON.stringify(appState.activeSession));
+      } catch (e) {
+        console.error('Gagal menyimpan sesi aktif:', e);
+      }
+    }
+
+    function clearActiveSession() {
+      appState.activeSession = null;
+      localStorage.removeItem(STORAGE_KEYS.ACTIVE_SESSION);
+    }
+
+    function loadHistory() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.HISTORY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveHistoryList(list) {
+      try {
+        localStorage.setItem(STORAGE_KEYS.HISTORY, JSON.stringify(list));
+      } catch (e) {
+        console.error('Gagal menyimpan riwayat:', e);
+      }
+    }
+
+    /**
+     * ============================================================================
+     * TIMER ENGINE (60 MENIT OPSIONAL UNTUK MODE SIMULASI UJIAN)
+     * ============================================================================
+     */
+    function formatSeconds(sec) {
+      const m = Math.floor(Math.max(0, sec) / 60);
+      const s = Math.max(0, sec) % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function startQuizTimer() {
+      stopQuizTimer();
+      const session = appState.activeSession;
+      const badge = document.getElementById('headerTimerBadge');
+      const display = document.getElementById('timerDisplay');
+
+      if (!session || session.mode !== 'exam' || !session.useTimer) {
+        badge.classList.add('hidden');
+        badge.classList.remove('flex');
+        return;
+      }
+
+      badge.classList.remove('hidden');
+      badge.classList.add('flex');
+      display.textContent = formatSeconds(session.timeRemaining);
+
+      appState.timerInterval = setInterval(() => {
+        if (!appState.activeSession || appState.view !== 'quiz') {
+          stopQuizTimer();
+          return;
+        }
+        appState.activeSession.timeRemaining -= 1;
+        display.textContent = formatSeconds(appState.activeSession.timeRemaining);
+
+        // Peringatan warna merah jika sisa waktu <= 5 menit
+        if (appState.activeSession.timeRemaining <= 300) {
+          badge.className = 'flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-rose-100 text-rose-800 dark:bg-rose-950/90 dark:text-rose-300 border border-rose-300 dark:border-rose-800 text-xs sm:text-sm font-mono font-bold animate-pulse';
+        }
+
+        if (appState.activeSession.timeRemaining % 5 === 0) {
+          saveActiveSession();
+        }
+
+        if (appState.activeSession.timeRemaining <= 0) {
+          stopQuizTimer();
+          showToast('Waktu 60 menit habis! Ujian otomatis dikumpulkan.', 'warning');
+          finalizeQuizSubmission(true);
+        }
+      }, 1000);
+    }
+
+    function stopQuizTimer() {
+      if (appState.timerInterval) {
+        clearInterval(appState.timerInterval);
+        appState.timerInterval = null;
+      }
+    }
+
+    /**
+     * ============================================================================
+     * NAVIGASI & FLOW UTAMA
+     * ============================================================================
+     */
+    function navigateHome() {
+      if (appState.view === 'quiz' && appState.activeSession) {
+        saveActiveSession();
+        stopQuizTimer();
+        showToast('Progres sesi aktif disimpan otomatis.', 'info');
+      }
+      appState.view = 'home';
+      renderApp();
+    }
+
+    function selectSetupMode(mode) {
+      appState.selectedMode = mode;
+      renderHome();
+    }
+
+    function toggleSetupTimer() {
+      appState.useTimer = !appState.useTimer;
+      renderHome();
+    }
+
+    function startNewQuiz() {
+      const existing = loadActiveSession();
+      if (existing) {
+        openDialog({
+          title: 'Mulai Sesi Baru?',
+          message: 'Masih ada sesi pengerjaan aktif yang belum selesai. Memulai sesi baru akan menimpa progres sesi sebelumnya.',
+          icon: 'fa-triangle-exclamation',
+          iconStyle: 'bg-amber-100 text-amber-600 dark:bg-amber-950 dark:text-amber-400',
+          buttons: [
+            {
+              label: 'Batal',
+              className: 'px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200'
+            },
+            {
+              label: 'Mulai Baru',
+              className: 'px-4 py-2.5 rounded-xl text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white',
+              onClick: () => createAndStartSession()
+            }
+          ]
+        });
+      } else {
+        createAndStartSession();
+      }
+    }
+
+    function createAndStartSession() {
+      appState.activeSession = {
+        mode: appState.selectedMode,
+        useTimer: appState.selectedMode === 'exam' ? appState.useTimer : false,
+        timeRemaining: 60 * 60, // 3600 detik = 60 menit
+        currentIndex: 0,
+        answers: {},
+        flagged: {},
+        startedAt: new Date().toISOString()
+      };
+      saveActiveSession();
+      appState.view = 'quiz';
+      renderApp();
+    }
+
+    function resumeActiveSession() {
+      const saved = loadActiveSession();
+      if (!saved) {
+        showToast('Tidak ditemukan sesi aktif.', 'warning');
+        renderHome();
+        return;
+      }
+      appState.activeSession = saved;
+      appState.view = 'quiz';
+      renderApp();
+      showToast('Melanjutkan sesi terakhir...', 'success');
+    }
+
+    /**
+     * ============================================================================
+     * INTERAKSI SAAT MENGERJAKAN KUIS (1 SOAL PER LAYAR)
+     * ============================================================================
+     */
+    function selectAnswer(optIndex) {
+      const session = appState.activeSession;
+      if (!session) return;
+      const qIdx = session.currentIndex;
+
+      // Pada Mode Latihan, jika sudah menjawab, kunci jawaban agar pembahasan tidak berubah-ubah
+      if (session.mode === 'practice' && session.answers[qIdx] !== undefined) {
+        return;
+      }
+
+      session.answers[qIdx] = optIndex;
+      saveActiveSession();
+      renderQuiz();
+    }
+
+    function toggleFlagCurrent() {
+      const session = appState.activeSession;
+      if (!session) return;
+      const qIdx = session.currentIndex;
+      session.flagged[qIdx] = !session.flagged[qIdx];
+      if (!session.flagged[qIdx]) {
+        delete session.flagged[qIdx];
+      }
+      saveActiveSession();
+      renderQuiz();
+      showToast(
+        session.flagged[qIdx] ? `Soal ${qIdx + 1} ditandai ragu-ragu` : `Tanda ragu-ragu soal ${qIdx + 1} dihapus`,
+        session.flagged[qIdx] ? 'warning' : 'info'
+      );
+    }
+
+    function goToQuestion(index) {
+      if (!appState.activeSession) return;
+      if (index < 0 || index >= QUESTIONS_DATA.length) return;
+      appState.activeSession.currentIndex = index;
+      saveActiveSession();
+      renderQuiz();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function confirmSubmitQuiz() {
+      const session = appState.activeSession;
+      if (!session) return;
+
+      const answeredCount = Object.keys(session.answers).length;
+      const unansweredCount = QUESTIONS_DATA.length - answeredCount;
+      const flaggedCount = Object.keys(session.flagged).filter(k => session.flagged[k]).length;
+
+      let msg = `Terjawab: ${answeredCount} dari 50 soal.`;
+      if (unansweredCount > 0) msg += ` Masih ada ${unansweredCount} soal kosong.`;
+      if (flaggedCount > 0) msg += ` Terdapat ${flaggedCount} soal bertanda ragu-ragu.`;
+      msg += ' Kumpulkan dan lihat hasil pembahasannya sekarang?';
+
+      openDialog({
+        title: 'Kumpulkan Jawaban Ujian?',
+        message: msg,
+        icon: 'fa-paper-plane',
+        iconStyle: 'bg-emerald-100 text-emerald-600 dark:bg-emerald-950 dark:text-emerald-400',
+        buttons: [
+          {
+            label: 'Cek Lagi',
+            className: 'px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200'
+          },
+          {
+            label: 'Kumpulkan Sekarang',
+            className: 'px-4 py-2.5 rounded-xl text-sm font-semibold bg-emerald-600 hover:bg-emerald-700 text-white',
+            onClick: () => finalizeQuizSubmission(false)
+          }
+        ]
+      });
+    }
+
+    function finalizeQuizSubmission(isAutoTimeout = false) {
+      stopQuizTimer();
+      const session = appState.activeSession;
+      if (!session) return;
+
+      let correctCount = 0;
+      let wrongCount = 0;
+      let skippedCount = 0;
+      let flaggedCount = 0;
+
+      const details = QUESTIONS_DATA.map((q, idx) => {
+        const userAns = session.answers[idx] !== undefined ? session.answers[idx] : null;
+        const isFlagged = Boolean(session.flagged[idx]);
+        if (isFlagged) flaggedCount++;
+
+        let status = 'skipped';
+        if (userAns === null) {
+          skippedCount++;
+          status = 'skipped';
+        } else if (userAns === q.correctIndex) {
+          correctCount++;
+          status = 'correct';
+        } else {
+          wrongCount++;
+          status = 'wrong';
+        }
+
+        return {
+          questionId: q.id,
+          userAnswer: userAns,
+          isFlagged,
+          status
+        };
+      });
+
+      const score = Math.round((correctCount / QUESTIONS_DATA.length) * 100);
+      const now = new Date();
+      const formattedDate = now.toLocaleDateString('id-ID', {
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit'
+      });
+
+      const historyEntry = {
+        id: 'hist_' + Date.now(),
+        completedAt: formattedDate,
+        mode: session.mode,
+        usedTimer: session.useTimer,
+        isAutoTimeout,
+        score,
+        correctCount,
+        wrongCount,
+        skippedCount,
+        flaggedCount,
+        details
+      };
+
+      const historyList = loadHistory();
+      historyList.unshift(historyEntry);
+      saveHistoryList(historyList);
+      clearActiveSession();
+
+      // Langsung buka mode Review Bertahap
+      openReviewMode(historyEntry);
+    }
+
+    /**
+     * ============================================================================
+     * MODE REVIEW BERTAHAP (1 SOAL PER LAYAR + FILTER CEPAT + PETA 50 NOMOR)
+     * ============================================================================
+     */
+    function openReviewMode(historyEntry) {
+      appState.reviewData = historyEntry;
+      appState.reviewFilter = 'all';
+      appState.reviewIndex = 0;
+      appState.view = 'review';
+      renderApp();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openHistoryById(histId) {
+      const list = loadHistory();
+      const found = list.find(item => item.id === histId);
+      if (found) {
+        openReviewMode(found);
+      }
+    }
+
+    function deleteHistoryById(histId, event) {
+      if (event) event.stopPropagation();
+      openDialog({
+        title: 'Hapus Riwayat Ujian?',
+        message: 'Catatan hasil ujian dan penanda ragu-ragu pada riwayat ini akan dihapus permanen.',
+        icon: 'fa-trash-can',
+        iconStyle: 'bg-rose-100 text-rose-600 dark:bg-rose-950 dark:text-rose-400',
+        buttons: [
+          {
+            label: 'Batal',
+            className: 'px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200'
+          },
+          {
+            label: 'Hapus',
+            className: 'px-4 py-2.5 rounded-xl text-sm font-semibold bg-rose-600 hover:bg-rose-700 text-white',
+            onClick: () => {
+              const updated = loadHistory().filter(item => item.id !== histId);
+              saveHistoryList(updated);
+              renderHome();
+              showToast('Riwayat berhasil dihapus.', 'info');
+            }
+          }
+        ]
+      });
+    }
+
+    function getFilteredReviewIndices() {
+      if (!appState.reviewData) return [];
+      return appState.reviewData.details
+        .map((item, idx) => ({ ...item, idx }))
+        .filter(item => {
+          if (appState.reviewFilter === 'all') return true;
+          if (appState.reviewFilter === 'flagged') return item.isFlagged;
+          return item.status === appState.reviewFilter;
+        })
+        .map(item => item.idx);
+    }
+
+    function setReviewFilter(filterType) {
+      appState.reviewFilter = filterType;
+      const filtered = getFilteredReviewIndices();
+      if (filtered.length > 0) {
+        appState.reviewIndex = filtered[0];
+      }
+      renderReview();
+    }
+
+    function goToReviewQuestion(idx) {
+      appState.reviewIndex = idx;
+      // Jika indeks yang dipilih di Peta Soal tidak termasuk filter aktif, otomatis reset filter ke 'all'
+      const filtered = getFilteredReviewIndices();
+      if (!filtered.includes(idx)) {
+        appState.reviewFilter = 'all';
+      }
+      renderReview();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /**
+     * ============================================================================
+     * MODAL PETA 50 NOMOR (BERLAKU UNTUK QUIZ AKTIF & REVIEW BERTAHAP)
+     * ============================================================================
+     */
+    function openMapModal() {
+      const modal = document.getElementById('mapModal');
+      const grid = document.getElementById('mapGrid');
+      const legend = document.getElementById('mapLegend');
+      const footer = document.getElementById('mapFooter');
+
+      grid.innerHTML = '';
+
+      if (appState.view === 'quiz' && appState.activeSession) {
+        const session = appState.activeSession;
+        legend.innerHTML = `
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-indigo-600 inline-block"></span> Aktif</span>
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span> Terjawab</span>
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amber-400 inline-block"></span> Ragu-ragu</span>
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-200 dark:bg-slate-700 inline-block"></span> Kosong</span>
+        `;
+
+        QUESTIONS_DATA.forEach((q, idx) => {
+          const isCurrent = idx === session.currentIndex;
+          const isAnswered = session.answers[idx] !== undefined;
+          const isFlagged = Boolean(session.flagged[idx]);
+
+          let btnClass = 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700';
+          if (isFlagged) {
+            btnClass = 'bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-300 border-amber-400 dark:border-amber-600';
+          } else if (isAnswered) {
+            btnClass = 'bg-emerald-100 dark:bg-emerald-900/50 text-emerald-800 dark:text-emerald-300 border-emerald-400 dark:border-emerald-600';
+          }
+          if (isCurrent) {
+            btnClass += ' ring-2 ring-indigo-600 dark:ring-indigo-400 font-extrabold';
+          }
+
+          const btn = document.createElement('button');
+          btn.className = `relative h-11 rounded-xl border text-xs sm:text-sm font-semibold flex items-center justify-center transition active:scale-95 ${btnClass}`;
+          btn.innerHTML = `
+            <span>${idx + 1}</span>
+            ${isFlagged ? '<i class="fas fa-flag text-[9px] text-amber-600 dark:text-amber-400 absolute top-1 right-1"></i>' : ''}
+          `;
+          btn.onclick = () => {
+            closeMapModal();
+            goToQuestion(idx);
+          };
+          grid.appendChild(btn);
+        });
+
+        const answeredCount = Object.keys(session.answers).length;
+        const flaggedCount = Object.keys(session.flagged).filter(k => session.flagged[k]).length;
+        footer.innerHTML = `
+          <div class="text-xs text-slate-600 dark:text-slate-400">
+            Terjawab <strong>${answeredCount}/50</strong> &bull; Ragu: <strong>${flaggedCount}</strong>
+          </div>
+          <button onclick="closeMapModal(); confirmSubmitQuiz();" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold transition">
+            Selesai & Kumpulkan
+          </button>
+        `;
+      } else if (appState.view === 'review' && appState.reviewData) {
+        const rev = appState.reviewData;
+        legend.innerHTML = `
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span> Benar</span>
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-rose-500 inline-block"></span> Salah</span>
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-300 dark:bg-slate-600 inline-block"></span> Dilewati</span>
+          <span class="flex items-center gap-1.5"><i class="fas fa-flag text-amber-500"></i> Ragu-ragu</span>
+        `;
+
+        rev.details.forEach((item, idx) => {
+          const isCurrent = idx === appState.reviewIndex;
+          let btnClass = 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border-slate-300 dark:border-slate-700';
+          if (item.status === 'correct') {
+            btnClass = 'bg-emerald-100 dark:bg-emerald-900/50 text-emerald-800 dark:text-emerald-300 border-emerald-400 dark:border-emerald-700';
+          } else if (item.status === 'wrong') {
+            btnClass = 'bg-rose-100 dark:bg-rose-900/50 text-rose-800 dark:text-rose-300 border-rose-400 dark:border-rose-700';
+          }
+          if (isCurrent) {
+            btnClass += ' ring-2 ring-indigo-600 dark:ring-indigo-400 font-extrabold';
+          }
+
+          const btn = document.createElement('button');
+          btn.className = `relative h-11 rounded-xl border text-xs sm:text-sm font-semibold flex items-center justify-center transition active:scale-95 ${btnClass}`;
+          btn.innerHTML = `
+            <span>${idx + 1}</span>
+            ${item.isFlagged ? '<i class="fas fa-flag text-[9px] text-amber-500 absolute top-1 right-1"></i>' : ''}
+          `;
+          btn.onclick = () => {
+            closeMapModal();
+            goToReviewQuestion(idx);
+          };
+          grid.appendChild(btn);
+        });
+
+        footer.innerHTML = `
+          <div class="text-xs text-slate-600 dark:text-slate-400">
+            Skor Akhir: <strong class="text-indigo-600 dark:text-indigo-400">${rev.score}</strong> (${rev.correctCount}/50 Benar)
+          </div>
+          <button onclick="closeMapModal()" class="px-4 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-200 text-xs sm:text-sm font-semibold">
+            Tutup Peta
+          </button>
+        `;
+      }
+
+      modal.classList.remove('hidden');
+    }
+
+    function closeMapModal() {
+      document.getElementById('mapModal').classList.add('hidden');
+    }
+
+    /**
+     * ============================================================================
+     * RENDERERS: HOME, QUIZ, DAN REVIEW BERTAHAP
+     * ============================================================================
+     */
+    function renderApp() {
+      const btnMap = document.getElementById('btnMapToggle');
+      const stickyBar = document.getElementById('stickyBottomBar');
+      const timerBadge = document.getElementById('headerTimerBadge');
+
+      if (appState.view === 'home') {
+        stopQuizTimer();
+        btnMap.classList.add('hidden');
+        btnMap.classList.remove('flex');
+        stickyBar.classList.add('hidden');
+        timerBadge.classList.add('hidden');
+        timerBadge.classList.remove('flex');
+        renderHome();
+      } else if (appState.view === 'quiz') {
+        btnMap.classList.remove('hidden');
+        btnMap.classList.add('flex');
+        stickyBar.classList.remove('hidden');
+        startQuizTimer();
+        renderQuiz();
+      } else if (appState.view === 'review') {
+        stopQuizTimer();
+        btnMap.classList.remove('hidden');
+        btnMap.classList.add('flex');
+        stickyBar.classList.remove('hidden');
+        timerBadge.classList.add('hidden');
+        timerBadge.classList.remove('flex');
+        renderReview();
+      }
+    }
+
+    function renderHome() {
+      const container = document.getElementById('appContainer');
+      const activeSession = loadActiveSession();
+      const historyList = loadHistory();
+
+      // Hitung distribusi topik
+      const topics = [
+        { name: 'Sepak Bola', count: 7, icon: 'fa-futbol' },
+        { name: 'Bola Basket', count: 7, icon: 'fa-basketball' },
+        { name: 'Bola Voli', count: 7, icon: 'fa-volleyball' },
+        { name: 'Softball', count: 7, icon: 'fa-baseball-bat-ball' },
+        { name: 'Atletik (Estafet)', count: 7, icon: 'fa-person-running' },
+        { name: 'Pencak Silat', count: 7, icon: 'fa-hand-fist' },
+        { name: 'Kebugaran Jasmani', count: 8, icon: 'fa-heart-pulse' }
+      ];
+
+      let resumeBannerHtml = '';
+      if (activeSession) {
+        const answeredCount = Object.keys(activeSession.answers || {}).length;
+        const flaggedCount = Object.keys(activeSession.flagged || {}).filter(k => activeSession.flagged[k]).length;
+        const modeLabel = activeSession.mode === 'practice' ? 'Mode Latihan' : 'Mode Simulasi Ujian';
+        resumeBannerHtml = `
+          <div class="mb-5 p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="space-y-1">
+              <div class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">
+                <i class="fas fa-clock-rotate-left"></i> Sesi Aktif Tersimpan
+              </div>
+              <p class="text-sm font-semibold text-slate-900 dark:text-white">
+                ${modeLabel} &bull; Terjawab ${answeredCount}/50 Soal
+              </p>
+              <p class="text-xs text-slate-600 dark:text-slate-400">
+                Posisi terakhir: Soal #${(activeSession.currentIndex || 0) + 1} &bull; Ragu-ragu: ${flaggedCount} soal
+              </p>
+            </div>
+            <button onclick="resumeActiveSession()" class="w-full sm:w-auto px-4 py-3 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-sm font-bold shadow-sm flex items-center justify-center gap-2 transition active:scale-[0.99] shrink-0">
+              <i class="fas fa-play"></i>
+              <span>Lanjutkan Sesi Aktif</span>
+            </button>
+          </div>
+        `;
+      }
+
+      let historyHtml = '';
+      if (historyList.length === 0) {
+        historyHtml = `
+          <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-center space-y-2">
+            <div class="w-12 h-12 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-400 mx-auto flex items-center justify-center">
+              <i class="fas fa-clipboard-list text-xl"></i>
+            </div>
+            <p class="text-sm font-semibold text-slate-700 dark:text-slate-300">Belum ada riwayat ujian</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Selesaikan satu sesi latihan atau simulasi ujian untuk melihat analisis hasil dan pembahasan bertahap.</p>
+          </div>
+        `;
+      } else {
+        historyHtml = `<div class="space-y-3">` + historyList.map(item => {
+          const scoreColor = item.score >= 75
+            ? 'text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 border-emerald-200 dark:border-emerald-800'
+            : item.score >= 50
+              ? 'text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/60 border-amber-200 dark:border-amber-800'
+              : 'text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/60 border-rose-200 dark:border-rose-800';
+
+          return `
+            <div onclick="openHistoryById('${item.id}')" class="cursor-pointer group p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 dark:hover:border-indigo-600 transition shadow-xs">
+              <div class="flex items-start justify-between gap-3">
+                <div class="space-y-1.5 min-w-0 flex-1">
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="px-2 py-0.5 rounded-md text-[11px] font-bold ${item.mode === 'practice' ? 'bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300' : 'bg-purple-100 text-purple-700 dark:bg-purple-950 dark:text-purple-300'}">
+                      ${item.mode === 'practice' ? 'Mode Latihan' : 'Simulasi Ujian'}
+                    </span>
+                    ${item.usedTimer ? '<span class="px-2 py-0.5 rounded-md text-[11px] font-medium bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300"><i class="fas fa-stopwatch mr-1"></i>Timer 60m</span>' : ''}
+                    <span class="text-[11px] text-slate-400 dark:text-slate-500">${item.completedAt}</span>
+                  </div>
+
+                  <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-600 dark:text-slate-300 pt-1">
+                    <span class="text-emerald-600 dark:text-emerald-400 font-semibold"><i class="fas fa-check-circle mr-1"></i>${item.correctCount} Benar</span>
+                    <span class="text-rose-600 dark:text-rose-400 font-semibold"><i class="fas fa-times-circle mr-1"></i>${item.wrongCount} Salah</span>
+                    <span class="text-slate-500 dark:text-slate-400"><i class="fas fa-minus-circle mr-1"></i>${item.skippedCount} Dilewati</span>
+                    <span class="text-amber-600 dark:text-amber-400 font-semibold"><i class="fas fa-flag mr-1"></i>${item.flaggedCount} Ragu-ragu</span>
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-2 shrink-0">
+                  <div class="px-3 py-1.5 rounded-xl border text-center ${scoreColor}">
+                    <div class="text-[10px] uppercase font-bold opacity-80">Skor</div>
+                    <div class="text-lg font-extrabold leading-tight">${item.score}</div>
+                  </div>
+                  <button onclick="deleteHistoryById('${item.id}', event)" title="Hapus riwayat" class="w-9 h-9 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/60 flex items-center justify-center transition">
+                    <i class="fas fa-trash-can text-sm"></i>
+                  </button>
+                </div>
+              </div>
+              <div class="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-semibold text-indigo-600 dark:text-indigo-400 group-hover:translate-x-0.5 transition">
+                <span>Buka Pembahasan Bertahap (1 Soal Per Layar)</span>
+                <i class="fas fa-arrow-right"></i>
+              </div>
+            </div>
+          `;
+        }).join('') + `</div>`;
+      }
+
+      container.innerHTML = `
+        ${resumeBannerHtml}
+
+        <!-- HERO & SETUP CARD -->
+        <section class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-4 sm:p-6 shadow-xs space-y-5">
+          <div class="space-y-2">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300 border border-indigo-100 dark:border-indigo-900">
+              <i class="fas fa-graduation-cap"></i> Kisi-Kisi Ujian Semester Ganjil &bull; Kelas XI
+            </span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+              Siap Ujian PJOK Besok?
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              Latih pemahamanmu dengan 50 soal pilihan ganda berstandar HOTS sesuai kisi-kisi resmi, lengkap dengan fitur penanda ragu-ragu dan pembahasan setiap opsi jawaban.
+            </p>
+          </div>
+
+          <!-- Ringkasan 7 Materi -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            ${topics.map(t => `
+              <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-800 flex items-center gap-2 min-w-0">
+                <i class="fas ${t.icon} text-indigo-600 dark:text-indigo-400 text-xs shrink-0"></i>
+                <div class="min-w-0">
+                  <div class="text-xs font-semibold text-slate-800 dark:text-slate-200 truncate">${t.name}</div>
+                  <div class="text-[11px] text-slate-500 dark:text-slate-400">${t.count} Soal</div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+
+          <!-- Pilihan 2 Mode Pengerjaan -->
+          <div class="space-y-2.5">
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              1. Pilih Mode Pengerjaan
+            </label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <!-- Mode Latihan -->
+              <button type="button" onclick="selectSetupMode('practice')" class="text-left p-4 rounded-2xl border-2 transition flex items-start gap-3 ${appState.selectedMode === 'practice' ? 'border-indigo-600 bg-indigo-50/60 dark:bg-indigo-950/30 dark:border-indigo-500' : 'border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700'}">
+                <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${appState.selectedMode === 'practice' ? 'bg-indigo-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-500'}">
+                  <i class="fas fa-book-open-reader"></i>
+                </div>
+                <div class="min-w-0">
+                  <div class="font-bold text-sm text-slate-900 dark:text-white flex items-center gap-1.5">
+                    Mode Latihan
+                    ${appState.selectedMode === 'practice' ? '<i class="fas fa-check-circle text-indigo-600 dark:text-indigo-400 text-xs"></i>' : ''}
+                  </div>
+                  <p class="text-xs text-slate-600 dark:text-slate-400 mt-1 leading-relaxed">
+                    Koreksi instan &amp; pembahasan lengkap setiap opsi langsung muncul begitu memilih jawaban.
+                  </p>
+                </div>
+              </button>
+
+              <!-- Mode Simulasi Ujian -->
+              <button type="button" onclick="selectSetupMode('exam')" class="text-left p-4 rounded-2xl border-2 transition flex items-start gap-3 ${appState.selectedMode === 'exam' ? 'border-indigo-600 bg-indigo-50/60 dark:bg-indigo-950/30 dark:border-indigo-500' : 'border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700'}">
+                <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${appState.selectedMode === 'exam' ? 'bg-indigo-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-500'}">
+                  <i class="fas fa-stopwatch"></i>
+                </div>
+                <div class="min-w-0">
+                  <div class="font-bold text-sm text-slate-900 dark:text-white flex items-center gap-1.5">
+                    Mode Simulasi Ujian
+                    ${appState.selectedMode === 'exam' ? '<i class="fas fa-check-circle text-indigo-600 dark:text-indigo-400 text-xs"></i>' : ''}
+                  </div>
+                  <p class="text-xs text-slate-600 dark:text-slate-400 mt-1 leading-relaxed">
+                    Suasana ujian sesungguhnya. Pembahasan dibuka setelah semua jawaban dikumpulkan.
+                  </p>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Opsi Timer 60 Menit (Muncul pada Mode Simulasi Ujian) -->
+          ${appState.selectedMode === 'exam' ? `
+            <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-9 h-9 rounded-xl bg-amber-100 dark:bg-amber-950 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
+                  <i class="fas fa-hourglass-half"></i>
+                </div>
+                <div class="min-w-0">
+                  <div class="text-sm font-bold text-slate-900 dark:text-white">Timer Hitung Mundur 60 Menit</div>
+                  <div class="text-xs text-slate-500 dark:text-slate-400">Otomatis mengumpulkan ujian saat waktu habis (60:00)</div>
+                </div>
+              </div>
+              <button type="button" onclick="toggleSetupTimer()" role="switch" aria-checked="${appState.useTimer}" class="relative inline-flex h-7 w-12 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${appState.useTimer ? 'bg-indigo-600' : 'bg-slate-300 dark:bg-slate-700'}">
+                <span class="pointer-events-none inline-block h-6 w-6 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out ${appState.useTimer ? 'translate-x-5' : 'translate-x-0'}"></span>
+              </button>
+            </div>
+          ` : ''}
+
+          <!-- Tombol Mulai -->
+          <button type="button" onclick="startNewQuiz()" class="w-full py-3.5 px-5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white font-bold text-sm sm:text-base shadow-md shadow-indigo-600/20 flex items-center justify-center gap-2.5 transition">
+            <i class="fas fa-rocket"></i>
+            <span>Mulai ${appState.selectedMode === 'practice' ? 'Mode Latihan' : 'Simulasi Ujian'} (50 Soal)</span>
+          </button>
+        </section>
+
+        <!-- DAFTAR RIWAYAT UJIAN -->
+        <section class="mt-7 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+              <i class="fas fa-clock-rotate-left text-indigo-600 dark:text-indigo-400"></i>
+              <span>Riwayat Ujian (${historyList.length})</span>
+            </h3>
+          </div>
+          ${historyHtml}
+        </section>
+      `;
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById('appContainer');
+      const bottomContent = document.getElementById('stickyBottomContent');
+      const session = appState.activeSession;
+      if (!session) return;
+
+      const idx = session.currentIndex;
+      const q = QUESTIONS_DATA[idx];
+      const userAns = session.answers[idx];
+      const isAnswered = userAns !== undefined;
+      const isFlagged = Boolean(session.flagged[idx]);
+      const isPractice = session.mode === 'practice';
+      const progressPct = Math.round(((idx + 1) / QUESTIONS_DATA.length) * 100);
+
+      // Render Opsi A, B, C, D
+      const optionsHtml = q.options.map((optText, optIdx) => {
+        const isSelected = userAns === optIdx;
+        const isCorrectOpt = optIdx === q.correctIndex;
+
+        let cardStyle = 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 hover:border-indigo-400 dark:hover:border-indigo-600 text-slate-800 dark:text-slate-100';
+        let badgeStyle = 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700';
+        let statusIcon = '';
+
+        if (isPractice && isAnswered) {
+          if (isCorrectOpt) {
+            cardStyle = 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-500 text-emerald-950 dark:text-emerald-100';
+            badgeStyle = 'bg-emerald-600 text-white border-emerald-600';
+            statusIcon = '<i class="fas fa-circle-check text-emerald-600 dark:text-emerald-400 text-lg shrink-0"></i>';
+          } else if (isSelected && !isCorrectOpt) {
+            cardStyle = 'bg-rose-50 dark:bg-rose-950/40 border-rose-500 text-rose-950 dark:text-rose-100';
+            badgeStyle = 'bg-rose-600 text-white border-rose-600';
+            statusIcon = '<i class="fas fa-circle-xmark text-rose-600 dark:text-rose-400 text-lg shrink-0"></i>';
+          } else {
+            cardStyle = 'bg-white/60 dark:bg-slate-900/60 border-slate-200 dark:border-slate-800 opacity-70 text-slate-600 dark:text-slate-400';
+          }
+        } else if (isSelected) {
+          cardStyle = 'bg-indigo-50/80 dark:bg-indigo-950/40 border-indigo-600 dark:border-indigo-500 text-indigo-950 dark:text-white ring-1 ring-indigo-600/30';
+          badgeStyle = 'bg-indigo-600 text-white border-indigo-600';
+        }
+
+        return `
+          <button type="button" onclick="selectAnswer(${optIdx})" ${isPractice && isAnswered ? 'disabled' : ''} class="w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 transition flex items-start gap-3 min-h-[54px] active:scale-[0.995] ${cardStyle}">
+            <span class="w-8 h-8 rounded-xl border text-xs sm:text-sm font-bold flex items-center justify-center shrink-0 mt-0.5 transition ${badgeStyle}">
+              ${OPTION_LETTERS[optIdx]}
+            </span>
+            <span class="flex-1 text-sm sm:text-[15px] leading-relaxed break-words pt-0.5">
+              ${optText}
+            </span>
+            ${statusIcon}
+          </button>
+        `;
+      }).join('');
+
+      // Kotak Pembahasan Instan (Hanya pada Mode Latihan setelah menjawab)
+      let instantExplanationHtml = '';
+      if (isPractice && isAnswered) {
+        const isUserCorrect = userAns === q.correctIndex;
+        instantExplanationHtml = `
+          <div class="mt-5 rounded-2xl border ${isUserCorrect ? 'border-emerald-200 dark:border-emerald-800/70 bg-emerald-50/50 dark:bg-emerald-950/20' : 'border-rose-200 dark:border-rose-800/70 bg-rose-50/50 dark:bg-rose-950/20'} p-4 sm:p-5 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2 font-bold text-sm ${isUserCorrect ? 'text-emerald-700 dark:text-emerald-400' : 'text-rose-700 dark:text-rose-400'}">
+                <i class="fas ${isUserCorrect ? 'fa-circle-check' : 'fa-circle-xmark'} text-base"></i>
+                <span>${isUserCorrect ? 'Jawaban Kamu Benar!' : `Kurang Tepat — Kunci: ${OPTION_LETTERS[q.correctIndex]}`}</span>
+              </div>
+              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300">
+                Pembahasan
+              </span>
+            </div>
+
+            <p class="text-xs sm:text-sm text-slate-800 dark:text-slate-200 leading-relaxed bg-white dark:bg-slate-900 p-3.5 rounded-xl border border-slate-200/80 dark:border-slate-800">
+              <strong class="text-emerald-600 dark:text-emerald-400">Analisis Jawaban Benar (${OPTION_LETTERS[q.correctIndex]}):</strong> ${q.explanation.summary}
+            </p>
+
+            <div class="space-y-1.5">
+              <div class="text-xs font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wider">Mengapa Opsi Lain Salah:</div>
+              <ul class="space-y-1.5 text-xs sm:text-[13px] text-slate-700 dark:text-slate-300">
+                ${q.explanation.distractors.map(d => `
+                  <li class="flex items-start gap-2 bg-white/70 dark:bg-slate-900/70 p-2.5 rounded-xl border border-slate-200/60 dark:border-slate-800/80">
+                    <i class="fas fa-circle-info text-slate-400 mt-0.5 shrink-0"></i>
+                    <span class="leading-relaxed">${d}</span>
+                  </li>
+                `).join('')}
+              </ul>
+            </div>
+          </div>
+        `;
+      }
+
+      container.innerHTML = `
+        <!-- Progress Bar & Info Soal -->
+        <div class="mb-4 space-y-2">
+          <div class="flex items-center justify-between gap-2 text-xs sm:text-sm">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="font-extrabold text-slate-900 dark:text-white shrink-0">Soal ${idx + 1} / 50</span>
+              <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-bold bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300 truncate">
+                ${q.category}
+              </span>
+            </div>
+            <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 shrink-0">
+              ${isPractice ? 'Mode Latihan' : 'Simulasi Ujian'}
+            </span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+            <div class="h-full bg-indigo-600 rounded-full transition-all duration-300" style="width: ${progressPct}%"></div>
+          </div>
+        </div>
+
+        <!-- Kartu Pertanyaan -->
+        <article class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-4 sm:p-6 shadow-xs space-y-4">
+          <div class="flex items-start justify-between gap-3">
+            <p class="text-base sm:text-lg font-semibold text-slate-900 dark:text-white leading-relaxed break-words">
+              ${q.question}
+            </p>
+          </div>
+
+          <!-- Daftar Pilihan Ganda -->
+          <div class="space-y-2.5 pt-1">
+            ${optionsHtml}
+          </div>
+
+          ${instantExplanationHtml}
+        </article>
+      `;
+
+      // Render Sticky Bottom Bar Ergonomis (Jempol-friendly)
+      const isFirst = idx === 0;
+      const isLast = idx === QUESTIONS_DATA.length - 1;
+
+      bottomContent.innerHTML = `
+        <button type="button" onclick="goToQuestion(${idx - 1})" ${isFirst ? 'disabled' : ''} class="px-3.5 sm:px-4 h-11 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 disabled:opacity-40 transition active:scale-95">
+          <i class="fas fa-chevron-left"></i>
+          <span>Sebelumnya</span>
+        </button>
+
+        <button type="button" onclick="toggleFlagCurrent()" class="px-3.5 sm:px-4 h-11 rounded-xl border text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 transition active:scale-95 ${isFlagged ? 'bg-amber-500 border-amber-500 text-white shadow-sm' : 'bg-amber-50 dark:bg-amber-950/50 border-amber-300 dark:border-amber-800 text-amber-700 dark:text-amber-300'}">
+          <i class="fas fa-flag"></i>
+          <span>Ragu-ragu</span>
+        </button>
+
+        ${isLast ? `
+          <button type="button" onclick="confirmSubmitQuiz()" class="px-4 sm:px-5 h-11 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 shadow-sm transition active:scale-95">
+            <span>Selesai</span>
+            <i class="fas fa-check"></i>
+          </button>
+        ` : `
+          <button type="button" onclick="goToQuestion(${idx + 1})" class="px-4 sm:px-5 h-11 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 shadow-sm transition active:scale-95">
+            <span>Selanjutnya</span>
+            <i class="fas fa-chevron-right"></i>
+          </button>
+        `}
+      `;
+    }
+
+    function renderReview() {
+      const container = document.getElementById('appContainer');
+      const bottomContent = document.getElementById('stickyBottomContent');
+      const rev = appState.reviewData;
+      if (!rev) return;
+
+      const filteredIndices = getFilteredReviewIndices();
+      const filters = [
+        { key: 'all', label: 'Semua', count: 50 },
+        { key: 'wrong', label: 'Salah', count: rev.wrongCount },
+        { key: 'flagged', label: 'Ragu-ragu', count: rev.flaggedCount },
+        { key: 'correct', label: 'Benar', count: rev.correctCount },
+        { key: 'skipped', label: 'Dilewati', count: rev.skippedCount }
+      ];
+
+      const filterBarHtml = `
+        <div class="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar">
+          ${filters.map(f => {
+            const active = appState.reviewFilter === f.key;
+            return `
+              <button type="button" onclick="setReviewFilter('${f.key}')" class="px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap border transition shrink-0 ${active ? 'bg-indigo-600 border-indigo-600 text-white shadow-xs' : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:border-indigo-400'}">
+                ${f.label} (${f.count})
+              </button>
+            `;
+          }).join('')}
+        </div>
+      `;
+
+      // Ringkasan Skor Atas
+      const summaryHeaderHtml = `
+        <div class="mb-4 p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-2xl bg-indigo-600 text-white flex flex-col items-center justify-center shrink-0">
+              <span class="text-[9px] uppercase font-bold opacity-80">Skor</span>
+              <span class="text-lg font-extrabold leading-none">${rev.score}</span>
+            </div>
+            <div>
+              <div class="text-sm font-bold text-slate-900 dark:text-white">
+                Pembahasan Hasil (${rev.mode === 'practice' ? 'Mode Latihan' : 'Simulasi Ujian'})
+              </div>
+              <div class="text-xs text-slate-500 dark:text-slate-400 flex flex-wrap gap-x-2.5 gap-y-0.5 mt-0.5">
+                <span class="text-emerald-600 dark:text-emerald-400 font-semibold">${rev.correctCount} Benar</span>
+                <span class="text-rose-600 dark:text-rose-400 font-semibold">${rev.wrongCount} Salah</span>
+                <span>${rev.skippedCount} Dilewati</span>
+                <span class="text-amber-600 dark:text-amber-400 font-semibold"><i class="fas fa-flag mr-0.5"></i>${rev.flaggedCount} Ragu</span>
+              </div>
+            </div>
+          </div>
+
+          <button type="button" onclick="navigateHome()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold flex items-center gap-1.5 transition">
+            <i class="fas fa-house"></i>
+            <span>Beranda</span>
+          </button>
+        </div>
+      `;
+
+      if (filteredIndices.length === 0) {
+        container.innerHTML = `
+          ${summaryHeaderHtml}
+          <div class="mb-4">${filterBarHtml}</div>
+          <div class="p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-center space-y-2">
+            <i class="fas fa-filter-circle-xmark text-3xl text-slate-400"></i>
+            <p class="text-sm font-bold text-slate-800 dark:text-slate-200">Tidak ada soal pada kategori filter ini</p>
+            <button onclick="setReviewFilter('all')" class="mt-2 px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold">
+              Tampilkan Semua (50)
+            </button>
+          </div>
+        `;
+        bottomContent.innerHTML = `
+          <button onclick="navigateHome()" class="w-full h-11 rounded-xl bg-indigo-600 text-white text-sm font-bold">Kembali ke Beranda</button>
+        `;
+        return;
+      }
+
+      const currentIdx = appState.reviewIndex;
+      const posInFilter = filteredIndices.indexOf(currentIdx);
+      const q = QUESTIONS_DATA[currentIdx];
+      const detail = rev.details[currentIdx];
+
+      const statusBadges = {
+        correct: '<span class="px-2.5 py-0.5 rounded-lg text-[11px] font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300"><i class="fas fa-check mr-1"></i>Benar</span>',
+        wrong: '<span class="px-2.5 py-0.5 rounded-lg text-[11px] font-bold bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300"><i class="fas fa-times mr-1"></i>Salah</span>',
+        skipped: '<span class="px-2.5 py-0.5 rounded-lg text-[11px] font-bold bg-slate-200 text-slate-700 dark:bg-slate-800 dark:text-slate-300"><i class="fas fa-minus mr-1"></i>Dilewati</span>'
+      };
+
+      const optionsReviewHtml = q.options.map((optText, optIdx) => {
+        const isCorrectOpt = optIdx === q.correctIndex;
+        const isUserOpt = detail.userAnswer === optIdx;
+
+        let cardStyle = 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300';
+        let badgeStyle = 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-700';
+        let labelTag = '';
+
+        if (isCorrectOpt) {
+          cardStyle = 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-500 text-emerald-950 dark:text-emerald-100';
+          badgeStyle = 'bg-emerald-600 text-white border-emerald-600';
+          labelTag = '<span class="ml-auto px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-600 text-white shrink-0">Kunci Benar</span>';
+        } else if (isUserOpt && !isCorrectOpt) {
+          cardStyle = 'bg-rose-50 dark:bg-rose-950/40 border-rose-500 text-rose-950 dark:text-rose-100';
+          badgeStyle = 'bg-rose-600 text-white border-rose-600';
+          labelTag = '<span class="ml-auto px-2 py-0.5 rounded-md text-[10px] font-bold bg-rose-600 text-white shrink-0">Jawaban Kamu</span>';
+        }
+
+        return `
+          <div class="p-3.5 sm:p-4 rounded-2xl border-2 flex items-start gap-3 ${cardStyle}">
+            <span class="w-8 h-8 rounded-xl border text-xs sm:text-sm font-bold flex items-center justify-center shrink-0 mt-0.5 ${badgeStyle}">
+              ${OPTION_LETTERS[optIdx]}
+            </span>
+            <div class="flex-1 min-w-0 space-y-1">
+              <p class="text-sm sm:text-[15px] leading-relaxed break-words">${optText}</p>
+              ${labelTag ? `<div class="pt-0.5">${labelTag}</div>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      container.innerHTML = `
+        ${summaryHeaderHtml}
+        <div class="mb-4">${filterBarHtml}</div>
+
+        <article class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-4 sm:p-6 shadow-xs space-y-4">
+          <!-- Meta Soal -->
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="font-extrabold text-sm text-slate-900 dark:text-white">Soal #${q.id}</span>
+              <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-bold bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">
+                ${q.category}
+              </span>
+              ${statusBadges[detail.status]}
+              ${detail.isFlagged ? '<span class="px-2.5 py-0.5 rounded-lg text-[11px] font-bold bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300"><i class="fas fa-flag mr-1"></i>Ragu-ragu</span>' : ''}
+            </div>
+            <span class="text-xs text-slate-400 font-medium">
+              Filter: ${posInFilter + 1} dari ${filteredIndices.length}
+            </span>
+          </div>
+
+          <!-- Teks Soal -->
+          <p class="text-base sm:text-lg font-semibold text-slate-900 dark:text-white leading-relaxed break-words">
+            ${q.question}
+          </p>
+
+          <!-- Pilihan Jawaban -->
+          <div class="space-y-2.5">
+            ${optionsReviewHtml}
+          </div>
+
+          <!-- Kotak Pembahasan Menyeluruh -->
+          <div class="mt-5 rounded-2xl border border-indigo-200 dark:border-indigo-800/70 bg-indigo-50/40 dark:bg-indigo-950/20 p-4 sm:p-5 space-y-3">
+            <div class="flex items-center gap-2 text-indigo-700 dark:text-indigo-300 font-bold text-sm">
+              <i class="fas fa-lightbulb"></i>
+              <span>Pembahasan Menyeluruh</span>
+            </div>
+
+            <div class="text-xs sm:text-sm text-slate-800 dark:text-slate-200 leading-relaxed bg-white dark:bg-slate-900 p-3.5 rounded-xl border border-slate-200/80 dark:border-slate-800">
+              <strong class="text-emerald-600 dark:text-emerald-400">Mengapa ${OPTION_LETTERS[q.correctIndex]} Benar:</strong> ${q.explanation.summary}
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="text-xs font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wider">Analisis Pengecoh:</div>
+              <ul class="space-y-1.5 text-xs sm:text-[13px] text-slate-700 dark:text-slate-300">
+                ${q.explanation.distractors.map(d => `
+                  <li class="flex items-start gap-2 bg-white/80 dark:bg-slate-900/80 p-2.5 rounded-xl border border-slate-200/60 dark:border-slate-800">
+                    <i class="fas fa-circle-info text-indigo-500 mt-0.5 shrink-0"></i>
+                    <span class="leading-relaxed">${d}</span>
+                  </li>
+                `).join('')}
+              </ul>
+            </div>
+          </div>
+        </article>
+      `;
+
+      // Navigasi Bawah Mode Review
+      const prevFilteredIdx = posInFilter > 0 ? filteredIndices[posInFilter - 1] : null;
+      const nextFilteredIdx = posInFilter < filteredIndices.length - 1 ? filteredIndices[posInFilter + 1] : null;
+
+      bottomContent.innerHTML = `
+        <button type="button" onclick="${prevFilteredIdx !== null ? `goToReviewQuestion(${prevFilteredIdx})` : ''}" ${prevFilteredIdx === null ? 'disabled' : ''} class="px-4 h-11 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 disabled:opacity-40 transition active:scale-95">
+          <i class="fas fa-chevron-left"></i>
+          <span>Sebelumnya</span>
+        </button>
+
+        <button type="button" onclick="openMapModal()" class="px-3.5 h-11 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 transition active:scale-95">
+          <i class="fas fa-th"></i>
+          <span>#${currentIdx + 1} / 50</span>
+        </button>
+
+        ${nextFilteredIdx !== null ? `
+          <button type="button" onclick="goToReviewQuestion(${nextFilteredIdx})" class="px-4 h-11 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 shadow-sm transition active:scale-95">
+            <span>Selanjutnya</span>
+            <i class="fas fa-chevron-right"></i>
+          </button>
+        ` : `
+          <button type="button" onclick="navigateHome()" class="px-4 h-11 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 shadow-sm transition active:scale-95">
+            <span>Selesai Review</span>
+            <i class="fas fa-house"></i>
+          </button>
+        `}
+      `;
+    }
+
+    // Inisialisasi aplikasi saat halaman dimuat
+    window.addEventListener('DOMContentLoaded', () => {
+      initTheme();
+      renderApp();
+    });
+  </script>
+</body>
+</html>
