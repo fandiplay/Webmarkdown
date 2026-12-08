@@ -1,0 +1,2070 @@
+<!DOCTYPE html>
+<html lang="id" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Ujian Semester Ganjil - Pendidikan Pancasila Kelas XI</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome 6 CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#fef2f2',
+              100: '#fee2e2',
+              500: '#ef4444',
+              600: '#dc2626',
+              700: '#b91c1c',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Mencegah overflow horizontal pada perangkat mobile */
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+    /* Custom scrollbar halus */
+    ::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(156, 163, 175, 0.4);
+      border-radius: 9999px;
+    }
+    .safe-bottom {
+      padding-bottom: env(safe-area-inset-bottom, 0.75rem);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-200 min-h-screen flex flex-col">
+
+  <!-- HEADER RINGKAS & ERGONOMIS -->
+  <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 px-3 sm:px-6 h-14 flex items-center justify-between">
+    <div class="flex items-center gap-2.5 min-w-0">
+      <button id="btn-home-header" onclick="confirmExitToHome()" class="w-9 h-9 rounded-xl bg-red-600 text-white flex items-center justify-center shrink-0 shadow-sm active:scale-95 transition" title="Beranda">
+        <i class="fa-solid fa-landmark text-sm"></i>
+      </button>
+      <div class="min-w-0">
+        <h1 class="text-sm sm:text-base font-bold truncate leading-tight">Pendidikan Pancasila XI</h1>
+        <p id="header-subtitle" class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Ujian Semester Ganjil • 50 Soal</p>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-2 shrink-0">
+      <!-- Timer Badge (Muncul saat Simulasi dengan Timer Aktif) -->
+      <div id="header-timer" class="hidden items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 border border-amber-300 dark:border-amber-800 font-mono text-xs sm:text-sm font-bold">
+        <i class="fa-regular fa-clock text-xs"></i>
+        <span id="timer-display">60:00</span>
+      </div>
+
+      <!-- Tombol Selesai (Muncul saat Quiz Aktif) -->
+      <button id="btn-finish-quiz" onclick="openFinishModal()" class="hidden px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold shadow-sm active:scale-95 transition">
+        Selesai
+      </button>
+
+      <!-- Toggle Tema Gelap / Terang -->
+      <button id="btn-theme-toggle" onclick="toggleTheme()" aria-label="Ubah Tema" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-amber-400 hover:bg-slate-200 dark:hover:bg-slate-700 flex items-center justify-center transition active:scale-95">
+        <i id="theme-icon" class="fa-solid fa-moon text-sm"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- KONTEN UTAMA -->
+  <main class="flex-1 w-full max-w-3xl mx-auto px-3 sm:px-6 pt-4 pb-24">
+
+    <!-- ==================== 1. HALAMAN BERANDA (START SCREEN) ==================== -->
+    <section id="view-home" class="space-y-4">
+      <!-- Banner Lanjutkan Sesi Aktif (Otomatis muncul jika ada di localStorage) -->
+      <div id="active-session-banner" class="hidden rounded-2xl bg-gradient-to-r from-amber-500 to-orange-600 text-white p-4 shadow-md">
+        <div class="flex items-start justify-between gap-3">
+          <div class="space-y-1">
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/20 text-xs font-semibold">
+              <i class="fa-solid fa-bolt"></i> Sesi Aktif Ditemukan
+            </div>
+            <h2 class="text-base sm:text-lg font-bold" id="banner-mode-title">Mode Simulasi Ujian</h2>
+            <p class="text-xs sm:text-sm text-amber-50" id="banner-progress-text">Terjawab 0/50 soal • 0 Ragu-ragu</p>
+          </div>
+          <button onclick="discardActiveSession()" class="p-2 rounded-xl bg-black/20 hover:bg-black/30 text-white/90 text-xs transition" title="Hapus Sesi">
+            <i class="fa-solid fa-trash-can"></i>
+          </button>
+        </div>
+        <div class="mt-3 pt-3 border-t border-white/20 flex items-center justify-between gap-2">
+          <span class="text-xs text-amber-100" id="banner-time-info">Progres tersimpan otomatis</span>
+          <button onclick="resumeActiveSession()" class="px-4 py-2 rounded-xl bg-white text-orange-700 font-bold text-xs sm:text-sm shadow hover:bg-amber-50 active:scale-95 transition flex items-center gap-1.5">
+            <span>Lanjutkan</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Kartu Informasi Ujian -->
+      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+        <div class="flex items-center gap-3 mb-3">
+          <div class="w-12 h-12 rounded-2xl bg-red-100 dark:bg-red-950/60 text-red-600 dark:text-red-400 flex items-center justify-center text-xl shrink-0">
+            <i class="fa-solid fa-scale-balanced"></i>
+          </div>
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-red-600 dark:text-red-400">Kurikulum Merdeka • Fase F</span>
+            <h2 class="text-lg sm:text-xl font-extrabold leading-snug">Ujian Semester Ganjil - Pendidikan Pancasila Kelas XI</h2>
+          </div>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
+          Latihan komprehensif 50 butir soal pilihan ganda mencakup materi Makna & Keterkaitan Sila Pancasila, Pancasila dalam Tindakan, Ideologi Terbuka, Meja Statis & Leitstar Dinamis, Periodesasi Konstitusi, Amandemen UUD NRI 1945, serta Perilaku Demokratis di Era Keterbukaan Informasi.
+        </p>
+
+        <div class="grid grid-cols-3 gap-2 text-center">
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-800/70 p-2.5 border border-slate-100 dark:border-slate-800">
+            <div class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">50</div>
+            <div class="text-[11px] text-slate-500 dark:text-slate-400">Butir Soal</div>
+          </div>
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-800/70 p-2.5 border border-slate-100 dark:border-slate-800">
+            <div class="text-base sm:text-lg font-extrabold text-indigo-600 dark:text-indigo-400"><i class="fa-solid fa-shuffle text-sm"></i> Acak</div>
+            <div class="text-[11px] text-slate-500 dark:text-slate-400">Opsi A–D</div>
+          </div>
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-800/70 p-2.5 border border-slate-100 dark:border-slate-800">
+            <div class="text-base sm:text-lg font-extrabold text-amber-500"><i class="fa-solid fa-flag text-sm"></i> Flag</div>
+            <div class="text-[11px] text-slate-500 dark:text-slate-400">Ragu-ragu</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pilihan 2 Mode Pengerjaan -->
+      <div class="space-y-3">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 px-1">Pilih Mode Pengerjaan</h3>
+
+        <!-- Mode 1: Mode Latihan -->
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm hover:border-emerald-400 dark:hover:border-emerald-700 transition">
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex items-start gap-3">
+              <div class="w-10 h-10 rounded-xl bg-emerald-100 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0 mt-0.5">
+                <i class="fa-solid fa-book-open-reader"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-base">Mode Latihan</h4>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-0.5">
+                  Koreksi instan (hijau/merah) dan langsung menampilkan <strong>Pembahasan Lengkap</strong> setiap kali memilih jawaban. Tanpa batas waktu.
+                </p>
+              </div>
+            </div>
+          </div>
+          <button onclick="startNewQuiz('practice')" class="mt-4 w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm active:scale-[0.99] transition flex items-center justify-center gap-2">
+            <i class="fa-solid fa-play"></i>
+            <span>Mulai Mode Latihan</span>
+          </button>
+        </div>
+
+        <!-- Mode 2: Mode Simulasi Ujian -->
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm hover:border-red-400 dark:hover:border-red-700 transition">
+          <div class="flex items-start gap-3">
+            <div class="w-10 h-10 rounded-xl bg-red-100 dark:bg-red-950/60 text-red-600 dark:text-red-400 flex items-center justify-center shrink-0 mt-0.5">
+              <i class="fa-solid fa-stopwatch"></i>
+            </div>
+            <div class="flex-1">
+              <h4 class="font-bold text-base">Mode Simulasi Ujian</h4>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-0.5">
+                Suasana ujian sesungguhnya tanpa koreksi langsung. Skor & pembahasan lengkap dibuka setelah selesai mengerjakan.
+              </p>
+
+              <!-- Toggle Timer 60 Menit Opsional -->
+              <div class="mt-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5">
+                  <i class="fa-regular fa-clock text-red-600 dark:text-red-400"></i>
+                  <div>
+                    <div class="text-xs sm:text-sm font-semibold">Timer Hitung Mundur 60 Menit</div>
+                    <div class="text-[11px] text-slate-500 dark:text-slate-400">Otomatis selesai jika waktu habis</div>
+                  </div>
+                </div>
+                <label class="relative inline-flex items-center cursor-pointer shrink-0">
+                  <input type="checkbox" id="toggle-exam-timer" class="sr-only peer" checked />
+                  <div class="w-11 h-6 bg-slate-300 peer-focus:outline-none rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-red-600"></div>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <button onclick="startNewQuiz('exam')" class="mt-4 w-full py-3 px-4 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-sm shadow-sm active:scale-[0.99] transition flex items-center justify-center gap-2">
+            <i class="fa-solid fa-file-signature"></i>
+            <span>Mulai Simulasi Ujian</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Tombol Akses Cepat ke Riwayat Ujian -->
+      <button onclick="openHistoryList()" class="w-full rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-sm hover:bg-slate-50 dark:hover:bg-slate-800/80 transition flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-indigo-100 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+            <i class="fa-solid fa-clock-rotate-left"></i>
+          </div>
+          <div class="text-left">
+            <div class="font-bold text-sm sm:text-base">Riwayat & Pembahasan Ujian</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400" id="home-history-count">Belum ada riwayat tersimpan</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 text-slate-400">
+          <span id="history-badge-count" class="px-2.5 py-0.5 rounded-full bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 text-xs font-bold">0</span>
+          <i class="fa-solid fa-chevron-right text-xs"></i>
+        </div>
+      </button>
+    </section>
+
+    <!-- ==================== 2. HALAMAN PENGERJAAN KUIS ==================== -->
+    <section id="view-quiz" class="hidden space-y-4">
+      <!-- Bar Progres Atas -->
+      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-3.5 shadow-sm">
+        <div class="flex items-center justify-between text-xs font-semibold mb-2">
+          <span class="text-slate-600 dark:text-slate-300">
+            Soal <span id="quiz-current-num" class="text-red-600 dark:text-red-400 font-extrabold text-sm">1</span> dari 50
+          </span>
+          <div class="flex items-center gap-3">
+            <span class="text-emerald-600 dark:text-emerald-400"><i class="fa-solid fa-circle-check mr-1"></i><span id="quiz-answered-count">0</span>/50</span>
+            <span class="text-amber-500"><i class="fa-solid fa-flag mr-1"></i><span id="quiz-flagged-count">0</span></span>
+          </div>
+        </div>
+        <div class="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+          <div id="quiz-progress-bar" class="h-full bg-red-600 transition-all duration-300 rounded-full" style="width: 2%"></div>
+        </div>
+      </div>
+
+      <!-- Kartu Soal Aktif -->
+      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-6 shadow-sm space-y-5">
+        <div class="flex items-center justify-between gap-2">
+          <span id="quiz-mode-pill" class="px-2.5 py-1 rounded-lg bg-emerald-100 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 text-xs font-bold">
+            Mode Latihan
+          </span>
+          <button id="btn-flag-top" onclick="toggleFlagCurrent()" class="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold flex items-center gap-1.5 transition active:scale-95">
+            <i class="fa-solid fa-flag"></i>
+            <span>Ragu-ragu</span>
+          </button>
+        </div>
+
+        <!-- Teks Pertanyaan -->
+        <div id="quiz-question-text" class="text-base sm:text-lg font-semibold leading-relaxed text-slate-900 dark:text-slate-100">
+          Memuat pertanyaan...
+        </div>
+
+        <!-- Daftar 4 Opsi Jawaban (A, B, C, D) -->
+        <div id="quiz-options-container" class="space-y-2.5">
+          <!-- Opsi dirender melalui JS -->
+        </div>
+
+        <!-- Kotak Pembahasan Lengkap (Otomatis muncul di Mode Latihan setelah menjawab) -->
+        <div id="quiz-explanation-box" class="hidden rounded-2xl bg-indigo-50/90 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800/80 p-4 space-y-2">
+          <div class="flex items-center gap-2 text-indigo-700 dark:text-indigo-300 font-bold text-sm">
+            <i class="fa-solid fa-lightbulb text-amber-500"></i>
+            <span>Pembahasan Lengkap</span>
+          </div>
+          <p id="quiz-explanation-text" class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. HALAMAN DAFTAR RIWAYAT UJIAN ==================== -->
+    <section id="view-history-list" class="hidden space-y-4">
+      <div class="flex items-center justify-between">
+        <button onclick="showHome()" class="px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs sm:text-sm font-semibold flex items-center gap-2 hover:bg-slate-50 dark:hover:bg-slate-800 transition">
+          <i class="fa-solid fa-arrow-left"></i>
+          <span>Beranda</span>
+        </button>
+        <button id="btn-clear-all-history" onclick="confirmClearAllHistory()" class="hidden px-3 py-2 rounded-xl bg-red-50 dark:bg-red-950/50 text-red-600 dark:text-red-400 border border-red-200 dark:border-red-900/60 text-xs font-semibold hover:bg-red-100 transition">
+          <i class="fa-solid fa-trash-can mr-1"></i> Hapus Semua
+        </button>
+      </div>
+
+      <div>
+        <h2 class="text-lg sm:text-xl font-extrabold">Riwayat Ujian</h2>
+        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Ketuk salah satu riwayat untuk meninjau 1 soal per layar beserta pembahasan lengkap.</p>
+      </div>
+
+      <div id="history-items-container" class="space-y-3">
+        <!-- Daftar kartu riwayat dirender via JS -->
+      </div>
+    </section>
+
+    <!-- ==================== 4. HALAMAN REVIEW RIWAYAT BERTAHAP (1 SOAL PER LAYAR) ==================== -->
+    <section id="view-history-review" class="hidden space-y-4">
+      <!-- Bar Atas Review -->
+      <div class="flex items-center justify-between gap-2">
+        <button onclick="openHistoryList()" class="px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs sm:text-sm font-semibold flex items-center gap-1.5 hover:bg-slate-50 dark:hover:bg-slate-800 transition">
+          <i class="fa-solid fa-arrow-left"></i>
+          <span>Daftar Riwayat</span>
+        </button>
+        <div class="text-right">
+          <div id="review-score-badge" class="text-xs sm:text-sm font-extrabold text-indigo-600 dark:text-indigo-400">Skor: 0</div>
+          <div id="review-date-subtitle" class="text-[11px] text-slate-500 dark:text-slate-400">Mode Simulasi</div>
+        </div>
+      </div>
+
+      <!-- Filter Cepat (Semua, Salah, Ragu-ragu, Benar, Dilewati) -->
+      <div class="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar" id="review-filter-tabs">
+        <!-- Tab filter dirender via JS -->
+      </div>
+
+      <!-- Konten 1 Soal Per Layar pada Review -->
+      <div id="review-empty-filter" class="hidden rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-8 text-center space-y-2">
+        <div class="w-12 h-12 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-400 flex items-center justify-center mx-auto text-lg">
+          <i class="fa-solid fa-filter-circle-xmark"></i>
+        </div>
+        <h3 class="font-bold text-sm sm:text-base">Tidak ada soal pada kategori ini</h3>
+        <p class="text-xs text-slate-500 dark:text-slate-400">Silakan pilih tab filter lainnya di atas.</p>
+      </div>
+
+      <div id="review-question-card" class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-6 shadow-sm space-y-4">
+        <!-- Header Status Soal -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 font-extrabold text-xs sm:text-sm">
+              Soal #<span id="review-q-number">1</span>
+            </span>
+            <span id="review-filter-pos" class="text-xs text-slate-500 dark:text-slate-400">(1 dari 50)</span>
+          </div>
+
+          <div class="flex items-center gap-1.5">
+            <!-- Badge Ragu-ragu jika ditandai -->
+            <span id="review-flag-badge" class="hidden px-2.5 py-1 rounded-lg bg-amber-100 dark:bg-amber-950/80 text-amber-700 dark:text-amber-300 border border-amber-300 dark:border-amber-800 text-xs font-bold items-center gap-1">
+              <i class="fa-solid fa-flag"></i> Ragu-ragu
+            </span>
+            <!-- Badge Status Jawaban -->
+            <span id="review-status-badge" class="px-2.5 py-1 rounded-lg text-xs font-bold">
+              Benar
+            </span>
+          </div>
+        </div>
+
+        <!-- Teks Soal -->
+        <div id="review-question-text" class="text-base sm:text-lg font-semibold leading-relaxed"></div>
+
+        <!-- Opsi Jawaban dalam urutan acak sesi tersebut -->
+        <div id="review-options-container" class="space-y-2.5"></div>
+
+        <!-- Pembahasan Menyeluruh -->
+        <div class="rounded-2xl bg-indigo-50/90 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800/80 p-4 space-y-2">
+          <div class="flex items-center gap-2 text-indigo-700 dark:text-indigo-300 font-bold text-sm">
+            <i class="fa-solid fa-book-open text-indigo-600 dark:text-indigo-400"></i>
+            <span>Pembahasan Menyeluruh</span>
+          </div>
+          <p id="review-explanation-text" class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed"></p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== BAR NAVIGASI BAWAH TETAP (QUIZ AKTIF) ==================== -->
+  <nav id="bottom-nav-quiz" class="hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 px-2 sm:px-6 pt-2 safe-bottom">
+    <div class="max-w-3xl mx-auto grid grid-cols-4 gap-1.5 sm:gap-3">
+      <button id="btn-prev-q" onclick="prevQuestion()" class="py-2.5 px-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 disabled:opacity-40 font-semibold text-xs sm:text-sm flex flex-col sm:flex-row items-center justify-center gap-1 transition active:scale-95">
+        <i class="fa-solid fa-chevron-left"></i>
+        <span>Prev</span>
+      </button>
+
+      <button id="btn-flag-bottom" onclick="toggleFlagCurrent()" class="py-2.5 px-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-amber-100 dark:hover:bg-amber-950/60 font-semibold text-xs sm:text-sm flex flex-col sm:flex-row items-center justify-center gap-1 transition active:scale-95">
+        <i class="fa-solid fa-flag"></i>
+        <span>Ragu</span>
+      </button>
+
+      <button onclick="openQuestionMap('quiz')" class="py-2.5 px-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 font-semibold text-xs sm:text-sm flex flex-col sm:flex-row items-center justify-center gap-1 transition active:scale-95">
+        <i class="fa-solid fa-table-cells"></i>
+        <span>Peta (50)</span>
+      </button>
+
+      <button id="btn-next-q" onclick="nextQuestion()" class="py-2.5 px-2 rounded-xl bg-red-600 hover:bg-red-700 text-white font-semibold text-xs sm:text-sm flex flex-col sm:flex-row items-center justify-center gap-1 transition active:scale-95">
+        <span id="btn-next-label">Next</span>
+        <i id="btn-next-icon" class="fa-solid fa-chevron-right"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== BAR NAVIGASI BAWAH TETAP (REVIEW RIWAYAT) ==================== -->
+  <nav id="bottom-nav-review" class="hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 px-2 sm:px-6 pt-2 safe-bottom">
+    <div class="max-w-3xl mx-auto grid grid-cols-3 gap-2 sm:gap-3">
+      <button id="btn-review-prev" onclick="prevReviewQuestion()" class="py-2.5 px-3 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 disabled:opacity-40 font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition active:scale-95">
+        <i class="fa-solid fa-chevron-left"></i>
+        <span>Sebelumnya</span>
+      </button>
+
+      <button onclick="openQuestionMap('review')" class="py-2.5 px-3 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition active:scale-95">
+        <i class="fa-solid fa-table-cells"></i>
+        <span>Peta 50 Nomor</span>
+      </button>
+
+      <button id="btn-review-next" onclick="nextReviewQuestion()" class="py-2.5 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white disabled:opacity-40 font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition active:scale-95">
+        <span>Selanjutnya</span>
+        <i class="fa-solid fa-chevron-right"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== MODAL PETA 50 NOMOR ==================== -->
+  <div id="modal-question-map" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white dark:bg-slate-900 w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl border border-slate-200 dark:border-slate-800 p-5 max-h-[85vh] flex flex-col shadow-2xl">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
+        <div>
+          <h3 class="font-extrabold text-base sm:text-lg">Peta Navigasi 50 Soal</h3>
+          <p id="map-subtitle" class="text-xs text-slate-500 dark:text-slate-400">Ketuk nomor untuk melompat ke soal</p>
+        </div>
+        <button onclick="closeQuestionMap()" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Legenda Status -->
+      <div id="map-legend" class="flex flex-wrap gap-2 py-3 text-[11px] font-medium border-b border-slate-100 dark:border-slate-800">
+        <!-- Diisi dinamis sesuai konteks quiz/review -->
+      </div>
+
+      <!-- Grid 50 Nomor -->
+      <div id="map-grid-container" class="grid grid-cols-5 sm:grid-cols-10 gap-2 py-4 overflow-y-auto">
+        <!-- 50 tombol nomor dirender via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL KONFIRMASI SELESAI / DIALOG ==================== -->
+  <div id="modal-confirm" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-2xl space-y-4">
+      <div class="flex items-center gap-3">
+        <div id="confirm-icon-wrap" class="w-11 h-11 rounded-2xl bg-amber-100 dark:bg-amber-950 text-amber-600 flex items-center justify-center text-lg shrink-0">
+          <i id="confirm-icon" class="fa-solid fa-circle-question"></i>
+        </div>
+        <div>
+          <h3 id="confirm-title" class="font-extrabold text-base sm:text-lg">Konfirmasi</h3>
+          <p id="confirm-message" class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-0.5"></p>
+        </div>
+      </div>
+
+      <div id="confirm-stats" class="hidden grid grid-cols-3 gap-2 p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/80 text-center text-xs">
+        <div>
+          <div class="font-extrabold text-emerald-600 text-base" id="stat-modal-answered">0</div>
+          <div class="text-slate-500">Terjawab</div>
+        </div>
+        <div>
+          <div class="font-extrabold text-slate-500 text-base" id="stat-modal-unanswered">50</div>
+          <div class="text-slate-500">Kosong</div>
+        </div>
+        <div>
+          <div class="font-extrabold text-amber-500 text-base" id="stat-modal-flagged">0</div>
+          <div class="text-slate-500">Ragu-ragu</div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-end gap-2 pt-2">
+        <button id="confirm-btn-cancel" onclick="closeConfirmModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 font-semibold text-xs sm:text-sm transition">
+          Batal
+        </button>
+        <button id="confirm-btn-ok" class="px-4 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs sm:text-sm shadow transition">
+          Ya, Lanjutkan
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFIKASI RINGAN -->
+  <div id="toast-box" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-2xl bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-xs sm:text-sm font-semibold shadow-lg flex items-center gap-2 transition-all">
+    <i id="toast-icon" class="fa-solid fa-circle-info text-amber-400 dark:text-amber-600"></i>
+    <span id="toast-text">Notifikasi</span>
+  </div>
+
+  <script>
+    // =========================================================================
+    // BANK DATA 50 SOAL PENDIDIKAN PANCASILA KELAS XI SEMESTER GANJIL
+    // =========================================================================
+    const QUESTIONS_BANK = [
+      {
+        id: 1,
+        question: "Susunan sila-sila Pancasila bersifat hierarkis dan berbentuk piramidal. Konsekuensi logis dari susunan tersebut dalam kehidupan bernegara adalah...",
+        correct: "Sila pertama menjadi dasar yang menjiwai dan meliputi keempat sila di bawahnya",
+        distractors: [
+          "Sila kelima memiliki kedudukan tertinggi karena menjadi tujuan akhir negara",
+          "Setiap sila berdiri sendiri secara terpisah tanpa saling memengaruhi",
+          "Sila keempat dapat dijalankan tanpa memperhatikan nilai sila kedua"
+        ],
+        explanation: "Susunan hierarkis-piramidal berarti sila-sila Pancasila memiliki tingkatan kuantitas dan kualitas yang saling menjiwai. Sila pertama (Ketuhanan Yang Maha Esa) merupakan puncak/basis spiritual yang meliputi dan menjiwai sila kedua, ketiga, keempat, dan kelima. Pengecoh keliru karena sila kelima adalah tujuan yang dijiwai sila di atasnya, sila tidak terpisah, dan sila keempat wajib dijiwai sila kedua."
+      },
+      {
+        id: 2,
+        question: "Hubungan antarsila Pancasila yang bersifat saling mengisi dan saling mengkualifikasi memiliki arti bahwa...",
+        correct: "Setiap sila mengandung nilai dari keempat sila lainnya di dalam dirinya",
+        distractors: [
+          "Pengamalan satu sila otomatis menggugurkan kewajiban mengamalkan sila lain",
+          "Urutan sila Pancasila dapat diubah sesuai kebutuhan pembangunan nasional",
+          "Sila-sila Pancasila hanya berlaku apabila dituangkan ke dalam undang-undang"
+        ],
+        explanation: "Saling mengisi dan mengkualifikasi (Notonagoro) bermakna bahwa dalam setiap satu sila terkandung dan dikualifikasi oleh keempat sila lainnya (misalnya Ketuhanan yang berkemanusiaan, berpersatuan, berkerakyatan, dan berkeadilan sosial). Pengecoh salah karena pengamalan Pancasila harus utuh, urutan sila bersifat tetap, dan nilai dasar berlaku sebagai kaidah fundamental."
+      },
+      {
+        id: 3,
+        question: "Apabila praktik demokrasi permusyawaratan di Indonesia dijalankan tanpa dijiwai oleh sila pertama dan kedua Pancasila, dampak yang paling mungkin terjadi adalah...",
+        correct: "Keputusan politik cenderung menghalalkan segala cara dan mengabaikan martabat manusia",
+        distractors: [
+          "Proses pengambilan keputusan menjadi lebih cepat dan bebas dari perbedaan pendapat",
+          "Kesejahteraan sosial akan tercapai lebih merata di seluruh wilayah Indonesia",
+          "Persatuan nasional semakin kuat karena keputusan diambil berdasarkan suara terbanyak"
+        ],
+        explanation: "Sila keempat (Kerakyatan/Demokrasi) dijiwai oleh sila pertama (moral ketuhanan) dan sila kedua (penghormatan harkat manusia). Tanpa kedua sila tersebut, demokrasi kehilangan kompas etis dan humanis sehingga rawan memunculkan praktik politik Machiavellian yang menghalalkan segala cara dan menindas martabat manusia."
+      },
+      {
+        id: 4,
+        question: "Perhatikan pernyataan berikut: 'Pemerintah menyalurkan bantuan dana pendidikan secara merata kepada siswa kurang mampu di daerah tertinggal tanpa membedakan latar belakang suku maupun agamanya.' Pernyataan tersebut menunjukkan keterkaitan erat antara sila...",
+        correct: "Sila kelima yang dijiwai oleh sila kedua dan sila ketiga",
+        distractors: [
+          "Sila keempat yang berdiri terpisah dari sila pertama",
+          "Sila pertama yang hanya berkaitan dengan urusan ibadah formal",
+          "Sila ketiga yang mengesampingkan prinsip keadilan distributif"
+        ],
+        explanation: "Penyaluran bantuan pendidikan secara merata adalah wujud keadilan sosial (sila ke-5). Pelaksanaannya tanpa diskriminasi harkat manusia mencerminkan sila ke-2, serta menjangkau seluruh wilayah demi keutuhan bangsa mencerminkan sila ke-3."
+      },
+      {
+        id: 5,
+        question: "Perhatikan pernyataan berikut: 'Dalam rapat desa, warga mendengarkan pendapat seluruh peserta dengan penuh empati dan menolak usulan proyek yang berpotensi merusak lingkungan serta merugikan petani kecil.' Analisis keterkaitan antarsila pada kasus tersebut adalah...",
+        correct: "Pelaksanaan musyawarah (sila ke-4) yang berorientasi pada kemanusiaan (sila ke-2) dan keadilan sosial (sila ke-5)",
+        distractors: [
+          "Dominasi keadilan sosial (sila ke-5) sehingga keputusan diambil secara sepihak oleh kepala desa",
+          "Penerapan persatuan (sila ke-3) yang memaksa warga menyetujui semua proyek pembangunan",
+          "Pengamalan ketuhanan (sila ke-1) yang menolak seluruh bentuk modernisasi pertanian"
+        ],
+        explanation: "Rapat desa merupakan praktik musyawarah (sila ke-4). Sikap empati menghargai martabat peserta rapat mencerminkan sila ke-2, sementara perlindungan terhadap nasib petani kecil dan kelestarian ruang hidup bersama adalah wujud sila ke-5."
+      },
+      {
+        id: 6,
+        question: "Contoh perilaku yang mencerminkan keterkaitan antara sila pertama dan sila ketiga Pancasila dalam kehidupan masyarakat majemuk adalah...",
+        correct: "Menjaga keamanan lingkungan sekitar saat umat agama lain merayakan hari besar keagamaannya demi kerukunan bangsa",
+        distractors: [
+          "Mengikuti pemilihan ketua OSIS di sekolah secara jujur dan bertanggung jawab",
+          "Membeli produk buatan dalam negeri untuk mendukung pertumbuhan ekonomi lokal",
+          "Melakukan musyawarah mufakat dalam menentukan jadwal ronda malam di lingkungan RT"
+        ],
+        explanation: "Menghormati perayaan hari besar umat agama lain adalah pengamalan toleransi beragama (sila ke-1), yang dilakukan untuk merawat kerukunan dan keutuhan masyarakat majemuk (sila ke-3). Pengecoh lainnya lebih dominan pada sila ke-4 (pemilihan OSIS & musyawarah ronda) dan sila ke-3/5 (produk dalam negeri)."
+      },
+      {
+        id: 7,
+        question: "Seorang anggota DPR memperjuangkan rancangan undang-undang perlindungan pekerja migran melalui sidang paripurna dengan mempertimbangkan prinsip hak asasi manusia. Sikap tersebut merupakan contoh nyata keterkaitan antara...",
+        correct: "Sila kedua dan sila keempat Pancasila",
+        distractors: [
+          "Sila pertama dan sila ketiga Pancasila",
+          "Sila ketiga dan sila kelima Pancasila",
+          "Sila pertama dan sila keempat Pancasila"
+        ],
+        explanation: "Perjuangan aspirasi melalui lembaga perwakilan/sidang paripurna DPR adalah wujud sila keempat, sedangkan substansi yang diperjuangkan—yakni perlindungan pekerja migran berlandaskan hak asasi dan martabat manusia—merupakan perwujudan sila kedua."
+      },
+      {
+        id: 8,
+        question: "Makna pokok sila 'Kemanusiaan yang Adil dan Beradab' menuntut setiap warga negara untuk...",
+        correct: "Memperlakukan sesama manusia sesuai harkat dan martabatnya sebagai makhluk Tuhan tanpa diskriminasi",
+        distractors: [
+          "Mengutamakan kepentingan kelompok sendiri di atas kepentingan masyarakat luas",
+          "Menyeragamkan seluruh budaya daerah demi terciptanya ketertiban nasional",
+          "Membatasi pergaulan internasional agar nilai budaya asli tidak terpengaruh"
+        ],
+        explanation: "Sila kedua menegaskan pengakuan persamaan derajat, hak, dan kewajiban asasi setiap manusia sebagai makhluk Tuhan Yang Maha Esa secara adil (objektif/proporsional) dan beradab (menjunjung tinggi budi pekerti luhur) tanpa membeda-bedakan suku, agama, ras, maupun status sosial."
+      },
+      {
+        id: 9,
+        question: "Makna sila 'Persatuan Indonesia' dalam konteks negara kepulauan yang multikultural adalah...",
+        correct: "Menempatkan persatuan, kesatuan, dan keselamatan bangsa di atas kepentingan pribadi atau golongan",
+        distractors: [
+          "Menghapus perbedaan adat istiadat daerah agar tercipta satu budaya tunggal",
+          "Mengutamakan pembangunan hanya di wilayah pusat pemerintahan negara",
+          "Menutup diri dari kerja sama dengan negara lain demi menjaga kedaulatan"
+        ],
+        explanation: "Persatuan Indonesia berlandaskan prinsip Bhinneka Tunggal Ika yang menghargai kemajemukan suku dan budaya daerah, namun mengikatnya dalam kesadaran berbangsa satu dengan menempatkan kepentingan dan keselamatan bangsa di atas kepentingan pribadi maupun golongan."
+      },
+      {
+        id: 10,
+        question: "Perbedaan mendasar antara makna sila kedua (Kemanusiaan yang Adil dan Beradab) dan sila kelima (Keadilan Sosial bagi Seluruh Rakyat Indonesia) terletak pada...",
+        correct: "Sila kedua menekankan penghormatan martabat individu sebagai manusia, sedangkan sila kelima menekankan pemerataan kesejahteraan dalam kehidupan bermasyarakat",
+        distractors: [
+          "Sila kedua hanya berlaku bagi warga negara Indonesia, sedangkan sila kelima berlaku bagi seluruh umat manusia",
+          "Sila kedua mengatur tata cara beribadah, sedangkan sila kelima mengatur tata cara pemilihan umum",
+          "Sila kedua bersifat opsional dalam hukum nasional, sedangkan sila kelima bersifat memaksa"
+        ],
+        explanation: "Sila kedua berfokus pada keadilan moral-individual (memperlakukan setiap manusia secara bermartabat dan manusiawi), sedangkan sila kelima berfokus pada keadilan distributif-kolektif dalam struktur sosial ekonomi agar tercapai kesejahteraan bersama bagi seluruh rakyat."
+      },
+      {
+        id: 11,
+        question: "Perhatikan pernyataan berikut: 'Santi tidak pernah memaksakan keyakinannya kepada teman sekelas dan selalu mengingatkan teman-temannya yang berbeda agama ketika waktu ibadah tiba.' Sikap Santi sesuai dengan pengamalan sila ke-...",
+        correct: "Pertama",
+        distractors: [
+          "Kedua",
+          "Ketiga",
+          "Keempat"
+        ],
+        explanation: "Tidak memaksakan suatu agama/kepercayaan kepada orang lain dan menghormati kebebasan menjalankan ibadah sesuai agama masing-masing merupakan butir pengamalan langsung sila pertama, Ketuhanan Yang Maha Esa."
+      },
+      {
+        id: 12,
+        question: "Perhatikan pernyataan berikut: 'Ketika hasil musyawarah kelas memutuskan kegiatan bakti sosial di panti asuhan, Raka tetap melaksanakannya dengan penuh tanggung jawab meskipun usulannya tentang tujuan kegiatan tidak terpilih.' Perilaku Raka mencerminkan pengamalan sila...",
+        correct: "Kerakyatan yang Dipimpin oleh Hikmat Kebijaksanaan dalam Permusyawaratan/Perwakilan",
+        distractors: [
+          "Ketuhanan Yang Maha Esa",
+          "Kemanusiaan yang Adil dan Beradab",
+          "Persatuan Indonesia"
+        ],
+        explanation: "Menerima dan melaksanakan setiap hasil keputusan musyawarah dengan iktikad baik dan rasa tanggung jawab, meskipun berbeda dengan usulan pribadi, merupakan inti pengamalan sila keempat Pancasila."
+      },
+      {
+        id: 13,
+        question: "Perhatikan pernyataan berikut: 'Arif menolak menggunakan fasilitas kendaraan dinas milik ayahnya untuk keperluan liburan keluarga karena menyadari barang tersebut dibeli dari uang pajak rakyat.' Sikap Arif selaras dengan pengamalan sila ke-...",
+        correct: "Kelima, karena menjunjung tinggi keadilan dan tidak menyalahgunakan fasilitas publik untuk kepentingan pribadi",
+        distractors: [
+          "Pertama, karena menunjukkan ketaatan dalam menjalankan ritual keagamaan",
+          "Ketiga, karena mengutamakan produk otomotif buatan dalam negeri",
+          "Keempat, karena keputusan liburan diambil melalui pemungutan suara keluarga"
+        ],
+        explanation: "Butir pengamalan sila kelima meliputi sikap tidak melakukan perbuatan yang merugikan kepentingan umum dan tidak menggunakan hak milik/fasilitas publik secara bertentangan dengan kepentingan umum (integritas antikorupsi)."
+      },
+      {
+        id: 14,
+        question: "Pancasila dalam tindakan bermakna bahwa nilai-nilai Pancasila tidak hanya berhenti sebagai hafalan atau semboyan, melainkan diwujudkan secara nyata. Dalam lingkungan sekolah, wujud Pancasila dalam tindakan yang mencerminkan pencegahan perundungan (bullying) adalah...",
+        correct: "Membangun budaya saling menghargai perbedaan fisik maupun latar belakang ekonomi antarsiswa serta melaporkan tindakan intimidasi",
+        distractors: [
+          "Menghafalkan pembukaan UUD 1945 setiap upacara bendera tanpa mempraktikkannya dalam pergaulan",
+          "Membentuk kelompok pertemanan eksklusif berdasarkan kesamaan status sosial",
+          "Membiarkan konflik antarteman diselesaikan dengan kekerasan fisik di luar sekolah"
+        ],
+        explanation: "Pancasila dalam tindakan (living ideology) di sekolah terwujud melalui perilaku nyata yang melindungi martabat sesama siswa (sila ke-2) dan menjaga kerukunan tanpa diskriminasi (sila ke-3), serta berani melaporkan tindakan intimidasi."
+      },
+      {
+        id: 15,
+        question: "Di tengah maraknya budaya konsumtif dan pamer kekayaan (flexing) di media sosial, penerapan Pancasila dalam tindakan oleh generasi muda dapat diwujudkan melalui...",
+        correct: "Membiasakan hidup sederhana, produktif, serta mengalokasikan dana untuk kegiatan sosial atau pemberdayaan UMKM",
+        distractors: [
+          "Membeli barang mewah secara kredit agar diakui status sosialnya oleh lingkungan sekitar",
+          "Mengunggah seluruh aktivitas belanja harian demi meningkatkan popularitas pribadi",
+          "Menghindari seluruh penggunaan teknologi digital agar terbebas dari pengaruh globalisasi"
+        ],
+        explanation: "Sila kelima mengajarkan pola hidup sederhana, tidak bergaya hidup mewah (hedonis/flexing), bekerja keras, serta berkontribusi pada kemandirian ekonomi rakyat seperti pemberdayaan UMKM."
+      },
+      {
+        id: 16,
+        question: "Istilah 'ideologi' pertama kali diperkenalkan oleh filsuf Prancis Antoine Destutt de Tracy pada akhir abad ke-18 dengan pengertian awal sebagai...",
+        correct: "Ilmu tentang gagasan-gagasan atau ide-ide dasar yang membentuk pemikiran manusia (science of ideas)",
+        distractors: [
+          "Sistem pemerintahan otoriter yang membatasi kebebasan berpendapat warga negara",
+          "Kumpulan aturan hukum pidana yang disusun oleh lembaga legislatif",
+          "Doktrin ekonomi pasar bebas yang menolak campur tangan pemerintah"
+        ],
+        explanation: "Secara etimologis (idea = gagasan, logos = ilmu), Antoine Destutt de Tracy pada tahun 1796 menciptakan istilah 'idéologie' untuk menyebut cabang filsafat yang mempelajari asal-usul dan perkembangan gagasan manusia (science of ideas)."
+      },
+      {
+        id: 17,
+        question: "Ideologi memiliki fungsi sebagai 'bekal dan jalan' bagi suatu bangsa untuk menemukan identitasnya sekaligus menentukan arah tujuan yang hendak dicapai. Fungsi ideologi tersebut dikenal sebagai...",
+        correct: "Fungsi orientasi dan pegangan hidup",
+        distractors: [
+          "Fungsi pengawasan anggaran negara",
+          "Fungsi legislasi dan yudikasi",
+          "Fungsi pembatasan hak asasi warga negara"
+        ],
+        explanation: "Sebagai orientasi dan pegangan hidup (Weltanschauung), ideologi memberikan kerangka acuan nilai agar suatu bangsa memahami jati dirinya sekaligus memiliki arah kompas yang jelas menuju cita-cita nasional."
+      },
+      {
+        id: 18,
+        question: "Menurut Soerjanto Poespowardojo, salah satu fungsi utama ideologi bagi masyarakat adalah sebagai 'kekuatan yang mampu menyemangati dan mendorong seseorang untuk menjalankan kegiatan dan mencapai tujuan'. Dalam praktiknya, fungsi ini terlihat ketika...",
+        correct: "Nilai-nilai Pancasila menggerakkan semangat gotong royong rakyat untuk bangkit membangun kembali daerah pascabencana",
+        distractors: [
+          "Pemerintah membubarkan organisasi kemasyarakatan tanpa melalui proses peradilan",
+          "Warga negara bersikap apatis terhadap pelaksanaan pemilihan umum di daerahnya",
+          "Masyarakat menolak seluruh inovasi ilmu pengetahuan dan teknologi dari luar negeri"
+        ],
+        explanation: "Fungsi penyemangat dan pendorong tindakan (motivasi kolektif) tampak nyata ketika nilai-nilai luhur Pancasila menggugah solidaritas dan gotong royong masyarakat untuk bergerak aktif mengatasi krisis maupun bencana."
+      },
+      {
+        id: 19,
+        question: "Berikut ini yang merupakan ciri-ciri umum suatu ideologi dalam kehidupan bernegara adalah...",
+        correct: "Memiliki derajat keterikatan tertentu yang menuntut penghayatan serta pengamalan dari para penganutnya",
+        distractors: [
+          "Bersifat sangat rinci seperti buku petunjuk teknis pelaksanaan proyek",
+          "Hanya berlaku sementara selama masa jabatan satu kepala pemerintahan",
+          "Tidak memiliki kaitan dengan pandangan hidup maupun nilai budaya masyarakat"
+        ],
+        explanation: "Ciri umum ideologi meliputi: mempunyai derajat tertinggi sebagai nilai hidup kebangsaan, mewujudkan suatu asas kerohanian/pandangan dunia yang dipelihara, serta memiliki derajat keterikatan yang menuntut penghayatan dan pengamalan nyata."
+      },
+      {
+        id: 20,
+        question: "Mengapa suatu ideologi memerlukan penjabaran ke dalam norma-norma hukum dan program kerja nyata agar tetap relevan bagi masyarakat?",
+        correct: "Karena pada dasarnya gagasan dalam ideologi masih bersifat umum, abstrak, dan mendasar",
+        distractors: [
+          "Karena nilai dasar ideologi selalu berubah setiap kali terjadi pergantian kabinet",
+          "Karena ideologi tidak memiliki landasan filosofis yang kuat dalam bernegara",
+          "Karena masyarakat tidak diperbolehkan menafsirkan nilai-nilai luhur bangsa"
+        ],
+        explanation: "Nilai-nilai dasar dalam ideologi dirumuskan secara filosofis, umum, dan abstrak agar mampu menaungi berbagai era. Oleh sebab itu, dibutuhkan penjabaran menjadi nilai instrumental (undang-undang, kebijakan) dan nilai praksis agar operasional."
+      },
+      {
+        id: 21,
+        question: "Pancasila disebut sebagai ideologi terbuka karena nilai-nilainya mampu berinteraksi dengan perkembangan zaman secara dinamis. Namun, keterbukaan Pancasila memiliki batas tegas, yaitu...",
+        correct: "Tidak boleh mengubah atau meniadakan nilai-nilai dasar yang terkandung dalam kelima sila Pancasila",
+        distractors: [
+          "Menolak seluruh bentuk kerja sama ekonomi dan teknologi dengan negara lain",
+          "Mengizinkan masuknya paham yang bertentangan dengan nilai ketuhanan dan kemanusiaan",
+          "Membebaskan setiap daerah membuat dasar negara sendiri di luar Pancasila"
+        ],
+        explanation: "Menurut Moerdiono, batas keterbukaan ideologi Pancasila antara lain: stabilitas nasional yang dinamis, larangan terhadap ideologi Marxisme/Leninisme/Komunisme, mencegah berkembangnya paham ekstrem, serta tidak boleh mengubah nilai-nilai dasar kelima sila."
+      },
+      {
+        id: 22,
+        question: "Penerapan undang-undang perlindungan data pribadi untuk menyesuaikan nilai kemanusiaan dan keadilan di era digital merupakan perwujudan Pancasila sebagai ideologi terbuka pada tataran...",
+        correct: "Nilai instrumental",
+        distractors: [
+          "Nilai dasar",
+          "Nilai mistis",
+          "Nilai doktriner"
+        ],
+        explanation: "Dalam struktur ideologi terbuka terdapat tiga dimensi nilai: (1) Nilai dasar (hakikat kelima sila yang tetap), (2) Nilai instrumental (penjabaran nilai dasar ke dalam pasal UUD, undang-undang, dan peraturan pemerintah sesuai perkembangan zaman), dan (3) Nilai praksis (realisasi sehari-hari)."
+      },
+      {
+        id: 23,
+        question: "Dalam pidato lahirnya Pancasila 1 Juni 1945 dan pemikiran ketatanegaraan Indonesia, Pancasila disebut sebagai 'Meja Statis'. Makna dari istilah Meja Statis tersebut adalah...",
+        correct: "Titik temu atau fondasi bersama yang menyatukan seluruh keragaman suku, agama, ras, dan golongan bangsa Indonesia",
+        distractors: [
+          "Dokumen sejarah yang bersifat kaku dan tidak relevan lagi dengan tantangan modern",
+          "Aturan teknis yang melarang terjadinya perubahan sosial di tengah masyarakat",
+          "Simbol kekuasaan pemerintah pusat yang tidak boleh dikritik oleh rakyat"
+        ],
+        explanation: "Soekarno menggambarkan Pancasila sebagai 'Meja Statis' (statische tafel), yakni landasan bersama tempat seluruh elemen bangsa yang beragam (suku, agama, budaya, pandangan politik) dapat duduk bersama secara setara tanpa ada yang terpinggirkan."
+      },
+      {
+        id: 24,
+        question: "Selain sebagai Meja Statis, Pancasila juga berkedudukan sebagai 'Leitstar Dinamis'. Contoh penerapan fungsi Pancasila sebagai Leitstar Dinamis dalam pembangunan nasional adalah...",
+        correct: "Menjadikan nilai Pancasila sebagai bintang penuntun dalam merancang regulasi kecerdasan buatan (AI) agar tetap humanis dan berkeadilan",
+        distractors: [
+          "Mempertahankan sistem ekonomi tradisional dengan melarang penggunaan teknologi digital",
+          "Mengubah rumusan sila-sila Pancasila setiap lima tahun sekali mengikuti tren global",
+          "Menjadikan Pancasila sekadar hiasan dinding di kantor-kantor pemerintahan"
+        ],
+        explanation: "'Leitstar Dinamis' (dynamische leidster) berarti bintang pimpinan yang dinamis—menggerakkan dan menuntun arah perjalanan bangsa menghadapi tantangan zaman baru (seperti revolusi digital & AI) agar tetap berpihak pada kemanusiaan dan keadilan sosial."
+      },
+      {
+        id: 25,
+        question: "Hakikat demokrasi Pancasila yang membedakannya dari demokrasi liberal Barat terletak pada...",
+        correct: "Kedaulatan rakyat yang dijalankan berdasarkan hikmat kebijaksanaan, musyawarah mufakat, serta dijiwai nilai ketuhanan dan kemanusiaan",
+        distractors: [
+          "Kebebasan individu yang bersifat mutlak tanpa batas moral maupun hukum",
+          "Pemisahan secara total antara nilai-nilai agama dan etika dalam kehidupan bernegara",
+          "Pengambilan keputusan yang selalu mengutamakan dominasi kelompok mayoritas atas minoritas"
+        ],
+        explanation: "Demokrasi liberal Barat bertumpu pada individualisme dan sekularisme, sedangkan demokrasi Pancasila berlandaskan kekeluargaan, musyawarah mufakat (dengan hikmat kebijaksanaan), serta keseimbangan hak dan kewajiban yang dijiwai nilai ketuhanan dan kemanusiaan."
+      },
+      {
+        id: 26,
+        question: "Salah satu dari sepuluh pilar demokrasi konstitusional Indonesia menurut Ahmad Sanusi adalah 'Demokrasi dengan Rule of Law'. Prinsip tersebut mengandung arti bahwa...",
+        correct: "Kekuasaan negara harus dijalankan berdasarkan hukum yang adil dan bukan berdasarkan kekuasaan belaka",
+        distractors: [
+          "Pemerintah berhak membuat aturan sepihak di atas ketentuan Undang-Undang Dasar",
+          "Keputusan pengadilan dapat dibatalkan sewaktu-waktu oleh pejabat eksekutif",
+          "Hukum hanya berlaku bagi masyarakat umum dan tidak mengikat penyelenggara negara"
+        ],
+        explanation: "Sesuai Pasal 1 ayat (3) UUD NRI Tahun 1945 ('Negara Indonesia adalah negara hukum'), prinsip Rule of Law menjamin supremasi hukum, persamaan di hadapan hukum, serta pembatasan kekuasaan pemerintah agar tidak bertindak sewenang-wenang."
+      },
+      {
+        id: 27,
+        question: "Jaminan kebebasan berdemokrasi bagi setiap warga negara Indonesia untuk berserikat, berkumpul, dan mengeluarkan pendapat secara konstitusional tercantum dalam UUD NRI Tahun 1945 khususnya...",
+        correct: "Pasal 28 dan Pasal 28E ayat (3)",
+        distractors: [
+          "Pasal 1 ayat (1) dan Pasal 2",
+          "Pasal 30 ayat (1) dan Pasal 31",
+          "Pasal 33 ayat (3) dan Pasal 34"
+        ],
+        explanation: "Pasal 28 UUD NRI Tahun 1945 menetapkan kemerdekaan berserikat dan berkumpul serta mengeluarkan pikiran dengan lisan dan tulisan, yang diperkuat oleh Pasal 28E ayat (3): 'Setiap orang berhak atas kebebasan berserikat, berkumpul, dan mengeluarkan pendapat.'"
+      },
+      {
+        id: 28,
+        question: "Secara ketatanegaraan, konstitusi dalam arti luas tidak hanya mencakup hukum dasar tertulis (Undang-Undang Dasar), tetapi juga mencakup...",
+        correct: "Konvensi ketatanegaraan, yaitu kebiasaan-kebiasaan yang terpelihara dalam praktik penyelenggaraan negara",
+        distractors: [
+          "Peraturan tata tertib sekolah dan anggaran dasar organisasi swasta",
+          "Seluruh pidato kampanye partai politik menjelang pemilihan umum",
+          "Kesepakatan bisnis antarperusahaan swasta nasional dan asing"
+        ],
+        explanation: "Dalam ilmu hukum tata negara, konstitusi dalam arti sempit adalah UUD (hukum dasar tertulis), sedangkan konstitusi dalam arti luas meliputi hukum dasar tertulis (UUD) dan hukum dasar tidak tertulis (konvensi ketatanegaraan, misalnya pidato kenegaraan Presiden setiap 16 Agustus di DPR)."
+      },
+      {
+        id: 29,
+        question: "Pada periode awal berlakunya UUD 1945 (18 Agustus 1945 – 27 Desember 1949), terjadi penyimpangan praktik ketatanegaraan melalui Maklumat Pemerintah tanggal 14 November 1945 yang berdampak pada...",
+        correct: "Perubahan sistem pemerintahan dari presidensial menjadi parlementer tanpa mengubah teks UUD 1945",
+        distractors: [
+          "Pembubaran seluruh partai politik dan penerapan sistem partai tunggal",
+          "Perubahan bentuk negara Indonesia dari negara kesatuan menjadi negara serikat",
+          "Pengalihan seluruh kekuasaan legislatif dari KNIP kembali ke tangan Presiden"
+        ],
+        explanation: "Meskipun UUD 1945 menganut sistem presidensial, Maklumat Pemerintah 14 November 1945 mengubah pertanggungjawaban menteri dari kepada Presiden menjadi kepada KNIP (parlemen), sehingga praktik pemerintahan berubah menjadi sistem parlementer."
+      },
+      {
+        id: 30,
+        question: "Pada masa awal kemerdekaan (1945–1949), lembaga-lembaga tinggi negara seperti MPR, DPR, dan DPA belum dapat dibentuk secara permanen. Berdasarkan Aturan Peralihan Pasal IV UUD 1945, sebelum lembaga tersebut terbentuk maka...",
+        correct: "Segala kekuasaan dijalankan oleh Presiden dengan bantuan sebuah Komite Nasional",
+        distractors: [
+          "Seluruh urusan pemerintahan dijalankan sementara oleh Dewan Keamanan PBB",
+          "Kekuasaan eksekutif dan legislatif diserahkan sepenuhnya kepada Mahkamah Agung",
+          "Penyelenggaraan negara ditunda hingga pemilihan umum pertama selesai dilaksanakan"
+        ],
+        explanation: "Aturan Peralihan Pasal IV UUD 1945 berbunyi: 'Sebelum Majelis Permusyawaratan Rakyat, Dewan Perwakilan Rakyat, dan Dewan Pertimbangan Agung dibentuk menurut Undang-Undang Dasar ini, segala kekuasaannya dijalankan oleh Presiden dengan bantuan sebuah komite nasional.'"
+      },
+      {
+        id: 31,
+        question: "Berlakunya Konstitusi Republik Indonesia Serikat (RIS) pada 27 Desember 1949 hingga 17 Agustus 1950 merupakan konsekuensi langsung dari hasil...",
+        correct: "Konferensi Meja Bundar (KMB) di Den Haag antara Indonesia dan Belanda",
+        distractors: [
+          "Perundingan Linggarjati di Kuningan, Jawa Barat",
+          "Perjanjian Renville di atas kapal perang Amerika Serikat",
+          "Dekrit Presiden Soekarno pada tanggal 5 Juli 1959"
+        ],
+        explanation: "Konferensi Meja Bundar (KMB) di Den Haag menghasilkan pengakuan kedaulatan dari Belanda kepada Republik Indonesia Serikat (RIS) pada 27 Desember 1949, yang mengharuskan berlakunya Konstitusi RIS 1949."
+      },
+      {
+        id: 32,
+        question: "Perubahan mendasar dalam struktur ketatanegaraan Indonesia pada masa berlakunya Konstitusi RIS 1949 adalah...",
+        correct: "Bentuk negara berubah dari kesatuan menjadi serikat (federal) dengan UUD 1945 hanya berlaku di negara bagian Republik Indonesia di Yogyakarta",
+        distractors: [
+          "Presiden memegang kekuasaan penuh sebagai kepala negara sekaligus kepala pemerintahan",
+          "Sistem pemerintahan berubah menjadi sistem presidensial murni seperti di Amerika Serikat",
+          "Seluruh negara bagian dibubarkan dan digabung langsung menjadi satu provinsi tunggal"
+        ],
+        explanation: "Berdasarkan Konstitusi RIS 1949, NKRI berubah bentuk menjadi negara federal (serikat) yang terdiri dari 16 negara bagian/satuan kenegaraan dengan sistem pemerintahan parlementer (Perdana Menteri Mohammad Hatta). UUD 1945 hanya berlaku di negara bagian RI yang beribu kota di Yogyakarta."
+      },
+      {
+        id: 33,
+        question: "Pada masa berlakunya Undang-Undang Dasar Sementara (UUDS) 1950 sejak 17 Agustus 1950 hingga 5 Juli 1959, praktik ketatanegaraan Indonesia ditandai dengan...",
+        correct: "Kembalinya bentuk negara kesatuan namun menerapkan sistem demokrasi liberal parlementer yang menyebabkan seringnya pergantian kabinet",
+        distractors: [
+          "Stabilitas politik yang sangat tinggi karena satu kabinet bertahan selama sembilan tahun",
+          "Penerapan sistem demokrasi terpimpin dengan kekuasaan terpusat pada Presiden",
+          "Berlakunya sistem negara federal yang terdiri atas enam belas negara bagian"
+        ],
+        explanation: "Pada 17 Agustus 1950 Indonesia kembali ke bentuk Negara Kesatuan melalui UUDS 1950. Namun, sistem pemerintahannya menganut demokrasi liberal parlementer sehingga terjadi 7 kali pergantian kabinet dalam 9 tahun (Kabinet Natsir hingga Kabinet Djuanda) yang memicu instabilitas politik."
+      },
+      {
+        id: 34,
+        question: "Berikut ini yang merupakan tiga ketentuan pokok dalam Dekrit Presiden 5 Juli 1959 adalah...",
+        correct: "Pembubaran Konstituante, berlakunya kembali UUD 1945 dan tidak berlakunya UUDS 1950, serta pembentukan MPRS dan DPAS",
+        distractors: [
+          "Pembubaran DPR hasil Pemilu 1955, pembentukan RIS, dan pengangkatan presiden seumur hidup",
+          "Penetapan UUDS 1950 sebagai konstitusi tetap, pembubaran kabinet, dan pelaksanaan KMB",
+          "Penghapusan seluruh partai politik, berlakunya Konstitusi RIS, dan pembentukan Mahkamah Konstitusi"
+        ],
+        explanation: "Diktum Dekrit Presiden 5 Juli 1959 memuat tiga poin utama: (1) Menetapkan pembubaran Konstituante; (2) Menetapkan UUD 1945 berlaku lagi bagi segenap bangsa Indonesia dan tidak berlakunya lagi UUDS 1950; (3) Pembentukan MPRS dan DPAS dalam waktu sesingkat-singkatnya."
+      },
+      {
+        id: 35,
+        question: "Alasan historis dan sosiologis yang melatarbelakangi dikeluarkannya Dekrit Presiden 5 Juli 1959 untuk memberlakukan kembali UUD 1945 adalah...",
+        correct: "Kegagalan Badan Konstituante menetapkan UUD baru akibat perdebatan ideologis berkepanjangan yang memicu instabilitas politik dan ancaman disintegrasi bangsa",
+        distractors: [
+          "Desakan pemerintah Belanda untuk mengembalikan bentuk negara federal di Indonesia",
+          "Keberhasilan Badan Konstituante merampungkan seluruh pasal UUD baru sebelum tenggat waktu",
+          "Berakhirnya masa jabatan Presiden Soekarno sehingga diperlukan konstitusi baru untuk pemilu"
+        ],
+        explanation: "Badan Konstituante hasil Pemilu 1955 gagal mencapai kuorum 2/3 suara dalam menyusun UUD baru karena pertentangan ideologis yang tajam, sementara di berbagai daerah muncul pergolakan separatisme (PRRI/Permesta). Kondisi darurat ketatanegaraan ini mendorong dikeluarkannya Dekrit 5 Juli 1959."
+      },
+      {
+        id: 36,
+        question: "Dasar hukum yuridis yang memberikan kewenangan kepada Majelis Permusyawaratan Rakyat (MPR) untuk mengubah dan menetapkan Undang-Undang Dasar adalah...",
+        correct: "Pasal 3 dan Pasal 37 UUD NRI Tahun 1945",
+        distractors: [
+          "Pasal 1 ayat (2) dan Pasal 4 UUD NRI Tahun 1945",
+          "Pasal 18 dan Pasal 18A UUD NRI Tahun 1945",
+          "Pasal 27 dan Pasal 28A UUD NRI Tahun 1945"
+        ],
+        explanation: "Pasal 3 ayat (1) UUD NRI Tahun 1945 menyatakan bahwa MPR berwenang mengubah dan menetapkan Undang-Undang Dasar, sedangkan Pasal 37 mengatur secara terperinci syarat pengajuan, kuorum sidang, dan tata cara pengambilan putusan perubahan UUD."
+      },
+      {
+        id: 37,
+        question: "Dalam proses perubahan UUD NRI Tahun 1945 pada era reformasi (1999–2002), MPR menyepakati lima kesepakatan dasar. Salah satu kesepakatan dasar tersebut adalah...",
+        correct: "Tidak mengubah Pembukaan UUD NRI Tahun 1945 dan tetap mempertahankan Negara Kesatuan Republik Indonesia",
+        distractors: [
+          "Mengubah sistem pemerintahan presidensial menjadi sistem parlementer",
+          "Menghapus penjelasan UUD 1945 dan menggantinya dengan konstitusi baru yang terpisah",
+          "Memperkuat kedudukan MPR sebagai lembaga tertinggi negara di atas konstitusi"
+        ],
+        explanation: "Lima kesepakatan dasar Panitia Ad Hoc I MPR dalam mengubah UUD 1945 adalah: (1) Tidak mengubah Pembukaan UUD 1945; (2) Tetap mempertahankan NKRI; (3) Mempertegas sistem pemerintahan presidensial; (4) Penjelasan UUD 1945 yang memuat hal-hal normatif dimasukkan ke dalam pasal-pasal; (5) Perubahan dilakukan dengan cara adendum."
+      },
+      {
+        id: 38,
+        question: "Perubahan UUD NRI Tahun 1945 dilakukan dengan cara 'adendum'. Makna teknik adendum dalam proses amandemen tersebut adalah...",
+        correct: "Naskah asli UUD 1945 tetap dipertahankan dan naskah perubahannya dilekatkan pada naskah asli tersebut",
+        distractors: [
+          "Naskah asli UUD 1945 dimusnahkan dan diganti sepenuhnya dengan naskah undang-undang baru",
+          "Perubahan pasal hanya berlaku sementara selama masa transisi pemerintahan reformasi",
+          "Setiap perubahan pasal harus disetujui terlebih dahulu melalui referendum seluruh rakyat"
+        ],
+        explanation: "Teknik adendum berarti naskah asli UUD 1945 yang disahkan PPKI pada 18 Agustus 1945 tetap utuh sebagai dokumen historis, sementara naskah Perubahan Pertama, Kedua, Ketiga, dan Keempat dilampirkan/dilekatkan pada bagian belakangnya."
+      },
+      {
+        id: 39,
+        question: "Berdasarkan Pasal 37 UUD NRI Tahun 1945 hasil perubahan, usul perubahan pasal-pasal UUD dapat diagendakan dalam sidang MPR apabila diajukan oleh sekurang-kurangnya...",
+        correct: "1/3 dari jumlah anggota MPR",
+        distractors: [
+          "1/2 dari jumlah anggota MPR",
+          "2/3 dari jumlah anggota MPR",
+          "3/4 dari jumlah anggota MPR"
+        ],
+        explanation: "Sesuai Pasal 37 ayat (1): usul perubahan diajukan oleh sekurang-kurangnya 1/3 dari jumlah anggota MPR. Adapun sidang MPR untuk mengubah UUD dihadiri sekurang-kurangnya 2/3 anggota MPR (ayat 3), dan putusan disetujui sekurang-kurangnya 50% + 1 dari seluruh anggota MPR (ayat 4)."
+      },
+      {
+        id: 40,
+        question: "Secara historis, proses perubahan (amandemen) UUD NRI Tahun 1945 oleh MPR dilaksanakan secara bertahap dalam empat kali sidang umum/tahunan pada kurun waktu...",
+        correct: "Tahun 1999, 2000, 2001, dan 2002",
+        distractors: [
+          "Tahun 1998, 1999, 2000, dan 2001",
+          "Tahun 2000, 2001, 2002, dan 2003",
+          "Tahun 1997, 1998, 1999, dan 2000"
+        ],
+        explanation: "Amandemen UUD NRI Tahun 1945 berlangsung sebanyak 4 kali secara berturut-turut: Perubahan Pertama (SU MPR Oktober 1999), Perubahan Kedua (ST MPR Agustus 2000), Perubahan Ketiga (ST MPR November 2001), dan Perubahan Keempat (ST MPR Agustus 2002)."
+      },
+      {
+        id: 41,
+        question: "Salah satu hasil penting dari Perubahan Pertama UUD NRI Tahun 1945 (1999) yang bertujuan mencegah terjadinya kekuasaan otoriter yang terlalu lama adalah...",
+        correct: "Pembatasan masa jabatan Presiden dan Wakil Presiden maksimal dua periode dalam jabatan yang sama",
+        distractors: [
+          "Penghapusan lembaga Dewan Perwakilan Rakyat dalam struktur ketatanegaraan",
+          "Pemberian hak kepada Presiden untuk membubarkan parlemen sewaktu-waktu",
+          "Penetapan sistem pemilihan presiden secara tidak langsung oleh ketua partai"
+        ],
+        explanation: "Pasal 7 UUD 1945 sebelum amandemen berbunyi 'Presiden dan Wakil Presiden memegang jabatannya selama masa lima tahun, dan sesudahnya dapat dipilih kembali' tanpa batas frekuensi. Perubahan Pertama (1999) membatasinya hanya dapat dipilih kembali untuk satu kali masa jabatan (maksimal 2 periode)."
+      },
+      {
+        id: 42,
+        question: "Hasil amandemen UUD NRI Tahun 1945 mengubah kedudukan Majelis Permusyawaratan Rakyat (MPR) dari lembaga tertinggi negara menjadi lembaga tinggi negara yang sejajar dengan lembaga negara lainnya. Dampak dari perubahan ini adalah...",
+        correct: "Presiden tidak lagi menjadi mandataris MPR dan dipilih secara langsung oleh rakyat melalui pemilihan umum",
+        distractors: [
+          "MPR berwenang memberhentikan Presiden kapan saja berdasarkan perbedaan pandangan politik",
+          "Presiden bertanggung jawab secara administratif kepada pimpinan MPR setiap tahun",
+          "Seluruh undang-undang harus disahkan oleh MPR sebelum ditandatangani Presiden"
+        ],
+        explanation: "Pasca-amandemen, kedaulatan rakyat tidak lagi dilaksanakan sepenuhnya oleh MPR, melainkan menurut Undang-Undang Dasar (Pasal 1 ayat 2). Presiden dan Wakil Presiden dipilih langsung oleh rakyat (Pasal 6A), bukan lagi mandataris MPR, sehingga memperkuat sistem checks and balances."
+      },
+      {
+        id: 43,
+        question: "Lembaga negara baru yang lahir sebagai hasil amandemen UUD NRI Tahun 1945 dan memiliki kewenangan menguji undang-undang terhadap Undang-Undang Dasar serta memutus sengketa hasil pemilu adalah...",
+        correct: "Mahkamah Konstitusi (MK)",
+        distractors: [
+          "Dewan Pertimbangan Agung (DPA)",
+          "Badan Pemeriksa Keuangan (BPK)",
+          "Komisi Pemberantasan Korupsi (KPK)"
+        ],
+        explanation: "Berdasarkan Pasal 24C UUD NRI Tahun 1945 (Perubahan Ketiga), Mahkamah Konstitusi dibentuk sebagai pemegang kekuasaan kehakiman yang berwenang mengadili pada tingkat pertama dan terakhir untuk menguji UU terhadap UUD, memutus sengketa kewenangan lembaga negara, pembubaran parpol, dan sengketa hasil pemilu."
+      },
+      {
+        id: 44,
+        question: "Salah satu hasil Perubahan Keempat UUD NRI Tahun 1945 pada tahun 2002 terkait struktur kelembagaan negara dan pembiayaan pendidikan adalah...",
+        correct: "Penghapusan Dewan Pertimbangan Agung (DPA) dan kewajiban negara memprioritaskan anggaran pendidikan sekurang-kurangnya 20% dari APBN dan APBD",
+        distractors: [
+          "Pembentukan Dewan Pertimbangan Agung (DPA) dan penghapusan anggaran pendidikan wajib",
+          "Penggabungan Mahkamah Agung dan Mahkamah Konstitusi menjadi satu lembaga peradilan",
+          "Penetapan masa jabatan anggota DPR selama sepuluh tahun tanpa pemilihan ulang"
+        ],
+        explanation: "Pada Perubahan Keempat (2002), Bab IV tentang Dewan Pertimbangan Agung (DPA) dihapus dan diganti dengan dewan pertimbangan yang dibentuk Presiden (Wantimpres), serta Pasal 31 ayat (4) mewajibkan prioritas anggaran pendidikan minimal 20% dari APBN dan APBD."
+      },
+      {
+        id: 45,
+        question: "Secara substansial, makna 'demokratis' dalam kehidupan bermasyarakat dan bernegara tidak sekadar berarti kebebasan tanpa batas, melainkan...",
+        correct: "Penghargaan terhadap kesetaraan hak, keterbukaan partisipasi, serta kesediaan menerima perbedaan dengan penuh tanggung jawab",
+        distractors: [
+          "Kebebasan memaksakan kehendak pribadi kepada orang lain atas nama hak asasi",
+          "Kepatuhan mutlak tanpa kritik terhadap seluruh kebijakan yang dikeluarkan penguasa",
+          "Upaya memenangkan kepentingan kelompok sendiri dengan mengabaikan aturan hukum"
+        ],
+        explanation: "Sikap demokratis menuntut kesadaran akan kesetaraan derajat warga negara, menghormati hak orang lain, membuka ruang dialog partisipatif, dan menjalankan kebebasan secara bertanggung jawab sesuai koridor hukum dan moral."
+      },
+      {
+        id: 46,
+        question: "Menurut Henry B. Mayo dan Affan Gaffar, suatu negara dapat dikategorikan sebagai negara demokratis apabila memenuhi beberapa ciri utama, di antaranya...",
+        correct: "Adanya rotasi kekuasaan secara teratur melalui pemilihan umum yang bebas, jujur, dan adil",
+        distractors: [
+          "Terpusatnya seluruh kekuasaan eksekutif, legislatif, dan yudikatif pada satu lembaga",
+          "Pembatasan akses informasi publik dan pengendalian penuh media massa oleh negara",
+          "Penunjukan kepala daerah secara turun-temurun tanpa melibatkan partisipasi warga"
+        ],
+        explanation: "Indikator negara demokratis menurut Henry B. Mayo dan Affan Gaffar mencakup penyelenggaraan pemilu yang bebas dan berkala (rotasi kekuasaan), akuntabilitas pemegang kekuasaan, jaminan kebebasan pers/informasi, serta perlindungan hak-hak minoritas."
+      },
+      {
+        id: 47,
+        question: "Dalam UUD NRI Tahun 1945, dasar hukum yang secara spesifik menjamin hak setiap orang untuk berkomunikasi, memperoleh informasi, serta menyampaikan informasi menggunakan segala jenis saluran yang tersedia adalah...",
+        correct: "Pasal 28F UUD NRI Tahun 1945",
+        distractors: [
+          "Pasal 28A UUD NRI Tahun 1945",
+          "Pasal 29 ayat (2) UUD NRI Tahun 1945",
+          "Pasal 32 ayat (1) UUD NRI Tahun 1945"
+        ],
+        explanation: "Pasal 28F UUD NRI Tahun 1945 menyatakan: 'Setiap orang berhak untuk berkomunikasi dan memperoleh informasi untuk mengembangkan pribadi dan lingkungan sosialnya, serta berhak untuk mencari, memperoleh, memiliki, menyimpan, mengolah, dan menyampaikan informasi dengan menggunakan segala jenis saluran yang tersedia.'"
+      },
+      {
+        id: 48,
+        question: "Perilaku masyarakat yang demokratis dalam menyikapi perbedaan pilihan politik pada masa pemilihan kepala daerah di lingkungan tempat tinggal adalah...",
+        correct: "Tetap menjaga hubungan bertetangga yang harmonis serta menghargai pilihan masing-masing warga tanpa intimidasi",
+        distractors: [
+          "Memutuskan hubungan silaturahmi dengan tetangga yang memiliki pilihan calon berbeda",
+          "Menyebarkan fitnah dan ujaran kebencian untuk menjatuhkan kandidat lawan",
+          "Memaksa anggota keluarga dan warga sekitar memilih kandidat yang sama dengan ancaman"
+        ],
+        explanation: "Dalam masyarakat demokratis, perbedaan pilihan politik dalam pemilu/pilkada adalah hal wajar dan dilindungi konstitusi. Kedewasaan berdemokrasi ditunjukkan dengan tetap menjaga kerukunan sosial tanpa paksaan, intimidasi, maupun ujaran kebencian."
+      },
+      {
+        id: 49,
+        question: "Salah satu tantangan serius bagi kualitas demokrasi di era keterbukaan informasi saat ini adalah fenomena 'echo chamber' (ruang gema) di media sosial, yang berdampak pada...",
+        correct: "Menguatnya polarisasi masyarakat karena pengguna hanya terpapar informasi yang sesuai dengan keyakinannya dan menolak sudut pandang berbeda",
+        distractors: [
+          "Meningkatnya kemampuan literasi digital dan objektivitas warga dalam menilai berita",
+          "Hilangnya seluruh bentuk disinformasi dan hoaks dari ruang diskusi publik",
+          "Terciptanya dialog lintas kelompok yang selalu menghasilkan konsensus rasional"
+        ],
+        explanation: "Algoritma media sosial kerap menjebak pengguna dalam 'echo chamber' (ruang gema), di mana seseorang hanya menerima informasi yang memperkuat biasnya sendiri. Akibatnya, toleransi terhadap pandangan berbeda menurun dan polarisasi sosial menguat."
+      },
+      {
+        id: 50,
+        question: "Contoh perilaku demokratis yang bertanggung jawab di era keterbukaan informasi ketika menemukan unggahan berita kontroversial mengenai kebijakan pemerintah di media sosial adalah...",
+        correct: "Memeriksa kebenaran sumber berita terlebih dahulu sebelum membagikannya serta menyampaikan kritik berbasis data secara santun",
+        distractors: [
+          "Langsung membagikan tautan berita tersebut ke semua grup percakapan agar cepat viral",
+          "Menuliskan komentar berisi cacian pribadi terhadap pembuat kebijakan tanpa membaca isi berita",
+          "Membuat akun anonim untuk menyebarkan informasi tandingan yang belum terverifikasi kebenarannya"
+        ],
+        explanation: "Kebebasan berpendapat dan mengakses informasi (Pasal 28F) disertai tanggung jawab etis dan hukum (Pasal 28J). Literasi digital demokratis diwujudkan melalui verifikasi fakta ('saring sebelum sharing') dan penyampaian kritik konstruktif berbasis data secara santun."
+      }
+    ];
+
+    // =========================================================================
+    // STORAGE KEYS & GLOBAL STATE
+    // =========================================================================
+    const STORAGE_KEYS = {
+      THEME: 'pp_xi_theme_v1',
+      ACTIVE_SESSION: 'pp_xi_active_session_v1',
+      HISTORY: 'pp_xi_history_v1'
+    };
+
+    let activeSession = null; // State sesi ujian yang sedang berjalan
+    let timerInterval = null; // Interval hitung mundur
+    let currentReviewRecord = null; // Riwayat yang sedang dibuka
+    let currentReviewFilter = 'all'; // 'all' | 'wrong' | 'flagged' | 'correct' | 'skipped'
+    let filteredReviewIndices = []; // Daftar index soal (0..49) yang cocok dengan filter
+    let currentReviewPos = 0; // Posisi index di dalam filteredReviewIndices
+    let currentMapContext = 'quiz'; // 'quiz' | 'review'
+
+    // =========================================================================
+    // INISIALISASI APLIKASI & TEMA
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      initTheme();
+      loadStateFromStorage();
+      renderHome();
+    });
+
+    function initTheme() {
+      const savedTheme = localStorage.getItem(STORAGE_KEYS.THEME);
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const isDark = savedTheme ? savedTheme === 'dark' : prefersDark;
+      applyTheme(isDark);
+    }
+
+    function applyTheme(isDark) {
+      const htmlEl = document.documentElement;
+      const iconEl = document.getElementById('theme-icon');
+      if (isDark) {
+        htmlEl.classList.add('dark');
+        iconEl.className = 'fa-solid fa-sun text-sm';
+      } else {
+        htmlEl.classList.remove('dark');
+        iconEl.className = 'fa-solid fa-moon text-sm';
+      }
+    }
+
+    function toggleTheme() {
+      const isDark = !document.documentElement.classList.contains('dark');
+      localStorage.setItem(STORAGE_KEYS.THEME, isDark ? 'dark' : 'light');
+      applyTheme(isDark);
+    }
+
+    function loadStateFromStorage() {
+      try {
+        const rawSession = localStorage.getItem(STORAGE_KEYS.ACTIVE_SESSION);
+        if (rawSession) {
+          activeSession = JSON.parse(rawSession);
+        }
+      } catch (e) {
+        console.error('Gagal membaca sesi aktif:', e);
+        localStorage.removeItem(STORAGE_KEYS.ACTIVE_SESSION);
+      }
+    }
+
+    function saveActiveSession() {
+      if (activeSession) {
+        localStorage.setItem(STORAGE_KEYS.ACTIVE_SESSION, JSON.stringify(activeSession));
+      } else {
+        localStorage.removeItem(STORAGE_KEYS.ACTIVE_SESSION);
+      }
+    }
+
+    function getHistoryList() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.HISTORY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveHistoryList(list) {
+      localStorage.setItem(STORAGE_KEYS.HISTORY, JSON.stringify(list));
+    }
+
+    // =========================================================================
+    // UTILITAS PENGACAKAN & FORMAT
+    // =========================================================================
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function formatTime(seconds) {
+      const s = Math.max(0, Math.floor(seconds));
+      const mins = Math.floor(s / 60);
+      const secs = s % 60;
+      return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    }
+
+    function formatDateIndo(isoString) {
+      const date = new Date(isoString);
+      return date.toLocaleDateString('id-ID', {
+        day: 'numeric',
+        month: 'short',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit'
+      });
+    }
+
+    function showToast(message, iconClass = 'fa-solid fa-circle-info text-amber-400') {
+      const toast = document.getElementById('toast-box');
+      document.getElementById('toast-text').textContent = message;
+      document.getElementById('toast-icon').className = iconClass;
+      toast.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2600);
+    }
+
+    // =========================================================================
+    // NAVIGASI ANTAR TAMPILAN (VIEWS)
+    // =========================================================================
+    function switchView(viewName) {
+      const views = ['view-home', 'view-quiz', 'view-history-list', 'view-history-review'];
+      views.forEach(v => document.getElementById(v).classList.add('hidden'));
+      document.getElementById(viewName).classList.remove('hidden');
+
+      // Atur header & bottom bar sesuai tampilan
+      const headerTimer = document.getElementById('header-timer');
+      const btnFinish = document.getElementById('btn-finish-quiz');
+      const bottomQuiz = document.getElementById('bottom-nav-quiz');
+      const bottomReview = document.getElementById('bottom-nav-review');
+      const subtitle = document.getElementById('header-subtitle');
+
+      headerTimer.classList.add('hidden');
+      headerTimer.classList.remove('flex');
+      btnFinish.classList.add('hidden');
+      bottomQuiz.classList.add('hidden');
+      bottomReview.classList.add('hidden');
+
+      if (viewName === 'view-home') {
+        stopTimer();
+        subtitle.textContent = 'Ujian Semester Ganjil • 50 Soal';
+      } else if (viewName === 'view-quiz') {
+        btnFinish.classList.remove('hidden');
+        bottomQuiz.classList.remove('hidden');
+        if (activeSession && activeSession.mode === 'exam' && activeSession.timerEnabled) {
+          headerTimer.classList.remove('hidden');
+          headerTimer.classList.add('flex');
+        }
+        subtitle.textContent = activeSession.mode === 'practice' ? 'Mode Latihan • Koreksi Instan' : 'Mode Simulasi Ujian';
+      } else if (viewName === 'view-history-list') {
+        stopTimer();
+        subtitle.textContent = 'Riwayat Hasil Pengerjaan';
+      } else if (viewName === 'view-history-review') {
+        stopTimer();
+        bottomReview.classList.remove('hidden');
+        subtitle.textContent = 'Tinjauan 1 Soal Per Layar';
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================================
+    // LOGIKA BERANDA (HOME SCREEN)
+    // =========================================================================
+    function renderHome() {
+      switchView('view-home');
+
+      // Cek sesi aktif di localStorage
+      const banner = document.getElementById('active-session-banner');
+      if (activeSession && Array.isArray(activeSession.items) && activeSession.items.length === 50) {
+        const answered = activeSession.items.filter(it => it.userAnswer !== null).length;
+        const flagged = activeSession.items.filter(it => it.flagged).length;
+        document.getElementById('banner-mode-title').textContent =
+          activeSession.mode === 'practice' ? 'Mode Latihan (Belum Selesai)' : 'Mode Simulasi Ujian (Belum Selesai)';
+        document.getElementById('banner-progress-text').textContent =
+          `Posisi Soal #${activeSession.currentIndex + 1} • Terjawab ${answered}/50 • ${flagged} Ragu-ragu`;
+
+        if (activeSession.mode === 'exam' && activeSession.timerEnabled) {
+          document.getElementById('banner-time-info').textContent = `Sisa waktu: ${formatTime(activeSession.remainingSeconds)}`;
+        } else {
+          document.getElementById('banner-time-info').textContent = 'Tanpa batas waktu • Tersimpan otomatis';
+        }
+        banner.classList.remove('hidden');
+      } else {
+        banner.classList.add('hidden');
+      }
+
+      // Update info riwayat
+      const historyList = getHistoryList();
+      const countBadge = document.getElementById('history-badge-count');
+      const countText = document.getElementById('home-history-count');
+      countBadge.textContent = historyList.length;
+      if (historyList.length > 0) {
+        const latest = historyList[0];
+        countText.textContent = `${historyList.length} sesi tersimpan • Terakhir skor ${latest.score}`;
+      } else {
+        countText.textContent = 'Belum ada riwayat tersimpan';
+      }
+    }
+
+    function showHome() {
+      renderHome();
+    }
+
+    function confirmExitToHome() {
+      if (!document.getElementById('view-quiz').classList.contains('hidden')) {
+        showConfirmModal({
+          title: 'Kembali ke Beranda?',
+          message: 'Tenang, seluruh jawaban, urutan opsi acak, sisa waktu, dan penanda ragu-ragu sudah tersimpan otomatis di perangkat ini.',
+          okText: 'Ke Beranda',
+          okClass: 'bg-slate-800 hover:bg-slate-900 dark:bg-slate-200 dark:text-slate-900 text-white',
+          icon: 'fa-solid fa-house',
+          onConfirm: () => {
+            saveActiveSession();
+            renderHome();
+          }
+        });
+      } else {
+        renderHome();
+      }
+    }
+
+    function discardActiveSession() {
+      showConfirmModal({
+        title: 'Hapus Sesi Aktif?',
+        message: 'Progres kuis yang belum selesai akan dihapus permanen. Lanjutkan?',
+        okText: 'Hapus Sesi',
+        okClass: 'bg-red-600 hover:bg-red-700 text-white',
+        icon: 'fa-solid fa-trash-can',
+        onConfirm: () => {
+          activeSession = null;
+          saveActiveSession();
+          renderHome();
+          showToast('Sesi aktif dihapus', 'fa-solid fa-trash-can text-red-400');
+        }
+      });
+    }
+
+    // =========================================================================
+    // MEMULAI & MELANJUTKAN KUIS
+    // =========================================================================
+    function startNewQuiz(mode) {
+      const startAction = () => {
+        const timerEnabled = mode === 'exam' ? document.getElementById('toggle-exam-timer').checked : false;
+
+        // Acak 4 opsi jawaban pada setiap soal dan simpan urutannya di state
+        const preparedItems = QUESTIONS_BANK.map((q) => {
+          const allOptions = [q.correct, ...q.distractors];
+          const shuffledOptions = shuffleArray(allOptions);
+          return {
+            questionId: q.id,
+            shuffledOptions: shuffledOptions, // Urutan acak 4 opsi
+            userAnswer: null,
+            flagged: false
+          };
+        });
+
+        activeSession = {
+          id: 'sess_' + Date.now(),
+          mode: mode, // 'practice' | 'exam'
+          timerEnabled: timerEnabled,
+          remainingSeconds: 60 * 60, // 60 menit = 3600 detik
+          startedAt: new Date().toISOString(),
+          currentIndex: 0,
+          items: preparedItems
+        };
+
+        saveActiveSession();
+        enterQuizView();
+      };
+
+      if (activeSession) {
+        showConfirmModal({
+          title: 'Mulai Sesi Baru?',
+          message: 'Masih ada sesi pengerjaan yang belum selesai. Memulai sesi baru akan menggantikan sesi lama.',
+          okText: 'Mulai Baru',
+          okClass: 'bg-red-600 hover:bg-red-700 text-white',
+          icon: 'fa-solid fa-rotate-right',
+          onConfirm: startAction
+        });
+      } else {
+        startAction();
+      }
+    }
+
+    function resumeActiveSession() {
+      if (!activeSession) return;
+      enterQuizView();
+    }
+
+    function enterQuizView() {
+      switchView('view-quiz');
+      if (activeSession.mode === 'exam' && activeSession.timerEnabled) {
+        startTimer();
+      }
+      renderQuizQuestion();
+    }
+
+    // =========================================================================
+    // TIMER HITUNG MUNDUR 60 MENIT (MODE SIMULASI UJIAN)
+    // =========================================================================
+    function startTimer() {
+      stopTimer();
+      updateTimerUI();
+      timerInterval = setInterval(() => {
+        if (!activeSession) {
+          stopTimer();
+          return;
+        }
+        activeSession.remainingSeconds -= 1;
+        saveActiveSession();
+        updateTimerUI();
+
+        if (activeSession.remainingSeconds <= 0) {
+          stopTimer();
+          showToast('Waktu ujian 60 menit telah habis!', 'fa-solid fa-hourglass-end text-red-400');
+          finalizeQuizSubmission(true);
+        }
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    function updateTimerUI() {
+      if (!activeSession) return;
+      const display = document.getElementById('timer-display');
+      const wrap = document.getElementById('header-timer');
+      display.textContent = formatTime(activeSession.remainingSeconds);
+
+      if (activeSession.remainingSeconds <= 300) {
+        wrap.classList.remove('bg-amber-100', 'dark:bg-amber-950/70', 'text-amber-800', 'dark:text-amber-300', 'border-amber-300');
+        wrap.classList.add('bg-red-100', 'dark:bg-red-950', 'text-red-700', 'dark:text-red-300', 'border-red-400', 'animate-pulse');
+      }
+    }
+
+    // =========================================================================
+    // RENDER SOAL & INTERAKSI SAAT KUIS
+    // =========================================================================
+    function renderQuizQuestion() {
+      const idx = activeSession.currentIndex;
+      const qData = QUESTIONS_BANK[idx];
+      const itemState = activeSession.items[idx];
+
+      // Update progres bar & counter
+      const answeredCount = activeSession.items.filter(i => i.userAnswer !== null).length;
+      const flaggedCount = activeSession.items.filter(i => i.flagged).length;
+
+      document.getElementById('quiz-current-num').textContent = idx + 1;
+      document.getElementById('quiz-answered-count').textContent = answeredCount;
+      document.getElementById('quiz-flagged-count').textContent = flaggedCount;
+      document.getElementById('quiz-progress-bar').style.width = `${((idx + 1) / 50) * 100}%`;
+
+      // Mode pill
+      const modePill = document.getElementById('quiz-mode-pill');
+      if (activeSession.mode === 'practice') {
+        modePill.textContent = 'Mode Latihan';
+        modePill.className = 'px-2.5 py-1 rounded-lg bg-emerald-100 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 text-xs font-bold';
+      } else {
+        modePill.textContent = 'Simulasi Ujian';
+        modePill.className = 'px-2.5 py-1 rounded-lg bg-red-100 dark:bg-red-950/70 text-red-700 dark:text-red-300 text-xs font-bold';
+      }
+
+      // Status tombol Ragu-ragu (Atas & Bawah)
+      updateFlagButtonsUI(itemState.flagged);
+
+      // Teks Pertanyaan
+      document.getElementById('quiz-question-text').textContent = `${idx + 1}. ${qData.question}`;
+
+      // Render 4 Opsi Jawaban (sesuai urutan acak tersimpan)
+      const optionsContainer = document.getElementById('quiz-options-container');
+      optionsContainer.innerHTML = '';
+      const letters = ['A', 'B', 'C', 'D'];
+      const isPracticeAnswered = activeSession.mode === 'practice' && itemState.userAnswer !== null;
+
+      itemState.shuffledOptions.forEach((optText, optIdx) => {
+        const isSelected = itemState.userAnswer === optText;
+        const isCorrectOpt = optText === qData.correct;
+
+        let btnStyle = 'border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 hover:border-slate-300 dark:hover:border-slate-700';
+        let badgeStyle = 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700';
+        let trailingIcon = '';
+
+        if (isPracticeAnswered) {
+          if (isCorrectOpt) {
+            btnStyle = 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-950 dark:text-emerald-100 ring-1 ring-emerald-500';
+            badgeStyle = 'bg-emerald-600 text-white border-emerald-600';
+            trailingIcon = '<i class="fa-solid fa-circle-check text-emerald-600 dark:text-emerald-400 text-base shrink-0"></i>';
+          } else if (isSelected && !isCorrectOpt) {
+            btnStyle = 'border-red-500 bg-red-50 dark:bg-red-950/50 text-red-950 dark:text-red-100 ring-1 ring-red-500';
+            badgeStyle = 'bg-red-600 text-white border-red-600';
+            trailingIcon = '<i class="fa-solid fa-circle-xmark text-red-600 dark:text-red-400 text-base shrink-0"></i>';
+          } else {
+            btnStyle = 'border-slate-200 dark:border-slate-800 opacity-65';
+          }
+        } else if (isSelected) {
+          // Mode Simulasi Ujian (terpilih)
+          btnStyle = 'border-red-600 bg-red-50/80 dark:bg-red-950/40 text-slate-900 dark:text-white ring-1 ring-red-600';
+          badgeStyle = 'bg-red-600 text-white border-red-600';
+          trailingIcon = '<i class="fa-solid fa-circle-dot text-red-600 dark:text-red-400 text-base shrink-0"></i>';
+        }
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.onclick = () => selectOption(optText);
+        btn.className = `w-full text-left p-3.5 sm:p-4 rounded-2xl border transition flex items-start gap-3 active:scale-[0.99] ${btnStyle}`;
+        btn.innerHTML = `
+          <span class="w-7 h-7 rounded-lg border text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5 ${badgeStyle}">
+            ${letters[optIdx]}
+          </span>
+          <span class="flex-1 text-xs sm:text-sm font-medium leading-relaxed">${optText}</span>
+          ${trailingIcon}
+        `;
+        optionsContainer.appendChild(btn);
+      });
+
+      // Kotak Pembahasan pada Mode Latihan
+      const expBox = document.getElementById('quiz-explanation-box');
+      if (isPracticeAnswered) {
+        document.getElementById('quiz-explanation-text').textContent = qData.explanation;
+        expBox.classList.remove('hidden');
+      } else {
+        expBox.classList.add('hidden');
+      }
+
+      // Status tombol Prev & Next
+      document.getElementById('btn-prev-q').disabled = idx === 0;
+      const nextBtn = document.getElementById('btn-next-q');
+      const nextLabel = document.getElementById('btn-next-label');
+      const nextIcon = document.getElementById('btn-next-icon');
+
+      if (idx === 49) {
+        nextLabel.textContent = 'Selesai';
+        nextIcon.className = 'fa-solid fa-check';
+        nextBtn.className = 'py-2.5 px-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs sm:text-sm flex flex-col sm:flex-row items-center justify-center gap-1 transition active:scale-95';
+      } else {
+        nextLabel.textContent = 'Next';
+        nextIcon.className = 'fa-solid fa-chevron-right';
+        nextBtn.className = 'py-2.5 px-2 rounded-xl bg-red-600 hover:bg-red-700 text-white font-semibold text-xs sm:text-sm flex flex-col sm:flex-row items-center justify-center gap-1 transition active:scale-95';
+      }
+    }
+
+    function selectOption(optionText) {
+      const idx = activeSession.currentIndex;
+      const itemState = activeSession.items[idx];
+
+      // Di Mode Latihan, jika sudah dijawab maka kunci jawaban agar pembahasan tetap terbaca
+      if (activeSession.mode === 'practice' && itemState.userAnswer !== null) {
+        return;
+      }
+
+      itemState.userAnswer = optionText;
+      saveActiveSession();
+      renderQuizQuestion();
+    }
+
+    function toggleFlagCurrent() {
+      const idx = activeSession.currentIndex;
+      const itemState = activeSession.items[idx];
+      itemState.flagged = !itemState.flagged;
+      saveActiveSession();
+
+      updateFlagButtonsUI(itemState.flagged);
+      const flaggedCount = activeSession.items.filter(i => i.flagged).length;
+      document.getElementById('quiz-flagged-count').textContent = flaggedCount;
+
+      showToast(
+        itemState.flagged ? `Soal #${idx + 1} ditandai Ragu-ragu` : `Tanda Ragu-ragu soal #${idx + 1} dihapus`,
+        itemState.flagged ? 'fa-solid fa-flag text-amber-400' : 'fa-regular fa-flag text-slate-400'
+      );
+    }
+
+    function updateFlagButtonsUI(isFlagged) {
+      const btnTop = document.getElementById('btn-flag-top');
+      const btnBottom = document.getElementById('btn-flag-bottom');
+
+      if (isFlagged) {
+        btnTop.className = 'px-3 py-1.5 rounded-xl bg-amber-100 dark:bg-amber-950/80 text-amber-700 dark:text-amber-300 border border-amber-400 dark:border-amber-700 text-xs font-bold flex items-center gap-1.5 transition active:scale-95';
+        btnBottom.className = 'py-2.5 px-2 rounded-xl bg-amber-500 text-white font-bold text-xs sm:text-sm flex flex-col sm:flex-row items-center justify-center gap-1 transition active:scale-95 shadow-xs';
+      } else {
+        btnTop.className = 'px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 text-xs font-semibold flex items-center gap-1.5 transition active:scale-95';
+        btnBottom.className = 'py-2.5 px-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-amber-100 dark:hover:bg-amber-950/60 font-semibold text-xs sm:text-sm flex flex-col sm:flex-row items-center justify-center gap-1 transition active:scale-95';
+      }
+    }
+
+    function prevQuestion() {
+      if (activeSession.currentIndex > 0) {
+        activeSession.currentIndex -= 1;
+        saveActiveSession();
+        renderQuizQuestion();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function nextQuestion() {
+      if (activeSession.currentIndex < 49) {
+        activeSession.currentIndex += 1;
+        saveActiveSession();
+        renderQuizQuestion();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        openFinishModal();
+      }
+    }
+
+    // =========================================================================
+    // PENYELESAIAN KUIS & PENYIMPANAN KE RIWAYAT
+    // =========================================================================
+    function openFinishModal() {
+      const answered = activeSession.items.filter(i => i.userAnswer !== null).length;
+      const unanswered = 50 - answered;
+      const flagged = activeSession.items.filter(i => i.flagged).length;
+
+      document.getElementById('stat-modal-answered').textContent = answered;
+      document.getElementById('stat-modal-unanswered').textContent = unanswered;
+      document.getElementById('stat-modal-flagged').textContent = flagged;
+
+      let msg = 'Apakah kamu yakin ingin menyelesaikan sesi ini dan melihat hasil pembahasan lengkap?';
+      if (unanswered > 0 || flagged > 0) {
+        msg = `Masih terdapat ${unanswered} soal belum dijawab dan ${flagged} soal ditandai ragu-ragu. Tetap akhiri sekarang?`;
+      }
+
+      showConfirmModal({
+        title: 'Selesaikan Ujian?',
+        message: msg,
+        showStats: true,
+        okText: 'Ya, Selesai & Lihat Hasil',
+        okClass: 'bg-emerald-600 hover:bg-emerald-700 text-white',
+        icon: 'fa-solid fa-flag-checkered',
+        onConfirm: () => finalizeQuizSubmission(false)
+      });
+    }
+
+    function finalizeQuizSubmission(isTimeout = false) {
+      stopTimer();
+      let correctCount = 0;
+      let wrongCount = 0;
+      let skippedCount = 0;
+      let flaggedCount = 0;
+
+      const detailedAnswers = activeSession.items.map((item, idx) => {
+        const qData = QUESTIONS_BANK[idx];
+        let status = 'skipped';
+        if (item.userAnswer === null) {
+          skippedCount++;
+          status = 'skipped';
+        } else if (item.userAnswer === qData.correct) {
+          correctCount++;
+          status = 'correct';
+        } else {
+          wrongCount++;
+          status = 'wrong';
+        }
+
+        if (item.flagged) flaggedCount++;
+
+        return {
+          questionId: qData.id,
+          shuffledOptions: item.shuffledOptions,
+          userAnswer: item.userAnswer,
+          flagged: item.flagged,
+          status: status // 'correct' | 'wrong' | 'skipped'
+        };
+      });
+
+      const score = Math.round((correctCount / 50) * 100);
+      const historyRecord = {
+        id: 'hist_' + Date.now(),
+        completedAt: new Date().toISOString(),
+        mode: activeSession.mode,
+        isTimeout: isTimeout,
+        score: score,
+        correctCount: correctCount,
+        wrongCount: wrongCount,
+        skippedCount: skippedCount,
+        flaggedCount: flaggedCount,
+        answers: detailedAnswers
+      };
+
+      const historyList = getHistoryList();
+      historyList.unshift(historyRecord);
+      saveHistoryList(historyList);
+
+      // Bersihkan sesi aktif
+      activeSession = null;
+      saveActiveSession();
+
+      // Langsung buka tampilan Riwayat Bertahap (1 soal per layar) untuk hasil yang baru selesai
+      openHistoryReview(historyRecord.id);
+    }
+
+    // =========================================================================
+    // DAFTAR RIWAYAT UJIAN
+    // =========================================================================
+    function openHistoryList() {
+      switchView('view-history-list');
+      const container = document.getElementById('history-items-container');
+      const btnClearAll = document.getElementById('btn-clear-all-history');
+      const historyList = getHistoryList();
+
+      container.innerHTML = '';
+
+      if (historyList.length === 0) {
+        btnClearAll.classList.add('hidden');
+        container.innerHTML = `
+          <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-8 text-center space-y-3">
+            <div class="w-14 h-14 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-400 flex items-center justify-center mx-auto text-2xl">
+              <i class="fa-solid fa-folder-open"></i>
+            </div>
+            <h3 class="font-bold text-base">Belum Ada Riwayat Ujian</h3>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 max-w-sm mx-auto">
+              Selesaikan satu sesi Mode Latihan atau Mode Simulasi Ujian untuk melihat analisis skor dan pembahasan lengkapnya di sini.
+            </p>
+            <button onclick="showHome()" class="px-4 py-2.5 rounded-xl bg-red-600 text-white text-xs sm:text-sm font-bold shadow hover:bg-red-700 transition">
+              Mulai Kuis Sekarang
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      btnClearAll.classList.remove('hidden');
+
+      historyList.forEach((rec) => {
+        const scoreColor = rec.score >= 75
+          ? 'text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 border-emerald-200 dark:border-emerald-800'
+          : rec.score >= 50
+            ? 'text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/60 border-amber-200 dark:border-amber-800'
+            : 'text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-950/60 border-red-200 dark:border-red-800';
+
+        const card = document.createElement('div');
+        card.className = 'rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-sm hover:border-indigo-400 dark:hover:border-indigo-700 transition cursor-pointer';
+        card.onclick = () => openHistoryReview(rec.id);
+
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-3">
+            <div class="space-y-1 min-w-0">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="px-2 py-0.5 rounded-md text-[11px] font-bold ${rec.mode === 'practice' ? 'bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300' : 'bg-red-100 dark:bg-red-950 text-red-700 dark:text-red-300'}">
+                  ${rec.mode === 'practice' ? 'Mode Latihan' : 'Simulasi Ujian'}
+                </span>
+                <span class="text-[11px] text-slate-500 dark:text-slate-400">
+                  <i class="fa-regular fa-calendar mr-1"></i>${formatDateIndo(rec.completedAt)}
+                </span>
+              </div>
+              <div class="flex flex-wrap items-center gap-3 pt-1 text-xs font-semibold">
+                <span class="text-emerald-600 dark:text-emerald-400"><i class="fa-solid fa-check mr-1"></i>${rec.correctCount} Benar</span>
+                <span class="text-red-600 dark:text-red-400"><i class="fa-solid fa-xmark mr-1"></i>${rec.wrongCount} Salah</span>
+                <span class="text-slate-500 dark:text-slate-400"><i class="fa-solid fa-minus mr-1"></i>${rec.skippedCount} Dilewati</span>
+                <span class="text-amber-500"><i class="fa-solid fa-flag mr-1"></i>${rec.flaggedCount || 0} Ragu</span>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2.5 shrink-0">
+              <div class="px-3 py-2 rounded-xl border text-center ${scoreColor}">
+                <div class="text-[10px] font-bold uppercase opacity-80">Skor</div>
+                <div class="text-lg font-extrabold leading-none">${rec.score}</div>
+              </div>
+              <i class="fa-solid fa-chevron-right text-slate-400 text-xs"></i>
+            </div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function confirmClearAllHistory() {
+      showConfirmModal({
+        title: 'Hapus Semua Riwayat?',
+        message: 'Seluruh catatan skor dan pembahasan riwayat ujian akan dihapus permanen.',
+        okText: 'Hapus Semua',
+        okClass: 'bg-red-600 hover:bg-red-700 text-white',
+        icon: 'fa-solid fa-trash-can',
+        onConfirm: () => {
+          saveHistoryList([]);
+          openHistoryList();
+          showToast('Semua riwayat telah dihapus', 'fa-solid fa-check text-emerald-400');
+        }
+      });
+    }
+
+    // =========================================================================
+    // RIWAYAT BERTAHAP: 1 SOAL PER LAYAR + FILTER CEPAT + PETA 50 NOMOR
+    // =========================================================================
+    function openHistoryReview(recordId) {
+      const historyList = getHistoryList();
+      const record = historyList.find(r => r.id === recordId);
+      if (!record) return;
+
+      currentReviewRecord = record;
+      currentReviewFilter = 'all';
+      switchView('view-history-review');
+
+      document.getElementById('review-score-badge').textContent = `Skor: ${record.score} (${record.correctCount}/50)`;
+      document.getElementById('review-date-subtitle').textContent =
+        `${record.mode === 'practice' ? 'Mode Latihan' : 'Simulasi Ujian'} • ${formatDateIndo(record.completedAt)}`;
+
+      applyReviewFilter('all');
+    }
+
+    function applyReviewFilter(filterType, targetQuestionIdx = null) {
+      currentReviewFilter = filterType;
+      const answers = currentReviewRecord.answers;
+
+      // Hitung jumlah tiap kategori untuk tab filter
+      const counts = {
+        all: answers.length,
+        wrong: answers.filter(a => a.status === 'wrong').length,
+        flagged: answers.filter(a => a.flagged).length,
+        correct: answers.filter(a => a.status === 'correct').length,
+        skipped: answers.filter(a => a.status === 'skipped').length
+      };
+
+      const tabs = [
+        { key: 'all', label: 'Semua', count: counts.all, icon: 'fa-layer-group' },
+        { key: 'wrong', label: 'Salah', count: counts.wrong, icon: 'fa-circle-xmark' },
+        { key: 'flagged', label: 'Ragu-ragu', count: counts.flagged, icon: 'fa-flag' },
+        { key: 'correct', label: 'Benar', count: counts.correct, icon: 'fa-circle-check' },
+        { key: 'skipped', label: 'Dilewati', count: counts.skipped, icon: 'fa-circle-minus' }
+      ];
+
+      const tabsContainer = document.getElementById('review-filter-tabs');
+      tabsContainer.innerHTML = '';
+
+      tabs.forEach(t => {
+        const isActive = currentReviewFilter === t.key;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.onclick = () => applyReviewFilter(t.key);
+        btn.className = `px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap flex items-center gap-1.5 border transition shrink-0 ${
+          isActive
+            ? 'bg-indigo-600 text-white border-indigo-600 shadow-xs'
+            : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800'
+        }`;
+        btn.innerHTML = `
+          <i class="fa-solid ${t.icon}"></i>
+          <span>${t.label}</span>
+          <span class="px-1.5 py-0.2 rounded-md text-[10px] ${isActive ? 'bg-white/20 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400'}">${t.count}</span>
+        `;
+        tabsContainer.appendChild(btn);
+      });
+
+      // Bangun array index (0..49) yang cocok filter
+      filteredReviewIndices = [];
+      answers.forEach((ans, idx) => {
+        if (filterType === 'all') filteredReviewIndices.push(idx);
+        else if (filterType === 'wrong' && ans.status === 'wrong') filteredReviewIndices.push(idx);
+        else if (filterType === 'flagged' && ans.flagged) filteredReviewIndices.push(idx);
+        else if (filterType === 'correct' && ans.status === 'correct') filteredReviewIndices.push(idx);
+        else if (filterType === 'skipped' && ans.status === 'skipped') filteredReviewIndices.push(idx);
+      });
+
+      if (targetQuestionIdx !== null && filteredReviewIndices.includes(targetQuestionIdx)) {
+        currentReviewPos = filteredReviewIndices.indexOf(targetQuestionIdx);
+      } else {
+        currentReviewPos = 0;
+      }
+
+      renderReviewSingleQuestion();
+    }
+
+    function renderReviewSingleQuestion() {
+      const emptyBox = document.getElementById('review-empty-filter');
+      const cardBox = document.getElementById('review-question-card');
+      const btnPrev = document.getElementById('btn-review-prev');
+      const btnNext = document.getElementById('btn-review-next');
+
+      if (filteredReviewIndices.length === 0) {
+        emptyBox.classList.remove('hidden');
+        cardBox.classList.add('hidden');
+        btnPrev.disabled = true;
+        btnNext.disabled = true;
+        return;
+      }
+
+      emptyBox.classList.add('hidden');
+      cardBox.classList.remove('hidden');
+
+      const qIdx = filteredReviewIndices[currentReviewPos];
+      const qData = QUESTIONS_BANK[qIdx];
+      const ansData = currentReviewRecord.answers[qIdx];
+
+      document.getElementById('review-q-number').textContent = qIdx + 1;
+      document.getElementById('review-filter-pos').textContent =
+        `(${currentReviewPos + 1} dari ${filteredReviewIndices.length} soal)`;
+
+      // Badge Ragu-ragu
+      const flagBadge = document.getElementById('review-flag-badge');
+      if (ansData.flagged) {
+        flagBadge.classList.remove('hidden');
+        flagBadge.classList.add('inline-flex');
+      } else {
+        flagBadge.classList.add('hidden');
+        flagBadge.classList.remove('inline-flex');
+      }
+
+      // Badge Status Jawaban
+      const statusBadge = document.getElementById('review-status-badge');
+      if (ansData.status === 'correct') {
+        statusBadge.textContent = 'Jawaban Benar';
+        statusBadge.className = 'px-2.5 py-1 rounded-lg bg-emerald-100 dark:bg-emerald-950/80 text-emerald-700 dark:text-emerald-300 text-xs font-bold';
+      } else if (ansData.status === 'wrong') {
+        statusBadge.textContent = 'Jawaban Salah';
+        statusBadge.className = 'px-2.5 py-1 rounded-lg bg-red-100 dark:bg-red-950/80 text-red-700 dark:text-red-300 text-xs font-bold';
+      } else {
+        statusBadge.textContent = 'Dilewati / Kosong';
+        statusBadge.className = 'px-2.5 py-1 rounded-lg bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-bold';
+      }
+
+      // Teks Pertanyaan
+      document.getElementById('review-question-text').textContent = `${qIdx + 1}. ${qData.question}`;
+
+      // Opsi Jawaban (sesuai urutan acak pada riwayat tersebut)
+      const optContainer = document.getElementById('review-options-container');
+      optContainer.innerHTML = '';
+      const letters = ['A', 'B', 'C', 'D'];
+
+      ansData.shuffledOptions.forEach((optText, optIdx) => {
+        const isCorrectOpt = optText === qData.correct;
+        const isUserChoice = ansData.userAnswer === optText;
+
+        let cardStyle = 'border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/30 opacity-80';
+        let badgeStyle = 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-300 dark:border-slate-700';
+        let labelTag = '';
+
+        if (isCorrectOpt) {
+          cardStyle = 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-950 dark:text-emerald-100 opacity-100 ring-1 ring-emerald-500';
+          badgeStyle = 'bg-emerald-600 text-white border-emerald-600';
+          labelTag = `<span class="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700 dark:text-emerald-300 mt-1"><i class="fa-solid fa-circle-check"></i> Kunci Jawaban Benar ${isUserChoice ? '(Pilihanmu)' : ''}</span>`;
+        } else if (isUserChoice) {
+          cardStyle = 'border-red-500 bg-red-50 dark:bg-red-950/50 text-red-950 dark:text-red-100 opacity-100 ring-1 ring-red-500';
+          badgeStyle = 'bg-red-600 text-white border-red-600';
+          labelTag = `<span class="inline-flex items-center gap-1 text-[11px] font-bold text-red-700 dark:text-red-300 mt-1"><i class="fa-solid fa-circle-xmark"></i> Jawaban Pilihanmu</span>`;
+        }
+
+        const div = document.createElement('div');
+        div.className = `p-3.5 sm:p-4 rounded-2xl border flex items-start gap-3 ${cardStyle}`;
+        div.innerHTML = `
+          <span class="w-7 h-7 rounded-lg border text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5 ${badgeStyle}">
+            ${letters[optIdx]}
+          </span>
+          <div class="flex-1 min-w-0">
+            <div class="text-xs sm:text-sm font-medium leading-relaxed">${optText}</div>
+            ${labelTag}
+          </div>
+        `;
+        optContainer.appendChild(div);
+      });
+
+      // Pembahasan Menyeluruh
+      document.getElementById('review-explanation-text').textContent = qData.explanation;
+
+      // Navigasi Prev / Next
+      btnPrev.disabled = currentReviewPos === 0;
+      btnNext.disabled = currentReviewPos >= filteredReviewIndices.length - 1;
+    }
+
+    function prevReviewQuestion() {
+      if (currentReviewPos > 0) {
+        currentReviewPos -= 1;
+        renderReviewSingleQuestion();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function nextReviewQuestion() {
+      if (currentReviewPos < filteredReviewIndices.length - 1) {
+        currentReviewPos += 1;
+        renderReviewSingleQuestion();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    // =========================================================================
+    // MODAL PETA NAVIGASI 50 NOMOR (UNTUK QUIZ AKTIF & REVIEW RIWAYAT)
+    // =========================================================================
+    function openQuestionMap(context) {
+      currentMapContext = context;
+      const modal = document.getElementById('modal-question-map');
+      const grid = document.getElementById('map-grid-container');
+      const legend = document.getElementById('map-legend');
+      grid.innerHTML = '';
+
+      if (context === 'quiz') {
+        document.getElementById('map-subtitle').textContent = 'Ketuk nomor untuk berpindah ke soal tersebut';
+        if (activeSession.mode === 'practice') {
+          legend.innerHTML = `
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded-sm bg-emerald-500 inline-block"></span> Benar</span>
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded-sm bg-red-500 inline-block"></span> Salah</span>
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded-sm bg-amber-400 inline-block"></span> Ragu-ragu</span>
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded-sm bg-slate-200 dark:bg-slate-700 inline-block"></span> Kosong</span>
+          `;
+        } else {
+          legend.innerHTML = `
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded-sm bg-red-600 inline-block"></span> Terjawab</span>
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded-sm bg-amber-400 inline-block"></span> Ragu-ragu</span>
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded-sm bg-slate-200 dark:bg-slate-700 inline-block"></span> Belum dijawab</span>
+          `;
+        }
+
+        activeSession.items.forEach((item, idx) => {
+          const qData = QUESTIONS_BANK[idx];
+          const isCurrent = idx === activeSession.currentIndex;
+          let btnClass = 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700';
+
+          if (item.userAnswer !== null) {
+            if (activeSession.mode === 'practice') {
+              btnClass = item.userAnswer === qData.correct
+                ? 'bg-emerald-600 text-white border-emerald-600'
+                : 'bg-red-600 text-white border-red-600';
+            } else {
+              btnClass = 'bg-red-600 text-white border-red-600';
+            }
+          }
+
+          if (item.flagged) {
+            btnClass = 'bg-amber-400 text-slate-950 border-amber-500 font-extrabold';
+          }
+
+          const ringClass = isCurrent ? 'ring-2 ring-offset-2 ring-indigo-500 dark:ring-offset-slate-900' : '';
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.onclick = () => {
+            activeSession.currentIndex = idx;
+            saveActiveSession();
+            renderQuizQuestion();
+            closeQuestionMap();
+          };
+          btn.className = `relative h-10 rounded-xl border text-xs font-bold flex items-center justify-center transition active:scale-95 ${btnClass} ${ringClass}`;
+          btn.innerHTML = `
+            <span>${idx + 1}</span>
+            ${item.flagged ? '<i class="fa-solid fa-flag text-[8px] absolute top-1 right-1"></i>' : ''}
+          `;
+          grid.appendChild(btn);
+        });
+      } else {
+        // Konteks Review Riwayat
+        document.getElementById('map-subtitle').textContent = 'Ketuk nomor untuk meninjau soal & pembahasan';
+        legend.innerHTML = `
+          <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded-sm bg-emerald-600 inline-block"></span> Benar</span>
+          <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded-sm bg-red-600 inline-block"></span> Salah</span>
+          <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded-sm bg-slate-200 dark:bg-slate-700 inline-block"></span> Dilewati</span>
+          <span class="inline-flex items-center gap-1"><i class="fa-solid fa-flag text-amber-500"></i> Ragu-ragu</span>
+        `;
+
+        const activeReviewQIdx = filteredReviewIndices.length > 0 ? filteredReviewIndices[currentReviewPos] : -1;
+
+        currentReviewRecord.answers.forEach((ans, idx) => {
+          let btnClass = 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700';
+          if (ans.status === 'correct') {
+            btnClass = 'bg-emerald-600 text-white border-emerald-600';
+          } else if (ans.status === 'wrong') {
+            btnClass = 'bg-red-600 text-white border-red-600';
+          }
+
+          const ringClass = idx === activeReviewQIdx ? 'ring-2 ring-offset-2 ring-indigo-500 dark:ring-offset-slate-900' : '';
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.onclick = () => {
+            // Kembalikan ke filter 'all' dan lompat ke soal yang diklik
+            applyReviewFilter('all', idx);
+            closeQuestionMap();
+          };
+          btn.className = `relative h-10 rounded-xl border text-xs font-bold flex items-center justify-center transition active:scale-95 ${btnClass} ${ringClass}`;
+          btn.innerHTML = `
+            <span>${idx + 1}</span>
+            ${ans.flagged ? '<span class="w-3.5 h-3.5 rounded-full bg-amber-400 text-slate-950 flex items-center justify-center text-[8px] absolute -top-1 -right-1 shadow"><i class="fa-solid fa-flag"></i></span>' : ''}
+          `;
+          grid.appendChild(btn);
+        });
+      }
+
+      modal.classList.remove('hidden');
+    }
+
+    function closeQuestionMap() {
+      document.getElementById('modal-question-map').classList.add('hidden');
+    }
+
+    // =========================================================================
+    // MODAL KONFIRMASI UNIVERSAL (PENGGANTI ALERT/CONFIRM BAWAAN BROWSER)
+    // =========================================================================
+    function showConfirmModal({ title, message, showStats = false, okText = 'Ya', okClass = 'bg-red-600 text-white', icon = 'fa-solid fa-circle-question', onConfirm }) {
+      document.getElementById('confirm-title').textContent = title;
+      document.getElementById('confirm-message').textContent = message;
+      document.getElementById('confirm-icon').className = icon;
+
+      const statsEl = document.getElementById('confirm-stats');
+      if (showStats) {
+        statsEl.classList.remove('hidden');
+      } else {
+        statsEl.classList.add('hidden');
+      }
+
+      const okBtn = document.getElementById('confirm-btn-ok');
+      okBtn.textContent = okText;
+      okBtn.className = `px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm shadow transition ${okClass}`;
+      okBtn.onclick = () => {
+        closeConfirmModal();
+        if (typeof onConfirm === 'function') onConfirm();
+      };
+
+      document.getElementById('modal-confirm').classList.remove('hidden');
+    }
+
+    function closeConfirmModal() {
+      document.getElementById('modal-confirm').classList.add('hidden');
+    }
+  </script>
+</body>
+</html>
