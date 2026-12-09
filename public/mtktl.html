@@ -1,0 +1,1676 @@
+<!DOCTYPE html>
+<html lang="id" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>SAS Matematika XI - 40 Soal</title>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Font Awesome 6 CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- KaTeX CDN & Auto-Render -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/contrib/auto-render.min.js"></script>
+
+  <style>
+    /* Ergonomic mobile-first scroll & KaTeX safety */
+    html, body {
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .katex-display {
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 0.35rem 0;
+      margin: 0.4rem 0 !important;
+    }
+    .katex {
+      font-size: 1.02em;
+    }
+    /* Hide scrollbar for compact horizontal pills */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 font-sans min-h-screen flex flex-col transition-colors duration-200">
+
+  <!-- TOP HEADER (Compact & Sticky) -->
+  <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-xl mx-auto px-3 h-14 flex items-center justify-between gap-2">
+      <!-- Left: Brand / Back -->
+      <div class="flex items-center gap-2 min-w-0">
+        <button id="btn-header-back" onclick="handleHeaderBack()" class="hidden w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 flex items-center justify-center text-slate-600 dark:text-slate-300 shrink-0 transition" aria-label="Kembali">
+          <i class="fa-solid fa-arrow-left text-sm"></i>
+        </button>
+        <div class="flex items-center gap-2 min-w-0">
+          <div class="w-8 h-8 rounded-xl bg-indigo-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+            <i class="fa-solid fa-square-root-variable text-sm"></i>
+          </div>
+          <div class="truncate">
+            <h1 id="header-title" class="text-sm font-bold leading-tight truncate">SAS Matematika XI</h1>
+            <p id="header-subtitle" class="text-[11px] text-slate-500 dark:text-slate-400 leading-tight truncate">40 Soal • Polinomial & Trigonometri</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Timer (when active) + History + Theme Toggle -->
+      <div class="flex items-center gap-1.5 shrink-0">
+        <div id="header-timer" class="hidden px-2.5 py-1 rounded-lg bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-800 text-rose-600 dark:text-rose-400 text-xs font-bold tabular-nums flex items-center gap-1.5">
+          <i class="fa-regular fa-clock"></i>
+          <span id="timer-display">60:00</span>
+        </div>
+
+        <button id="btn-nav-history" onclick="showView('history')" class="h-9 px-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold flex items-center gap-1.5 transition" aria-label="Riwayat Ujian">
+          <i class="fa-solid fa-clock-rotate-left"></i>
+          <span class="hidden sm:inline">Riwayat</span>
+        </button>
+
+        <button id="btn-theme-toggle" onclick="toggleTheme()" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-amber-400 flex items-center justify-center transition" aria-label="Ganti Tema">
+          <i id="theme-icon" class="fa-solid fa-moon text-sm"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <main class="flex-1 w-full max-w-xl mx-auto px-3 py-4 pb-24">
+
+    <!-- ==================== VIEW 1: HOME ==================== -->
+    <section id="view-home" class="space-y-4">
+      <!-- Resume Active Session Banner -->
+      <div id="resume-banner" class="hidden p-3.5 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/80 flex items-center justify-between gap-3">
+        <div class="min-w-0">
+          <p class="text-xs font-bold text-amber-800 dark:text-amber-300 flex items-center gap-1.5">
+            <i class="fa-solid fa-bolt"></i> Sesi Belum Selesai
+          </p>
+          <p id="resume-info" class="text-[11px] text-amber-700 dark:text-amber-400/90 truncate mt-0.5"></p>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button onclick="resumeActiveSession()" class="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold shadow-sm transition">
+            Lanjut
+          </button>
+          <button onclick="confirmDiscardSession()" class="w-8 h-8 rounded-xl bg-amber-200/70 dark:bg-amber-900/60 text-amber-800 dark:text-amber-300 hover:bg-amber-300 dark:hover:bg-amber-800 flex items-center justify-center transition" aria-label="Hapus sesi aktif">
+            <i class="fa-solid fa-trash-can text-xs"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Hero Card -->
+      <div class="p-4 rounded-2xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white shadow-md">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <span class="inline-block px-2 py-0.5 rounded-md bg-white/20 text-[11px] font-semibold mb-1.5">Kisi-Kisi SAS Kelas XI</span>
+            <h2 class="text-lg font-extrabold leading-snug">Siap Taklukkan Ujian Besok!</h2>
+            <p class="text-xs text-indigo-100 mt-1 leading-relaxed">40 soal pilihan ganda lengkap dengan pembahasan LaTeX, pengacakan opsi, dan evaluasi per bab.</p>
+          </div>
+          <div class="w-11 h-11 rounded-2xl bg-white/15 flex items-center justify-center shrink-0">
+            <i class="fa-solid fa-graduation-cap text-xl"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- Category Selection -->
+      <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">1. Pilih Kategori Soal</h3>
+          <span class="text-[11px] text-indigo-600 dark:text-indigo-400 font-semibold" id="selected-cat-count">40 Soal</span>
+        </div>
+        <div class="grid grid-cols-2 gap-2" id="category-selector">
+          <button onclick="selectCategory('Semua')" data-cat="Semua" class="cat-btn p-2.5 rounded-xl border text-left transition flex flex-col gap-0.5 border-indigo-500 bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300">
+            <span class="text-xs font-bold flex items-center gap-1.5"><i class="fa-solid fa-layer-group text-[11px]"></i> Semua Bab</span>
+            <span class="text-[11px] opacity-80">40 Soal Lengkap</span>
+          </button>
+          <button onclick="selectCategory('Polinomial')" data-cat="Polinomial" class="cat-btn p-2.5 rounded-xl border text-left transition flex flex-col gap-0.5 border-slate-200 dark:border-slate-800 hover:border-indigo-300 dark:hover:border-indigo-700">
+            <span class="text-xs font-bold flex items-center gap-1.5"><i class="fa-solid fa-superscript text-[11px]"></i> Polinomial</span>
+            <span class="text-[11px] text-slate-500 dark:text-slate-400">10 Soal (No. 1–10)</span>
+          </button>
+          <button onclick="selectCategory('Trigonometri')" data-cat="Trigonometri" class="cat-btn p-2.5 rounded-xl border text-left transition flex flex-col gap-0.5 border-slate-200 dark:border-slate-800 hover:border-indigo-300 dark:hover:border-indigo-700">
+            <span class="text-xs font-bold flex items-center gap-1.5"><i class="fa-solid fa-wave-square text-[11px]"></i> Trigonometri</span>
+            <span class="text-[11px] text-slate-500 dark:text-slate-400">20 Soal (No. 11–30)</span>
+          </button>
+          <button onclick="selectCategory('Aturan Sinus & Kosinus')" data-cat="Aturan Sinus & Kosinus" class="cat-btn p-2.5 rounded-xl border text-left transition flex flex-col gap-0.5 border-slate-200 dark:border-slate-800 hover:border-indigo-300 dark:hover:border-indigo-700">
+            <span class="text-xs font-bold flex items-center gap-1.5"><i class="fa-solid fa-draw-polygon text-[11px]"></i> Sinus & Kosinus</span>
+            <span class="text-[11px] text-slate-500 dark:text-slate-400">10 Soal (No. 31–40)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mode Selection -->
+      <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">2. Pilih Mode Pengerjaan</h3>
+        <div class="grid grid-cols-2 gap-2">
+          <button onclick="selectMode('practice')" id="mode-btn-practice" class="p-3 rounded-xl border text-left transition border-indigo-500 bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300">
+            <div class="flex items-center gap-1.5 font-bold text-xs mb-1">
+              <i class="fa-solid fa-book-open"></i> Mode Latihan
+            </div>
+            <p class="text-[11px] opacity-80 leading-snug">Koreksi instan & pembahasan langsung tampil.</p>
+          </button>
+          <button onclick="selectMode('exam')" id="mode-btn-exam" class="p-3 rounded-xl border text-left transition border-slate-200 dark:border-slate-800 hover:border-indigo-300 dark:hover:border-indigo-700">
+            <div class="flex items-center gap-1.5 font-bold text-xs mb-1">
+              <i class="fa-solid fa-stopwatch"></i> Simulasi Ujian
+            </div>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-snug">Seperti ujian asli. Pembahasan di akhir.</p>
+          </button>
+        </div>
+
+        <!-- Optional 60-min Timer Toggle (Only for Exam Mode) -->
+        <div id="timer-option-box" class="hidden pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
+          <div>
+            <p class="text-xs font-semibold">Timer Hitung Mundur 60 Menit</p>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400">Otomatis selesai jika waktu habis</p>
+          </div>
+          <label class="relative inline-flex items-center cursor-pointer shrink-0">
+            <input type="checkbox" id="toggle-timer" class="sr-only peer" checked />
+            <div class="w-10 h-6 bg-slate-300 dark:bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-indigo-600"></div>
+          </label>
+        </div>
+
+        <!-- Start Action (Compact centered pill, not bloated full-width) -->
+        <div class="pt-2 flex items-center justify-between gap-2">
+          <span class="text-[11px] text-slate-500 dark:text-slate-400 flex items-center gap-1">
+            <i class="fa-solid fa-shuffle text-indigo-500"></i> Opsi otomatis diacak
+          </span>
+          <button onclick="startNewQuiz()" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white text-xs font-bold shadow-md flex items-center gap-2 transition">
+            <span>Mulai Kuis</span>
+            <i class="fa-solid fa-play text-[10px]"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: QUIZ ==================== -->
+    <section id="view-quiz" class="hidden space-y-3">
+      <!-- Progress & Top Meta -->
+      <div class="flex items-center justify-between gap-2 text-xs">
+        <div class="flex items-center gap-1.5 min-w-0">
+          <span id="quiz-q-num" class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white font-bold shrink-0">Soal 1/40</span>
+          <span id="quiz-cat-badge" class="px-2.5 py-1 rounded-lg bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-semibold truncate text-[11px]">Polinomial</span>
+        </div>
+        <button onclick="confirmFinishQuiz()" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs flex items-center gap-1.5 shrink-0 transition">
+          <i class="fa-solid fa-check-double text-[11px]"></i>
+          <span>Selesai</span>
+        </button>
+      </div>
+
+      <!-- Thin Progress Bar -->
+      <div class="w-full h-1.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+        <div id="quiz-progress-bar" class="h-full bg-indigo-600 transition-all duration-300" style="width: 2.5%;"></div>
+      </div>
+
+      <!-- Question Card -->
+      <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+        <div id="quiz-question-text" class="text-sm sm:text-[15px] leading-relaxed font-medium text-slate-800 dark:text-slate-100 break-words"></div>
+
+        <!-- Options List -->
+        <div id="quiz-options-container" class="space-y-2.5"></div>
+      </div>
+
+      <!-- Instant Explanation Box (Mode Latihan) -->
+      <div id="quiz-explanation-box" class="hidden p-4 rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-800/70 space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold text-indigo-700 dark:text-indigo-300 flex items-center gap-1.5">
+            <i class="fa-solid fa-lightbulb text-amber-500"></i> Pembahasan Lengkap
+          </span>
+          <span id="quiz-instant-status" class="text-[11px] font-bold px-2 py-0.5 rounded-md"></span>
+        </div>
+        <div id="quiz-explanation-text" class="text-xs sm:text-[13px] leading-relaxed text-slate-700 dark:text-slate-300 space-y-1.5 break-words"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: HISTORY LIST ==================== -->
+    <section id="view-history" class="hidden space-y-3">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="text-base font-bold">Riwayat Ujian</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Ketuk kartu untuk review bertahap per soal</p>
+        </div>
+        <button id="btn-clear-all-history" onclick="confirmClearAllHistory()" class="hidden px-2.5 py-1.5 rounded-xl bg-rose-50 dark:bg-rose-950/50 text-rose-600 dark:text-rose-400 text-xs font-semibold hover:bg-rose-100 dark:hover:bg-rose-900/60 transition flex items-center gap-1">
+          <i class="fa-solid fa-trash-can text-[11px]"></i> Hapus Semua
+        </button>
+      </div>
+
+      <div id="history-list-container" class="space-y-2.5"></div>
+    </section>
+
+    <!-- ==================== VIEW 4: HISTORY DETAIL (1 SOAL PER LAYAR) ==================== -->
+    <section id="view-review" class="hidden space-y-3">
+      <!-- Collapsible Summary Card -->
+      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+        <button onclick="toggleReviewSummary()" class="w-full px-4 py-3 flex items-center justify-between gap-2 text-left hover:bg-slate-50 dark:hover:bg-slate-800/50 transition">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div id="review-score-badge" class="w-10 h-10 rounded-xl bg-indigo-600 text-white font-extrabold text-sm flex items-center justify-center shrink-0">0</div>
+            <div class="min-w-0">
+              <p id="review-meta-title" class="text-xs font-bold truncate">Ringkasan Hasil</p>
+              <p id="review-meta-sub" class="text-[11px] text-slate-500 dark:text-slate-400 truncate"></p>
+            </div>
+          </div>
+          <i id="review-summary-chevron" class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform"></i>
+        </button>
+
+        <div id="review-summary-body" class="hidden px-4 pb-4 pt-1 border-t border-slate-100 dark:border-slate-800 space-y-3">
+          <!-- Quick Counts -->
+          <div class="grid grid-cols-4 gap-1.5 text-center">
+            <div class="p-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/40">
+              <p id="rev-cnt-correct" class="text-sm font-extrabold text-emerald-600 dark:text-emerald-400">0</p>
+              <p class="text-[10px] font-semibold text-emerald-700 dark:text-emerald-300">Benar</p>
+            </div>
+            <div class="p-2 rounded-xl bg-rose-50 dark:bg-rose-950/40">
+              <p id="rev-cnt-wrong" class="text-sm font-extrabold text-rose-600 dark:text-rose-400">0</p>
+              <p class="text-[10px] font-semibold text-rose-700 dark:text-rose-300">Salah</p>
+            </div>
+            <div class="p-2 rounded-xl bg-amber-50 dark:bg-amber-950/40">
+              <p id="rev-cnt-flagged" class="text-sm font-extrabold text-amber-600 dark:text-amber-400">0</p>
+              <p class="text-[10px] font-semibold text-amber-700 dark:text-amber-300">Ragu</p>
+            </div>
+            <div class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800">
+              <p id="rev-cnt-skipped" class="text-sm font-extrabold text-slate-600 dark:text-slate-300">0</p>
+              <p class="text-[10px] font-semibold text-slate-500 dark:text-slate-400">Lewat</p>
+            </div>
+          </div>
+
+          <!-- Per-Category Breakdown -->
+          <div class="space-y-2">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Evaluasi Per Kategori</p>
+            <div id="review-category-breakdown" class="space-y-1.5"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Horizontal Scrollable Quick Filter Pills -->
+      <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1" id="review-filter-bar">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Empty Filter State -->
+      <div id="review-empty-state" class="hidden p-8 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-center space-y-2">
+        <i class="fa-regular fa-folder-open text-2xl text-slate-400"></i>
+        <p class="text-xs font-semibold text-slate-600 dark:text-slate-300">Tidak ada soal pada filter ini.</p>
+      </div>
+
+      <!-- Review 1 Question Per Screen Card -->
+      <div id="review-question-card" class="space-y-3">
+        <div class="flex items-center justify-between gap-2 text-xs">
+          <div class="flex items-center gap-1.5 min-w-0">
+            <span id="review-q-num" class="px-2.5 py-1 rounded-lg bg-slate-800 dark:bg-slate-700 text-white font-bold shrink-0">No. 1</span>
+            <span id="review-cat-badge" class="px-2.5 py-1 rounded-lg bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-semibold truncate text-[11px]">Polinomial</span>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <span id="review-flag-badge" class="hidden px-2 py-1 rounded-lg bg-amber-100 dark:bg-amber-900/50 text-amber-700 dark:text-amber-300 text-[11px] font-bold flex items-center gap-1">
+              <i class="fa-solid fa-flag"></i> Ragu
+            </span>
+            <span id="review-status-badge" class="px-2.5 py-1 rounded-lg text-[11px] font-bold"></span>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+          <div id="review-question-text" class="text-sm sm:text-[15px] leading-relaxed font-medium break-words"></div>
+          <div id="review-options-container" class="space-y-2"></div>
+        </div>
+
+        <!-- Full Explanation -->
+        <div class="p-4 rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-800/70 space-y-2">
+          <p class="text-xs font-bold text-indigo-700 dark:text-indigo-300 flex items-center gap-1.5">
+            <i class="fa-solid fa-lightbulb text-amber-500"></i> Pembahasan Lengkap
+          </p>
+          <div id="review-explanation-text" class="text-xs sm:text-[13px] leading-relaxed text-slate-700 dark:text-slate-300 space-y-1.5 break-words"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== STICKY BOTTOM NAV (QUIZ & REVIEW) ==================== -->
+  <nav id="bottom-bar" class="hidden fixed bottom-0 left-0 right-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800">
+    <div class="max-w-xl mx-auto px-3 h-14 flex items-center justify-between gap-2">
+      <!-- Prev -->
+      <button id="btn-prev" onclick="navigateQuestion(-1)" class="h-10 px-3.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 disabled:opacity-40 text-slate-700 dark:text-slate-200 text-xs font-bold flex items-center gap-1.5 transition">
+        <i class="fa-solid fa-chevron-left"></i>
+        <span>Prev</span>
+      </button>
+
+      <!-- Center: Map + Flag (Quiz only) -->
+      <div class="flex items-center gap-2">
+        <button onclick="openQuestionMap()" class="h-10 px-3.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold flex items-center gap-1.5 transition" aria-label="Peta Soal">
+          <i class="fa-solid fa-grip"></i>
+          <span>Peta</span>
+        </button>
+
+        <button id="btn-flag" onclick="toggleFlagCurrent()" class="h-10 w-10 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-400 flex items-center justify-center transition" aria-label="Tandai Ragu-ragu" title="Tandai Ragu-ragu">
+          <i class="fa-solid fa-flag text-sm"></i>
+        </button>
+      </div>
+
+      <!-- Next -->
+      <button id="btn-next" onclick="navigateQuestion(1)" class="h-10 px-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-40 text-white text-xs font-bold flex items-center gap-1.5 transition">
+        <span>Next</span>
+        <i class="fa-solid fa-chevron-right"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== QUESTION MAP MODAL ==================== -->
+  <div id="map-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="w-full max-w-md bg-white dark:bg-slate-900 rounded-t-3xl sm:rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl max-h-[82vh] flex flex-col overflow-hidden">
+      <div class="px-4 py-3.5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <div>
+          <h3 class="text-sm font-bold">Peta Nomor Soal</h3>
+          <p id="map-subtitle" class="text-[11px] text-slate-500 dark:text-slate-400"></p>
+        </div>
+        <button onclick="closeQuestionMap()" class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-slate-800 dark:hover:text-white flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Legend -->
+      <div id="map-legend" class="px-4 py-2 bg-slate-50 dark:bg-slate-950/50 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center gap-x-3 gap-y-1 text-[10px] font-semibold text-slate-600 dark:text-slate-400">
+        <!-- Populated dynamically -->
+      </div>
+
+      <!-- Grid -->
+      <div id="map-grid" class="p-4 grid grid-cols-5 sm:grid-cols-8 gap-2 overflow-y-auto">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CUSTOM CONFIRM MODAL (No alert/confirm) ==================== -->
+  <div id="confirm-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="w-full max-w-xs bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl p-5 space-y-4">
+      <div class="space-y-1.5">
+        <h3 id="confirm-title" class="text-sm font-bold">Konfirmasi</h3>
+        <p id="confirm-message" class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed"></p>
+      </div>
+      <div class="flex items-center justify-end gap-2">
+        <button onclick="closeConfirmModal()" class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-bold hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+          Batal
+        </button>
+        <button id="confirm-ok-btn" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition">
+          Ya, Lanjutkan
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    // =========================================================================
+    // 1. BANK SOAL (EXACT 40 QUESTIONS + COMPLETE LATEX EXPLANATIONS)
+    // =========================================================================
+    const QUESTION_BANK = [
+      // --- POLINOMIAL (1-10) ---
+      {
+        id: 1,
+        category: 'Polinomial',
+        question: 'Diberikan polinomial $P(x) = 3x^2 - 5x^4 + 2x^3 - x + 7$. Pernyataan yang benar mengenai polinomial tersebut adalah...',
+        options: [
+          'Koefisien utama polinomial adalah $-5$ dengan derajat $4$',
+          'Derajat polinomial adalah $2$ dengan suku utama $3x^2$',
+          'Koefisien utama polinomial adalah $7$ dengan derajat $4$',
+          'Konstanta polinomial adalah $-1$ dengan derajat $3$'
+        ],
+        correctText: 'Koefisien utama polinomial adalah $-5$ dengan derajat $4$',
+        explanation: 'Urutkan polinomial dari pangkat tertinggi ke terendah:<br>$$P(x) = -5x^4 + 2x^3 + 3x^2 - x + 7$$<br>• <b>Derajat</b> = pangkat tertinggi variabel $x$, yaitu $4$.<br>• <b>Suku utama</b> = $-5x^4$, sehingga <b>koefisien utama</b> = $-5$.<br>• <b>Konstanta</b> = $7$.'
+      },
+      {
+        id: 2,
+        category: 'Polinomial',
+        question: 'Diketahui $P(x) = 4x^3 - 2x^2 + 5x - 3$ dan $Q(x) = -x^3 + 6x^2 - 5x + 8$. Hasil dari $P(x) + Q(x)$ adalah...',
+        options: [
+          '$3x^3 + 4x^2 + 5$',
+          '$5x^3 + 4x^2 + 10x + 5$',
+          '$3x^3 - 8x^2 + 10x - 11$',
+          '$3x^3 + 4x^2 - 5$'
+        ],
+        correctText: '$3x^3 + 4x^2 + 5$',
+        explanation: 'Jumlahkan suku-suku yang sejenis:<br>$$P(x) + Q(x) = (4 - 1)x^3 + (-2 + 6)x^2 + (5 - 5)x + (-3 + 8)$$<br>$$= 3x^3 + 4x^2 + 0x + 5 = 3x^3 + 4x^2 + 5$$'
+      },
+      {
+        id: 3,
+        category: 'Polinomial',
+        question: 'Nilai polinomial $f(x) = 2x^3 - 5x^2 + 4x - 9$ untuk $x = -2$ adalah...',
+        options: ['$-53$', '$-13$', '$-37$', '$27$'],
+        correctText: '$-53$',
+        explanation: 'Substitusikan $x = -2$ ke dalam $f(x)$:<br>$$f(-2) = 2(-2)^3 - 5(-2)^2 + 4(-2) - 9$$<br>$$= 2(-8) - 5(4) - 8 - 9 = -16 - 20 - 8 - 9 = -53$$'
+      },
+      {
+        id: 4,
+        category: 'Polinomial',
+        question: 'Hasil bagi dan sisa pembagian polinomial $P(x) = 2x^3 - 3x^2 - 8x + 5$ oleh $(x - 3)$ berturut-turut adalah...',
+        options: [
+          '$2x^2 + 3x + 1$ dan $8$',
+          '$2x^2 - 3x + 1$ dan $8$',
+          '$2x^2 + 3x - 1$ dan $2$',
+          '$2x^2 + 9x + 19$ dan $62$'
+        ],
+        correctText: '$2x^2 + 3x + 1$ dan $8$',
+        explanation: 'Gunakan skema Horner untuk $x = 3$ pada koefisien $[2, -3, -8, 5]$:<br>• Turunkan $2$.<br>• $2 \\times 3 = 6 \\Rightarrow -3 + 6 = 3$.<br>• $3 \\times 3 = 9 \\Rightarrow -8 + 9 = 1$.<br>• $1 \\times 3 = 3 \\Rightarrow 5 + 3 = 8$ (sisa).<br>Jadi, hasil bagi $H(x) = 2x^2 + 3x + 1$ dan sisa $S = 8$.'
+      },
+      {
+        id: 5,
+        category: 'Polinomial',
+        question: 'Jika polinomial $P(x) = 3x^3 + kx^2 - 4x + 7$ dibagi oleh $(x + 2)$ bersisa $-1$, maka nilai $k$ adalah...',
+        options: ['$2$', '$-2$', '$4$', '$6$'],
+        correctText: '$2$',
+        explanation: 'Berdasarkan Teorema Sisa, pembagian oleh $(x + 2)$ memiliki sisa $P(-2) = -1$:<br>$$3(-2)^3 + k(-2)^2 - 4(-2) + 7 = -1$$<br>$$-24 + 4k + 8 + 7 = -1$$<br>$$4k - 9 = -1 \\Rightarrow 4k = 8 \\Rightarrow k = 2$$'
+      },
+      {
+        id: 6,
+        category: 'Polinomial',
+        question: 'Hasil bagi dan sisa pembagian polinomial $P(x) = 6x^3 + 5x^2 - 4x + 1$ oleh $(2x - 1)$ berturut-turut adalah...',
+        options: [
+          '$3x^2 + 4x$ dan $1$',
+          '$6x^2 + 8x$ dan $1$',
+          '$3x^2 + 4x - 2$ dan $0$',
+          '$3x^2 - 4x$ dan $1$'
+        ],
+        correctText: '$3x^2 + 4x$ dan $1$',
+        explanation: 'Pembuat nol pembagi: $2x - 1 = 0 \\Rightarrow x = \\frac{1}{2}$.<br>Dengan Horner pada $[6, 5, -4, 1]$:<br>• $6 \\to 6(\\frac{1}{2}) = 3 \\Rightarrow 5 + 3 = 8$.<br>• $8(\\frac{1}{2}) = 4 \\Rightarrow -4 + 4 = 0$.<br>• $0(\\frac{1}{2}) = 0 \\Rightarrow 1 + 0 = 1$ (sisa).<br>Karena pembagi berbentuk $(ax - b)$ dengan $a = 2$, hasil bagi dibagi $2$:<br>$$H(x) = \\frac{6x^2 + 8x + 0}{2} = 3x^2 + 4x, \\quad S = 1$$'
+      },
+      {
+        id: 7,
+        category: 'Polinomial',
+        question: 'Sisa pembagian polinomial $P(x) = x^4 - 2x^3 + 3x^2 - 5x + 6$ oleh $(x^2 - x - 2)$ adalah...',
+        options: ['$-3x + 14$', '$3x + 14$', '$-3x - 14$', '$5x + 6$'],
+        correctText: '$-3x + 14$',
+        explanation: 'Faktorkan pembagi: $x^2 - x - 2 = (x - 2)(x + 1)$. Misalkan sisa $S(x) = ax + b$.<br>• $P(2) = 16 - 16 + 12 - 10 + 6 = 8 \\Rightarrow 2a + b = 8$<br>• $P(-1) = 1 + 2 + 3 + 5 + 6 = 17 \\Rightarrow -a + b = 17$<br>Eliminasi $b$: $3a = -9 \\Rightarrow a = -3$.<br>Substitusi: $-(-3) + b = 17 \\Rightarrow b = 14$.<br>Jadi, sisanya adalah $-3x + 14$.'
+      },
+      {
+        id: 8,
+        category: 'Polinomial',
+        question: 'Suatu polinomial $f(x)$ jika dibagi $(x - 3)$ bersisa $11$, dan jika dibagi $(x + 2)$ bersisa $-4$. Sisa pembagian $f(x)$ oleh $(x^2 - x - 6)$ adalah...',
+        options: ['$3x + 2$', '$3x - 2$', '$2x + 5$', '$-3x + 20$'],
+        correctText: '$3x + 2$',
+        explanation: 'Diketahui $x^2 - x - 6 = (x - 3)(x + 2)$. Misalkan sisa $S(x) = ax + b$.<br>• $f(3) = 11 \\Rightarrow 3a + b = 11$<br>• $f(-2) = -4 \\Rightarrow -2a + b = -4$<br>Kurangkan kedua persamaan: $5a = 15 \\Rightarrow a = 3$.<br>Substitusi: $3(3) + b = 11 \\Rightarrow b = 2$.<br>Jadi, sisa pembagiannya adalah $3x + 2$.'
+      },
+      {
+        id: 9,
+        category: 'Polinomial',
+        question: 'Banyaknya akar riil berbeda dari persamaan polinomial $x^4 - 5x^2 - 36 = 0$ adalah...',
+        options: ['$2$', '$4$', '$3$', '$1$'],
+        correctText: '$2$',
+        explanation: 'Faktorkan persamaan:<br>$$(x^2 - 9)(x^2 + 4) = 0$$<br>• $x^2 - 9 = 0 \\Rightarrow x = 3$ atau $x = -3$ (2 akar riil berbeda).<br>• $x^2 + 4 = 0 \\Rightarrow x^2 = -4$ (tidak memiliki akar riil / imajiner).<br>Jadi, banyaknya akar riil berbeda adalah $2$.'
+      },
+      {
+        id: 10,
+        category: 'Polinomial',
+        question: 'Diketahui $(x + 1)$ adalah salah satu faktor dari polinomial $P(x) = x^3 + px^2 - 11x - 12$. Faktor linear lainnya dari $P(x)$ adalah...',
+        options: [
+          '$(x + 4)$ dan $(x - 3)$',
+          '$(x - 4)$ dan $(x + 3)$',
+          '$(x + 6)$ dan $(x - 2)$',
+          '$(x - 6)$ dan $(x + 2)$'
+        ],
+        correctText: '$(x + 4)$ dan $(x - 3)$',
+        explanation: 'Karena $(x + 1)$ faktor, maka $P(-1) = 0$:<br>$$(-1)^3 + p(-1)^2 - 11(-1) - 12 = 0 \\Rightarrow -1 + p + 11 - 12 = 0 \\Rightarrow p = 2$$<br>Bagi $x^3 + 2x^2 - 11x - 12$ oleh $(x + 1)$ menghasilkan $x^2 + x - 12$.<br>Faktorkan: $x^2 + x - 12 = (x + 4)(x - 3)$.'
+      },
+
+      // --- TRIGONOMETRI (11-30) ---
+      {
+        id: 11,
+        category: 'Trigonometri',
+        question: 'Pada segitiga siku-siku $ABC$ yang siku-siku di $B$, diketahui panjang $AB = 8\\text{ cm}$ dan $BC = 6\\text{ cm}$. Nilai $\\sin A$ adalah...',
+        options: ['$\\frac{3}{5}$', '$\\frac{4}{5}$', '$\\frac{3}{4}$', '$\\frac{5}{3}$'],
+        correctText: '$\\frac{3}{5}$',
+        explanation: 'Cari sisi miring $AC$ dengan Pythagoras:<br>$$AC = \\sqrt{AB^2 + BC^2} = \\sqrt{8^2 + 6^2} = \\sqrt{100} = 10\\text{ cm}$$<br>Sisi depan sudut $A$ adalah $BC = 6\\text{ cm}$, maka:<br>$$\\sin A = \\frac{\\text{depan}}{\\text{miring}} = \\frac{BC}{AC} = \\frac{6}{10} = \\frac{3}{5}$$'
+      },
+      {
+        id: 12,
+        category: 'Trigonometri',
+        question: 'Segitiga $PQR$ siku-siku di $Q$ dengan panjang $PQ = 5\\text{ cm}$ dan $QR = 12\\text{ cm}$. Nilai $\\sec P$ adalah...',
+        options: ['$\\frac{13}{5}$', '$\\frac{13}{12}$', '$\\frac{5}{13}$', '$\\frac{12}{5}$'],
+        correctText: '$\\frac{13}{5}$',
+        explanation: 'Sisi miring $PR = \\sqrt{5^2 + 12^2} = \\sqrt{169} = 13\\text{ cm}$.<br>Sisi samping sudut $P$ adalah $PQ = 5\\text{ cm}$.<br>$$\\sec P = \\frac{1}{\\cos P} = \\frac{\\text{miring}}{\\text{samping}} = \\frac{PR}{PQ} = \\frac{13}{5}$$'
+      },
+      {
+        id: 13,
+        category: 'Trigonometri',
+        question: 'Diketahui $\\theta$ adalah sudut lancip pada segitiga siku-siku dengan $\\cos \\theta = \\frac{7}{25}$. Nilai $\\tan \\theta$ adalah...',
+        options: ['$\\frac{24}{7}$', '$\\frac{7}{24}$', '$\\frac{24}{25}$', '$\\frac{25}{7}$'],
+        correctText: '$\\frac{24}{7}$',
+        explanation: 'Diketahui samping $= 7$ dan miring $= 25$.<br>Sisi depan $= \\sqrt{25^2 - 7^2} = \\sqrt{625 - 49} = \\sqrt{576} = 24$.<br>$$\\tan \\theta = \\frac{\\text{depan}}{\\text{samping}} = \\frac{24}{7}$$'
+      },
+      {
+        id: 14,
+        category: 'Trigonometri',
+        question: 'Nilai dari $\\sin 30^\\circ \\cdot \\cos 60^\\circ + \\tan^2 45^\\circ - \\sin^2 60^\\circ$ adalah...',
+        options: ['$\\frac{1}{2}$', '$\\frac{1}{4}$', '$1$', '$\\frac{3}{4}$'],
+        correctText: '$\\frac{1}{2}$',
+        explanation: 'Substitusikan nilai sudut istimewa:<br>$$\\sin 30^\\circ = \\frac{1}{2}, \\quad \\cos 60^\\circ = \\frac{1}{2}, \\quad \\tan 45^\\circ = 1, \\quad \\sin 60^\\circ = \\frac{1}{2}\\sqrt{3}$$<br>$$= \\left(\\frac{1}{2} \\cdot \\frac{1}{2}\\right) + 1^2 - \\left(\\frac{\\sqrt{3}}{2}\\right)^2 = \\frac{1}{4} + 1 - \\frac{3}{4} = \\frac{2}{4} = \\frac{1}{2}$$'
+      },
+      {
+        id: 15,
+        category: 'Trigonometri',
+        question: 'Nilai dari $\\sin 150^\\circ + \\cos 240^\\circ - \\tan 315^\\circ$ adalah...',
+        options: ['$1$', '$0$', '$-1$', '$2$'],
+        correctText: '$1$',
+        explanation: 'Gunakan relasi kuadran:<br>• $\\sin 150^\\circ = \\sin(180^\\circ - 30^\\circ) = \\sin 30^\\circ = \\frac{1}{2}$ (Kuadran II)<br>• $\\cos 240^\\circ = \\cos(180^\\circ + 60^\\circ) = -\\cos 60^\\circ = -\\frac{1}{2}$ (Kuadran III)<br>• $\\tan 315^\\circ = \\tan(360^\\circ - 45^\\circ) = -\\tan 45^\\circ = -1$ (Kuadran IV)<br>Maka: $\\frac{1}{2} + \\left(-\\frac{1}{2}\\right) - (-1) = 0 + 1 = 1$.'
+      },
+      {
+        id: 16,
+        category: 'Trigonometri',
+        question: 'Bentuk perbandingan trigonometri yang senilai dengan $\\cos(270^\\circ - \\alpha)$ adalah...',
+        options: ['$-\\sin \\alpha$', '$\\sin \\alpha$', '$-\\cos \\alpha$', '$\\cos \\alpha$'],
+        correctText: '$-\\sin \\alpha$',
+        explanation: 'Sudut $(270^\\circ - \\alpha)$ berada di Kuadran III, di mana nilai cosinus negatif.<br>Karena menggunakan patokan $270^\\circ$, fungsi $\\cos$ berubah menjadi $\\sin$:<br>$$\\cos(270^\\circ - \\alpha) = -\\sin \\alpha$$'
+      },
+      {
+        id: 17,
+        category: 'Trigonometri',
+        question: 'Diketahui $\\tan x = \\frac{8}{15}$ dengan $180^\\circ < x < 270^\\circ$. Nilai $\\sin x$ adalah...',
+        options: ['$-\\frac{8}{17}$', '$\\frac{8}{17}$', '$-\\frac{15}{17}$', '$-\\frac{17}{8}$'],
+        correctText: '$-\\frac{8}{17}$',
+        explanation: 'Interval $180^\\circ < x < 270^\\circ$ adalah Kuadran III, sehingga $\\sin x$ bernilai negatif.<br>Depan $= 8$, samping $= 15 \\Rightarrow \\text{miring} = \\sqrt{8^2 + 15^2} = \\sqrt{289} = 17$.<br>Maka $\\sin x = -\\frac{8}{17}$.'
+      },
+      {
+        id: 18,
+        category: 'Trigonometri',
+        question: 'Pada segitiga siku-siku $KLM$ yang siku-siku di $L$, diketahui $\\angle K = 60^\\circ$ dan panjang sisi miring $KM = 16\\text{ cm}$. Panjang sisi $LM$ adalah...',
+        options: ['$8\\sqrt{3}\\text{ cm}$', '$8\\text{ cm}$', '$8\\sqrt{2}\\text{ cm}$', '$16\\sqrt{3}\\text{ cm}$'],
+        correctText: '$8\\sqrt{3}\\text{ cm}$',
+        explanation: 'Sisi $LM$ adalah sisi di depan $\\angle K = 60^\\circ$, sedangkan $KM = 16\\text{ cm}$ adalah sisi miring.<br>$$\\sin 60^\\circ = \\frac{LM}{KM} \\Rightarrow \\frac{1}{2}\\sqrt{3} = \\frac{LM}{16} \\Rightarrow LM = 8\\sqrt{3}\\text{ cm}$$'
+      },
+      {
+        id: 19,
+        category: 'Trigonometri',
+        question: 'Perbandingan trigonometri berikut yang senilai dengan $\\sin 210^\\circ$ adalah...',
+        options: ['$-\\cos 60^\\circ$', '$\\cos 60^\\circ$', '$-\\sin 60^\\circ$', '$\\sin 30^\\circ$'],
+        correctText: '$-\\cos 60^\\circ$',
+        explanation: 'Hitung nilai $\\sin 210^\\circ$:<br>$$\\sin 210^\\circ = \\sin(180^\\circ + 30^\\circ) = -\\sin 30^\\circ = -\\frac{1}{2}$$<br>Karena $\\sin 30^\\circ = \\cos 60^\\circ = \\frac{1}{2}$, maka $\\sin 210^\\circ = -\\cos 60^\\circ$.'
+      },
+      {
+        id: 20,
+        category: 'Trigonometri',
+        question: 'Diketahui $\\sin \\alpha = \\frac{5}{13}$ dengan $\\alpha$ berada di Kuadran II. Nilai $\\cot \\alpha$ adalah...',
+        options: ['$-\\frac{12}{5}$', '$\\frac{12}{5}$', '$-\\frac{5}{12}$', '$-\\frac{12}{13}$'],
+        correctText: '$-\\frac{12}{5}$',
+        explanation: 'Di Kuadran II, $\\cot \\alpha$ bernilai negatif.<br>Depan $= 5$, miring $= 13 \\Rightarrow \\text{samping} = \\sqrt{13^2 - 5^2} = 12$.<br>$$\\cot \\alpha = -\\frac{\\text{samping}}{\\text{depan}} = -\\frac{12}{5}$$'
+      },
+      {
+        id: 21,
+        category: 'Trigonometri',
+        question: 'Diketahui $\\cos \\beta = \\frac{3}{5}$ dengan $\\beta$ berada di Kuadran IV. Nilai $\\csc \\beta$ adalah...',
+        options: ['$-\\frac{5}{4}$', '$\\frac{5}{4}$', '$-\\frac{4}{5}$', '$-\\frac{5}{3}$'],
+        correctText: '$-\\frac{5}{4}$',
+        explanation: 'Di Kuadran IV, $\\sin \\beta$ dan $\\csc \\beta$ bernilai negatif.<br>Samping $= 3$, miring $= 5 \\Rightarrow \\text{depan} = \\sqrt{5^2 - 3^2} = 4$.<br>$$\\csc \\beta = \\frac{1}{\\sin \\beta} = -\\frac{\\text{miring}}{\\text{depan}} = -\\frac{5}{4}$$'
+      },
+      {
+        id: 22,
+        category: 'Trigonometri',
+        question: 'Diketahui $\\sin \\alpha = \\frac{3}{5}$ ($\\alpha$ di Kuadran II) dan $\\cos \\beta = -\\frac{5}{13}$ ($\\beta$ di Kuadran III). Nilai dari $\\cos \\alpha \\sin \\beta + \\tan \\alpha \\tan \\beta$ adalah...',
+        options: ['$-\\frac{69}{65}$', '$\\frac{69}{65}$', '$-\\frac{165}{65}$', '$\\frac{117}{65}$'],
+        correctText: '$-\\frac{69}{65}$',
+        explanation: '• $\\alpha$ di Kuadran II ($\\sin \\alpha = \\frac{3}{5}$): $\\cos \\alpha = -\\frac{4}{5}$, $\\tan \\alpha = -\\frac{3}{4}$.<br>• $\\beta$ di Kuadran III ($\\cos \\beta = -\\frac{5}{13}$): $\\sin \\beta = -\\frac{12}{13}$, $\\tan \\beta = \\frac{12}{5}$.<br>Substitusikan:<br>$$\\cos \\alpha \\sin \\beta + \\tan \\alpha \\tan \\beta = \\left(-\\frac{4}{5}\\right)\\left(-\\frac{12}{13}\\right) + \\left(-\\frac{3}{4}\\right)\\left(\\frac{12}{5}\\right)$$<br>$$= \\frac{48}{65} - \\frac{9}{5} = \\frac{48 - 117}{65} = -\\frac{69}{65}$$'
+      },
+      {
+        id: 23,
+        category: 'Trigonometri',
+        question: 'Diketahui $\\sin \\alpha = \\frac{4}{5}$ dengan $\\alpha$ sudut lancip. Nilai dari $\\cos(180^\\circ + \\alpha)$ adalah...',
+        options: ['$-\\frac{3}{5}$', '$\\frac{3}{5}$', '$-\\frac{4}{5}$', '$\\frac{4}{5}$'],
+        correctText: '$-\\frac{3}{5}$',
+        explanation: 'Karena $\\alpha$ lancip dan $\\sin \\alpha = \\frac{4}{5}$, maka $\\cos \\alpha = \\frac{3}{5}$.<br>Relasi Kuadran III: $\\cos(180^\\circ + \\alpha) = -\\cos \\alpha = -\\frac{3}{5}$.'
+      },
+      {
+        id: 24,
+        category: 'Trigonometri',
+        question: 'Diketahui $\\sin x = -\\frac{3}{5}$ dengan $x$ di Kuadran III. Nilai dari $\\cos x + \\tan x$ adalah...',
+        options: ['$-\\frac{1}{20}$', '$\\frac{1}{20}$', '$-\\frac{31}{20}$', '$\\frac{31}{20}$'],
+        correctText: '$-\\frac{1}{20}$',
+        explanation: 'Di Kuadran III: $\\cos x$ negatif dan $\\tan x$ positif.<br>Dari $\\sin x = -\\frac{3}{5}$, didapat $\\cos x = -\\frac{4}{5}$ dan $\\tan x = \\frac{3}{4}$.<br>$$\\cos x + \\tan x = -\\frac{4}{5} + \\frac{3}{4} = \\frac{-16 + 15}{20} = -\\frac{1}{20}$$'
+      },
+      {
+        id: 25,
+        category: 'Trigonometri',
+        question: 'Bentuk sederhana dari $\\frac{1 - \\cos^2 x}{\\sin x \\cdot \\cos x}$ adalah...',
+        options: ['$\\tan x$', '$\\cot x$', '$\\sec x$', '$\\sin x$'],
+        correctText: '$\\tan x$',
+        explanation: 'Gunakan identitas Pythagoras $1 - \\cos^2 x = \\sin^2 x$:<br>$$\\frac{1 - \\cos^2 x}{\\sin x \\cdot \\cos x} = \\frac{\\sin^2 x}{\\sin x \\cdot \\cos x} = \\frac{\\sin x}{\\cos x} = \\tan x$$'
+      },
+      {
+        id: 26,
+        category: 'Trigonometri',
+        question: 'Bentuk sederhana dari $(\\sec x - \\tan x)(1 + \\sin x)$ adalah...',
+        options: ['$\\cos x$', '$\\sin x$', '$\\sec x$', '$1$'],
+        correctText: '$\\cos x$',
+        explanation: 'Ubah ke dalam bentuk $\\sin x$ dan $\\cos x$:<br>$$\\left(\\frac{1}{\\cos x} - \\frac{\\sin x}{\\cos x}\\right)(1 + \\sin x) = \\frac{(1 - \\sin x)(1 + \\sin x)}{\\cos x}$$<br>$$= \\frac{1 - \\sin^2 x}{\\cos x} = \\frac{\\cos^2 x}{\\cos x} = \\cos x$$'
+      },
+      {
+        id: 27,
+        category: 'Trigonometri',
+        question: 'Amplitudo dan nilai maksimum dari fungsi $f(x) = -4\\sin(3x - 60^\\circ) + 2$ berturut-turut adalah...',
+        options: ['$4$ dan $6$', '$-4$ dan $6$', '$4$ dan $-2$', '$3$ dan $6$'],
+        correctText: '$4$ dan $6$',
+        explanation: 'Pada bentuk $f(x) = A\\sin(kx + c) + d$:<br>• Amplitudo $= |A| = |-4| = 4$ (selalu positif).<br>• Nilai maksimum $= |A| + d = 4 + 2 = 6$.'
+      },
+      {
+        id: 28,
+        category: 'Trigonometri',
+        question: 'Amplitudo dan nilai maksimum dari fungsi $y = 3\\cos(2x + 30^\\circ) - 5$ berturut-turut adalah...',
+        options: ['$3$ dan $-2$', '$3$ dan $-8$', '$3$ dan $8$', '$2$ dan $-2$'],
+        correctText: '$3$ dan $-2$',
+        explanation: 'Dari $y = 3\\cos(2x + 30^\\circ) - 5$:<br>• Amplitudo $= |3| = 3$.<br>• Nilai maksimum $= |3| + (-5) = 3 - 5 = -2$.'
+      },
+      {
+        id: 29,
+        category: 'Trigonometri',
+        question: 'Diberikan fungsi trigonometri $f(x) = 2\\sin(3x) + 1$. Pernyataan yang benar terkait fungsi tersebut adalah...',
+        options: [
+          'Periode fungsi adalah $120^\\circ$ dan nilai minimumnya $-1$',
+          'Periode fungsi adalah $180^\\circ$ dan nilai maksimumnya $3$',
+          'Periode fungsi adalah $120^\\circ$ dan nilai minimumnya $-2$',
+          'Amplitudo fungsi adalah $3$ dan periodenya $120^\\circ$'
+        ],
+        correctText: 'Periode fungsi adalah $120^\\circ$ dan nilai minimumnya $-1$',
+        explanation: 'Untuk $f(x) = 2\\sin(3x) + 1$:<br>• Periode $T = \\frac{360^\\circ}{k} = \\frac{360^\\circ}{3} = 120^\\circ$.<br>• Nilai maksimum $= 2 + 1 = 3$.<br>• Nilai minimum $= -2 + 1 = -1$.'
+      },
+      {
+        id: 30,
+        category: 'Trigonometri',
+        question: 'Sebuah grafik fungsi sinus memiliki nilai maksimum $5$ dan minimum $-1$, melewati garis tengah di $(0^\\circ, 2)$ sambil bergerak naik, serta menyelesaikan satu gelombang penuh pada interval $0^\\circ \\le x \\le 180^\\circ$. Persamaan fungsi tersebut adalah...',
+        options: [
+          '$y = 3\\sin(2x) + 2$',
+          '$y = 3\\sin(x) + 2$',
+          '$y = 2\\sin(2x) + 3$',
+          '$y = 3\\cos(2x) + 2$'
+        ],
+        correctText: '$y = 3\\sin(2x) + 2$',
+        explanation: '• Amplitudo $A = \\frac{y_{\\max} - y_{\\min}}{2} = \\frac{5 - (-1)}{2} = 3$.<br>• Garis tengah $d = \\frac{5 + (-1)}{2} = 2$.<br>• Periode $T = 180^\\circ \\Rightarrow k = \\frac{360^\\circ}{180^\\circ} = 2$.<br>Karena mulai dari garis tengah $(0^\\circ, 2)$ bergerak naik, fungsinya adalah $y = 3\\sin(2x) + 2$.'
+      },
+
+      // --- ATURAN SINUS & KOSINUS (31-40) ---
+      {
+        id: 31,
+        category: 'Aturan Sinus & Kosinus',
+        question: 'Pada $\\triangle ABC$, diketahui $\\angle A = 30^\\circ$, $\\angle B = 45^\\circ$, dan panjang sisi $a = 8\\text{ cm}$. Panjang sisi $b$ adalah...',
+        options: ['$8\\sqrt{2}\\text{ cm}$', '$4\\sqrt{2}\\text{ cm}$', '$8\\sqrt{3}\\text{ cm}$', '$16\\text{ cm}$'],
+        correctText: '$8\\sqrt{2}\\text{ cm}$',
+        explanation: 'Gunakan Aturan Sinus:<br>$$\\frac{a}{\\sin A} = \\frac{b}{\\sin B} \\Rightarrow \\frac{8}{\\sin 30^\\circ} = \\frac{b}{\\sin 45^\\circ}$$<br>$$\\frac{8}{\\frac{1}{2}} = \\frac{b}{\\frac{1}{2}\\sqrt{2}} \\Rightarrow 16 = \\frac{2b}{\\sqrt{2}} \\Rightarrow b = 8\\sqrt{2}\\text{ cm}$$'
+      },
+      {
+        id: 32,
+        category: 'Aturan Sinus & Kosinus',
+        question: 'Pada $\\triangle PQR$, diketahui panjang sisi $p = 6\\sqrt{3}\\text{ cm}$, $q = 6\\text{ cm}$, dan $\\angle P = 60^\\circ$. Besar $\\angle Q$ adalah...',
+        options: ['$30^\\circ$', '$45^\\circ$', '$60^\\circ$', '$90^\\circ$'],
+        correctText: '$30^\\circ$',
+        explanation: 'Gunakan Aturan Sinus:<br>$$\\frac{p}{\\sin P} = \\frac{q}{\\sin Q} \\Rightarrow \\frac{6\\sqrt{3}}{\\sin 60^\\circ} = \\frac{6}{\\sin Q}$$<br>$$\\frac{6\\sqrt{3}}{\\frac{1}{2}\\sqrt{3}} = \\frac{6}{\\sin Q} \\Rightarrow 12 = \\frac{6}{\\sin Q} \\Rightarrow \\sin Q = \\frac{1}{2} \\Rightarrow \\angle Q = 30^\\circ$$'
+      },
+      {
+        id: 33,
+        category: 'Aturan Sinus & Kosinus',
+        question: 'Pada $\\triangle ABC$, panjang ketiga sisinya adalah $a = 7\\text{ cm}$, $b = 8\\text{ cm}$, dan $c = 5\\text{ cm}$. Nilai $\\cos C$ adalah...',
+        options: ['$\\frac{11}{14}$', '$\\frac{1}{2}$', '$\\frac{13}{14}$', '$\\frac{5}{14}$'],
+        correctText: '$\\frac{11}{14}$',
+        explanation: 'Gunakan Aturan Kosinus:<br>$$\\cos C = \\frac{a^2 + b^2 - c^2}{2ab} = \\frac{7^2 + 8^2 - 5^2}{2(7)(8)} = \\frac{49 + 64 - 25}{112} = \\frac{88}{112} = \\frac{11}{14}$$'
+      },
+      {
+        id: 34,
+        category: 'Aturan Sinus & Kosinus',
+        question: 'Diketahui panjang sisi $\\triangle ABC$ adalah $a = 7\\text{ cm}$, $b = 5\\text{ cm}$, dan $c = 8\\text{ cm}$. Nilai $\\sin A$ adalah...',
+        options: ['$\\frac{1}{2}\\sqrt{3}$', '$\\frac{1}{2}$', '$\\frac{1}{2}\\sqrt{2}$', '$\\frac{3}{5}$'],
+        correctText: '$\\frac{1}{2}\\sqrt{3}$',
+        explanation: 'Cari $\\cos A$ terlebih dahulu:<br>$$\\cos A = \\frac{b^2 + c^2 - a^2}{2bc} = \\frac{25 + 64 - 49}{2(5)(8)} = \\frac{40}{80} = \\frac{1}{2}$$<br>Maka $\\angle A = 60^\\circ$, sehingga $\\sin A = \\sin 60^\\circ = \\frac{1}{2}\\sqrt{3}$.'
+      },
+      {
+        id: 35,
+        category: 'Aturan Sinus & Kosinus',
+        question: 'Pada $\\triangle PQR$, diketahui panjang $PQ = 6\\text{ cm}$, $QR = 8\\text{ cm}$, dan $PR = 2\\sqrt{13}\\text{ cm}$. Nilai $\\tan \\angle PQR$ adalah...',
+        options: ['$\\sqrt{3}$', '$\\frac{1}{3}\\sqrt{3}$', '$1$', '$\\frac{1}{2}\\sqrt{3}$'],
+        correctText: '$\\sqrt{3}$',
+        explanation: 'Sudut $\\angle PQR$ adalah sudut $Q$ (di depan sisi $PR$):<br>$$\\cos Q = \\frac{PQ^2 + QR^2 - PR^2}{2 \\cdot PQ \\cdot QR} = \\frac{36 + 64 - 52}{2(6)(8)} = \\frac{48}{96} = \\frac{1}{2}$$<br>Didapat $\\angle Q = 60^\\circ$, sehingga $\\tan \\angle PQR = \\tan 60^\\circ = \\sqrt{3}$.'
+      },
+      {
+        id: 36,
+        category: 'Aturan Sinus & Kosinus',
+        question: 'Pada $\\triangle ABC$, diketahui panjang $AB = 6\\text{ cm}$, $AC = 10\\text{ cm}$, dan luasnya $15\\sqrt{3}\\text{ cm}^2$. Jika $\\angle A$ adalah sudut lancip, nilai $\\cos A$ adalah...',
+        options: ['$\\frac{1}{2}$', '$\\frac{1}{2}\\sqrt{3}$', '$\\frac{1}{2}\\sqrt{2}$', '$\\frac{3}{5}$'],
+        correctText: '$\\frac{1}{2}$',
+        explanation: 'Gunakan rumus luas segitiga:<br>$$L = \\frac{1}{2} \\cdot AB \\cdot AC \\cdot \\sin A \\Rightarrow 15\\sqrt{3} = \\frac{1}{2}(6)(10)\\sin A$$<br>$$15\\sqrt{3} = 30\\sin A \\Rightarrow \\sin A = \\frac{1}{2}\\sqrt{3}$$<br>Karena $\\angle A$ lancip, $\\angle A = 60^\\circ$, maka $\\cos A = \\cos 60^\\circ = \\frac{1}{2}$.'
+      },
+      {
+        id: 37,
+        category: 'Aturan Sinus & Kosinus',
+        question: 'Pada $\\triangle KLM$, diketahui $KL = 8\\text{ cm}$, $KM = 12\\text{ cm}$, dan luas segitiga tersebut adalah $24\\sqrt{2}\\text{ cm}^2$. Jika $\\angle K$ adalah sudut lancip, besar $\\angle K$ adalah...',
+        options: ['$45^\\circ$', '$30^\\circ$', '$60^\\circ$', '$75^\\circ$'],
+        correctText: '$45^\\circ$',
+        explanation: 'Gunakan rumus luas segitiga:<br>$$L = \\frac{1}{2} \\cdot KL \\cdot KM \\cdot \\sin K \\Rightarrow 24\\sqrt{2} = \\frac{1}{2}(8)(12)\\sin K$$<br>$$24\\sqrt{2} = 48\\sin K \\Rightarrow \\sin K = \\frac{1}{2}\\sqrt{2}$$<br>Karena $\\angle K$ lancip, maka $\\angle K = 45^\\circ$.'
+      },
+      {
+        id: 38,
+        category: 'Aturan Sinus & Kosinus',
+        question: 'Pada $\\triangle ABC$, diketahui $a = 10\\text{ cm}$, $b = 14\\text{ cm}$, dan $\\angle C = 150^\\circ$. Luas $\\triangle ABC$ adalah...',
+        options: ['$35\\text{ cm}^2$', '$70\\text{ cm}^2$', '$35\\sqrt{3}\\text{ cm}^2$', '$35\\sqrt{2}\\text{ cm}^2$'],
+        correctText: '$35\\text{ cm}^2$',
+        explanation: 'Hitung luas segitiga dengan $\\sin 150^\\circ = \\frac{1}{2}$:<br>$$L = \\frac{1}{2} \\cdot a \\cdot b \\cdot \\sin C = \\frac{1}{2}(10)(14)\\left(\\frac{1}{2}\\right) = 35\\text{ cm}^2$$'
+      },
+      {
+        id: 39,
+        category: 'Aturan Sinus & Kosinus',
+        question: 'Sebuah segi delapan beraturan dilukis di dalam lingkaran yang berjari-jari $10\\text{ cm}$. Panjang satu sisi segi delapan beraturan tersebut adalah...',
+        options: [
+          '$10\\sqrt{2 - \\sqrt{2}}\\text{ cm}$',
+          '$10\\sqrt{2 + \\sqrt{2}}\\text{ cm}$',
+          '$20\\sqrt{2 - \\sqrt{2}}\\text{ cm}$',
+          '$10\\sqrt{2 - \\sqrt{3}}\\text{ cm}$'
+        ],
+        correctText: '$10\\sqrt{2 - \\sqrt{2}}\\text{ cm}$',
+        explanation: 'Sudut pusat tiap segitiga sama kaki pada segi delapan adalah $\\theta = \\frac{360^\\circ}{8} = 45^\\circ$.<br>Dengan Aturan Kosinus ($r = 10\\text{ cm}$):<br>$$s^2 = r^2 + r^2 - 2r^2\\cos 45^\\circ = 100 + 100 - 200\\left(\\frac{1}{2}\\sqrt{2}\\right)$$<br>$$s^2 = 200 - 100\\sqrt{2} = 100(2 - \\sqrt{2}) \\Rightarrow s = 10\\sqrt{2 - \\sqrt{2}}\\text{ cm}$$'
+      },
+      {
+        id: 40,
+        category: 'Aturan Sinus & Kosinus',
+        question: 'Sebuah mobil berangkat dari kota $A$ ke kota $B$ sejauh $40\\text{ km}$ dengan arah jurusan tiga angka $060^\\circ$. Dari kota $B$, mobil melanjutkan perjalanan ke kota $C$ sejauh $60\\text{ km}$ dengan arah jurusan tiga angka $180^\\circ$. Jarak terdekat dari kota $A$ ke kota $C$ adalah...',
+        options: ['$20\\sqrt{7}\\text{ km}$', '$20\\sqrt{13}\\text{ km}$', '$20\\sqrt{19}\\text{ km}$', '$50\\text{ km}$'],
+        correctText: '$20\\sqrt{7}\\text{ km}$',
+        explanation: '• Dari $A$ ke $B$ berjurusan $060^\\circ$, maka garis balik $B$ ke $A$ berjurusan $060^\\circ + 180^\\circ = 240^\\circ$.<br>• Dari $B$ ke $C$ berjurusan $180^\\circ$.<br>• Sudut apit $\\angle ABC = 240^\\circ - 180^\\circ = 60^\\circ$.<br>Dengan Aturan Kosinus:<br>$$AC^2 = 40^2 + 60^2 - 2(40)(60)\\cos 60^\\circ$$<br>$$AC^2 = 1600 + 3600 - 4800\\left(\\frac{1}{2}\\right) = 5200 - 2400 = 2800$$<br>$$AC = \\sqrt{2800} = 20\\sqrt{7}\\text{ km}$$'
+      }
+    ];
+
+    // =========================================================================
+    // 2. STATE & STORAGE KEYS
+    // =========================================================================
+    const STORAGE_KEYS = {
+      THEME: 'sas_mtk_xi_theme',
+      ACTIVE_SESSION: 'sas_mtk_xi_active_session',
+      HISTORY: 'sas_mtk_xi_history'
+    };
+
+    let currentView = 'home';
+    let selectedCategory = 'Semua';
+    let selectedMode = 'practice'; // 'practice' | 'exam'
+    let activeSession = null;
+    let timerInterval = null;
+
+    // Review state
+    let currentReviewRecord = null;
+    let reviewFilter = 'all'; // 'all' | 'wrong' | 'flagged' | 'correct' | 'skipped'
+    let reviewFilteredIndices = [];
+    let reviewCurrentPos = 0;
+
+    // =========================================================================
+    // 3. UTILITIES (KaTeX, Shuffle, Format, Confirm Modal)
+    // =========================================================================
+    function renderMath(el) {
+      if (typeof renderMathInElement === 'function' && el) {
+        renderMathInElement(el, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function formatDate(isoStr) {
+      const d = new Date(isoStr);
+      return d.toLocaleDateString('id-ID', {
+        day: '2-digit', month: 'short', year: 'numeric',
+        hour: '2-digit', minute: '2-digit'
+      });
+    }
+
+    let confirmCallback = null;
+    function openConfirmModal(title, message, onOk, okLabel = 'Ya, Lanjutkan', isDanger = false) {
+      document.getElementById('confirm-title').textContent = title;
+      document.getElementById('confirm-message').textContent = message;
+      const okBtn = document.getElementById('confirm-ok-btn');
+      okBtn.textContent = okLabel;
+      okBtn.className = isDanger
+        ? 'px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition'
+        : 'px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition';
+      confirmCallback = onOk;
+      document.getElementById('confirm-modal').classList.remove('hidden');
+    }
+
+    function closeConfirmModal() {
+      document.getElementById('confirm-modal').classList.add('hidden');
+      confirmCallback = null;
+    }
+
+    document.getElementById('confirm-ok-btn').addEventListener('click', () => {
+      if (confirmCallback) confirmCallback();
+      closeConfirmModal();
+    });
+
+    // =========================================================================
+    // 4. THEME MANAGEMENT
+    // =========================================================================
+    function initTheme() {
+      const saved = localStorage.getItem(STORAGE_KEYS.THEME);
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const isDark = saved ? saved === 'dark' : prefersDark;
+      applyTheme(isDark);
+    }
+
+    function applyTheme(isDark) {
+      const html = document.documentElement;
+      const icon = document.getElementById('theme-icon');
+      if (isDark) {
+        html.classList.add('dark');
+        icon.className = 'fa-solid fa-sun text-sm';
+        localStorage.setItem(STORAGE_KEYS.THEME, 'dark');
+      } else {
+        html.classList.remove('dark');
+        icon.className = 'fa-solid fa-moon text-sm';
+        localStorage.setItem(STORAGE_KEYS.THEME, 'light');
+      }
+    }
+
+    function toggleTheme() {
+      applyTheme(!document.documentElement.classList.contains('dark'));
+    }
+
+    // =========================================================================
+    // 5. NAVIGATION & VIEWS
+    // =========================================================================
+    function showView(view) {
+      currentView = view;
+      ['home', 'quiz', 'history', 'review'].forEach(v => {
+        document.getElementById(`view-${v}`).classList.toggle('hidden', v !== view);
+      });
+
+      const backBtn = document.getElementById('btn-header-back');
+      const histBtn = document.getElementById('btn-nav-history');
+      const bottomBar = document.getElementById('bottom-bar');
+      const timerEl = document.getElementById('header-timer');
+      const flagBtn = document.getElementById('btn-flag');
+      const titleEl = document.getElementById('header-title');
+      const subEl = document.getElementById('header-subtitle');
+
+      backBtn.classList.toggle('hidden', view === 'home');
+      histBtn.classList.toggle('hidden', view === 'history' || view === 'quiz');
+      bottomBar.classList.toggle('hidden', view !== 'quiz' && view !== 'review');
+      flagBtn.classList.toggle('hidden', view !== 'quiz');
+
+      if (view !== 'quiz') {
+        timerEl.classList.add('hidden');
+        stopTimer();
+      }
+
+      if (view === 'home') {
+        titleEl.textContent = 'SAS Matematika XI';
+        subEl.textContent = '40 Soal • Polinomial & Trigonometri';
+        checkResumeBanner();
+      } else if (view === 'quiz') {
+        titleEl.textContent = activeSession.mode === 'practice' ? 'Mode Latihan' : 'Simulasi Ujian';
+        subEl.textContent = activeSession.category;
+        if (activeSession.mode === 'exam' && activeSession.timerEnabled) {
+          timerEl.classList.remove('hidden');
+          startTimer();
+        }
+      } else if (view === 'history') {
+        titleEl.textContent = 'Riwayat Ujian';
+        subEl.textContent = 'Evaluasi & Pembahasan';
+        renderHistoryList();
+      } else if (view === 'review') {
+        titleEl.textContent = 'Review Pembahasan';
+        subEl.textContent = currentReviewRecord ? currentReviewRecord.category : '';
+      }
+
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    function handleHeaderBack() {
+      if (currentView === 'quiz') {
+        saveActiveSession();
+        showView('home');
+      } else if (currentView === 'review') {
+        showView('history');
+      } else {
+        showView('home');
+      }
+    }
+
+    // =========================================================================
+    // 6. HOME SETUP
+    // =========================================================================
+    function selectCategory(cat) {
+      selectedCategory = cat;
+      document.querySelectorAll('.cat-btn').forEach(btn => {
+        const isSel = btn.dataset.cat === cat;
+        btn.className = isSel
+          ? 'cat-btn p-2.5 rounded-xl border text-left transition flex flex-col gap-0.5 border-indigo-500 bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300'
+          : 'cat-btn p-2.5 rounded-xl border text-left transition flex flex-col gap-0.5 border-slate-200 dark:border-slate-800 hover:border-indigo-300 dark:hover:border-indigo-700';
+      });
+      const count = cat === 'Semua' ? 40 : QUESTION_BANK.filter(q => q.category === cat).length;
+      document.getElementById('selected-cat-count').textContent = `${count} Soal`;
+    }
+
+    function selectMode(mode) {
+      selectedMode = mode;
+      const pBtn = document.getElementById('mode-btn-practice');
+      const eBtn = document.getElementById('mode-btn-exam');
+      const activeCls = 'p-3 rounded-xl border text-left transition border-indigo-500 bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300';
+      const inactiveCls = 'p-3 rounded-xl border text-left transition border-slate-200 dark:border-slate-800 hover:border-indigo-300 dark:hover:border-indigo-700';
+
+      pBtn.className = mode === 'practice' ? activeCls : inactiveCls;
+      eBtn.className = mode === 'exam' ? activeCls : inactiveCls;
+      document.getElementById('timer-option-box').classList.toggle('hidden', mode !== 'exam');
+    }
+
+    function checkResumeBanner() {
+      const saved = localStorage.getItem(STORAGE_KEYS.ACTIVE_SESSION);
+      const banner = document.getElementById('resume-banner');
+      if (!saved) {
+        banner.classList.add('hidden');
+        return;
+      }
+      try {
+        const sess = JSON.parse(saved);
+        const answeredCount = sess.items.filter(i => i.userAnswer !== null).length;
+        const modeLabel = sess.mode === 'practice' ? 'Latihan' : 'Simulasi';
+        document.getElementById('resume-info').textContent =
+          `${modeLabel} • ${sess.category} (${answeredCount}/${sess.items.length} terjawab)`;
+        banner.classList.remove('hidden');
+      } catch {
+        banner.classList.add('hidden');
+      }
+    }
+
+    function resumeActiveSession() {
+      const saved = localStorage.getItem(STORAGE_KEYS.ACTIVE_SESSION);
+      if (!saved) return;
+      activeSession = JSON.parse(saved);
+      showView('quiz');
+      renderQuizQuestion();
+    }
+
+    function confirmDiscardSession() {
+      openConfirmModal(
+        'Hapus Sesi Aktif?',
+        'Progres sesi yang belum selesai akan dihapus permanen.',
+        () => {
+          localStorage.removeItem(STORAGE_KEYS.ACTIVE_SESSION);
+          activeSession = null;
+          checkResumeBanner();
+        },
+        'Hapus',
+        true
+      );
+    }
+
+    // =========================================================================
+    // 7. QUIZ ENGINE
+    // =========================================================================
+    function startNewQuiz() {
+      const filtered = selectedCategory === 'Semua'
+        ? QUESTION_BANK
+        : QUESTION_BANK.filter(q => q.category === selectedCategory);
+
+      const timerEnabled = selectedMode === 'exam' && document.getElementById('toggle-timer').checked;
+
+      activeSession = {
+        id: 'sess_' + Date.now(),
+        startedAt: new Date().toISOString(),
+        mode: selectedMode,
+        category: selectedCategory,
+        timerEnabled,
+        remainingSeconds: 60 * 60, // 60 minutes
+        currentIndex: 0,
+        items: filtered.map(q => ({
+          id: q.id,
+          category: q.category,
+          question: q.question,
+          shuffledOptions: shuffleArray(q.options),
+          correctText: q.correctText,
+          explanation: q.explanation,
+          userAnswer: null,
+          flagged: false
+        }))
+      };
+
+      saveActiveSession();
+      showView('quiz');
+      renderQuizQuestion();
+    }
+
+    function saveActiveSession() {
+      if (activeSession) {
+        localStorage.setItem(STORAGE_KEYS.ACTIVE_SESSION, JSON.stringify(activeSession));
+      }
+    }
+
+    function startTimer() {
+      stopTimer();
+      const display = document.getElementById('timer-display');
+      display.textContent = formatTime(activeSession.remainingSeconds);
+
+      timerInterval = setInterval(() => {
+        if (!activeSession || currentView !== 'quiz') {
+          stopTimer();
+          return;
+        }
+        activeSession.remainingSeconds--;
+        display.textContent = formatTime(Math.max(0, activeSession.remainingSeconds));
+        saveActiveSession();
+
+        if (activeSession.remainingSeconds <= 0) {
+          stopTimer();
+          finishQuiz(true);
+        }
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    function renderQuizQuestion() {
+      const idx = activeSession.currentIndex;
+      const total = activeSession.items.length;
+      const item = activeSession.items[idx];
+      const letters = ['A', 'B', 'C', 'D'];
+
+      document.getElementById('quiz-q-num').textContent = `Soal ${idx + 1}/${total}`;
+      document.getElementById('quiz-cat-badge').textContent = item.category;
+      document.getElementById('quiz-progress-bar').style.width = `${((idx + 1) / total) * 100}%`;
+
+      const qTextEl = document.getElementById('quiz-question-text');
+      qTextEl.innerHTML = item.question;
+
+      // Update Flag button
+      const flagBtn = document.getElementById('btn-flag');
+      if (item.flagged) {
+        flagBtn.className = 'h-10 w-10 rounded-xl bg-amber-500 text-white flex items-center justify-center shadow-sm transition';
+      } else {
+        flagBtn.className = 'h-10 w-10 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-400 flex items-center justify-center transition';
+      }
+
+      // Render Options
+      const optsContainer = document.getElementById('quiz-options-container');
+      optsContainer.innerHTML = '';
+
+      const isPracticeAnswered = activeSession.mode === 'practice' && item.userAnswer !== null;
+
+      item.shuffledOptions.forEach((optText, i) => {
+        const isSelected = item.userAnswer === optText;
+        const isCorrect = optText === item.correctText;
+
+        let cls = 'w-full p-3 rounded-xl border text-left flex items-start gap-2.5 transition active:scale-[0.99] ';
+        let badgeCls = 'w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 ';
+
+        if (isPracticeAnswered) {
+          if (isCorrect) {
+            cls += 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-900 dark:text-emerald-200';
+            badgeCls += 'bg-emerald-500 text-white';
+          } else if (isSelected && !isCorrect) {
+            cls += 'border-rose-500 bg-rose-50 dark:bg-rose-950/40 text-rose-900 dark:text-rose-200';
+            badgeCls += 'bg-rose-500 text-white';
+          } else {
+            cls += 'border-slate-200 dark:border-slate-800 opacity-60';
+            badgeCls += 'bg-slate-100 dark:bg-slate-800 text-slate-500';
+          }
+        } else {
+          if (isSelected) {
+            cls += 'border-indigo-500 bg-indigo-50 dark:bg-indigo-950/50 text-indigo-900 dark:text-indigo-200 ring-1 ring-indigo-500';
+            badgeCls += 'bg-indigo-600 text-white';
+          } else {
+            cls += 'border-slate-200 dark:border-slate-800 hover:border-indigo-300 dark:hover:border-indigo-700 bg-white dark:bg-slate-900';
+            badgeCls += 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300';
+          }
+        }
+
+        const btn = document.createElement('button');
+        btn.className = cls;
+        btn.disabled = isPracticeAnswered;
+        btn.onclick = () => selectAnswer(optText);
+        btn.innerHTML = `
+          <span class="${badgeCls}">${letters[i]}</span>
+          <span class="text-xs sm:text-sm leading-relaxed flex-1 break-words">${optText}</span>
+        `;
+        optsContainer.appendChild(btn);
+      });
+
+      // Instant explanation in Practice Mode
+      const expBox = document.getElementById('quiz-explanation-box');
+      if (isPracticeAnswered) {
+        const isRight = item.userAnswer === item.correctText;
+        const statusBadge = document.getElementById('quiz-instant-status');
+        statusBadge.textContent = isRight ? 'Benar!' : 'Kurang Tepat';
+        statusBadge.className = isRight
+          ? 'text-[11px] font-bold px-2 py-0.5 rounded-md bg-emerald-100 dark:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300'
+          : 'text-[11px] font-bold px-2 py-0.5 rounded-md bg-rose-100 dark:bg-rose-900/60 text-rose-700 dark:text-rose-300';
+        document.getElementById('quiz-explanation-text').innerHTML = item.explanation;
+        expBox.classList.remove('hidden');
+      } else {
+        expBox.classList.add('hidden');
+      }
+
+      // Prev / Next buttons
+      document.getElementById('btn-prev').disabled = idx === 0;
+      const nextBtn = document.getElementById('btn-next');
+      if (idx === total - 1) {
+        nextBtn.innerHTML = '<span>Selesai</span> <i class="fa-solid fa-check"></i>';
+        nextBtn.onclick = () => confirmFinishQuiz();
+      } else {
+        nextBtn.innerHTML = '<span>Next</span> <i class="fa-solid fa-chevron-right"></i>';
+        nextBtn.onclick = () => navigateQuestion(1);
+      }
+
+      renderMath(document.getElementById('view-quiz'));
+    }
+
+    function selectAnswer(optText) {
+      const item = activeSession.items[activeSession.currentIndex];
+      if (activeSession.mode === 'practice' && item.userAnswer !== null) return;
+      item.userAnswer = optText;
+      saveActiveSession();
+      renderQuizQuestion();
+    }
+
+    function toggleFlagCurrent() {
+      if (currentView !== 'quiz' || !activeSession) return;
+      const item = activeSession.items[activeSession.currentIndex];
+      item.flagged = !item.flagged;
+      saveActiveSession();
+      renderQuizQuestion();
+    }
+
+    function navigateQuestion(delta) {
+      if (currentView === 'quiz') {
+        const nextIdx = activeSession.currentIndex + delta;
+        if (nextIdx >= 0 && nextIdx < activeSession.items.length) {
+          activeSession.currentIndex = nextIdx;
+          saveActiveSession();
+          renderQuizQuestion();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      } else if (currentView === 'review') {
+        const nextPos = reviewCurrentPos + delta;
+        if (nextPos >= 0 && nextPos < reviewFilteredIndices.length) {
+          reviewCurrentPos = nextPos;
+          renderReviewQuestion();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      }
+    }
+
+    function confirmFinishQuiz() {
+      const unanswered = activeSession.items.filter(i => i.userAnswer === null).length;
+      const flagged = activeSession.items.filter(i => i.flagged).length;
+      let msg = 'Yakin ingin mengakhiri sesi ini dan melihat hasil lengkapnya?';
+      if (unanswered > 0 || flagged > 0) {
+        msg = `Masih ada ${unanswered} soal belum dijawab dan ${flagged} soal ditandai ragu-ragu. Tetap selesaikan?`;
+      }
+      openConfirmModal('Selesaikan Kuis?', msg, () => finishQuiz(false), 'Ya, Selesai');
+    }
+
+    function finishQuiz(autoSubmitted = false) {
+      stopTimer();
+      const items = activeSession.items;
+      let correct = 0, wrong = 0, skipped = 0, flagged = 0;
+
+      items.forEach(it => {
+        if (it.flagged) flagged++;
+        if (it.userAnswer === null) skipped++;
+        else if (it.userAnswer === it.correctText) correct++;
+        else wrong++;
+      });
+
+      const score = Math.round((correct / items.length) * 100);
+
+      const record = {
+        id: activeSession.id,
+        finishedAt: new Date().toISOString(),
+        mode: activeSession.mode,
+        category: activeSession.category,
+        autoSubmitted,
+        total: items.length,
+        correct,
+        wrong,
+        skipped,
+        flagged,
+        score,
+        items
+      };
+
+      const history = getHistory();
+      history.unshift(record);
+      localStorage.setItem(STORAGE_KEYS.HISTORY, JSON.stringify(history));
+      localStorage.removeItem(STORAGE_KEYS.ACTIVE_SESSION);
+      activeSession = null;
+
+      openReviewRecord(record.id, true);
+    }
+
+    // =========================================================================
+    // 8. HISTORY & STEP-BY-STEP REVIEW (1 QUESTION PER SCREEN)
+    // =========================================================================
+    function getHistory() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEYS.HISTORY)) || [];
+      } catch {
+        return [];
+      }
+    }
+
+    function renderHistoryList() {
+      const history = getHistory();
+      const container = document.getElementById('history-list-container');
+      const clearAllBtn = document.getElementById('btn-clear-all-history');
+      clearAllBtn.classList.toggle('hidden', history.length === 0);
+
+      if (history.length === 0) {
+        container.innerHTML = `
+          <div class="p-8 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-center space-y-2">
+            <i class="fa-solid fa-clock-rotate-left text-2xl text-slate-400"></i>
+            <p class="text-xs font-semibold text-slate-600 dark:text-slate-300">Belum ada riwayat ujian.</p>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400">Selesaikan satu sesi latihan atau simulasi untuk melihat evaluasi di sini.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = history.map(rec => {
+        const scoreColor = rec.score >= 80
+          ? 'bg-emerald-500'
+          : rec.score >= 60 ? 'bg-amber-500' : 'bg-rose-500';
+        const modeLabel = rec.mode === 'practice' ? 'Latihan' : 'Simulasi';
+
+        return `
+          <div class="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex items-center justify-between gap-3 hover:border-indigo-400 dark:hover:border-indigo-600 transition cursor-pointer" onclick="openReviewRecord('${rec.id}')">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-11 h-11 rounded-xl ${scoreColor} text-white font-extrabold text-sm flex items-center justify-center shrink-0 shadow-xs">
+                ${rec.score}
+              </div>
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <span class="text-xs font-bold truncate">${rec.category}</span>
+                  <span class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[10px] font-semibold text-slate-600 dark:text-slate-300 shrink-0">${modeLabel}</span>
+                </div>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">${formatDate(rec.finishedAt)}</p>
+                <div class="flex items-center gap-2.5 mt-1 text-[11px] font-semibold">
+                  <span class="text-emerald-600 dark:text-emerald-400"><i class="fa-solid fa-check mr-0.5"></i>${rec.correct}</span>
+                  <span class="text-rose-600 dark:text-rose-400"><i class="fa-solid fa-xmark mr-0.5"></i>${rec.wrong}</span>
+                  <span class="text-amber-600 dark:text-amber-400"><i class="fa-solid fa-flag mr-0.5"></i>${rec.flagged}</span>
+                  <span class="text-slate-500"><i class="fa-regular fa-circle mr-0.5"></i>${rec.skipped}</span>
+                </div>
+              </div>
+            </div>
+            <button onclick="event.stopPropagation(); confirmDeleteHistory('${rec.id}')" class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-rose-100 dark:hover:bg-rose-950 text-slate-400 hover:text-rose-600 flex items-center justify-center shrink-0 transition" aria-label="Hapus riwayat">
+              <i class="fa-solid fa-trash-can text-xs"></i>
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function confirmDeleteHistory(id) {
+      openConfirmModal(
+        'Hapus Riwayat?',
+        'Data riwayat ujian ini akan dihapus secara permanen.',
+        () => {
+          const updated = getHistory().filter(r => r.id !== id);
+          localStorage.setItem(STORAGE_KEYS.HISTORY, JSON.stringify(updated));
+          renderHistoryList();
+        },
+        'Hapus',
+        true
+      );
+    }
+
+    function confirmClearAllHistory() {
+      openConfirmModal(
+        'Hapus Semua Riwayat?',
+        'Seluruh catatan riwayat ujian Anda akan dihapus permanen.',
+        () => {
+          localStorage.removeItem(STORAGE_KEYS.HISTORY);
+          renderHistoryList();
+        },
+        'Hapus Semua',
+        true
+      );
+    }
+
+    function openReviewRecord(id, expandSummary = false) {
+      const rec = getHistory().find(r => r.id === id);
+      if (!rec) return;
+      currentReviewRecord = rec;
+      reviewFilter = 'all';
+      reviewCurrentPos = 0;
+
+      // Populate Summary
+      const badge = document.getElementById('review-score-badge');
+      badge.textContent = rec.score;
+      badge.className = `w-10 h-10 rounded-xl text-white font-extrabold text-sm flex items-center justify-center shrink-0 ${
+        rec.score >= 80 ? 'bg-emerald-500' : rec.score >= 60 ? 'bg-amber-500' : 'bg-rose-500'
+      }`;
+      document.getElementById('review-meta-title').textContent = `${rec.category} • ${rec.mode === 'practice' ? 'Latihan' : 'Simulasi'}`;
+      document.getElementById('review-meta-sub').textContent = `${formatDate(rec.finishedAt)} • ${rec.correct}/${rec.total} Benar`;
+
+      document.getElementById('rev-cnt-correct').textContent = rec.correct;
+      document.getElementById('rev-cnt-wrong').textContent = rec.wrong;
+      document.getElementById('rev-cnt-flagged').textContent = rec.flagged;
+      document.getElementById('rev-cnt-skipped').textContent = rec.skipped;
+
+      // Per-Category Breakdown
+      const catStats = {};
+      rec.items.forEach(it => {
+        if (!catStats[it.category]) catStats[it.category] = { total: 0, correct: 0 };
+        catStats[it.category].total++;
+        if (it.userAnswer === it.correctText) catStats[it.category].correct++;
+      });
+
+      const breakdownEl = document.getElementById('review-category-breakdown');
+      breakdownEl.innerHTML = Object.entries(catStats).map(([cat, st]) => {
+        const pct = Math.round((st.correct / st.total) * 100);
+        const barColor = pct >= 80 ? 'bg-emerald-500' : pct >= 60 ? 'bg-amber-500' : 'bg-rose-500';
+        return `
+          <div class="space-y-1">
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="font-semibold">${cat}</span>
+              <span class="font-bold">${st.correct}/${st.total} (${pct}%)</span>
+            </div>
+            <div class="w-full h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+              <div class="h-full ${barColor} rounded-full" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Summary collapse state
+      const sumBody = document.getElementById('review-summary-body');
+      const chev = document.getElementById('review-summary-chevron');
+      if (expandSummary) {
+        sumBody.classList.remove('hidden');
+        chev.classList.add('rotate-180');
+      } else {
+        sumBody.classList.add('hidden');
+        chev.classList.remove('rotate-180');
+      }
+
+      showView('review');
+      applyReviewFilter('all');
+    }
+
+    function toggleReviewSummary() {
+      const body = document.getElementById('review-summary-body');
+      const chev = document.getElementById('review-summary-chevron');
+      body.classList.toggle('hidden');
+      chev.classList.toggle('rotate-180');
+    }
+
+    function applyReviewFilter(filterType) {
+      reviewFilter = filterType;
+      reviewCurrentPos = 0;
+      const items = currentReviewRecord.items;
+
+      reviewFilteredIndices = [];
+      items.forEach((it, idx) => {
+        const isCorrect = it.userAnswer === it.correctText;
+        const isSkipped = it.userAnswer === null;
+        const isWrong = !isSkipped && !isCorrect;
+
+        if (
+          filterType === 'all' ||
+          (filterType === 'wrong' && isWrong) ||
+          (filterType === 'flagged' && it.flagged) ||
+          (filterType === 'correct' && isCorrect) ||
+          (filterType === 'skipped' && isSkipped)
+        ) {
+          reviewFilteredIndices.push(idx);
+        }
+      });
+
+      renderReviewFilterPills();
+      renderReviewQuestion();
+    }
+
+    function renderReviewFilterPills() {
+      const rec = currentReviewRecord;
+      const pills = [
+        { key: 'all', label: 'Semua', count: rec.total },
+        { key: 'wrong', label: 'Salah', count: rec.wrong },
+        { key: 'flagged', label: 'Ragu', count: rec.flagged },
+        { key: 'correct', label: 'Benar', count: rec.correct },
+        { key: 'skipped', label: 'Dilewati', count: rec.skipped }
+      ];
+
+      document.getElementById('review-filter-bar').innerHTML = pills.map(p => {
+        const active = reviewFilter === p.key;
+        const cls = active
+          ? 'px-3 py-1.5 rounded-xl bg-indigo-600 text-white text-xs font-bold shrink-0 flex items-center gap-1.5 shadow-xs transition'
+          : 'px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs font-semibold shrink-0 flex items-center gap-1.5 transition';
+        return `<button onclick="applyReviewFilter('${p.key}')" class="${cls}"><span>${p.label}</span><span class="opacity-80 text-[10px]">(${p.count})</span></button>`;
+      }).join('');
+    }
+
+    function renderReviewQuestion() {
+      const emptyEl = document.getElementById('review-empty-state');
+      const cardEl = document.getElementById('review-question-card');
+      const prevBtn = document.getElementById('btn-prev');
+      const nextBtn = document.getElementById('btn-next');
+
+      if (reviewFilteredIndices.length === 0) {
+        emptyEl.classList.remove('hidden');
+        cardEl.classList.add('hidden');
+        prevBtn.disabled = true;
+        nextBtn.disabled = true;
+        return;
+      }
+
+      emptyEl.classList.add('hidden');
+      cardEl.classList.remove('hidden');
+
+      const realIdx = reviewFilteredIndices[reviewCurrentPos];
+      const item = currentReviewRecord.items[realIdx];
+      const letters = ['A', 'B', 'C', 'D'];
+
+      document.getElementById('review-q-num').textContent = `No. ${realIdx + 1}/${currentReviewRecord.total}`;
+      document.getElementById('review-cat-badge').textContent = item.category;
+      document.getElementById('review-flag-badge').classList.toggle('hidden', !item.flagged);
+
+      const isSkipped = item.userAnswer === null;
+      const isCorrect = item.userAnswer === item.correctText;
+      const statusBadge = document.getElementById('review-status-badge');
+
+      if (isSkipped) {
+        statusBadge.textContent = 'Dilewati';
+        statusBadge.className = 'px-2.5 py-1 rounded-lg bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-[11px] font-bold';
+      } else if (isCorrect) {
+        statusBadge.textContent = 'Benar';
+        statusBadge.className = 'px-2.5 py-1 rounded-lg bg-emerald-100 dark:bg-emerald-900/50 text-emerald-700 dark:text-emerald-300 text-[11px] font-bold';
+      } else {
+        statusBadge.textContent = 'Salah';
+        statusBadge.className = 'px-2.5 py-1 rounded-lg bg-rose-100 dark:bg-rose-900/50 text-rose-700 dark:text-rose-300 text-[11px] font-bold';
+      }
+
+      document.getElementById('review-question-text').innerHTML = item.question;
+
+      const optsEl = document.getElementById('review-options-container');
+      optsEl.innerHTML = item.shuffledOptions.map((optText, i) => {
+        const isUserOpt = item.userAnswer === optText;
+        const isRightOpt = optText === item.correctText;
+
+        let cls = 'w-full p-3 rounded-xl border flex items-start gap-2.5 ';
+        let badgeCls = 'w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 ';
+        let tag = '';
+
+        if (isRightOpt) {
+          cls += 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-900 dark:text-emerald-200';
+          badgeCls += 'bg-emerald-500 text-white';
+          tag = isUserOpt
+            ? '<span class="text-[10px] font-bold text-emerald-600 dark:text-emerald-400 shrink-0"><i class="fa-solid fa-check-circle"></i> Jawabanmu</span>'
+            : '<span class="text-[10px] font-bold text-emerald-600 dark:text-emerald-400 shrink-0"><i class="fa-solid fa-check"></i> Kunci</span>';
+        } else if (isUserOpt && !isRightOpt) {
+          cls += 'border-rose-500 bg-rose-50 dark:bg-rose-950/40 text-rose-900 dark:text-rose-200';
+          badgeCls += 'bg-rose-500 text-white';
+          tag = '<span class="text-[10px] font-bold text-rose-600 dark:text-rose-400 shrink-0"><i class="fa-solid fa-xmark"></i> Jawabanmu</span>';
+        } else {
+          cls += 'border-slate-200 dark:border-slate-800 opacity-65';
+          badgeCls += 'bg-slate-100 dark:bg-slate-800 text-slate-500';
+        }
+
+        return `
+          <div class="${cls}">
+            <span class="${badgeCls}">${letters[i]}</span>
+            <span class="text-xs sm:text-sm leading-relaxed flex-1 break-words">${optText}</span>
+            ${tag}
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('review-explanation-text').innerHTML = item.explanation;
+
+      prevBtn.disabled = reviewCurrentPos === 0;
+      nextBtn.disabled = reviewCurrentPos === reviewFilteredIndices.length - 1;
+      nextBtn.innerHTML = '<span>Next</span> <i class="fa-solid fa-chevron-right"></i>';
+      nextBtn.onclick = () => navigateQuestion(1);
+
+      renderMath(document.getElementById('view-review'));
+    }
+
+    // =========================================================================
+    // 9. QUESTION MAP MODAL (Works for both Quiz & Review)
+    // =========================================================================
+    function openQuestionMap() {
+      const modal = document.getElementById('map-modal');
+      const grid = document.getElementById('map-grid');
+      const legend = document.getElementById('map-legend');
+      const subtitle = document.getElementById('map-subtitle');
+
+      if (currentView === 'quiz' && activeSession) {
+        const items = activeSession.items;
+        const answered = items.filter(i => i.userAnswer !== null).length;
+        const flagged = items.filter(i => i.flagged).length;
+        subtitle.textContent = `${answered}/${items.length} terjawab • ${flagged} ragu-ragu`;
+
+        legend.innerHTML = `
+          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-indigo-600"></span> Dijawab</span>
+          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-amber-500"></span> Ragu-ragu</span>
+          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-slate-200 dark:bg-slate-700"></span> Belum</span>
+        `;
+
+        grid.innerHTML = items.map((it, idx) => {
+          const isCurr = idx === activeSession.currentIndex;
+          let cls = 'h-10 rounded-xl text-xs font-bold flex items-center justify-center relative transition ';
+          if (it.flagged) {
+            cls += 'bg-amber-500 text-white';
+          } else if (it.userAnswer !== null) {
+            if (activeSession.mode === 'practice') {
+              cls += it.userAnswer === it.correctText ? 'bg-emerald-500 text-white' : 'bg-rose-500 text-white';
+            } else {
+              cls += 'bg-indigo-600 text-white';
+            }
+          } else {
+            cls += 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300';
+          }
+          if (isCurr) cls += ' ring-2 ring-offset-2 ring-indigo-500 dark:ring-offset-slate-900';
+
+          return `<button onclick="jumpToQuestion(${idx})" class="${cls}">${idx + 1}</button>`;
+        }).join('');
+      } else if (currentView === 'review' && currentReviewRecord) {
+        const items = currentReviewRecord.items;
+        subtitle.textContent = `Total ${items.length} soal • Ketuk nomor untuk melompat`;
+
+        legend.innerHTML = `
+          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-emerald-500"></span> Benar</span>
+          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-rose-500"></span> Salah</span>
+          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-slate-200 dark:bg-slate-700"></span> Lewat</span>
+          <span class="flex items-center gap-1"><i class="fa-solid fa-flag text-amber-500"></i> Ragu</span>
+        `;
+
+        const currentRealIdx = reviewFilteredIndices[reviewCurrentPos];
+        grid.innerHTML = items.map((it, idx) => {
+          const isCurr = idx === currentRealIdx;
+          let cls = 'h-10 rounded-xl text-xs font-bold flex items-center justify-center relative transition ';
+          if (it.userAnswer === null) {
+            cls += 'bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300';
+          } else if (it.userAnswer === it.correctText) {
+            cls += 'bg-emerald-500 text-white';
+          } else {
+            cls += 'bg-rose-500 text-white';
+          }
+          if (isCurr) cls += ' ring-2 ring-offset-2 ring-indigo-500 dark:ring-offset-slate-900';
+
+          const flagDot = it.flagged
+            ? '<span class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-amber-400 text-slate-900 text-[8px] flex items-center justify-center shadow-xs"><i class="fa-solid fa-flag"></i></span>'
+            : '';
+
+          return `<button onclick="jumpToQuestion(${idx})" class="${cls}">${idx + 1}${flagDot}</button>`;
+        }).join('');
+      }
+
+      modal.classList.remove('hidden');
+    }
+
+    function closeQuestionMap() {
+      document.getElementById('map-modal').classList.add('hidden');
+    }
+
+    function jumpToQuestion(idx) {
+      closeQuestionMap();
+      if (currentView === 'quiz' && activeSession) {
+        activeSession.currentIndex = idx;
+        saveActiveSession();
+        renderQuizQuestion();
+      } else if (currentView === 'review' && currentReviewRecord) {
+        // Switch filter to 'all' if target index is not in current filtered list
+        const posInFiltered = reviewFilteredIndices.indexOf(idx);
+        if (posInFiltered === -1) {
+          applyReviewFilter('all');
+          reviewCurrentPos = idx;
+          renderReviewQuestion();
+        } else {
+          reviewCurrentPos = posInFiltered;
+          renderReviewQuestion();
+        }
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================================
+    // 10. INITIALIZATION
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      initTheme();
+      selectCategory('Semua');
+      selectMode('practice');
+      showView('home');
+    });
+  </script>
+</body>
+</html>

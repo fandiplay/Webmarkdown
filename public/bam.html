@@ -1,0 +1,2257 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Latihan SAS Keminangkabauan Kelas XI</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome 6 CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            marawa: {
+              gold: '#D97706',
+              red: '#DC2626',
+              dark: '#18181B',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Custom scrollbar ringan untuk filter chips horizontal */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-zinc-950 dark:text-zinc-100 min-h-screen overflow-x-hidden transition-colors duration-200 selection:bg-amber-500/20 selection:text-amber-700 dark:selection:text-amber-300">
+
+  <!-- TOP STICKY HEADER -->
+  <header class="sticky top-0 z-30 bg-white/90 dark:bg-zinc-900/90 backdrop-blur-md border-b border-slate-200/80 dark:border-zinc-800">
+    <!-- Aksentuasi garis tipis warna Marawa (Hitam, Merah, Kuning) -->
+    <div class="h-1 w-full flex">
+      <div class="w-1/3 bg-zinc-900 dark:bg-zinc-600"></div>
+      <div class="w-1/3 bg-red-600"></div>
+      <div class="w-1/3 bg-amber-400"></div>
+    </div>
+
+    <div class="max-w-2xl mx-auto px-3 sm:px-4 h-14 flex items-center justify-between gap-2">
+      <!-- Brand / Tombol Kembali ke Beranda -->
+      <button type="button" onclick="confirmGoHome()" class="inline-flex items-center gap-2 text-left group focus:outline-none">
+        <span class="w-8 h-8 rounded-xl bg-gradient-to-br from-red-600 via-amber-500 to-zinc-900 text-white flex items-center justify-center shadow-sm shrink-0">
+          <i class="fa-solid fa-landmark text-xs"></i>
+        </span>
+        <div class="leading-tight">
+          <span class="block text-xs sm:text-sm font-bold tracking-tight text-slate-900 dark:text-white group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors">
+            SAS Keminangkabauan
+          </span>
+          <span class="block text-[10px] font-medium text-slate-500 dark:text-zinc-400">
+            Kelas XI • Fase F
+          </span>
+        </div>
+      </button>
+
+      <!-- Kontrol Kanan Header (Kompak & Ergonomis) -->
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <!-- Timer Badge saat mode ujian aktif -->
+        <div id="headerTimerBadge" class="hidden items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-800/60 text-red-700 dark:text-red-300 text-xs font-bold tabular-nums">
+          <i class="fa-regular fa-clock text-[11px]"></i>
+          <span id="headerTimerText">60:00</span>
+        </div>
+
+        <!-- Tombol Riwayat -->
+        <button type="button" id="btnHeaderHistory" onclick="openHistoryList()" class="px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-slate-700 dark:text-zinc-200 inline-flex items-center gap-1.5 transition-colors">
+          <i class="fa-solid fa-clock-rotate-left text-amber-600 dark:text-amber-400"></i>
+          <span>Riwayat</span>
+          <span id="historyCountBadge" class="px-1.5 py-0.2 rounded-full text-[10px] bg-amber-500/15 text-amber-700 dark:text-amber-300 font-bold">0</span>
+        </button>
+
+        <!-- Toggle Tema Gelap / Terang -->
+        <button type="button" id="btnThemeToggle" onclick="toggleTheme()" aria-label="Ubah Tema" class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-slate-700 dark:text-amber-400 inline-flex items-center justify-center transition-colors">
+          <i id="themeIcon" class="fa-solid fa-moon text-xs sm:text-sm"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <main class="max-w-2xl mx-auto px-3 sm:px-4 py-4 sm:py-6 pb-20">
+
+    <!-- ==================== VIEW 1: BERANDA / PENGATURAN KUIS ==================== -->
+    <section id="viewHome" class="space-y-4">
+      <!-- Banner Sesi Aktif Belum Selesai (Jika ada) -->
+      <div id="resumeSessionCard" class="hidden p-3.5 sm:p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 flex flex-wrap items-center justify-between gap-3">
+        <div class="space-y-0.5">
+          <div class="inline-flex items-center gap-1.5 text-xs font-bold text-amber-800 dark:text-amber-300">
+            <i class="fa-solid fa-circle-play"></i>
+            <span>Sesi Kuis Masih Tersimpan</span>
+          </div>
+          <p id="resumeSessionInfo" class="text-xs text-amber-700/90 dark:text-amber-200/80">
+            Progres pengerjaan terakhir otomatis tersimpan.
+          </p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="discardActiveSession()" class="px-3 py-1.5 text-xs font-semibold rounded-xl border border-amber-300 dark:border-amber-700 text-amber-800 dark:text-amber-300 hover:bg-amber-100 dark:hover:bg-amber-900/40 transition-colors">
+            Hapus
+          </button>
+          <button type="button" onclick="resumeSavedSession()" class="px-3.5 py-1.5 text-xs font-semibold rounded-xl bg-amber-600 hover:bg-amber-700 text-white inline-flex items-center gap-1.5 shadow-sm transition-colors">
+            <i class="fa-solid fa-arrow-right"></i>
+            <span>Lanjutkan</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Hero Card Ringkas -->
+      <div class="p-4 sm:p-5 rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 shadow-sm space-y-3">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-red-50 dark:bg-red-950/50 text-red-700 dark:text-red-300 border border-red-200/70 dark:border-red-800/50 mb-2">
+              <i class="fa-solid fa-fire text-[10px]"></i> Persiapan Sumatif Akhir Semester
+            </span>
+            <h1 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+              Bank Soal Keminangkabauan XI
+            </h1>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-zinc-400 mt-1 leading-relaxed">
+              50 soal pilihan ganda lengkap sesuai kisi-kisi resmi, opsi jawaban diacak otomatis, dan pembahasan mendalam setiap butir soal.
+            </p>
+          </div>
+        </div>
+
+        <!-- Statistik Cepat -->
+        <div class="grid grid-cols-3 gap-2 pt-1">
+          <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-zinc-800/70 border border-slate-100 dark:border-zinc-800 text-center">
+            <div class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">50</div>
+            <div class="text-[11px] text-slate-500 dark:text-zinc-400">Butir Soal</div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-zinc-800/70 border border-slate-100 dark:border-zinc-800 text-center">
+            <div class="text-sm sm:text-base font-extrabold text-amber-600 dark:text-amber-400">7</div>
+            <div class="text-[11px] text-slate-500 dark:text-zinc-400">Kategori</div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-zinc-800/70 border border-slate-100 dark:border-zinc-800 text-center">
+            <div class="text-sm sm:text-base font-extrabold text-emerald-600 dark:text-emerald-400">2 Mode</div>
+            <div class="text-[11px] text-slate-500 dark:text-zinc-400">Latihan & Ujian</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pengaturan Mode Pengerjaan -->
+      <div class="p-4 sm:p-5 rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 shadow-sm space-y-4">
+        <div class="flex items-center gap-2 text-sm font-bold text-slate-900 dark:text-white">
+          <i class="fa-solid fa-sliders text-amber-600 dark:text-amber-400"></i>
+          <span>1. Pilih Mode Pengerjaan</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <!-- Mode Latihan -->
+          <button type="button" id="modeCardPractice" onclick="selectMode('practice')" class="p-3.5 rounded-xl border-2 border-amber-500 bg-amber-50/60 dark:bg-amber-950/25 text-left transition-all">
+            <div class="flex items-center justify-between mb-1">
+              <span class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-slate-900 dark:text-white">
+                <i class="fa-solid fa-book-open-reader text-amber-600 dark:text-amber-400"></i>
+                Mode Latihan
+              </span>
+              <i id="modeCheckPractice" class="fa-solid fa-circle-check text-amber-600 dark:text-amber-400 text-sm"></i>
+            </div>
+            <p class="text-[11px] sm:text-xs text-slate-600 dark:text-zinc-400 leading-relaxed">
+              Koreksi instan & pembahasan lengkap langsung muncul setelah memilih opsi.
+            </p>
+          </button>
+
+          <!-- Mode Simulasi Ujian -->
+          <button type="button" id="modeCardExam" onclick="selectMode('exam')" class="p-3.5 rounded-xl border-2 border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/50 text-left transition-all">
+            <div class="flex items-center justify-between mb-1">
+              <span class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-slate-900 dark:text-white">
+                <i class="fa-solid fa-stopwatch text-red-600 dark:text-red-400"></i>
+                Simulasi Ujian
+              </span>
+              <i id="modeCheckExam" class="fa-regular fa-circle text-slate-400 dark:text-zinc-600 text-sm"></i>
+            </div>
+            <p class="text-[11px] sm:text-xs text-slate-600 dark:text-zinc-400 leading-relaxed">
+              Koreksi di akhir setelah dikumpulkan. Mendukung timer 60 menit.
+            </p>
+          </button>
+        </div>
+
+        <!-- Opsi Timer 60 Menit (Muncul saat Simulasi Ujian dipilih) -->
+        <div id="examTimerOptionRow" class="hidden p-3 rounded-xl bg-slate-50 dark:bg-zinc-800/70 border border-slate-200/70 dark:border-zinc-700/70 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-lg bg-red-100 dark:bg-red-950/60 text-red-600 dark:text-red-400 flex items-center justify-center shrink-0">
+              <i class="fa-solid fa-hourglass-half text-xs"></i>
+            </span>
+            <div>
+              <div class="text-xs font-bold text-slate-800 dark:text-zinc-100">Timer Hitung Mundur 60 Menit</div>
+              <div class="text-[11px] text-slate-500 dark:text-zinc-400">Otomatis kumpulkan jawaban saat waktu habis</div>
+            </div>
+          </div>
+          <label class="relative inline-flex items-center cursor-pointer shrink-0">
+            <input type="checkbox" id="toggleExamTimer" class="sr-only peer" checked />
+            <div class="w-10 h-5 bg-slate-300 peer-focus:outline-none rounded-full peer dark:bg-zinc-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-red-600"></div>
+          </label>
+        </div>
+
+        <!-- Pilih Kategori Materi -->
+        <div class="pt-1 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 text-sm font-bold text-slate-900 dark:text-white">
+              <i class="fa-solid fa-layer-group text-amber-600 dark:text-amber-400"></i>
+              <span>2. Pilih Kategori Hafalan</span>
+            </div>
+            <span id="selectedCategoryCountBadge" class="text-[11px] font-semibold px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-zinc-800 text-slate-600 dark:text-zinc-300">
+              50 Soal
+            </span>
+          </div>
+
+          <div id="categorySelectorGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <!-- Diisi otomatis via JS -->
+          </div>
+        </div>
+
+        <!-- Baris Aksi Mulai (Ergonomis & Kompak, bukan tombol penuh raksasa) -->
+        <div class="pt-2 border-t border-slate-100 dark:border-zinc-800 flex flex-wrap items-center justify-between gap-2">
+          <div class="text-[11px] text-slate-500 dark:text-zinc-400 flex items-center gap-1.5">
+            <i class="fa-solid fa-shuffle text-amber-600 dark:text-amber-400"></i>
+            <span>Opsi A–D otomatis diacak</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="openHistoryList()" class="px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-slate-700 dark:text-zinc-200 inline-flex items-center gap-1.5 transition-colors">
+              <i class="fa-solid fa-chart-pie"></i>
+              <span>Riwayat</span>
+            </button>
+            <button type="button" onclick="startNewQuiz()" class="px-4 py-2 text-xs sm:text-sm font-bold rounded-xl bg-gradient-to-r from-red-600 to-amber-600 hover:from-red-700 hover:to-amber-700 text-white shadow-sm inline-flex items-center gap-1.5 transition-all active:scale-[0.98]">
+              <i class="fa-solid fa-play"></i>
+              <span>Mulai Kuis</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: PENGERJAAN KUIS ==================== -->
+    <section id="viewQuiz" class="hidden space-y-3.5">
+      <!-- Info Bar Atas Soal -->
+      <div class="p-3 rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 shadow-sm space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <span id="quizNumberBadge" class="px-2.5 py-1 rounded-lg bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 text-xs font-extrabold tabular-nums">
+              Soal 1 / 50
+            </span>
+            <span id="quizModePill" class="px-2 py-1 rounded-lg bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 border border-amber-200/70 dark:border-amber-800/50 text-[11px] font-semibold">
+              Mode Latihan
+            </span>
+          </div>
+
+          <!-- Tombol Ragu-ragu & Tombol Selesai Kompak -->
+          <div class="flex items-center gap-1.5">
+            <button type="button" id="btnToggleFlag" onclick="toggleCurrentFlag()" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-slate-600 dark:text-zinc-300 inline-flex items-center gap-1.5 transition-colors">
+              <i id="flagIcon" class="fa-regular fa-flag"></i>
+              <span class="hidden xs:inline sm:inline">Ragu</span>
+            </button>
+            <button type="button" onclick="openSubmitModal()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white inline-flex items-center gap-1.5 shadow-sm transition-colors">
+              <i class="fa-solid fa-paper-plane"></i>
+              <span>Selesai</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Progress Bar Terjawab -->
+        <div class="space-y-1">
+          <div class="flex items-center justify-between text-[11px] text-slate-500 dark:text-zinc-400">
+            <span id="quizAnsweredSummary">Terjawab: 0 dari 50</span>
+            <span id="quizFlaggedSummary" class="text-amber-600 dark:text-amber-400 font-medium">Ragu-ragu: 0</span>
+          </div>
+          <div class="w-full h-1.5 bg-slate-100 dark:bg-zinc-800 rounded-full overflow-hidden">
+            <div id="quizProgressBar" class="h-full bg-gradient-to-r from-red-600 to-amber-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kartu Soal Utama -->
+      <div class="p-4 sm:p-5 rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 shadow-sm space-y-4">
+        <!-- Badge Kategori Materi -->
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <span id="quizCategoryBadge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-zinc-300">
+            <i class="fa-solid fa-tag text-amber-600 dark:text-amber-400 text-[10px]"></i>
+            <span>Kategori</span>
+          </span>
+          <span id="quizOriginalNumBadge" class="text-[11px] text-slate-400 dark:text-zinc-500 font-medium">
+            Kisi-kisi #1
+          </span>
+        </div>
+
+        <!-- Teks Pertanyaan -->
+        <h2 id="quizQuestionText" class="text-sm sm:text-base font-bold text-slate-900 dark:text-white leading-relaxed">
+          Memuat pertanyaan...
+        </h2>
+
+        <!-- Daftar Opsi Jawaban A, B, C, D -->
+        <div id="quizOptionsContainer" class="space-y-2.5">
+          <!-- Diisi via JS -->
+        </div>
+
+        <!-- Kotak Pembahasan Lengkap (Muncul di Mode Latihan setelah menjawab) -->
+        <div id="practiceExplanationBox" class="hidden p-3.5 sm:p-4 rounded-xl bg-amber-50/80 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 space-y-2">
+          <div class="flex items-center gap-2 text-xs font-bold text-amber-800 dark:text-amber-300">
+            <i class="fa-solid fa-lightbulb"></i>
+            <span>Pembahasan Lengkap</span>
+          </div>
+          <p id="practiceExplanationText" class="text-xs sm:text-sm text-slate-700 dark:text-zinc-200 leading-relaxed"></p>
+        </div>
+      </div>
+
+      <!-- Navigasi Bawah Ergonomis (Sejajar 1 Baris Kompak) -->
+      <div class="p-2.5 rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 shadow-sm flex items-center justify-between gap-2">
+        <button type="button" id="btnPrevQuestion" onclick="navigateQuestion(-1)" class="px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-xl bg-slate-100 hover:bg-slate-200 disabled:opacity-40 disabled:pointer-events-none dark:bg-zinc-800 dark:hover:bg-zinc-700 text-slate-700 dark:text-zinc-200 inline-flex items-center gap-1.5 transition-colors">
+          <i class="fa-solid fa-chevron-left text-xs"></i>
+          <span>Prev</span>
+        </button>
+
+        <button type="button" onclick="openQuestionMapModal('quiz')" class="px-3.5 py-2 text-xs sm:text-sm font-bold rounded-xl bg-amber-50 hover:bg-amber-100 dark:bg-amber-950/50 dark:hover:bg-amber-900/50 text-amber-800 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/60 inline-flex items-center gap-1.5 transition-colors">
+          <i class="fa-solid fa-grip text-xs"></i>
+          <span id="btnMapLabel">Peta Soal (1/50)</span>
+        </button>
+
+        <button type="button" id="btnNextQuestion" onclick="navigateQuestion(1)" class="px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-xl bg-zinc-900 hover:bg-zinc-800 dark:bg-zinc-100 dark:hover:bg-white text-white dark:text-zinc-900 inline-flex items-center gap-1.5 transition-colors">
+          <span>Next</span>
+          <i class="fa-solid fa-chevron-right text-xs"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: DAFTAR RIWAYAT UJIAN ==================== -->
+    <section id="viewHistoryList" class="hidden space-y-4">
+      <div class="p-4 rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 shadow-sm flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">Riwayat Latihan & Ujian</h2>
+          <p class="text-xs text-slate-500 dark:text-zinc-400">Pilih riwayat untuk meninjau soal bertahap 1 soal per layar.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" id="btnClearAllHistory" onclick="confirmClearAllHistory()" class="hidden px-3 py-1.5 text-xs font-semibold rounded-xl bg-red-50 hover:bg-red-100 dark:bg-red-950/40 dark:hover:bg-red-900/40 text-red-600 dark:text-red-400 inline-flex items-center gap-1.5 transition-colors">
+            <i class="fa-solid fa-trash-can"></i>
+            <span>Hapus Semua</span>
+          </button>
+          <button type="button" onclick="showView('home')" class="px-3.5 py-1.5 text-xs font-semibold rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-slate-700 dark:text-zinc-200 inline-flex items-center gap-1.5 transition-colors">
+            <i class="fa-solid fa-house"></i>
+            <span>Beranda</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="historyListContainer" class="space-y-3">
+        <!-- Diisi via JS -->
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: DETAIL REVIEW RIWAYAT (1 SOAL PER LAYAR) ==================== -->
+    <section id="viewReview" class="hidden space-y-3.5">
+      <!-- Ringkasan Skor & Analisis Kategori (Collapsible / Toggleable) -->
+      <div class="p-4 rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 shadow-sm space-y-3">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span id="reviewModeBadge" class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300">
+                Mode Latihan
+              </span>
+              <span id="reviewDateText" class="text-[11px] text-slate-500 dark:text-zinc-400">
+                -
+              </span>
+            </div>
+            <div class="mt-1.5 flex items-baseline gap-2">
+              <span id="reviewScoreBig" class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tabular-nums">0</span>
+              <span class="text-xs font-semibold text-slate-500 dark:text-zinc-400">Poin Skor Akhir</span>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-1.5">
+            <button type="button" onclick="toggleCategoryBreakdown()" class="px-3 py-1.5 text-xs font-semibold rounded-xl bg-amber-50 hover:bg-amber-100 dark:bg-amber-950/50 dark:hover:bg-amber-900/50 text-amber-800 dark:text-amber-300 border border-amber-200/70 dark:border-amber-800/50 inline-flex items-center gap-1.5 transition-colors">
+              <i class="fa-solid fa-chart-bar"></i>
+              <span>Analisis</span>
+            </button>
+            <button type="button" onclick="openHistoryList()" class="px-3 py-1.5 text-xs font-semibold rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-slate-700 dark:text-zinc-200 inline-flex items-center gap-1.5 transition-colors">
+              <i class="fa-solid fa-list"></i>
+              <span>Daftar</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Ringkasan Angka: Benar, Salah, Ragu-ragu, Dilewati -->
+        <div class="grid grid-cols-4 gap-1.5 text-center">
+          <div class="p-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200/60 dark:border-emerald-800/40">
+            <div id="revStatCorrect" class="text-xs sm:text-sm font-extrabold text-emerald-700 dark:text-emerald-400">0</div>
+            <div class="text-[10px] text-emerald-600/90 dark:text-emerald-300/80">Benar</div>
+          </div>
+          <div class="p-2 rounded-xl bg-red-50 dark:bg-red-950/30 border border-red-200/60 dark:border-red-800/40">
+            <div id="revStatWrong" class="text-xs sm:text-sm font-extrabold text-red-700 dark:text-red-400">0</div>
+            <div class="text-[10px] text-red-600/90 dark:text-red-300/80">Salah</div>
+          </div>
+          <div class="p-2 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200/60 dark:border-amber-800/40">
+            <div id="revStatFlagged" class="text-xs sm:text-sm font-extrabold text-amber-700 dark:text-amber-400">0</div>
+            <div class="text-[10px] text-amber-600/90 dark:text-amber-300/80">Ragu</div>
+          </div>
+          <div class="p-2 rounded-xl bg-slate-100 dark:bg-zinc-800 border border-slate-200/60 dark:border-zinc-700/60">
+            <div id="revStatSkipped" class="text-xs sm:text-sm font-extrabold text-slate-700 dark:text-zinc-300">0</div>
+            <div class="text-[10px] text-slate-500 dark:text-zinc-400">Lewat</div>
+          </div>
+        </div>
+
+        <!-- Panel Rincian Pemahaman per Kategori (Toggleable) -->
+        <div id="categoryBreakdownPanel" class="hidden pt-3 border-t border-slate-100 dark:border-zinc-800 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-800 dark:text-zinc-200">
+              <i class="fa-solid fa-graduation-cap text-amber-600 dark:text-amber-400 mr-1"></i>
+              Penguasaan Materi per Kategori
+            </span>
+            <span class="text-[10px] text-slate-500 dark:text-zinc-400">Fokus hafalan bagian terendah</span>
+          </div>
+          <div id="categoryBreakdownList" class="space-y-2">
+            <!-- Diisi via JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Filter Cepat Horizontal Scrollable (Semua, Salah, Ragu-ragu, Benar, Dilewati) -->
+      <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5" id="reviewFilterBar">
+        <!-- Diisi via JS -->
+      </div>
+
+      <!-- Kartu Soal Review (1 Soal Per Layar) -->
+      <div id="reviewQuestionCard" class="p-4 sm:p-5 rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 shadow-sm space-y-4">
+        <!-- Header Soal Review -->
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <span id="revQNumBadge" class="px-2.5 py-1 rounded-lg bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 text-xs font-extrabold">
+              Soal #1
+            </span>
+            <span id="revQStatusPill" class="px-2.5 py-1 rounded-lg text-[11px] font-bold">
+              Benar
+            </span>
+            <span id="revQFlagBadge" class="hidden px-2 py-1 rounded-lg bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 text-[11px] font-semibold inline-flex items-center gap-1">
+              <i class="fa-solid fa-flag text-[10px]"></i> Ditandai Ragu
+            </span>
+          </div>
+          <span id="revQCategoryBadge" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-zinc-300">
+            <i class="fa-solid fa-tag text-amber-600 dark:text-amber-400 text-[10px]"></i>
+            <span>Kategori</span>
+          </span>
+        </div>
+
+        <!-- Teks Soal -->
+        <h3 id="revQText" class="text-sm sm:text-base font-bold text-slate-900 dark:text-white leading-relaxed">
+          -
+        </h3>
+
+        <!-- Opsi Jawaban dalam urutan asli saat ujian tersebut -->
+        <div id="revOptionsContainer" class="space-y-2.5">
+          <!-- Diisi via JS -->
+        </div>
+
+        <!-- Pembahasan Menyeluruh -->
+        <div class="p-3.5 sm:p-4 rounded-xl bg-slate-50 dark:bg-zinc-800/80 border border-slate-200/80 dark:border-zinc-700/80 space-y-2">
+          <div class="flex items-center gap-2 text-xs font-bold text-amber-700 dark:text-amber-400">
+            <i class="fa-solid fa-book-open"></i>
+            <span>Pembahasan Menyeluruh</span>
+          </div>
+          <p id="revExplanationText" class="text-xs sm:text-sm text-slate-700 dark:text-zinc-200 leading-relaxed"></p>
+        </div>
+      </div>
+
+      <!-- Empty Filter State -->
+      <div id="reviewEmptyFilterBox" class="hidden p-8 rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 text-center space-y-2">
+        <i class="fa-solid fa-filter-circle-xmark text-2xl text-slate-400 dark:text-zinc-500"></i>
+        <p class="text-sm font-bold text-slate-700 dark:text-zinc-200">Tidak ada soal pada filter ini</p>
+        <p class="text-xs text-slate-500 dark:text-zinc-400">Pilih tab filter lain di atas untuk melihat soal.</p>
+      </div>
+
+      <!-- Navigasi Bawah Review Bertahap -->
+      <div class="p-2.5 rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 shadow-sm flex items-center justify-between gap-2">
+        <button type="button" id="btnRevPrev" onclick="navigateReview(-1)" class="px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-xl bg-slate-100 hover:bg-slate-200 disabled:opacity-40 disabled:pointer-events-none dark:bg-zinc-800 dark:hover:bg-zinc-700 text-slate-700 dark:text-zinc-200 inline-flex items-center gap-1.5 transition-colors">
+          <i class="fa-solid fa-chevron-left text-xs"></i>
+          <span>Prev</span>
+        </button>
+
+        <button type="button" onclick="openQuestionMapModal('review')" class="px-3.5 py-2 text-xs sm:text-sm font-bold rounded-xl bg-amber-50 hover:bg-amber-100 dark:bg-amber-950/50 dark:hover:bg-amber-900/50 text-amber-800 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/60 inline-flex items-center gap-1.5 transition-colors">
+          <i class="fa-solid fa-grip text-xs"></i>
+          <span id="btnRevMapLabel">Peta Nomor (1/50)</span>
+        </button>
+
+        <button type="button" id="btnRevNext" onclick="navigateReview(1)" class="px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-xl bg-zinc-900 hover:bg-zinc-800 disabled:opacity-40 disabled:pointer-events-none dark:bg-zinc-100 dark:hover:bg-white text-white dark:text-zinc-900 inline-flex items-center gap-1.5 transition-colors">
+          <span>Next</span>
+          <i class="fa-solid fa-chevron-right text-xs"></i>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== MODAL PETA NOMOR SOAL (QUIZ & REVIEW) ==================== -->
+  <div id="questionMapModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-2 sm:p-4">
+    <div class="w-full max-w-lg rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 shadow-xl overflow-hidden flex flex-col max-h-[85vh]">
+      <div class="p-3.5 sm:p-4 border-b border-slate-100 dark:border-zinc-800 flex items-center justify-between">
+        <div>
+          <h3 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">Peta Navigasi Soal</h3>
+          <p id="mapSubtitle" class="text-[11px] text-slate-500 dark:text-zinc-400">Ketuk nomor untuk melompat langsung</p>
+        </div>
+        <button type="button" onclick="closeQuestionMapModal()" class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-slate-600 dark:text-zinc-300 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Legenda Warna -->
+      <div id="mapLegend" class="px-4 py-2 bg-slate-50 dark:bg-zinc-800/60 border-b border-slate-100 dark:border-zinc-800 flex flex-wrap items-center gap-3 text-[11px] text-slate-600 dark:text-zinc-300">
+        <!-- Diisi dinamis sesuai mode quiz / review -->
+      </div>
+
+      <!-- Grid Nomor -->
+      <div class="p-3.5 sm:p-4 overflow-y-auto">
+        <div id="questionMapGrid" class="grid grid-cols-5 sm:grid-cols-10 gap-2">
+          <!-- Diisi via JS -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL KONFIRMASI (SUBMIT / KELUAR / HAPUS) ==================== -->
+  <div id="confirmModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-3">
+    <div class="w-full max-w-sm rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 shadow-xl p-4 sm:p-5 space-y-4">
+      <div class="flex items-start gap-3">
+        <span id="confirmModalIconWrap" class="w-9 h-9 rounded-xl bg-amber-100 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
+          <i id="confirmModalIcon" class="fa-solid fa-circle-question"></i>
+        </span>
+        <div class="space-y-1">
+          <h3 id="confirmModalTitle" class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">Konfirmasi</h3>
+          <p id="confirmModalMessage" class="text-xs sm:text-sm text-slate-600 dark:text-zinc-300 leading-relaxed"></p>
+        </div>
+      </div>
+      <div class="flex items-center justify-end gap-2 pt-1">
+        <button type="button" onclick="closeConfirmModal()" class="px-3.5 py-2 text-xs font-semibold rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-slate-700 dark:text-zinc-200 transition-colors">
+          Batal
+        </button>
+        <button type="button" id="confirmModalActionBtn" class="px-4 py-2 text-xs font-bold rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition-colors">
+          Ya, Lanjutkan
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toastBox" class="hidden fixed bottom-16 left-1/2 -translate-x-1/2 z-50 px-3.5 py-2 rounded-xl bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 text-xs font-semibold shadow-lg flex items-center gap-2 pointer-events-none">
+    <i id="toastIcon" class="fa-solid fa-circle-info text-amber-400 dark:text-amber-600"></i>
+    <span id="toastText">Notifikasi</span>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. SAFE STORAGE WRAPPER (Fallback ke memori jika localStorage diblokir)
+    // =========================================================================
+    const memoryStorage = {};
+    const SafeStorage = {
+      getItem(key) {
+        try {
+          return window.localStorage.getItem(key);
+        } catch (e) {
+          return Object.prototype.hasOwnProperty.call(memoryStorage, key) ? memoryStorage[key] : null;
+        }
+      },
+      setItem(key, value) {
+        try {
+          window.localStorage.setItem(key, value);
+        } catch (e) {
+          memoryStorage[key] = String(value);
+        }
+      },
+      removeItem(key) {
+        try {
+          window.localStorage.removeItem(key);
+        } catch (e) {
+          delete memoryStorage[key];
+        }
+      }
+    };
+
+    const STORAGE_KEYS = {
+      THEME: 'minang_sas_theme_v1',
+      ACTIVE_SESSION: 'minang_sas_active_session_v1',
+      HISTORY: 'minang_sas_history_v1'
+    };
+
+    // =========================================================================
+    // 2. BANK 50 SOAL KEMINANGKABAUAN LENGKAP + PEMBAHASAN
+    // =========================================================================
+    const CATEGORIES = [
+      'Marawa & Kepemimpinan Adat',
+      'Pelaminan & Pakaian Adat',
+      'Rumah Gadang & Rangkiang',
+      'Songket & Ukiran Minangkabau',
+      'Filosofi & Tata Krama (Tau di Nan Ampek)',
+      'Kuliner & Tradisi Makan',
+      'Sastra Lisan & Pasambahan'
+    ];
+
+    const QUESTION_BANK = [
+      {
+        id: 1,
+        category: 'Marawa & Kepemimpinan Adat',
+        question: 'Dalam kegiatan adat di Minangkabau, apa fungsi utama pemasangan Marawa di suatu wilayah nagari?',
+        correct: 'Lambang kebesaran dan identitas wilayah adat Minangkabau',
+        distractors: [
+          'Penanda batas wilayah kekuasaan kerajaan kolonial',
+          'Hiasan wajib pada acara hiburan rakyat modern',
+          'Simbol status ekonomi keluarga penyelenggara pesta'
+        ],
+        explanation: 'Marawa adalah bendera kebesaran adat Minangkabau yang dipasang pada perhelatan adat (alek nagari, batagak panghulu, dll.) sebagai lambang kebesaran, marwah, dan identitas wilayah adat Minangkabau.'
+      },
+      {
+        id: 2,
+        category: 'Marawa & Kepemimpinan Adat',
+        question: 'Bagaimana urutan susunan warna Marawa yang benar dari bagian pangkal (dekat tiang) menuju bagian luar saat dipasang pada kegiatan adat tingkat nagari?',
+        correct: 'Hitam, merah, kuning',
+        distractors: [
+          'Kuning, hitam, merah',
+          'Merah, kuning, hitam',
+          'Hitam, kuning, merah'
+        ],
+        explanation: 'Susunan warna Marawa dari bagian dalam (dekat tiang) ke arah luar adalah Hitam – Merah – Kuning. Hitam berada di pangkal sebagai simbol keteguhan adat Penghulu, diikuti Merah (Cadiak Pandai) dan Kuning (Alim Ulama).'
+      },
+      {
+        id: 3,
+        category: 'Marawa & Kepemimpinan Adat',
+        question: 'Dalam filosofi kepemimpinan adat Minangkabau, warna merah pada Marawa melambangkan sifat apa?',
+        correct: 'Keberanian dan kecerdasan yang dinamis',
+        distractors: [
+          'Keteguhan pendirian dan tahan tempa',
+          'Keagungan hukum syarak dan kesucian',
+          'Kemakmuran hasil bumi dan kesuburan'
+        ],
+        explanation: 'Warna merah pada Marawa melambangkan keberanian, ketangguhan, dan kecerdasan dinamis yang dimiliki oleh golongan Cadiak Pandai (kaum intelektual) dalam menghadapi perubahan zaman.'
+      },
+      {
+        id: 4,
+        category: 'Marawa & Kepemimpinan Adat',
+        question: 'Pasangan yang tepat antara tiga warna Marawa dengan unsur kepemimpinan Tigo Tungku Sajarangan di Minangkabau adalah...',
+        correct: 'Hitam: Penghulu, Merah: Cadiak Pandai, Kuning: Alim Ulama',
+        distractors: [
+          'Hitam: Alim Ulama, Merah: Penghulu, Kuning: Cadiak Pandai',
+          'Hitam: Cadiak Pandai, Merah: Alim Ulama, Kuning: Penghulu',
+          'Hitam: Penghulu, Merah: Alim Ulama, Kuning: Cadiak Pandai'
+        ],
+        explanation: 'Dalam Tigo Tungku Sajarangan: Hitam melambangkan Penghulu (tahan tapo/teguh dalam adat), Merah melambangkan Cadiak Pandai (berani dan berilmu), sedangkan Kuning melambangkan Alim Ulama (keagungan syarak dan agama).'
+      },
+      {
+        id: 5,
+        category: 'Pelaminan & Pakaian Adat',
+        question: 'Kisah sastra klasik Minangkabau (kaba) yang sering dikaitkan dengan sejarah asal-usul keindahan pelaminan Minangkabau adalah...',
+        correct: 'Kaba Cindua Mato',
+        distractors: [
+          'Kaba Malin Kundang',
+          'Kaba Sabai Nan Aluih',
+          'Kaba Anggun Nan Tongga'
+        ],
+        explanation: 'Kaba Cindua Mato menceritakan kebesaran Kerajaan Pagaruyung dan peristiwa perkawinan Bundo Kanduang / Dang Tuanku yang menjadi rujukan tradisi kemegahan pelaminan adat Minangkabau.'
+      },
+      {
+        id: 6,
+        category: 'Pelaminan & Pakaian Adat',
+        question: 'Perangkat pelaminan Minangkabau berupa kain hias berjahit benang emas yang berfungsi sebagai penutup dinding bagian belakang pelaminan disebut...',
+        correct: 'Tabia',
+        distractors: [
+          'Tirai',
+          'Lidah-lidah',
+          'Banta gadang'
+        ],
+        explanation: 'Tabia adalah kain hias beraneka warna (merah, kuning, hitam) bersulam benang emas yang dipasang menutupi dinding bagian belakang pelaminan sebagai latar utama.'
+      },
+      {
+        id: 7,
+        category: 'Rumah Gadang & Rangkiang',
+        question: 'Bagaimana konstruksi bagian bawah tiang Rumah Gadang dirancang agar bangunan tetap kokoh saat terjadi gempa bumi?',
+        correct: 'Tiang berdiri di atas batu sandi tanpa ditanam ke dalam tanah',
+        distractors: [
+          'Tiang ditanam sedalam tiga meter dengan cor beton bertulang',
+          'Tiang diikat kaku menggunakan pasak besi ke pondasi batu',
+          'Tiang utama dibuat melengkung menembus lapisan tanah liat'
+        ],
+        explanation: 'Tiang Rumah Gadang tidak ditanam ke tanah, melainkan ditumpangkan di atas batu datar yang disebut batu sandi. Konstruksi sendi fleksibel ini membuat bangunan mampu bergoyang mengikuti getaran gempa tanpa patah atau roboh.'
+      },
+      {
+        id: 8,
+        category: 'Rumah Gadang & Rangkiang',
+        question: 'Apa fungsi utama didirikannya bangunan Rangkiang di halaman depan Rumah Gadang?',
+        correct: 'Tempat penyimpanan padi hasil panen milik kaum',
+        distractors: [
+          'Tempat menerima tamu kehormatan dari luar nagari',
+          'Balai musyawarah para penghulu dan alim ulama',
+          'Tempat menyimpan alat musik tradisional dan senjata pusaka'
+        ],
+        explanation: 'Rangkiang berfungsi sebagai lumbung penyimpanan padi hasil panen kaum yang mencerminkan ketahanan pangan dan kemakmuran keluarga besar di Rumah Gadang.'
+      },
+      {
+        id: 9,
+        category: 'Rumah Gadang & Rangkiang',
+        question: 'Jenis Rangkiang yang secara khusus difungsikan untuk menyimpan padi yang akan dijadikan benih pada musim tanam berikutnya adalah...',
+        correct: 'Rangkiang Kaciak',
+        distractors: [
+          'Rangkiang Sitinjau Lauik',
+          'Rangkiang Sibayau-bayau',
+          'Rangkiang Sitangka Lapa'
+        ],
+        explanation: 'Rangkiang Kaciak menyimpan padi abuan/benih untuk musim tanam berikutnya; Sitinjau Lauik untuk adat/tamu; Sibayau-bayau untuk makan sehari-hari; Sitangka Lapa untuk masa paceklik/bantuan sosial.'
+      },
+      {
+        id: 10,
+        category: 'Pelaminan & Pakaian Adat',
+        question: 'Penutup kepala yang dikenakan oleh seorang Penghulu sebagai bagian dari pakaian kebesaran adat Minangkabau disebut...',
+        correct: 'Deta atau saluak',
+        distractors: [
+          'Tikuluak tanduak',
+          'Kupiah balango',
+          'Tengkuluk kompong'
+        ],
+        explanation: 'Deta (atau saluak) adalah penutup kepala khas Penghulu yang memiliki kerutan-kerutan melambangkan keluasan akal budi dan aturan adat yang berjenjang. Tikuluak tanduak dikenakan oleh Bundo Kanduang.'
+      },
+      {
+        id: 11,
+        category: 'Pelaminan & Pakaian Adat',
+        question: 'Baju Kurung Basiba yang dikenakan perempuan Minangkabau memiliki potongan longgar dengan tambahan kain di sisi badan (siba). Apa makna simbolis dari busana tersebut?',
+        correct: 'Melambangkan kelapangan budi dan penjagaan kehormatan diri',
+        distractors: [
+          'Melambangkan status kebangsawanan dan kekayaan harta',
+          'Menunjukkan kesiapan perempuan dalam bekerja di sawah',
+          'Menandakan asal daerah kelarasan Koto Piliang semata'
+        ],
+        explanation: 'Potongan longgar Baju Kurung Basiba menutup aurat sesuai syarak dan melambangkan kepribadian perempuan Minangkabau yang lapang dada, santun, serta menjaga martabat diri.'
+      },
+      {
+        id: 12,
+        category: 'Songket & Ukiran Minangkabau',
+        question: 'Ragam hias pada kain songket Minangkabau banyak mengambil bentuk tumbuhan, hewan, dan benda alam. Hal ini selaras dengan falsafah adat Minangkabau yang berbunyi...',
+        correct: 'Alam takambang jadi guru',
+        distractors: [
+          'Adat basandi syarak, syarak basandi Kitabullah',
+          'Dima bumi dipijak, di sinan langik dijunjuang',
+          'Sakali aia gadang, sakali tapian barubah'
+        ],
+        explanation: "Falsafah 'Alam takambang jadi guru' menjadikan fenomena, bentuk tumbuhan, dan perilaku hewan di alam sebagai sumber inspirasi motif seni sekaligus pedoman nilai kehidupan."
+      },
+      {
+        id: 13,
+        category: 'Songket & Ukiran Minangkabau',
+        question: 'Dua nagari di Sumatera Barat yang sejak lama terkenal sebagai pusat kerajinan tenun songket tradisional berkualitas tinggi adalah...',
+        correct: 'Pandai Sikek dan Silungkang',
+        distractors: [
+          'Bukittinggi dan Payakumbuh',
+          'Pariaman dan Painan',
+          'Solok dan Batusangkar'
+        ],
+        explanation: 'Nagari Pandai Sikek (Kabupaten Tanah Datar) dan Silungkang (Kota Sawahlunto) adalah dua sentra utama tenun songket Minangkabau yang tersohor hingga mancanegara.'
+      },
+      {
+        id: 14,
+        category: 'Songket & Ukiran Minangkabau',
+        question: 'Apa karakteristik visual utama yang membedakan Songket Balapak dengan jenis songket Minangkabau lainnya?',
+        correct: 'Benang emas atau perak menutupi hampir seluruh permukaan kain dasar',
+        distractors: [
+          'Motif geometris kecil tersebar jarang di atas kain polos',
+          'Menggunakan benang katun tanpa campuran benang logam sama sekali',
+          'Memiliki pola garis lurus vertikal tanpa hiasan flora atau fauna'
+        ],
+        explanation: 'Songket Balapak (berasal dari kata lapak/penuh) memiliki ciri hiasan benang emas atau perak yang ditenun rapat hingga menutupi hampir seluruh bidang kain dasarnya.'
+      },
+      {
+        id: 15,
+        category: 'Songket & Ukiran Minangkabau',
+        question: 'Perhatikan ciri visual ragam tenunan berikut: motif bunga atau bintang dari benang emas ditenun tersebar jarang di atas bidang kain berwarna dasar polos sehingga warna kain dasarnya masih dominan terlihat. Jenis ragam tenunan tersebut adalah...',
+        correct: 'Songket Batabua',
+        distractors: [
+          'Songket Balapak',
+          'Kain Bugih',
+          'Kain Tapis'
+        ],
+        explanation: 'Songket Batabua (bertabur) memiliki motif benang emas/perak yang ditenun tersebar berjarak di atas kain polos, sehingga warna kain dasarnya tetap mendominasi tampilan.'
+      },
+      {
+        id: 16,
+        category: 'Songket & Ukiran Minangkabau',
+        question: "Penerapan prinsip 'Alam Takambang Jadi Guru' dalam penciptaan motif ukiran Rumah Gadang tampak pada...",
+        correct: 'Peniruan bentuk tumbuhan menjalar dan perilaku hewan sebagai simbol nasihat hidup',
+        distractors: [
+          'Penggunaan cat warna neon agar ukiran terlihat mencolok dari jauh',
+          'Penggambaran sosok manusia secara realistis pada tiang utama',
+          'Penghapusan seluruh motif flora karena dianggap bertentangan dengan adat'
+        ],
+        explanation: 'Pengukir Minangkabau mengamati sifat tumbuhan (seperti pucuak rabuang, aka cino) dan perilaku hewan (seperti itiak pulang patang) lalu menstilisasinya menjadi ukiran sarat petuah hidup.'
+      },
+      {
+        id: 17,
+        category: 'Songket & Ukiran Minangkabau',
+        question: 'Sebuah motif ukiran Rumah Gadang digambarkan menyerupai tunas bambu muda yang tumbuh tegak meruncing ke atas dengan ruas-ruas berurutan. Nama motif ukiran tersebut adalah...',
+        correct: 'Pucuak Rabuang',
+        distractors: [
+          'Aka Cino',
+          'Kaluak Paku',
+          'Siriah Gadang'
+        ],
+        explanation: 'Motif Pucuak Rabuang mengambil bentuk rebung (tunas bambu muda) yang meruncing ke atas, melambangkan pertumbuhan yang berguna sejak muda hingga tua.'
+      },
+      {
+        id: 18,
+        category: 'Songket & Ukiran Minangkabau',
+        question: "Motif ukiran 'Itiak Pulang Patang' menampilkan rangkaian bentuk lengkung beriringan rapi menuju satu arah. Makna filosofis yang terkandung dalam motif tersebut adalah...",
+        correct: 'Keteraturan, kepatuhan pada aturan, dan kebersamaan dalam masyarakat',
+        distractors: [
+          'Persaingan bebas untuk menjadi pemimpin tertinggi di nagari',
+          'Keberanian merantau seorang diri meninggalkan kampung halaman',
+          'Kekuatan fisik dalam mempertahankan batas tanah ulayat'
+        ],
+        explanation: 'Bebek yang berjalan beriringan rapi saat pulang di petang hari melambangkan keselarasan, ketertiban, kekompakan, serta kepatuhan masyarakat terhadap aturan adat dan pimpinan.'
+      },
+      {
+        id: 19,
+        category: 'Filosofi & Tata Krama (Tau di Nan Ampek)',
+        question: "Apa tujuan utama seseorang mempelajari dan memahami konsep 'Tau di Nan Ampek' dalam kehidupan adat dan syarak di Minangkabau?",
+        correct: 'Agar mampu bersikap, bertindak, dan menempatkan diri secara tepat sesuai aturan adat dan syarak',
+        distractors: [
+          'Agar menguasai ilmu bela diri silat harimau secara sempurna',
+          'Agar dapat memenangkan perdebatan hukum waris di pengadilan',
+          'Agar memperoleh gelar penghulu tanpa melalui musyawarah kaum'
+        ],
+        explanation: 'Tau di Nan Ampek adalah kecerdasan sosial, moral, dan kultural masyarakat Minangkabau agar tahu menempatkan diri, berkata, dan bertindak tepat sesuai situasi, adat, dan syarak.'
+      },
+      {
+        id: 20,
+        category: 'Filosofi & Tata Krama (Tau di Nan Ampek)',
+        question: "Dalam ajaran falsafah Minangkabau, apa makna 'Tau di Nan Ciek' yang menjadi landasan sebelum mengamalkan Tau di Nan Ampek?",
+        correct: 'Meyakini dan mengesakan Tuhan Yang Maha Esa sebagai sumber segala kebenaran',
+        distractors: [
+          'Mengutamakan kepentingan pribadi di atas kepentingan kaum',
+          'Mengakui hanya satu kelarasan adat yang berlaku di Minangkabau',
+          'Menguasai satu jenis keterampilan kerajinan tangan tradisional'
+        ],
+        explanation: 'Tau di Nan Ciek berarti mengenal dan mengesakan Allah SWT (tauhid). Kesadaran ketuhanan ini menjadi fondasi utama bagi manusia dalam mengamalkan seluruh ajaran adat.'
+      },
+      {
+        id: 21,
+        category: 'Filosofi & Tata Krama (Tau di Nan Ampek)',
+        question: 'Konsep pengetahuan adat Minangkabau yang mengajarkan pemahaman tentang pasangan berlawanan serta hukum sebab-akibat yang saling melengkapi di alam disebut...',
+        correct: 'Tau di Nan Duo',
+        distractors: [
+          'Tau di Nan Ampek',
+          'Kato Nan Ampek',
+          'Undang Nan Duo Puluah'
+        ],
+        explanation: 'Tau di Nan Duo mengajarkan kesadaran akan dualitas dan hukum sebab-akibat di alam (siang-malam, baik-buruk, salah-benar, adat-syarak) yang saling berpasangan.'
+      },
+      {
+        id: 22,
+        category: 'Filosofi & Tata Krama (Tau di Nan Ampek)',
+        question: 'Dua sistem kelarasan adat utama yang berkembang di Minangkabau sejak masa Datuk Ketumanggungan dan Datuk Perpatih Nan Sabatang adalah...',
+        correct: 'Lareh Koto Piliang dan Lareh Bodi Caniago',
+        distractors: [
+          'Lareh Luhak Nan Tigo dan Lareh Rantau',
+          'Lareh Nan Panjang dan Lareh Nan Bunta',
+          'Lareh Pagaruyung dan Lareh Pariangan'
+        ],
+        explanation: 'Dua kelarasan (lareh) induk dalam adat Minangkabau adalah Koto Piliang (digagas Datuk Ketumanggungan, bercorak aristokratis/berjenjang) dan Bodi Caniago (digagas Datuk Perpatih Nan Sabatang, bercorak demokratis/setara).'
+      },
+      {
+        id: 23,
+        category: 'Filosofi & Tata Krama (Tau di Nan Ampek)',
+        question: 'Bagian dari penerapan Tau di Nan Ampek yang secara khusus mengatur etika dan tata cara bertutur kata kepada lawan bicara di Minangkabau adalah...',
+        correct: 'Kato Nan Ampek',
+        distractors: [
+          'Jalan Nan Ampek',
+          'Cupak Nan Duo',
+          'Garis Nan Ampek'
+        ],
+        explanation: 'Kato Nan Ampek adalah empat langgam tutur kata berdasarkan kedudukan lawan bicara: Kato Mandaki, Kato Manurun, Kato Mandata, dan Kato Malereang.'
+      },
+      {
+        id: 24,
+        category: 'Filosofi & Tata Krama (Tau di Nan Ampek)',
+        question: 'Ketika berbicara dengan orang yang disegani karena hubungan kekerabatan atau kedudukan adat (seperti ipar, bisan, atau mamak rumah) dengan bahasa yang halus, penuh kiasan, dan tidak langsung menusuk sasaran, ragam kato yang digunakan adalah...',
+        correct: 'Kato Malereang',
+        distractors: [
+          'Kato Mandaki',
+          'Kato Manurun',
+          'Kato Mandata'
+        ],
+        explanation: 'Kato Malereang digunakan kepada orang yang disegani (seperti sumando, ipar, bisan, penghulu) memakai kiasan dan sindiran halus; Kato Mandaki untuk yang lebih tua; Kato Manurun untuk yang lebih muda; Kato Mandata untuk sebaya.'
+      },
+      {
+        id: 25,
+        category: 'Filosofi & Tata Krama (Tau di Nan Ampek)',
+        question: "Dalam pergaulan masyarakat Minangkabau, seseorang yang dijuluki 'indak tau di nan ampek' bermakna bahwa orang tersebut...",
+        correct: 'Tidak memahami tata krama, etika pergaulan, dan aturan adat yang berlaku',
+        distractors: [
+          'Belum menghafal silsilah empat suku induk di nagarinya',
+          'Tidak memiliki empat jenis harta pusaka tinggi kaum',
+          'Belum pernah merantau ke empat penjuru mata angin'
+        ],
+        explanation: "Ungkapan 'indak tau di nan ampek' merupakan kritik sosial bagi orang yang tidak tahu sopan santun, salah menempatkan kata/sikap, dan abai terhadap norma adat."
+      },
+      {
+        id: 26,
+        category: 'Filosofi & Tata Krama (Tau di Nan Ampek)',
+        question: 'Mengapa nilai-nilai luhur yang terkandung dalam Kato Pusako tidak dapat diubah atau diganti meskipun zaman terus berkembang?',
+        correct: 'Karena bersumber dari ajaran syarak (agama) dan hukum alam yang hakiki',
+        distractors: [
+          'Karena ditulis di atas prasasti batu yang disimpan di istana',
+          'Karena dilarang keras oleh peraturan pemerintah daerah setempat',
+          'Karena hanya dipahami oleh kalangan perantau di luar negeri'
+        ],
+        explanation: "Kato Pusako (Adat nan Sabana Adat) bersumber pada ketentuan Allah SWT (syarak) dan sunnatullah/hukum alam yang tetap ('indak lakang dek paneh, indak lapuak dek hujan')."
+      },
+      {
+        id: 27,
+        category: 'Kuliner & Tradisi Makan',
+        question: "Tradisi 'marandang' di tengah masyarakat Minangkabau umumnya dilakukan secara bersama-sama pada momentum kegiatan apa?",
+        correct: 'Menjelang upacara adat besar seperti baralek dan hari raya keagamaan',
+        distractors: [
+          'Saat membuka lahan pertanian baru di lereng gunung',
+          'Setelah selesai melaksanakan sidang sengketa tanah ulayat',
+          'Setiap pagi sebelum anak-anak berangkat menuju surau'
+        ],
+        explanation: 'Tradisi marandang (memasak rendang beramai-ramai dalam kancah besar) dilakukan menjelang perhelatan besar (baralek), menyambut Ramadan/Idulfitri, atau melepas perantau sebagai wujud gotong royong kaum.'
+      },
+      {
+        id: 28,
+        category: 'Kuliner & Tradisi Makan',
+        question: 'Apa hubungan erat antara makanan rendang dengan tradisi merantau masyarakat Minangkabau pada masa lampau?',
+        correct: 'Daya tahannya yang lama menjadikannya bekal perjalanan jauh yang praktis',
+        distractors: [
+          'Harganya yang sangat mahal menjadikannya alat tukar dagang utama',
+          'Proses memasaknya yang cepat hanya membutuhkan waktu sepuluh menit',
+          'Bahan bakunya hanya dapat ditemukan di daerah pelabuhan rantau'
+        ],
+        explanation: 'Proses pemasakan rendang hingga kering membuat kadar airnya sangat rendah, sehingga awet disimpan berminggu-minggu tanpa pengawet dan menjadi bekal ideal bagi perantau Minang zaman dahulu.'
+      },
+      {
+        id: 29,
+        category: 'Kuliner & Tradisi Makan',
+        question: 'Dalam filosofi kuliner Minangkabau, perpaduan empat bahan utama pembuatan rendang (dagiang, karambia, lado, dan pemasak) melambangkan...',
+        correct: 'Keterpaduan unsur masyarakat Minangkabau: niniak mamak, cadiak pandai, alim ulama, dan masyarakat luas',
+        distractors: [
+          'Empat arah mata angin wilayah kekuasaan Kerajaan Pagaruyung',
+          'Empat tingkatan rasa pedas yang wajib dikuasai juru masak',
+          'Empat musim panen padi dalam kalender pertanian tradisional'
+        ],
+        explanation: 'Empat bahan rendang melambangkan kesatuan masyarakat Minangkabau: Dagiang (Niniak Mamak), Karambia (Cadiak Pandai), Lado (Alim Ulama yang tegas mengajarkan syarak), dan Pemasak/bumbu (masyarakat Minangkabau secara keseluruhan).'
+      },
+      {
+        id: 30,
+        category: 'Kuliner & Tradisi Makan',
+        question: 'Perbedaan utama antara rendang dan kalio ditinjau dari tingkat kematangan serta kandungan air/santannya adalah...',
+        correct: 'Kalio masih berkuah santan kental berminyak berwarna cokelat keemasan, sedangkan rendang dimasak lebih lama hingga santan mengering dan berwarna cokelat kehitaman',
+        distractors: [
+          'Kalio dimasak tanpa menggunakan santan kelapa, sedangkan rendang memakai santan murni',
+          'Kalio menggunakan bahan dasar ikan sungai, sedangkan rendang hanya menggunakan daging ayam',
+          'Kalio dimasak dengan cara dikukus dalam bambu, sedangkan rendang dibakar di atas bara'
+        ],
+        explanation: 'Kalio adalah tahap setengah jadi sebelum menjadi rendang: santannya sudah mengental dan berminyak (cokelat keemasan), sedangkan rendang dimasak terus hingga santan mengering sempurna dan bumbu menghitam kecokelatan (dedak).'
+      },
+      {
+        id: 31,
+        category: 'Kuliner & Tradisi Makan',
+        question: 'Makanan tradisional khas Minangkabau yang berbahan dasar kaki sapi (kikil) dengan kuah gulai bersantan kental dan kaya rempah disebut...',
+        correct: 'Gulai tunjang',
+        distractors: [
+          'Dendeng batokok',
+          'Asam padeh',
+          'Cancang daging'
+        ],
+        explanation: 'Gulai tunjang adalah gulai khas Minang yang menggunakan tunjang (bagian kaki sapi/kikil) yang dimasak empuk dalam kuah santan kuning kemerahan berempah.'
+      },
+      {
+        id: 32,
+        category: 'Kuliner & Tradisi Makan',
+        question: 'Tradisi makan bersama masyarakat Minangkabau dengan posisi duduk melingkar dan menyantap hidangan yang disusun di dalam talam besar disebut...',
+        correct: 'Makan bajamba',
+        distractors: [
+          'Makan barapak',
+          'Makan baselo',
+          'Makan balanjuang'
+        ],
+        explanation: 'Makan bajamba adalah tradisi makan bersama dengan duduk melingkar (laki-laki bersila, perempuan bersimpuh) mengelilingi hidangan dalam talam besar, mencerminkan kebersamaan dan kesetaraan tanpa memandang status sosial.'
+      },
+      {
+        id: 33,
+        category: 'Kuliner & Tradisi Makan',
+        question: 'Makanan olahan manis khas Minangkabau yang terbuat dari tepung ketan, santan, dan gula aren dengan tekstur kenyal menyerupai dodol disebut...',
+        correct: 'Galamai',
+        distractors: [
+          'Kipang kacang',
+          'Karak kaliang',
+          'Pinyaram'
+        ],
+        explanation: 'Galamai (terkenal dari Payakumbuh dan Pariaman) adalah penganan manis bertekstur kenyal mirip dodol yang diaduk lama dari tepung beras ketan, santan kelapa, dan gula enau/aren.'
+      },
+      {
+        id: 34,
+        category: 'Kuliner & Tradisi Makan',
+        question: 'Perhatikan ciri jajanan tradisional khas pesisir Minangkabau berikut: berbentuk bola-bola kecil berwarna kuning keemasan, terbuat dari adonan tepung beras, kunyit, dan ikan teri/udang halus, lalu digoreng renyah di luar dan lembut di dalam. Nama jajanan tersebut adalah...',
+        correct: 'Sala lauak',
+        distractors: [
+          'Lapek bugih',
+          'Kue sapik',
+          'Sanjai balado'
+        ],
+        explanation: 'Sala lauak merupakan gorengan khas Pariaman berbentuk bulat kecil berwarna kuning kunyit dengan isian/campuran ikan asin atau udang halus yang gurih.'
+      },
+      {
+        id: 35,
+        category: 'Kuliner & Tradisi Makan',
+        question: "Hidangan tradisional Minangkabau yang dimasak menggunakan ruas bambu muda berlapis daun pisang dan biasa disajikan pada peringatan hari besar Islam seperti Isra Mi'raj adalah...",
+        correct: 'Lamang',
+        distractors: [
+          'Katupek pitalah',
+          'Bubua kampiun',
+          'Dadiah'
+        ],
+        explanation: "Lamang (lemang) terbuat dari beras ketan dan santan yang dimasukkan ke dalam buluh bambu muda berlapis daun pisang lalu dipanggang di dekat bara api; tradisi malamang erat dengan peringatan Isra Mi'raj dan Maulid Nabi."
+      },
+      {
+        id: 36,
+        category: 'Rumah Gadang & Rangkiang',
+        question: 'Salah satu alasan utama Rumah Gadang dibangun dengan konstruksi rumah panggung yang tinggi dari permukaan tanah adalah...',
+        correct: 'Menghindari kelembapan tanah, genangan air, serta serangan binatang buas',
+        distractors: [
+          'Memudahkan penyimpanan kereta kuda di dalam ruang tengah',
+          'Mengikuti gaya arsitektur bangunan pemerintahan kolonial',
+          'Menghemat penggunaan kayu karena tidak memerlukan lantai papan'
+        ],
+        explanation: 'Bentuk rumah panggung melindungi penghuni dari kelembapan tanah, banjir/genangan air, dan gangguan binatang buas, sekaligus kolongnya dapat dimanfaatkan sebagai tempat bertenun atau menyimpan alat pertanian.'
+      },
+      {
+        id: 37,
+        category: 'Rumah Gadang & Rangkiang',
+        question: 'Setelah masyarakat Minangkabau memeluk agama Islam, bagaimana tata krama yang wajib dilakukan tamu sebelum menaiki tangga memasuki Rumah Gadang?',
+        correct: 'Melepaskan alas kaki, membasuh kaki di tempayan, dan mengucapkan salam',
+        distractors: [
+          'Mengetuk tiang utama sebanyak tiga kali lalu langsung masuk ke bilik',
+          'Memakai alas kaki hingga ruang tengah sebagai bentuk penghormatan',
+          'Membunyikan talempong kecil di depan pintu sebelum dipersilakan'
+        ],
+        explanation: 'Adab bertamu ke Rumah Gadang setelah masuknya Islam memadukan kebersihan dan syarak: melepaskan alas kaki, membasuh kaki di batu tapakan/tempayan air di pangkal tangga, serta mengucapkan salam sebelum masuk.'
+      },
+      {
+        id: 38,
+        category: 'Rumah Gadang & Rangkiang',
+        question: 'Ketika bertamu ke Rumah Gadang, di manakah posisi duduk yang semestinya ditempati oleh tamu laki-laki sesuai tata krama adat?',
+        correct: 'Duduk bersila di ruang tengah atau anjung dekat tiang sesuai kedudukannya',
+        distractors: [
+          'Duduk di dalam bilik tidur utama bersama anggota keluarga perempuan',
+          'Duduk di area dapur dekat tungku memasak agar lebih akrab',
+          'Duduk di anak tangga paling bawah sepanjang acara berlangsung'
+        ],
+        explanation: 'Tamu laki-laki duduk bersila secara tertib di ruang lepas (ruang tengah) atau di anjung (bagi penghulu/tamu kehormatan) dengan posisi menyandar pada tiang sesuai kedudukan adatnya.'
+      },
+      {
+        id: 39,
+        category: 'Rumah Gadang & Rangkiang',
+        question: 'Bagian dalam Rumah Gadang yang memanjang berderet dari arah kiri ke kanan dan ditandai oleh deretan tiang melintang disebut...',
+        correct: 'Ruang',
+        distractors: [
+          'Lanjar',
+          'Anjuang',
+          'Bandua'
+        ],
+        explanation: "Pembagian bagian Rumah Gadang dari kiri ke kanan (memanjang) disebut 'ruang' (umumnya berjumlah ganjil seperti 5, 7, atau 9 ruang), sedangkan pembagian dari depan ke belakang disebut 'lanjar'."
+      },
+      {
+        id: 40,
+        category: 'Rumah Gadang & Rangkiang',
+        question: "Pada zaman dahulu, apa fungsi utama 'tingkok' (jendela) yang terdapat di dinding depan Rumah Gadang?",
+        correct: 'Sebagai saluran udara, pencahayaan alami, dan tempat memantau keadaan di halaman luar',
+        distractors: [
+          'Sebagai pintu masuk khusus bagi para penghulu saat upacara adat',
+          'Sebagai tempat menjemur hasil panen padi dan rempah-rempah',
+          'Sebagai ruang penyimpanan senjata pusaka dan perhiasan emas'
+        ],
+        explanation: 'Tingkok (jendela di bagian depan/bandua) berfungsi untuk sirkulasi udara, pencahayaan matahari ke dalam rumah, serta tempat penghuni melihat aktivitas di halaman depan.'
+      },
+      {
+        id: 41,
+        category: 'Rumah Gadang & Rangkiang',
+        question: 'Rumah Gadang Gajah Maharam dikenal sebagai salah satu tipe Rumah Gadang yang megah dan kokoh. Berapa jumlah lanjar (bagian dari depan ke belakang) yang dimiliki Rumah Gadang Gajah Maharam?',
+        correct: 'Empat lanjar',
+        distractors: [
+          'Dua lanjar',
+          'Tiga lanjar',
+          'Enam lanjar'
+        ],
+        explanation: 'Rumah Gadang Gajah Maharam memiliki struktur besar dengan empat lanjar dari depan ke belakang (lanjar bandua, lanjar labuah, lanjar tangah, dan lanjar biliak).'
+      },
+      {
+        id: 42,
+        category: 'Rumah Gadang & Rangkiang',
+        question: 'Ciri khas arsitektur Rumah Gadang yang menganut kelarasan Bodi Caniago sebagai wujud nilai demokrasi dan kesetaraan derajat adalah...',
+        correct: 'Permukaan lantainya rata dari ujung kiri hingga ujung kanan tanpa anjung',
+        distractors: [
+          'Memiliki lantai bertingkat tinggi di sisi kiri dan kanan bangunan',
+          'Atap gonjongnya hanya berjumlah dua buah menghadap ke barat',
+          'Tidak memiliki tiang penyangga di bagian tengah ruangan sama sekali'
+        ],
+        explanation: "Rumah Gadang Bodi Caniago tidak memiliki anjung (lantai yang ditinggikan), sehingga lantainya rata dari ujung ke ujung melambangkan prinsip 'duduak samo randah, tagak samo tinggi'."
+      },
+      {
+        id: 43,
+        category: 'Rumah Gadang & Rangkiang',
+        question: 'Rumah Gadang Rajo Babandiang yang memiliki anjung bertingkat di sisi kiri dan kanannya berasal dari wilayah luhak mana di Minangkabau?',
+        correct: 'Luhak Tanah Datar',
+        distractors: [
+          'Luhak Agam',
+          'Luhak Limo Puluah Koto',
+          'Rantau Pasisia Selatan'
+        ],
+        explanation: 'Rumah Gadang Rajo Babandiang berasal dari Luhak Tanah Datar (pusat kelarasan Koto Piliang) yang memiliki anjung di sisi kiri dan kanan sebagai tempat duduk penghulu sesuai hierarki adat.'
+      },
+      {
+        id: 44,
+        category: 'Rumah Gadang & Rangkiang',
+        question: 'Bagaimana cara masyarakat Minangkabau melaksanakan pembangunan Rumah Gadang sejak penyiapan bahan hingga berdiri tegak?',
+        correct: 'Dilakukan secara gotong royong oleh anggota kaum dengan bantuan kaum lain di nagari',
+        distractors: [
+          'Diserahkan sepenuhnya kepada kontraktor luar dengan sistem upah harian',
+          'Dikerjakan secara rahasia pada malam hari oleh satu orang tukang tuah',
+          'Dibangun menggunakan bahan impor agar lebih cepat selesai dalam seminggu'
+        ],
+        explanation: 'Pembangunan Rumah Gadang adalah kerja komunal yang melibatkan seluruh anggota kaum (saparuik/sasuku) bersama masyarakat nagari melalui tahapan musyawarah, maelo kayu, manarah, hingga batagak tiang.'
+      },
+      {
+        id: 45,
+        category: 'Rumah Gadang & Rangkiang',
+        question: 'Dalam rangkaian tahapan pembangunan Rumah Gadang, peristiwa menarik dan membawa kayu-kayu besar dari hutan menuju lokasi pembangunan secara beramai-ramai disebut...',
+        correct: 'Maelo kayu',
+        distractors: [
+          'Batagak kudo-kudo',
+          'Marandam kayu',
+          'Manarah tiang'
+        ],
+        explanation: 'Maelo kayu adalah tradisi gotong royong menarik batang kayu besar (terutama untuk tiang tuo) dari hutan menuju lokasi pembangunan Rumah Gadang diiringi sorak semangat dan kesenian.'
+      },
+      {
+        id: 46,
+        category: 'Sastra Lisan & Pasambahan',
+        question: 'Dalam pelaksanaan tradisi pasambahan adat Minangkabau, dua pihak utama yang terlibat dalam dialog saling berbalas tutur hormat adalah...',
+        correct: 'Si Pangka dan Si Alek',
+        distractors: [
+          'Dubalang dan Manti',
+          'Bundo Kanduang dan Sumando',
+          'Anak Pisang dan Bako'
+        ],
+        explanation: 'Pasambahan merupakan dialog adat dua arah antara Si Pangka (tuan rumah/penyelenggara perhelatan) dengan Si Alek (pihak tamu undangan) melalui juru bicara masing-masing.'
+      },
+      {
+        id: 47,
+        category: 'Sastra Lisan & Pasambahan',
+        question: 'Ditinjau dari jenis karya sastra daerah, pasambahan diklasifikasikan sebagai bentuk sastra lisan berupa...',
+        correct: 'Prosa liris atau petatah-petitih yang disampaikan secara dialogis',
+        distractors: [
+          'Pantun jenaka empat bait yang dinyanyikan dengan iringan rabab',
+          'Hikayat prosa panjang tentang sejarah pelayaran kerajaan kuno',
+          'Mantra pengobatan tradisional yang dibacakan secara berbisik'
+        ],
+        explanation: 'Pasambahan termasuk sastra lisan Minangkabau berbentuk prosa liris berirama yang sarat petatah-petitih, mamangan, dan kiasan yang disampaikan dalam bentuk dialog adat.'
+      },
+      {
+        id: 48,
+        category: 'Sastra Lisan & Pasambahan',
+        question: 'Ragam bahasa yang digunakan oleh para juru bicara saat menyampaikan pasambahan adat adalah...',
+        correct: 'Bahasa Minangkabau ragam adat yang sarat kiasan dan pepatah-petitih',
+        distractors: [
+          'Bahasa Melayu pasar yang singkat, lugas, dan tanpa kiasan',
+          'Bahasa dialek sehari-hari yang biasa dipakai di kedai kopi',
+          'Bahasa serapan asing agar terdengar modern bagi generasi muda'
+        ],
+        explanation: 'Pasambahan menggunakan bahasa Minangkabau ragam adat (kato pusako/kato malereang) yang halus, puitis, penuh ungkapan simbolis, dan menjunjung tinggi kesantunan.'
+      },
+      {
+        id: 49,
+        category: 'Sastra Lisan & Pasambahan',
+        question: "Dalam perhelatan adat Minangkabau, pihak yang menyampaikan 'pasambahan janang' sebelum hidangan disantap bersama adalah...",
+        correct: 'Janang selaku petugas pelayan dan pengatur hidangan perhelatan',
+        distractors: [
+          'Penghulu pucuk yang memimpin sidang adat di balairung',
+          'Tamu kehormatan yang datang dari nagari tetangga',
+          'Bundo Kanduang yang menyiapkan bumbu masakan di dapur'
+        ],
+        explanation: 'Janang adalah pemuda/petugas yang ditunjuk si pangka untuk mengatur dan menghidangkan makanan kepada tamu, sekaligus menyampaikan pasambahan janang (permohonan izin menyantap hidangan).'
+      },
+      {
+        id: 50,
+        category: 'Sastra Lisan & Pasambahan',
+        question: "Upacara adat Minangkabau yang menjadi tempat dilaksanakannya 'pasambahan tagak gala' adalah...",
+        correct: 'Upacara batagak panghulu (pengangkatan penghulu baru)',
+        distractors: [
+          'Upacara turun mandi bayi ke sungai',
+          'Upacara khatam Al-Qur\'an di surau',
+          'Upacara sunat rasul anak laki-laki'
+        ],
+        explanation: 'Pasambahan tagak gala dilaksanakan pada upacara batagak panghulu (malewakan gala) sebagai prosesi penyampaian dan pengukuhan gelar sako penghulu baru kepada kaum dan masyarakat nagari.'
+      }
+    ];
+
+    // =========================================================================
+    // 3. STATE APLIKASI
+    // =========================================================================
+    let selectedMode = 'practice'; // 'practice' | 'exam'
+    let selectedCategory = 'ALL';  // 'ALL' atau nama kategori
+    let activeSession = null;
+    let timerInterval = null;
+    let confirmCallback = null;
+
+    // State Review Riwayat
+    let currentReviewRecord = null;
+    let currentReviewFilter = 'all'; // 'all' | 'wrong' | 'flagged' | 'correct' | 'skipped'
+    let filteredReviewIndices = [];
+    let currentReviewPos = 0;
+
+    // =========================================================================
+    // 4. INISIALISASI TEMA & HALAMAN AWAL
+    // =========================================================================
+    function initTheme() {
+      const savedTheme = SafeStorage.getItem(STORAGE_KEYS.THEME);
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const isDark = savedTheme ? savedTheme === 'dark' : prefersDark;
+      applyTheme(isDark);
+    }
+
+    function applyTheme(isDark) {
+      const html = document.documentElement;
+      const icon = document.getElementById('themeIcon');
+      if (isDark) {
+        html.classList.add('dark');
+        icon.className = 'fa-solid fa-sun text-xs sm:text-sm';
+      } else {
+        html.classList.remove('dark');
+        icon.className = 'fa-solid fa-moon text-xs sm:text-sm';
+      }
+    }
+
+    function toggleTheme() {
+      const isDark = !document.documentElement.classList.contains('dark');
+      applyTheme(isDark);
+      SafeStorage.setItem(STORAGE_KEYS.THEME, isDark ? 'dark' : 'light');
+    }
+
+    function showToast(message, iconClass = 'fa-circle-info') {
+      const box = document.getElementById('toastBox');
+      const text = document.getElementById('toastText');
+      const icon = document.getElementById('toastIcon');
+      text.textContent = message;
+      icon.className = `fa-solid ${iconClass} text-amber-400 dark:text-amber-600`;
+      box.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        box.classList.add('hidden');
+      }, 2400);
+    }
+
+    // =========================================================================
+    // 5. PENGATURAN BERANDA (MODE & KATEGORI)
+    // =========================================================================
+    function renderCategorySelector() {
+      const container = document.getElementById('categorySelectorGrid');
+      const items = [
+        { key: 'ALL', label: 'Semua Kategori (Lengkap)', count: QUESTION_BANK.length, icon: 'fa-layer-group' },
+        ...CATEGORIES.map(cat => ({
+          key: cat,
+          label: cat,
+          count: QUESTION_BANK.filter(q => q.category === cat).length,
+          icon: 'fa-bookmark'
+        }))
+      ];
+
+      container.innerHTML = items.map(item => {
+        const isSelected = selectedCategory === item.key;
+        const baseCls = isSelected
+          ? 'border-amber-500 bg-amber-50/70 dark:bg-amber-950/30 text-slate-900 dark:text-white'
+          : 'border-slate-200 dark:border-zinc-800 bg-slate-50/50 dark:bg-zinc-900/50 text-slate-700 dark:text-zinc-300 hover:border-slate-300 dark:hover:border-zinc-700';
+        const iconColor = isSelected ? 'text-amber-600 dark:text-amber-400' : 'text-slate-400 dark:text-zinc-500';
+
+        return `
+          <button type="button" onclick="selectCategory('${item.key.replace(/'/g, "\\'")}')"
+            class="p-2.5 rounded-xl border text-left flex items-center justify-between gap-2 transition-all ${baseCls}">
+            <div class="flex items-center gap-2 min-w-0">
+              <i class="fa-solid ${item.icon} text-xs ${iconColor} shrink-0"></i>
+              <span class="text-xs font-semibold truncate">${item.label}</span>
+            </div>
+            <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-white dark:bg-zinc-800 border border-slate-200/70 dark:border-zinc-700 text-slate-600 dark:text-zinc-300 shrink-0">
+              ${item.count}
+            </span>
+          </button>
+        `;
+      }).join('');
+
+      const activeCount = selectedCategory === 'ALL'
+        ? QUESTION_BANK.length
+        : QUESTION_BANK.filter(q => q.category === selectedCategory).length;
+      document.getElementById('selectedCategoryCountBadge').textContent = `${activeCount} Soal`;
+    }
+
+    function selectCategory(catKey) {
+      selectedCategory = catKey;
+      renderCategorySelector();
+    }
+
+    function selectMode(mode) {
+      selectedMode = mode;
+      const cardP = document.getElementById('modeCardPractice');
+      const cardE = document.getElementById('modeCardExam');
+      const chkP = document.getElementById('modeCheckPractice');
+      const chkE = document.getElementById('modeCheckExam');
+      const timerRow = document.getElementById('examTimerOptionRow');
+
+      if (mode === 'practice') {
+        cardP.className = 'p-3.5 rounded-xl border-2 border-amber-500 bg-amber-50/60 dark:bg-amber-950/25 text-left transition-all';
+        chkP.className = 'fa-solid fa-circle-check text-amber-600 dark:text-amber-400 text-sm';
+        cardE.className = 'p-3.5 rounded-xl border-2 border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/50 text-left transition-all';
+        chkE.className = 'fa-regular fa-circle text-slate-400 dark:text-zinc-600 text-sm';
+        timerRow.classList.add('hidden');
+      } else {
+        cardE.className = 'p-3.5 rounded-xl border-2 border-red-500 bg-red-50/50 dark:bg-red-950/25 text-left transition-all';
+        chkE.className = 'fa-solid fa-circle-check text-red-600 dark:text-red-400 text-sm';
+        cardP.className = 'p-3.5 rounded-xl border-2 border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/50 text-left transition-all';
+        chkP.className = 'fa-regular fa-circle text-slate-400 dark:text-zinc-600 text-sm';
+        timerRow.classList.remove('hidden');
+      }
+    }
+
+    function checkSavedSessionBanner() {
+      const raw = SafeStorage.getItem(STORAGE_KEYS.ACTIVE_SESSION);
+      const card = document.getElementById('resumeSessionCard');
+      if (!raw) {
+        card.classList.add('hidden');
+        return;
+      }
+      try {
+        const sess = JSON.parse(raw);
+        if (sess && Array.isArray(sess.items) && sess.items.length > 0) {
+          const answered = sess.items.filter(it => it.selectedIndex !== null).length;
+          const modeLabel = sess.mode === 'exam' ? 'Simulasi Ujian' : 'Mode Latihan';
+          document.getElementById('resumeSessionInfo').textContent =
+            `${modeLabel} (${sess.categoryLabel}) • Terjawab ${answered}/${sess.items.length} soal`;
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      } catch (e) {
+        card.classList.add('hidden');
+      }
+    }
+
+    function discardActiveSession() {
+      SafeStorage.removeItem(STORAGE_KEYS.ACTIVE_SESSION);
+      checkSavedSessionBanner();
+      showToast('Sesi tersimpan dihapus', 'fa-trash-can');
+    }
+
+    function resumeSavedSession() {
+      const raw = SafeStorage.getItem(STORAGE_KEYS.ACTIVE_SESSION);
+      if (!raw) return;
+      try {
+        activeSession = JSON.parse(raw);
+        enterQuizView();
+        showToast('Melanjutkan sesi sebelumnya', 'fa-circle-play');
+      } catch (e) {
+        showToast('Gagal memuat sesi tersimpan', 'fa-triangle-exclamation');
+      }
+    }
+
+    // =========================================================================
+    // 6. PENGACAKAN OPSI (FISHER-YATES) & MULAI SESI KUIS
+    // =========================================================================
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function startNewQuiz() {
+      const pool = selectedCategory === 'ALL'
+        ? QUESTION_BANK
+        : QUESTION_BANK.filter(q => q.category === selectedCategory);
+
+      const items = pool.map(q => {
+        const rawOptions = [
+          { text: q.correct, isCorrect: true },
+          ...q.distractors.map(d => ({ text: d, isCorrect: false }))
+        ];
+        const shuffled = shuffleArray(rawOptions);
+        const correctIndex = shuffled.findIndex(o => o.isCorrect);
+
+        return {
+          id: q.id,
+          category: q.category,
+          question: q.question,
+          options: shuffled.map(o => o.text),
+          correctIndex,
+          explanation: q.explanation,
+          selectedIndex: null,
+          flagged: false
+        };
+      });
+
+      const useTimer = selectedMode === 'exam' && document.getElementById('toggleExamTimer').checked;
+
+      activeSession = {
+        sessionId: 'sess_' + Date.now(),
+        startedAt: new Date().toISOString(),
+        mode: selectedMode,
+        categoryLabel: selectedCategory === 'ALL' ? 'Semua Kategori' : selectedCategory,
+        useTimer,
+        remainingSeconds: useTimer ? 60 * 60 : null,
+        currentIndex: 0,
+        items
+      };
+
+      saveActiveSession();
+      enterQuizView();
+    }
+
+    function saveActiveSession() {
+      if (activeSession) {
+        SafeStorage.setItem(STORAGE_KEYS.ACTIVE_SESSION, JSON.stringify(activeSession));
+      }
+    }
+
+    function enterQuizView() {
+      showView('quiz');
+      setupTimerIfNeeded();
+      renderCurrentQuizQuestion();
+    }
+
+    // =========================================================================
+    // 7. TIMER HITUNG MUNDUR 60 MENIT
+    // =========================================================================
+    function stopTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      document.getElementById('headerTimerBadge').classList.add('hidden');
+      document.getElementById('headerTimerBadge').classList.remove('inline-flex');
+    }
+
+    function formatSeconds(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function setupTimerIfNeeded() {
+      stopTimer();
+      if (!activeSession || !activeSession.useTimer) return;
+
+      const badge = document.getElementById('headerTimerBadge');
+      const text = document.getElementById('headerTimerText');
+      badge.classList.remove('hidden');
+      badge.classList.add('inline-flex');
+      text.textContent = formatSeconds(activeSession.remainingSeconds);
+
+      timerInterval = setInterval(() => {
+        if (!activeSession) {
+          stopTimer();
+          return;
+        }
+        activeSession.remainingSeconds -= 1;
+        if (activeSession.remainingSeconds <= 0) {
+          activeSession.remainingSeconds = 0;
+          text.textContent = '00:00';
+          stopTimer();
+          showToast('Waktu habis! Ujian otomatis dikumpulkan.', 'fa-hourglass-end');
+          finalizeAndSaveQuiz(true);
+          return;
+        }
+        text.textContent = formatSeconds(activeSession.remainingSeconds);
+        if (activeSession.remainingSeconds % 5 === 0) {
+          saveActiveSession();
+        }
+      }, 1000);
+    }
+
+    // =========================================================================
+    // 8. RENDER & INTERAKSI SOAL KUIS
+    // =========================================================================
+    const LETTERS = ['A', 'B', 'C', 'D'];
+
+    function renderCurrentQuizQuestion() {
+      if (!activeSession) return;
+      const total = activeSession.items.length;
+      const idx = activeSession.currentIndex;
+      const item = activeSession.items[idx];
+
+      // Header & Progress
+      document.getElementById('quizNumberBadge').textContent = `Soal ${idx + 1} / ${total}`;
+      document.getElementById('btnMapLabel').textContent = `Peta Soal (${idx + 1}/${total})`;
+      document.getElementById('quizModePill').textContent =
+        activeSession.mode === 'exam' ? 'Simulasi Ujian' : 'Mode Latihan';
+
+      const answeredCount = activeSession.items.filter(it => it.selectedIndex !== null).length;
+      const flaggedCount = activeSession.items.filter(it => it.flagged).length;
+      document.getElementById('quizAnsweredSummary').textContent = `Terjawab: ${answeredCount} dari ${total}`;
+      document.getElementById('quizFlaggedSummary').textContent = `Ragu-ragu: ${flaggedCount}`;
+      document.getElementById('quizProgressBar').style.width = `${Math.round((answeredCount / total) * 100)}%`;
+
+      // Tombol Flag Ragu-ragu
+      const btnFlag = document.getElementById('btnToggleFlag');
+      const flagIcon = document.getElementById('flagIcon');
+      if (item.flagged) {
+        btnFlag.className = 'px-2.5 py-1.5 rounded-xl text-xs font-bold border border-amber-400 dark:border-amber-600 bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 inline-flex items-center gap-1.5 transition-colors';
+        flagIcon.className = 'fa-solid fa-flag text-amber-600 dark:text-amber-400';
+      } else {
+        btnFlag.className = 'px-2.5 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-slate-600 dark:text-zinc-300 inline-flex items-center gap-1.5 transition-colors';
+        flagIcon.className = 'fa-regular fa-flag';
+      }
+
+      // Kategori & Pertanyaan
+      document.getElementById('quizCategoryBadge').innerHTML = `
+        <i class="fa-solid fa-tag text-amber-600 dark:text-amber-400 text-[10px]"></i>
+        <span>${item.category}</span>
+      `;
+      document.getElementById('quizOriginalNumBadge').textContent = `Kisi-kisi #${item.id}`;
+      document.getElementById('quizQuestionText').textContent = item.question;
+
+      // Opsi Jawaban
+      const isPracticeAnswered = activeSession.mode === 'practice' && item.selectedIndex !== null;
+      const optionsHtml = item.options.map((optText, optIdx) => {
+        const isSelected = item.selectedIndex === optIdx;
+        const isCorrectOpt = optIdx === item.correctIndex;
+
+        let cardCls = 'border-slate-200 dark:border-zinc-800 bg-slate-50/40 dark:bg-zinc-800/40 hover:border-amber-400 dark:hover:border-amber-600 text-slate-800 dark:text-zinc-200';
+        let badgeCls = 'bg-white dark:bg-zinc-800 border border-slate-300 dark:border-zinc-600 text-slate-700 dark:text-zinc-200';
+        let statusIconHtml = '';
+
+        if (isPracticeAnswered) {
+          if (isCorrectOpt) {
+            cardCls = 'border-emerald-500 bg-emerald-50/90 dark:bg-emerald-950/40 text-emerald-950 dark:text-emerald-100';
+            badgeCls = 'bg-emerald-600 text-white border-emerald-600';
+            statusIconHtml = '<i class="fa-solid fa-circle-check text-emerald-600 dark:text-emerald-400 text-sm shrink-0"></i>';
+          } else if (isSelected && !isCorrectOpt) {
+            cardCls = 'border-red-500 bg-red-50/90 dark:bg-red-950/40 text-red-950 dark:text-red-100';
+            badgeCls = 'bg-red-600 text-white border-red-600';
+            statusIconHtml = '<i class="fa-solid fa-circle-xmark text-red-600 dark:text-red-400 text-sm shrink-0"></i>';
+          } else {
+            cardCls = 'border-slate-200/70 dark:border-zinc-800/70 bg-white/50 dark:bg-zinc-900/30 text-slate-500 dark:text-zinc-400 opacity-80';
+          }
+        } else if (isSelected) {
+          cardCls = 'border-amber-500 bg-amber-50/80 dark:bg-amber-950/35 text-slate-900 dark:text-white shadow-xs';
+          badgeCls = 'bg-amber-600 text-white border-amber-600';
+          statusIconHtml = '<i class="fa-solid fa-circle-dot text-amber-600 dark:text-amber-400 text-sm shrink-0"></i>';
+        }
+
+        return `
+          <button type="button" onclick="selectOption(${optIdx})"
+            class="w-full p-3 sm:p-3.5 rounded-xl border-2 text-left flex items-start gap-3 transition-all active:scale-[0.99] ${cardCls}">
+            <span class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-extrabold shrink-0 mt-0.5 ${badgeCls}">
+              ${LETTERS[optIdx]}
+            </span>
+            <span class="text-xs sm:text-sm font-medium leading-relaxed flex-1">${optText}</span>
+            ${statusIconHtml}
+          </button>
+        `;
+      }).join('');
+
+      document.getElementById('quizOptionsContainer').innerHTML = optionsHtml;
+
+      // Pembahasan instan pada Mode Latihan
+      const expBox = document.getElementById('practiceExplanationBox');
+      if (isPracticeAnswered) {
+        document.getElementById('practiceExplanationText').textContent = item.explanation;
+        expBox.classList.remove('hidden');
+      } else {
+        expBox.classList.add('hidden');
+      }
+
+      // Tombol Prev / Next
+      document.getElementById('btnPrevQuestion').disabled = idx === 0;
+      const nextBtn = document.getElementById('btnNextQuestion');
+      if (idx === total - 1) {
+        nextBtn.innerHTML = '<span>Selesai</span><i class="fa-solid fa-check text-xs"></i>';
+        nextBtn.onclick = openSubmitModal;
+      } else {
+        nextBtn.innerHTML = '<span>Next</span><i class="fa-solid fa-chevron-right text-xs"></i>';
+        nextBtn.onclick = () => navigateQuestion(1);
+      }
+    }
+
+    function selectOption(optIdx) {
+      if (!activeSession) return;
+      const item = activeSession.items[activeSession.currentIndex];
+      // Di mode latihan, jika sudah dijawab tetap bisa mengganti atau melihat pembahasan; izinkan ganti pilihan
+      item.selectedIndex = optIdx;
+      saveActiveSession();
+      renderCurrentQuizQuestion();
+    }
+
+    function toggleCurrentFlag() {
+      if (!activeSession) return;
+      const item = activeSession.items[activeSession.currentIndex];
+      item.flagged = !item.flagged;
+      saveActiveSession();
+      renderCurrentQuizQuestion();
+      showToast(item.flagged ? 'Ditandai ragu-ragu' : 'Tanda ragu-ragu dihapus', 'fa-flag');
+    }
+
+    function navigateQuestion(step) {
+      if (!activeSession) return;
+      const nextIdx = activeSession.currentIndex + step;
+      if (nextIdx >= 0 && nextIdx < activeSession.items.length) {
+        activeSession.currentIndex = nextIdx;
+        saveActiveSession();
+        renderCurrentQuizQuestion();
+      }
+    }
+
+    // =========================================================================
+    // 9. SUBMIT KUIS & SIMPAN KE RIWAYAT
+    // =========================================================================
+    function openSubmitModal() {
+      if (!activeSession) return;
+      const total = activeSession.items.length;
+      const answered = activeSession.items.filter(it => it.selectedIndex !== null).length;
+      const unanswered = total - answered;
+      const flagged = activeSession.items.filter(it => it.flagged).length;
+
+      let msg = `Kamu telah menjawab ${answered} dari ${total} soal.`;
+      if (unanswered > 0) msg += ` Masih ada ${unanswered} soal dilewati.`;
+      if (flagged > 0) msg += ` Terdapat ${flagged} soal ditandai ragu-ragu.`;
+      msg += ' Kumpulkan sekarang untuk melihat nilai dan pembahasan lengkap?';
+
+      openConfirmModal({
+        title: 'Kumpulkan Hasil Kuis?',
+        message: msg,
+        icon: 'fa-paper-plane',
+        btnText: 'Ya, Kumpulkan',
+        btnClass: 'bg-emerald-600 hover:bg-emerald-700 text-white',
+        onConfirm: () => finalizeAndSaveQuiz(false)
+      });
+    }
+
+    function finalizeAndSaveQuiz(isAutoTimeout) {
+      if (!activeSession) return;
+      stopTimer();
+
+      const items = activeSession.items;
+      const total = items.length;
+      let correctCount = 0;
+      let wrongCount = 0;
+      let skippedCount = 0;
+      let flaggedCount = 0;
+
+      items.forEach(it => {
+        if (it.flagged) flaggedCount++;
+        if (it.selectedIndex === null) {
+          skippedCount++;
+        } else if (it.selectedIndex === it.correctIndex) {
+          correctCount++;
+        } else {
+          wrongCount++;
+        }
+      });
+
+      const score = Math.round((correctCount / total) * 100);
+
+      const record = {
+        recordId: 'rec_' + Date.now(),
+        completedAt: new Date().toISOString(),
+        mode: activeSession.mode,
+        categoryLabel: activeSession.categoryLabel,
+        isAutoTimeout: Boolean(isAutoTimeout),
+        score,
+        total,
+        correctCount,
+        wrongCount,
+        skippedCount,
+        flaggedCount,
+        items
+      };
+
+      const history = getHistoryList();
+      history.unshift(record);
+      SafeStorage.setItem(STORAGE_KEYS.HISTORY, JSON.stringify(history));
+      SafeStorage.removeItem(STORAGE_KEYS.ACTIVE_SESSION);
+      activeSession = null;
+
+      updateHistoryBadge();
+      openReviewRecord(record.recordId);
+    }
+
+    // =========================================================================
+    // 10. RIWAYAT UJIAN & REVIEW BERTAHAP (1 SOAL PER LAYAR)
+    // =========================================================================
+    function getHistoryList() {
+      const raw = SafeStorage.getItem(STORAGE_KEYS.HISTORY);
+      if (!raw) return [];
+      try {
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function updateHistoryBadge() {
+      const list = getHistoryList();
+      document.getElementById('historyCountBadge').textContent = list.length;
+    }
+
+    function formatIndoDate(isoStr) {
+      try {
+        const d = new Date(isoStr);
+        return d.toLocaleDateString('id-ID', {
+          day: '2-digit',
+          month: 'short',
+          year: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit'
+        });
+      } catch (e) {
+        return isoStr;
+      }
+    }
+
+    function openHistoryList() {
+      if (activeSession) {
+        saveActiveSession();
+        stopTimer();
+      }
+      showView('historyList');
+      renderHistoryList();
+    }
+
+    function renderHistoryList() {
+      const list = getHistoryList();
+      const container = document.getElementById('historyListContainer');
+      const clearBtn = document.getElementById('btnClearAllHistory');
+
+      if (list.length === 0) {
+        clearBtn.classList.add('hidden');
+        container.innerHTML = `
+          <div class="p-8 rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 text-center space-y-3">
+            <div class="w-12 h-12 rounded-2xl bg-amber-50 dark:bg-amber-950/50 text-amber-600 dark:text-amber-400 flex items-center justify-center mx-auto">
+              <i class="fa-solid fa-folder-open text-lg"></i>
+            </div>
+            <div class="space-y-1">
+              <h3 class="text-sm font-bold text-slate-900 dark:text-white">Belum Ada Riwayat Ujian</h3>
+              <p class="text-xs text-slate-500 dark:text-zinc-400">Kerjakan latihan atau simulasi ujian terlebih dahulu untuk melihat riwayat dan analisis pembahasan.</p>
+            </div>
+            <button type="button" onclick="showView('home')" class="px-4 py-2 text-xs font-bold rounded-xl bg-amber-600 hover:bg-amber-700 text-white inline-flex items-center gap-1.5">
+              <i class="fa-solid fa-play"></i>
+              <span>Mulai Kuis Sekarang</span>
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      clearBtn.classList.remove('hidden');
+      container.innerHTML = list.map(rec => {
+        const scoreColor = rec.score >= 75
+          ? 'text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 border-emerald-200/70 dark:border-emerald-800/50'
+          : rec.score >= 50
+            ? 'text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/40 border-amber-200/70 dark:border-amber-800/50'
+            : 'text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-950/40 border-red-200/70 dark:border-red-800/50';
+
+        const modeLabel = rec.mode === 'exam' ? 'Simulasi Ujian' : 'Mode Latihan';
+
+        return `
+          <div class="p-3.5 sm:p-4 rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 shadow-sm space-y-3">
+            <div class="flex items-start justify-between gap-3">
+              <div class="space-y-1 min-w-0">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-zinc-300">
+                    ${modeLabel}
+                  </span>
+                  <span class="text-[11px] text-slate-500 dark:text-zinc-400">
+                    ${formatIndoDate(rec.completedAt)}
+                  </span>
+                </div>
+                <h3 class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white truncate">
+                  ${rec.categoryLabel} (${rec.total} Soal)
+                </h3>
+              </div>
+
+              <div class="px-2.5 py-1.5 rounded-xl border text-center shrink-0 ${scoreColor}">
+                <div class="text-sm sm:text-base font-extrabold leading-none tabular-nums">${rec.score}</div>
+                <div class="text-[9px] font-semibold uppercase mt-0.5">Skor</div>
+              </div>
+            </div>
+
+            <!-- Statistik Ringkas: Benar, Salah, Ragu-ragu, Dilewati -->
+            <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
+              <span class="px-2 py-0.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 font-semibold">
+                <i class="fa-solid fa-check mr-1"></i>Benar: ${rec.correctCount}
+              </span>
+              <span class="px-2 py-0.5 rounded-lg bg-red-50 dark:bg-red-950/40 text-red-700 dark:text-red-300 font-semibold">
+                <i class="fa-solid fa-xmark mr-1"></i>Salah: ${rec.wrongCount}
+              </span>
+              <span class="px-2 py-0.5 rounded-lg bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 font-semibold">
+                <i class="fa-solid fa-flag mr-1"></i>Ragu: ${rec.flaggedCount}
+              </span>
+              <span class="px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-zinc-800 text-slate-600 dark:text-zinc-400 font-semibold">
+                Lewat: ${rec.skippedCount}
+              </span>
+            </div>
+
+            <div class="pt-2 border-t border-slate-100 dark:border-zinc-800 flex items-center justify-end gap-2">
+              <button type="button" onclick="deleteSingleHistory('${rec.recordId}')" class="px-2.5 py-1.5 text-xs font-semibold rounded-xl text-slate-500 hover:text-red-600 hover:bg-red-50 dark:text-zinc-400 dark:hover:text-red-400 dark:hover:bg-red-950/40 transition-colors" aria-label="Hapus Riwayat">
+                <i class="fa-solid fa-trash-can"></i>
+              </button>
+              <button type="button" onclick="openReviewRecord('${rec.recordId}')" class="px-3.5 py-1.5 text-xs font-bold rounded-xl bg-zinc-900 hover:bg-zinc-800 dark:bg-zinc-100 dark:hover:bg-white text-white dark:text-zinc-900 inline-flex items-center gap-1.5 transition-colors">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <span>Tinjau Soal</span>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function deleteSingleHistory(recordId) {
+      const updated = getHistoryList().filter(r => r.recordId !== recordId);
+      SafeStorage.setItem(STORAGE_KEYS.HISTORY, JSON.stringify(updated));
+      updateHistoryBadge();
+      renderHistoryList();
+      showToast('Riwayat dihapus', 'fa-trash-can');
+    }
+
+    function confirmClearAllHistory() {
+      openConfirmModal({
+        title: 'Hapus Semua Riwayat?',
+        message: 'Seluruh data riwayat latihan dan ujian akan dihapus permanen dari perangkat ini.',
+        icon: 'fa-trash-can',
+        btnText: 'Ya, Hapus Semua',
+        btnClass: 'bg-red-600 hover:bg-red-700 text-white',
+        onConfirm: () => {
+          SafeStorage.removeItem(STORAGE_KEYS.HISTORY);
+          updateHistoryBadge();
+          renderHistoryList();
+          showToast('Semua riwayat berhasil dihapus', 'fa-trash-can');
+        }
+      });
+    }
+
+    // =========================================================================
+    // 11. DETAIL REVIEW RIWAYAT (1 SOAL PER LAYAR + FILTER + ANALISIS)
+    // =========================================================================
+    function openReviewRecord(recordId) {
+      const list = getHistoryList();
+      const rec = list.find(r => r.recordId === recordId);
+      if (!rec) return;
+
+      currentReviewRecord = rec;
+      currentReviewFilter = 'all';
+      currentReviewPos = 0;
+
+      // Isi Header Ringkasan
+      document.getElementById('reviewModeBadge').textContent =
+        rec.mode === 'exam' ? 'Simulasi Ujian' : 'Mode Latihan';
+      document.getElementById('reviewDateText').textContent = formatIndoDate(rec.completedAt);
+      document.getElementById('reviewScoreBig').textContent = rec.score;
+
+      document.getElementById('revStatCorrect').textContent = rec.correctCount;
+      document.getElementById('revStatWrong').textContent = rec.wrongCount;
+      document.getElementById('revStatFlagged').textContent = rec.flaggedCount;
+      document.getElementById('revStatSkipped').textContent = rec.skippedCount;
+
+      renderCategoryBreakdown(rec);
+      applyReviewFilter('all');
+      showView('review');
+    }
+
+    function toggleCategoryBreakdown() {
+      const panel = document.getElementById('categoryBreakdownPanel');
+      panel.classList.toggle('hidden');
+    }
+
+    function renderCategoryBreakdown(rec) {
+      const map = {};
+      rec.items.forEach(it => {
+        if (!map[it.category]) {
+          map[it.category] = { total: 0, correct: 0 };
+        }
+        map[it.category].total += 1;
+        if (it.selectedIndex === it.correctIndex) {
+          map[it.category].correct += 1;
+        }
+      });
+
+      const entries = Object.entries(map).map(([cat, stat]) => ({
+        category: cat,
+        total: stat.total,
+        correct: stat.correct,
+        pct: Math.round((stat.correct / stat.total) * 100)
+      })).sort((a, b) => a.pct - b.pct); // Urutkan dari yang terendah agar mudah tahu mana yang kurang paham
+
+      document.getElementById('categoryBreakdownList').innerHTML = entries.map(e => {
+        const barColor = e.pct >= 75 ? 'bg-emerald-500' : e.pct >= 50 ? 'bg-amber-500' : 'bg-red-500';
+        const textColor = e.pct >= 75
+          ? 'text-emerald-700 dark:text-emerald-400'
+          : e.pct >= 50
+            ? 'text-amber-700 dark:text-amber-400'
+            : 'text-red-700 dark:text-red-400';
+
+        return `
+          <div class="space-y-1">
+            <div class="flex items-center justify-between gap-2 text-[11px]">
+              <span class="font-semibold text-slate-700 dark:text-zinc-200 truncate">${e.category}</span>
+              <span class="font-bold shrink-0 ${textColor}">${e.correct}/${e.total} (${e.pct}%)</span>
+            </div>
+            <div class="w-full h-1.5 rounded-full bg-slate-100 dark:bg-zinc-800 overflow-hidden">
+              <div class="h-full rounded-full ${barColor}" style="width: ${e.pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function getItemStatus(it) {
+      if (it.selectedIndex === null) return 'skipped';
+      return it.selectedIndex === it.correctIndex ? 'correct' : 'wrong';
+    }
+
+    function applyReviewFilter(filterKey) {
+      if (!currentReviewRecord) return;
+      currentReviewFilter = filterKey;
+      const items = currentReviewRecord.items;
+
+      // Hitung jumlah tiap filter
+      const counts = {
+        all: items.length,
+        wrong: items.filter(it => getItemStatus(it) === 'wrong').length,
+        flagged: items.filter(it => it.flagged).length,
+        correct: items.filter(it => getItemStatus(it) === 'correct').length,
+        skipped: items.filter(it => getItemStatus(it) === 'skipped').length
+      };
+
+      const filterDefs = [
+        { key: 'all', label: 'Semua', count: counts.all },
+        { key: 'wrong', label: 'Salah', count: counts.wrong },
+        { key: 'flagged', label: 'Ragu-ragu', count: counts.flagged },
+        { key: 'correct', label: 'Benar', count: counts.correct },
+        { key: 'skipped', label: 'Dilewati', count: counts.skipped }
+      ];
+
+      document.getElementById('reviewFilterBar').innerHTML = filterDefs.map(f => {
+        const active = currentReviewFilter === f.key;
+        const cls = active
+          ? 'bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 border-zinc-900 dark:border-zinc-100'
+          : 'bg-white dark:bg-zinc-900 text-slate-600 dark:text-zinc-300 border-slate-200 dark:border-zinc-800 hover:bg-slate-100 dark:hover:bg-zinc-800';
+        return `
+          <button type="button" onclick="applyReviewFilter('${f.key}')"
+            class="px-3 py-1.5 rounded-xl border text-xs font-bold whitespace-nowrap inline-flex items-center gap-1.5 transition-colors shrink-0 ${cls}">
+            <span>${f.label}</span>
+            <span class="px-1.5 py-0.2 rounded-md text-[10px] ${active ? 'bg-white/20 dark:bg-black/15' : 'bg-slate-100 dark:bg-zinc-800'}">${f.count}</span>
+          </button>
+        `;
+      }).join('');
+
+      filteredReviewIndices = [];
+      items.forEach((it, idx) => {
+        const st = getItemStatus(it);
+        if (filterKey === 'all') filteredReviewIndices.push(idx);
+        else if (filterKey === 'wrong' && st === 'wrong') filteredReviewIndices.push(idx);
+        else if (filterKey === 'flagged' && it.flagged) filteredReviewIndices.push(idx);
+        else if (filterKey === 'correct' && st === 'correct') filteredReviewIndices.push(idx);
+        else if (filterKey === 'skipped' && st === 'skipped') filteredReviewIndices.push(idx);
+      });
+
+      currentReviewPos = 0;
+      renderReviewQuestion();
+    }
+
+    function renderReviewQuestion() {
+      if (!currentReviewRecord) return;
+      const card = document.getElementById('reviewQuestionCard');
+      const emptyBox = document.getElementById('reviewEmptyFilterBox');
+      const totalAll = currentReviewRecord.items.length;
+
+      if (filteredReviewIndices.length === 0) {
+        card.classList.add('hidden');
+        emptyBox.classList.remove('hidden');
+        document.getElementById('btnRevPrev').disabled = true;
+        document.getElementById('btnRevNext').disabled = true;
+        document.getElementById('btnRevMapLabel').textContent = `Peta Nomor (0/${totalAll})`;
+        return;
+      }
+
+      card.classList.remove('hidden');
+      emptyBox.classList.add('hidden');
+
+      const actualIdx = filteredReviewIndices[currentReviewPos];
+      const item = currentReviewRecord.items[actualIdx];
+      const status = getItemStatus(item);
+
+      document.getElementById('revQNumBadge').textContent = `Soal #${actualIdx + 1} (Kisi #${item.id})`;
+      document.getElementById('btnRevMapLabel').textContent = `Peta Nomor (${actualIdx + 1}/${totalAll})`;
+
+      const statusPill = document.getElementById('revQStatusPill');
+      if (status === 'correct') {
+        statusPill.className = 'px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300';
+        statusPill.innerHTML = '<i class="fa-solid fa-check mr-1"></i>Benar';
+      } else if (status === 'wrong') {
+        statusPill.className = 'px-2.5 py-1 rounded-lg text-[11px] font-bold bg-red-100 dark:bg-red-950/60 text-red-800 dark:text-red-300';
+        statusPill.innerHTML = '<i class="fa-solid fa-xmark mr-1"></i>Salah';
+      } else {
+        statusPill.className = 'px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 dark:bg-zinc-800 text-slate-600 dark:text-zinc-300';
+        statusPill.innerHTML = '<i class="fa-solid fa-minus mr-1"></i>Dilewati';
+      }
+
+      const flagBadge = document.getElementById('revQFlagBadge');
+      if (item.flagged) {
+        flagBadge.classList.remove('hidden');
+        flagBadge.classList.add('inline-flex');
+      } else {
+        flagBadge.classList.add('hidden');
+        flagBadge.classList.remove('inline-flex');
+      }
+
+      document.getElementById('revQCategoryBadge').innerHTML = `
+        <i class="fa-solid fa-tag text-amber-600 dark:text-amber-400 text-[10px]"></i>
+        <span>${item.category}</span>
+      `;
+      document.getElementById('revQText').textContent = item.question;
+
+      // Render Opsi Jawaban sesuai urutan sesi tersebut
+      const optionsHtml = item.options.map((optText, optIdx) => {
+        const isUserChoice = item.selectedIndex === optIdx;
+        const isCorrectOpt = item.correctIndex === optIdx;
+
+        let cardCls = 'border-slate-200 dark:border-zinc-800 bg-slate-50/40 dark:bg-zinc-800/30 text-slate-600 dark:text-zinc-400';
+        let badgeCls = 'bg-white dark:bg-zinc-800 border border-slate-300 dark:border-zinc-600 text-slate-600 dark:text-zinc-300';
+        let tagHtml = '';
+
+        if (isCorrectOpt) {
+          cardCls = 'border-emerald-500 bg-emerald-50/90 dark:bg-emerald-950/40 text-emerald-950 dark:text-emerald-100';
+          badgeCls = 'bg-emerald-600 text-white border-emerald-600';
+          tagHtml = `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-600 text-white shrink-0">Kunci Benar</span>`;
+        } else if (isUserChoice && !isCorrectOpt) {
+          cardCls = 'border-red-500 bg-red-50/90 dark:bg-red-950/40 text-red-950 dark:text-red-100';
+          badgeCls = 'bg-red-600 text-white border-red-600';
+          tagHtml = `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-red-600 text-white shrink-0">Pilihanmu</span>`;
+        }
+
+        if (isUserChoice && isCorrectOpt) {
+          tagHtml = `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-600 text-white shrink-0">Pilihanmu • Benar</span>`;
+        }
+
+        return `
+          <div class="p-3 sm:p-3.5 rounded-xl border-2 flex items-start gap-3 ${cardCls}">
+            <span class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-extrabold shrink-0 mt-0.5 ${badgeCls}">
+              ${LETTERS[optIdx]}
+            </span>
+            <div class="flex-1 space-y-1">
+              <div class="text-xs sm:text-sm font-medium leading-relaxed">${optText}</div>
+              ${tagHtml ? `<div>${tagHtml}</div>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('revOptionsContainer').innerHTML = optionsHtml;
+      document.getElementById('revExplanationText').textContent = item.explanation;
+
+      document.getElementById('btnRevPrev').disabled = currentReviewPos === 0;
+      document.getElementById('btnRevNext').disabled = currentReviewPos >= filteredReviewIndices.length - 1;
+    }
+
+    function navigateReview(step) {
+      const nextPos = currentReviewPos + step;
+      if (nextPos >= 0 && nextPos < filteredReviewIndices.length) {
+        currentReviewPos = nextPos;
+        renderReviewQuestion();
+      }
+    }
+
+    // =========================================================================
+    // 12. MODAL PETA NOMOR SOAL (UNTUK QUIZ MAUPUN REVIEW)
+    // =========================================================================
+    function openQuestionMapModal(context) {
+      const modal = document.getElementById('questionMapModal');
+      const grid = document.getElementById('questionMapGrid');
+      const legend = document.getElementById('mapLegend');
+
+      if (context === 'quiz' && activeSession) {
+        legend.innerHTML = `
+          <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-xs bg-emerald-500"></span>Terjawab</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-xs bg-amber-400"></span>Ragu-ragu</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-xs bg-slate-200 dark:bg-zinc-700"></span>Belum</span>
+        `;
+
+        grid.innerHTML = activeSession.items.map((it, i) => {
+          const isCurrent = i === activeSession.currentIndex;
+          const isAnswered = it.selectedIndex !== null;
+          let cls = 'bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-zinc-300 border-slate-200 dark:border-zinc-700';
+          if (isAnswered) {
+            cls = 'bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border-emerald-400 dark:border-emerald-700';
+          }
+          if (isCurrent) {
+            cls += ' ring-2 ring-zinc-900 dark:ring-white font-extrabold';
+          }
+          const flagDot = it.flagged
+            ? '<span class="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-amber-500 border border-white dark:border-zinc-900"></span>'
+            : '';
+
+          return `
+            <button type="button" onclick="jumpToQuizQuestion(${i})"
+              class="relative h-9 rounded-xl border text-xs font-bold flex items-center justify-center transition-transform active:scale-95 ${cls}">
+              ${i + 1}
+              ${flagDot}
+            </button>
+          `;
+        }).join('');
+      } else if (context === 'review' && currentReviewRecord) {
+        legend.innerHTML = `
+          <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-xs bg-emerald-500"></span>Benar</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-xs bg-red-500"></span>Salah</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-xs bg-slate-300 dark:bg-zinc-600"></span>Dilewati</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>Ragu-ragu</span>
+        `;
+
+        const currentActual = filteredReviewIndices.length > 0 ? filteredReviewIndices[currentReviewPos] : -1;
+
+        grid.innerHTML = currentReviewRecord.items.map((it, i) => {
+          const st = getItemStatus(it);
+          let cls = 'bg-slate-100 dark:bg-zinc-800 text-slate-600 dark:text-zinc-300 border-slate-200 dark:border-zinc-700';
+          if (st === 'correct') {
+            cls = 'bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border-emerald-400 dark:border-emerald-700';
+          } else if (st === 'wrong') {
+            cls = 'bg-red-100 dark:bg-red-950/60 text-red-800 dark:text-red-300 border-red-400 dark:border-red-700';
+          }
+          if (i === currentActual) {
+            cls += ' ring-2 ring-zinc-900 dark:ring-white font-extrabold';
+          }
+          const flagDot = it.flagged
+            ? '<span class="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-amber-500 border border-white dark:border-zinc-900"></span>'
+            : '';
+
+          return `
+            <button type="button" onclick="jumpToReviewQuestion(${i})"
+              class="relative h-9 rounded-xl border text-xs font-bold flex items-center justify-center transition-transform active:scale-95 ${cls}">
+              ${i + 1}
+              ${flagDot}
+            </button>
+          `;
+        }).join('');
+      }
+
+      modal.classList.remove('hidden');
+    }
+
+    function closeQuestionMapModal() {
+      document.getElementById('questionMapModal').classList.add('hidden');
+    }
+
+    function jumpToQuizQuestion(index) {
+      if (!activeSession) return;
+      activeSession.currentIndex = index;
+      saveActiveSession();
+      closeQuestionMapModal();
+      renderCurrentQuizQuestion();
+    }
+
+    function jumpToReviewQuestion(actualIndex) {
+      if (!currentReviewRecord) return;
+      // Reset ke filter 'all' agar nomor mana pun pasti ditemukan
+      if (currentReviewFilter !== 'all') {
+        applyReviewFilter('all');
+      }
+      const pos = filteredReviewIndices.indexOf(actualIndex);
+      if (pos !== -1) {
+        currentReviewPos = pos;
+        renderReviewQuestion();
+      }
+      closeQuestionMapModal();
+    }
+
+    // =========================================================================
+    // 13. NAVIGASI VIEW & MODAL KONFIRMASI
+    // =========================================================================
+    function showView(viewName) {
+      document.getElementById('viewHome').classList.add('hidden');
+      document.getElementById('viewQuiz').classList.add('hidden');
+      document.getElementById('viewHistoryList').classList.add('hidden');
+      document.getElementById('viewReview').classList.add('hidden');
+
+      if (viewName === 'home') {
+        stopTimer();
+        checkSavedSessionBanner();
+        document.getElementById('viewHome').classList.remove('hidden');
+      } else if (viewName === 'quiz') {
+        document.getElementById('viewQuiz').classList.remove('hidden');
+      } else if (viewName === 'historyList') {
+        document.getElementById('viewHistoryList').classList.remove('hidden');
+      } else if (viewName === 'review') {
+        document.getElementById('viewReview').classList.remove('hidden');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function confirmGoHome() {
+      if (!document.getElementById('viewQuiz').classList.contains('hidden') && activeSession) {
+        saveActiveSession();
+        stopTimer();
+        showView('home');
+        showToast('Progres kuis tersimpan otomatis', 'fa-floppy-disk');
+        return;
+      }
+      showView('home');
+    }
+
+    function openConfirmModal({ title, message, icon, btnText, btnClass, onConfirm }) {
+      document.getElementById('confirmModalTitle').textContent = title;
+      document.getElementById('confirmModalMessage').textContent = message;
+      document.getElementById('confirmModalIcon').className = `fa-solid ${icon}`;
+      const actionBtn = document.getElementById('confirmModalActionBtn');
+      actionBtn.textContent = btnText;
+      actionBtn.className = `px-4 py-2 text-xs font-bold rounded-xl shadow-sm transition-colors ${btnClass}`;
+      confirmCallback = onConfirm;
+      document.getElementById('confirmModal').classList.remove('hidden');
+    }
+
+    function closeConfirmModal() {
+      document.getElementById('confirmModal').classList.add('hidden');
+      confirmCallback = null;
+    }
+
+    document.getElementById('confirmModalActionBtn').addEventListener('click', () => {
+      const cb = confirmCallback;
+      closeConfirmModal();
+      if (typeof cb === 'function') cb();
+    });
+
+    // =========================================================================
+    // 14. BOOTSTRAP APLIKASI
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      initTheme();
+      selectMode('practice');
+      renderCategorySelector();
+      updateHistoryBadge();
+      checkSavedSessionBanner();
+    });
+  </script>
+</body>
+</html>
